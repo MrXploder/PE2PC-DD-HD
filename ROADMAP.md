@@ -1,6 +1,6 @@
 # Roadmap de PE2DD
 
-Actualizado el 22 de diciembre de 2026.
+Actualizado el 23 de diciembre de 2026.
 
 | Prioridad | Línea | Estado | Diseño |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Que un mod dibuje mallas de mayor detalle en lugar de los modelos originales, co
 
 | Fase | Entrega | Cómo se prueba | Estado |
 |---|---|---|---|
-| 0. Inventario | Clave por modelo en `tmdCreateModel`; traza `PE2_TRACE=models`; después la exportación a `dumps/models/<clave>.glb`. | Recorrer una zona: el personaje jugable y cada enemigo tienen clave estable entre partidas y discos. Abrir los `.glb` en Blender. | Paso 1 escrito, sin compilar |
+| 0. Inventario | Clave por modelo en `tmdCreateModel`; traza `PE2_TRACE=models`; después la exportación a `dumps/models/<clave>.glb`. | Recorrer una zona: el personaje jugable y cada enemigo tienen clave estable entre partidas y discos. Abrir los `.glb` en Blender. | Pasos 1 y 2 escritos; `cargo check` sin errores, sin probar |
 | 1. Malla rígida | Marcador en la OT, `Op::Mesh`, pipeline con profundidad, carga de mallas, texturas propias, luz básica. | Un modelo de prueba (el original exportado con más subdivisión) en lugar del personaje jugable: misma posición, animación y oclusión. Comparar capturas con y sin mod. | Pendiente |
 | 2. Paridad de efectos | Semitransparencia, culling invertido, mezcla de color, fundidos, destello de daño, habilidades especiales, sombras. | Escenas de cada efecto frente al original. | Pendiente |
 | 3. 60 fps | `Op::Mesh` en el replay de `interp.rs`: interpolar las matrices por clave de parte. | Mismo recorrido con interpolación; sin saltos en cortes de cámara. | Pendiente |
@@ -43,13 +43,19 @@ La opción general `PE2_MODELS=0` para apagar el reemplazo se agrega en la fase 
   - [tmd.c](src/decomp/src/main/tmd.c): `tmdCreateModel` llama a `pc_model_created` detrás de `#ifdef PC_PORT`.
   - [hasm.c](src/decomp/src/main/pc/hasm.c): `tmdDrawModelStream` llama a `pc_model_drawn` al empezar.
   - No cambia lo que se dibuja.
+
+**23 de diciembre de 2026**
+
+- Revisión del paso 1 sin compilador (desde macOS): offsets de `TmdObject` y `TmdSource` contra [tmd_types.h](src/decomp/include/main/tmd_types.h) correctos. `models.rs` valida que el objeto, la fuente, el esqueleto, la tabla de conteos y los vértices estén dentro de los 2 MiB de RAM antes de leerlos; si no, el modelo sale `not identified` en vez de tumbar el proceso.
+- Fase 0, paso 2, escrito: [model_dump.rs](src/crates/pe2-host/src/mods/model_dump.rs) exporta cada modelo dibujado a `dumps/models/<clave>.glb` (y cada variante de paleta aparte) con malla, piel (una parte por hueso), texturas y materiales, para todos los tipos de cara que resuelve el programa; detalle en [MODELS.md](src/docs/MODELS.md). `PE2_MODEL_DUMP=1` (o `pose`), fijada en [play.cmd](play.cmd) si no viene definida. `read_vram` en [gpu/mod.rs](src/crates/pe2-host/src/runtime/gpu/mod.rs) lee la VRAM sin tocar el contador de generación.
+- `cargo check --release -p pe2-host --tests` pasó desde macOS, antes de agregar las caras planas, las de color por esquina, las capas y las variantes de paleta, con `pe2game.lib` vacío y un compilador C ficticio para `openh264-sys2`. Faltan `cargo fmt`, `clippy`, los tests y la prueba en el programa.
 - [MODELS.md](src/docs/MODELS.md) creado y agregado a la lista de documentos de [AGENTS.md](AGENTS.md).
 
 ### Siguiente paso
 
-1. En Windows: compilar (`gen_units.py`, `build_game.py`, `cargo build --release`) y pasar `cargo fmt --all --check`, `cargo clippy --release -p pe2-host --tests` y `python tools/check_psx_unchanged.py`.
+1. En Windows: compilar (`gen_units.py`, `build_game.py`, `cargo build --release`) y pasar `cargo fmt --all` (revisar el diff), `cargo clippy --release -p pe2-host --tests`, `cargo test --release -p pe2-host mods::model_dump` y, si el decomp está preparado con el disco, `decomp/tools/build-and-verify.sh` para confirmar que el build PSX no cambia.
 2. Jugar un tramo con `PE2_TRACE=models` y revisar en `game.log` que el personaje jugable y cada enemigo tengan siempre la misma clave, entre partidas y entre los dos discos. Anotar los modelos que salgan `not identified`.
-3. Con eso confirmado, fase 0 paso 2: la exportación `PE2_MODEL_DUMP=1` a `dumps/models/`.
+3. Con `play.cmd`, recorrer la primera zona y abrir en Blender los `.glb` de `data/dumps/models/` (*File → Import → glTF 2.0*): malla completa, texturas en su lugar, huesos que mueven cada parte. Anotar los `skipped` del log y los modelos que fallen.
 
 ### Decisiones pendientes
 
@@ -106,7 +112,7 @@ Problemas que pierden configuración, muestran recursos viejos sin avisar o llen
 | Paso | Entrega | Cómo se prueba | Estado |
 |---|---|---|---|
 | 1. Versión embebida | `version.txt` con hash y fecha que alimenta `PE2_COMMIT` (hoy vale "unknown" sin `.git`, `build.rs`) y versión propia en lugar de 0.9.3, visible en `game.log` y el launcher. | La primera línea de `game.log` identifica el build. | Pendiente |
-| 2. Instalación del exe | Script que guarda el exe de referencia con su SHA-256, lo reemplaza de forma atómica y permite volver atrás (hoy solo descrito en [AGENTS.md](AGENTS.md)). | Instalar y revertir: los hashes coinciden. | Pendiente |
+| 2. Instalación del exe | Script que guarda el exe de referencia con su SHA-256, lo reemplaza de forma atómica y permite volver atrás. | Instalar y revertir: los hashes coinciden. | `python tools/build.py --install` guarda `pe2-<sha256>.exe.bak` y reemplaza de forma atómica; volver atrás es copiar ese respaldo. Sin probar |
 | 3. Errores visibles | Aviso en pantalla cuando falla abrir un disco, el boot o la lectura de pe2.toml (hoy solo van a `game.log`), con acceso al log. | Lanzar con un CHD inexistente: aparece el aviso. | Pendiente |
 | 4. Tests acotados | Ida y vuelta y rechazo de archivos corruptos en `mask_cache` y `rgba_cache`; guardado de settings que conserve valores fuera del menú; `stream::allocate`; `interp::ways_back`; parseo de `reverse-pairs.tsv` y del índice `hash-frames` de películas. | `cargo test --release -p pe2-host`. | Pendiente |
 | 5. Build reproducible | `cargo fmt` en `camera_trace.rs` y `main.rs` (hoy fallaría `--check`), `rust-toolchain.toml` y versión de LLVM fijada en [BUILDING.md](src/docs/engine/BUILDING.md). | `cargo fmt --all --check` y `cargo clippy --release -p pe2-host --tests` sin avisos. | Pendiente |

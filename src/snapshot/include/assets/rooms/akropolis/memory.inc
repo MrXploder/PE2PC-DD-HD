@@ -1,0 +1,52 @@
+/* rooms/akropolis/stage: written from its room instance by tools/buildsteps/gen_room_inc.py. */
+
+#include "types.h"
+#include "main/gfx_types.h"
+
+GfxImageSlot gAkropolisStageImageSlots[22] = {
+    { .regionBase = NULL, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+    { .regionBase = (void*)0, .byteExtent = 0 },
+};
+s32 gAkropolisStageMovieWorkspaceBytesByArea[21] = {
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+};

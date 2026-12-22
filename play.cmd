@@ -3,6 +3,7 @@ setlocal
 set "ROOT=%~dp0"
 set "PE2_HOME=%ROOT%data"
 set "PE2_MODS=1"
+if not defined PE2_MODEL_DUMP set "PE2_MODEL_DUMP=1"
 set "DISK1=%ROOT%disk\1.chd"
 set "DISK2=%ROOT%disk\2.chd"
 if not exist "%DISK1%" (

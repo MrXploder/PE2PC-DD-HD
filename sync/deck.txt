@@ -1,0 +1,73 @@
+## fecha
+mié 23 dic 2026 13:23:10 -03
+## sistema
+Linux 7.2.15-valve1-nofrl-1-neptune-72-g904927b2f2ed x86_64
+NAME="SteamOS"
+VERSION_ID=3.9.8
+## herramientas de linux
+python3: /usr/bin/python3
+clang: no
+clang-cl: no
+llvm-lib: no
+lld-link: no
+cargo: no
+rustc: no
+wine: no
+distrobox: /usr/bin/distrobox
+podman: /usr/bin/podman
+## prefijo de proton
+proton/pfx/drive_c:
+openxr
+Program Files
+Program Files (x86)
+ProgramData
+users
+vrclient
+windows
+
+proton/pfx/drive_c/Program Files:
+Common Files
+Internet Explorer
+Windows Media Player
+Windows NT
+
+proton/pfx/drive_c/Program Files (x86):
+Common Files
+Internet Explorer
+Steam
+Windows Media Player
+Windows NT
+
+proton/pfx/drive_c/users/steamuser:
+AppData
+Application Data
+Contacts
+Desktop
+Documents
+Downloads
+Favorites
+Links
+Local Settings
+Music
+My Documents
+Pictures
+Saved Games
+Searches
+Videos
+## ejecutables de compilacion en el prefijo
+## otros prefijos de wine
+## xwin y distrobox
+ls: no se puede acceder a '/home/deck/xwin': No existe el fichero o el directorio
+ID           | NAME                 | STATUS             | IMAGE                         
+## historial de comandos
+flatpak override --user --filesystem=/run/media/deck/EF8S5 com.github.Matoking.protontricks
+which wine
+which wine
+which wine
+sudo apt-install wine
+sudo apt install wine
+which wine
+which wine
+python tools/gen_units.py
+python tools/build_game.py 
+## sesiones de codex

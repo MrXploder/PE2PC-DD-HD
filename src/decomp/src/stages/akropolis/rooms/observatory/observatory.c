@@ -8,6 +8,7 @@
 #include "types.h"
 
 #include "gameplay/direction.h"
+#include "gameplay/loading.h"
 #include "gameplay/message.h"
 #include "gameplay/scene_combat.h"
 
@@ -124,6 +125,12 @@ static void _akropolisObservatoryInitializeRoomTask(Task* task)
 /// Starts the arrival ride once, on arrival through either ride's warp.
 static void _akropolisObservatoryStartArrivalScene(Task* unusedTask)
 {
+#ifdef PC_PORT
+    if (pcRoomRestoredPlayerPosition()) {
+        _gAkropolisObservatoryArrivalSceneStarted = 1;
+        return;
+    }
+#endif
     if ((_gAkropolisObservatoryArrivalSceneStarted == 0) && (gGameSession->location.warp == AKROPOLIS_OBSERVATORY_PROMENADE_RIDE_ARRIVAL_WARP)) {
         _gAkropolisObservatoryArrivalSceneStarted = 1;
         taskSpawnFromTable(gAkropolisObservatoryArrivalTaskDescs, AKROPOLIS_OBSERVATORY_PROMENADE_RIDE_TASK_ENTRY, 0, 0);

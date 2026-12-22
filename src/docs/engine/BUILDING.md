@@ -48,6 +48,8 @@ python tools/build_game.py     # librería del programa: build/game/pe2game.lib
 cargo build                    # ejecutable del host
 ```
 
+`build` (`build.cmd` en Windows, `./build.sh` en Linux, desde la carpeta de la instalación) o `python tools/build.py` hace los tres pasos en orden, para en el primer error y muestra cuánto tardó cada uno. `check`, `test` e `install`, con o sin `--`, se combinan: `--check` agrega `cargo fmt --all --check` y clippy; `--test`, los tests de `pe2-host`; `--install` reemplaza el `pe2.exe` de la carpeta superior de forma atómica y antes lo guarda como `pe2-<sha256>.exe.bak`. Compila en release.
+
 ### Sin los discos
 
 Sin el build PSX del decomp, los mismos tres comandos compilan desde `snapshot/` (o con `PE2_SNAPSHOT=1`): unidades, símbolos y huella de cada imagen, e includes de assets sin ningún valor (solo nombres, tipos y tamaños). El programa lee sus datos de los discos del jugador en ejecución, así que el resultado es equivalente, unidad por unidad.

@@ -38,6 +38,7 @@ pub mod kit;
 pub mod labels;
 pub mod load_captions;
 pub mod menuglyphs;
+pub mod model_dump;
 pub mod models;
 pub mod movies;
 pub mod music;

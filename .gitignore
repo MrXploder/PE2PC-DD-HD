@@ -19,3 +19,7 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# Instrucciones para agentes de código
+!/CLAUDE.md
+!/AGENTS.md

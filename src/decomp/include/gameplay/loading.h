@@ -10,6 +10,11 @@
 
 #include "main/task_types.h"
 
+#ifdef PC_PORT
+/// Whether this room was entered by restoring the player's saved pose.
+s32 pcRoomRestoredPlayerPosition(void);
+#endif
+
 // Room-resource loading, view setup and sprite-list construction.
 
 /// Resident task-bank entry for the eight-phase session resource load.

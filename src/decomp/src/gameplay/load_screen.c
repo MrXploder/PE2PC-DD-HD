@@ -163,6 +163,17 @@ static inline void _areaRestorePlayerSpawnTransform(ActorSpawnTransform* spawnTr
     spawnTransform->z        = savedPosition->z;
 }
 
+#ifdef PC_PORT
+/* Room scripts need to distinguish a fresh arrival from a restored pose.
+ * pendingPlayerPos is consumed before the room's tasks begin. */
+static s32 pcRestoredPlayerPosition;
+
+s32 pcRoomRestoredPlayerPosition(void)
+{
+    return pcRestoredPlayerPosition;
+}
+#endif
+
 void areaStartRoomRuntime(s32 skipViewGate)
 {
     enum {
@@ -244,6 +255,9 @@ void areaStartRoomRuntime(s32 skipViewGate)
     }
     gPlayerActorTasks[PLAYER_ACTOR_TASK_PLAYER]    = NULL;
     gPlayerActorTasks[PLAYER_ACTOR_TASK_COMPANION] = NULL;
+#ifdef PC_PORT
+    pcRestoredPlayerPosition = gDisplayState.control.flags.pendingPlayerPos == true;
+#endif
     if (gDisplayState.control.flags.pendingPlayerPos == true) {
         // Restore the captured signed coordinates instead of the warp's start.
         savedPosition = &(&gPlayerStatus)[gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.characterId - 1].pos;

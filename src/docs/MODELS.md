@@ -67,7 +67,14 @@ Pendiente, antes de la fase 1: leer glTF con el crate `gltf` (dependencia nueva;
 
 ### 5. Exportación de los originales
 
-`PE2_MODEL_DUMP=1` (aún no existe): cada modelo nuevo que el programa dibuja se escribe una vez en `dumps/models/<clave>.glb` con partes, pose de reposo, UV y la textura tomada de la VRAM con su paleta. Captura en el dibujo (los manejadores ya decodifican el flujo) en vez de un decodificador aparte. Va a `dumps/`, fuera del árbol de código, como el resto de `--extract`.
+`PE2_MODEL_DUMP=1` (`play.cmd` la fija si no viene definida; `pose` exporta la pose del momento en vez de la de reposo): la primera vez que se dibuja cada clave se escribe `dumps/models/<clave>.glb`. Código en [model_dump.rs](../crates/pe2-host/src/mods/model_dump.rs), llamado desde `pc_model_drawn`.
+
+- **Decodificador en el host, no captura en los manejadores**: los manejadores descartan las caras que no miran a la cámara antes de escribir el paquete, así que capturar ahí daría mallas incompletas. Se recorre el flujo con el formato de elemento de cada opcode; UV, página y CLUT salen del propio elemento, con el desplazamiento de página y CLUT del objeto.
+- **Pre-transformados**: los records de proyección (`0xC0`, `0xC4`, `0xC8`) dicen qué vértice, normal y parte va a cada hueco XY de la primera región; las primitivas pre-transformadas toman sus esquinas de esos huecos, así una cara puede unir vértices de partes distintas.
+- **Contenido**: una sola malla en espacio de modelo con piel; cada esquina pesa 1 en su parte. Los huesos son los nodos `part_NN` con la matriz local de la pose y la jerarquía del esqueleto, bajo `psx_axes` (diag(1, −1, −1): el programa usa Y hacia abajo). Un material por página y CLUT, con su textura de 256×256 decodificada de la VRAM (color 0 transparente), o por color en las caras sin textura. Unidades del programa.
+- **Cobertura**: todos los opcodes que resuelve `_tmdResolveSourceDrawHandlers`. De los records con capas (`0x4000`) se exporta la base con su textura; el reflejo o la capa desplazada, que se calcula al dibujar, no. Los pre-transformados con capas ocupan dos paquetes por elemento (capa y base) y sus records de proyección (`TmdLayerCornerRefs`) escriben el XY en los dos. Lo que no se reconoce se cuenta en la línea `[models] dumped …` de `game.log` como `skipped <opcode>xN`. Animaciones: solo una pose.
+- **Variantes de paleta**: el mismo modelo con otro desplazamiento de página o CLUT (`TmdObject` +0x24) se exporta aparte como `<clave>-<desplazamiento>.glb`.
+- La lectura de memoria y VRAM se hace en el hilo del programa; la codificación y la escritura (temporal y renombrado), en un hilo aparte.
 
 ## Fases y avance
 

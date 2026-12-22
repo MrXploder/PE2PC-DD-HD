@@ -271,6 +271,10 @@ pub fn scale() -> i32 {
 
 pub static GPU: Mutex<Option<Gpu>> = Mutex::new(None);
 
+pub fn read_vram<R>(f: impl FnOnce(&Vram) -> R) -> Option<R> {
+    GPU.lock().unwrap().as_ref().map(|gpu| f(&gpu.vram))
+}
+
 pub fn start() {
     let scale = scale();
     if scale > 1 {
