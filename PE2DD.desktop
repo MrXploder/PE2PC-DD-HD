@@ -1,0 +1,8 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=PE2DD (8×)
+Exec=bash -c "exec \\"\\$(dirname \\"\\$1\\")/play.sh\\"" pe2dd %k
+Icon=applications-games
+Terminal=false
+Categories=Game;

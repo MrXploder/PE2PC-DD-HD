@@ -1,0 +1,65 @@
+# Build outputs
+/target/
+/build/
+
+# Game data. Nothing derived from the discs may ever be committed:
+# disc images, extracted files, generated asset includes, saves.
+/rom/
+/assets/
+/disc/
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.pe2pkg
+*.pe2img
+*.pe2clut
+*.str
+*.xa
+*.mcd
+*.mcr
+
+# Local configuration (paths to the user's discs, etc.)
+/pe2.toml
+/local/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+
+# Debug dumps (contain game data)
+pe2-gpudump.txt
+pe2-vram*.png
+pe2-*-trace.txt
+
+# Game log written when started from the launcher without a console
+pe2.log
+
+# decomp/: build PSX y estado local
+/decomp/**/asm/
+/decomp/assets
+/decomp/**/build/
+/decomp/**/dumps/
+/decomp/**/rom/
+/decomp/**/linkers/
+/decomp/**/local/
+/decomp/**/__pycache__/
+/decomp/**/nonmatchings/
+/decomp/**/.cache/
+/decomp/**/.splat/
+/decomp/**/.splache
+/decomp/**/.ninja_log
+/decomp/**/.ninja_deps
+/decomp/**/*.ninja
+/decomp/**/objdiff.json
+/decomp/**/compile_commands.json
+/decomp/**/.venv*
+/decomp/**/venv*
+/decomp/tools/peassets/logs/
+/decomp/configs/USA/generated/

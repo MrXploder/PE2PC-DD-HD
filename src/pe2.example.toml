@@ -1,0 +1,184 @@
+# Settings for pe2. The launcher writes pe2.toml in the data folder
+# (%APPDATA%\PE2PC on Windows, ~/Library/Application Support/PE2PC on
+# macOS, ~/.local/share/pe2pc elsewhere); copy this file there to edit it
+# by hand. For a portable setup, put an empty portable.txt next to pe2.exe:
+# everything then stays in pe2.exe's folder (as it does when a pe2.toml is
+# already there). PE2_HOME names another folder, as does RECOMPLAUNCHER_DATA.
+# pe2.toml is not tracked by git.
+# Command-line arguments and PE2_* environment variables override it.
+# Relative paths are relative to the pe2.toml file. Write Windows paths in
+# 'single quotes' (backslashes are fine there) or with forward slashes:
+# in "double quotes" a backslash starts an escape sequence.
+
+[general]
+# The language of the launcher and of PE2DD's own screens in the game (the
+# pause menu and its Options): "en", "pt", "fr", "es", "de" or "it". A mod's
+# translation of them wins.
+# language = "en"
+# The pause menu's Quit game (Esc) asks first (No is the default); false
+# quits at once.
+# confirm_exit = true
+# Experimental features: mods (see [mods] below).
+# experimental = false
+# Discord shows the game while it runs: where the player is, their EXP and
+# BP, and for how long (nothing happens without Discord running).
+# discord = true
+# Deck mode, the launcher in full screen: "auto" turns it on in Steam's
+# Gaming Mode (the Steam Deck's, or Bazzite's), "on" or "off" always.
+# deck_mode = "auto"
+
+[discs]
+# Your own dumps of the original USA discs, .cue or .chd. With these set,
+# pe2 starts without arguments.
+# disc1 = 'D:\Discs\Disc 1.chd'
+# disc2 = 'D:\Discs\Disc 2.chd'
+
+[video]
+# Internal resolution, a multiple of the console's 320x240 (1-8), drawn
+# on the graphics card in true colour.
+scale = 4
+# Exact vertex positions from the game's 3D projections at scales above 1,
+# instead of whole console pixels: no wobbling or gaps between polygons.
+# subpixel = true
+# Perspective-correct textures and colours on 3D polygons (needs subpixel):
+# no more warping of textures on large polygons seen at an angle.
+# perspective = true
+# Textures of 3D polygons: "nearest" (the console's look) or "bilinear"
+# (smoothed; sprites, text and the interface stay sharp).
+# texture_filter = "nearest"
+# Pre-rendered backgrounds and full-screen pictures at scales above 1:
+# "nearest" (blocks of console pixels, as now) or "bicubic" (enlarged
+# smoothly; text and the interface stay sharp).
+# background_filter = "nearest"
+# At scales above 1, the game's text drawn from high-definition fonts
+# instead of its small pictures of text: the dialogue (built in: DejaVu
+# Sans Bold), the menus (Hind Bold) and the loading captions (Courier
+# Prime). A mod's font or indexed texture of the same text wins.
+# hd_fonts = true
+# Smooth motion: where the game runs at 30 fps, frames in between at 60,
+# with the 3D models halfway (backgrounds and the interface are unchanged).
+# No added delay. Needs subpixel.
+# frame_interpolation = true
+# The look of a CRT television: scanlines (the console's 240 lines) and an
+# aperture grille. Best with the window at least 720 pixels high.
+# crt = false
+# FXAA smooths edges in the displayed game picture (off by default).
+# CRT, integer scaling and HD movie presentation retain their own filtering.
+# fxaa = false
+# Special abilities drawn with modern effects (fire, sparks, glows) instead
+# of their original sprites. Only how they look changes (on by default).
+# modern_pe = true
+# Show the picture at whole multiples of its height (sharp pixels, black
+# borders around), rather than filling the window. Clearest at internal
+# resolutions small enough to fit at 2x or more.
+# integer_scaling = false
+# The graphics API: "auto" (Vulkan, else OpenGL), "vulkan" or "opengl".
+# If Vulkan crashed while starting (a driver or an overlay hooking into
+# it), "auto" uses OpenGL from then on (vulkan-crashed.txt in the data
+# folder says where it crashed; "vulkan" tries it again).
+# graphics_api = "auto"
+# The window's size in pixels, "<width>x<height>", or "auto" (960x720
+# scaled with the desktop's DPI).
+# window_size = "auto"
+# Start in borderless full screen (a window without borders covering the
+# monitor, no mode change); Alt+Enter toggles it at any time.
+# fullscreen = false
+# Hide the mouse cursor over the picture in full screen.
+# hide_cursor = true
+
+[audio]
+# The sound's volume, 0 to 100 percent.
+# volume = 100
+
+[input]
+# Player 1's controller: "auto" (the one last used) or its name, as the
+# launcher's Controls screen lists it.
+# controller = "auto"
+# vibration = true
+# The buttons held together for the pause menu: "start_select", "l3_r3"
+# or "off" (Esc only).
+# menu_button = "start_select"
+# Movement: "tank" (the original: up walks forward, left and right turn)
+# or "modern" (the stick or d-pad points where to go, relative to the
+# camera; a full push of the stick runs).
+# movement = "tank"
+# With tank movement, back + run turns around at once.
+# quick_turn = true
+# The launcher's Controls screen edits the mappings below. Keys use winit's
+# names ("KeyZ", "ArrowUp", "Enter"); controller buttons are by position
+# ("South" is A on Xbox and Cross on PlayStation pads). Esc, P, R, F9-F12 and
+# Alt keep their own jobs.
+# [input.keyboard]
+# cross = "KeyZ"
+# [input.gamepad]
+# cross = "South"
+
+[mods]
+# Mods are folders in the data folder's mods/ (see docs/engine/MODDING.md). They
+# are an experimental feature: they load only with [general] experimental.
+# enabled = true
+
+[memcard]
+# A raw 128 KB memory card image (other emulators' .mcd files work), in
+# port 1: the game saves there only. Default: memcards/pe2_card1.mcd in the
+# data folder.
+# slot1 = "memcards/pe2_card1.mcd"
+
+[gameplay]
+# Percent of normal combat speed while the power or attachment menu is open.
+combat_menu_speed = 25
+# Quality-of-life changes to how the game plays, all off by default (also
+# in the pause menu's Options > Gameplay).
+# Camera changes load their pictures as fast as the PC can, instead of at
+# the console's disc and decoder speed (about 0.17 s instead of 0.5 s).
+# fast_camera_changes = false
+# The game starts at the title, without the intro: the PE2DD screen, the
+# publisher's picture, the developer's logo and the opening movie.
+# skip_intro = false
+# Dialogue that waits for a button shows its lines whole at once, as a
+# press shows them (the scenes' timed captions keep their pace).
+# instant_text = false
+# Doors change rooms while their sound plays on, instead of after it,
+# and the room loads as fast as the PC can (as with fast camera changes).
+# fast_doors = false
+# Every item box shows the same contents: what all the boxes hold, up to
+# 120 items. Turned off again, each item stays in the box whose space it
+# took.
+# unified_boxes = false
+# The player carries 30 items instead of 20. Turned off again, the extra
+# spaces stay until they are empty.
+# bigger_inventory = false
+# With unified boxes on, an item picked up, or won in a battle, that a full
+# inventory has no room for goes to the item box.
+# full_to_box = false
+# Identical medicines (Recovery, Cola, MP Boost and the like) stack, up to
+# 10 in one space; each use takes one, a move takes the whole stack.
+# Turned off again, stacks stay until used up.
+# stack_items = false
+# The pause menu has Save, as a telephone saves, while the player is free
+# to save: exploring, not in a battle, a scene or a menu. A load starts
+# where the save was made.
+# save_anywhere = false
+
+[cheats]
+# Every weapon hit is a critical hit.
+# always_critical = false
+# The player takes no damage.
+# infinite_hp = false
+# Every hit of the player's kills.
+# one_hit_kill = false
+# The player's MP never goes down: special abilities cost none, and enemies
+# that drain MP take none.
+# infinite_mp = false
+# Temporarily unlock all twelve special abilities at level 3.
+# all_pe_powers = false
+# What a won battle's EXP and BP are multiplied by (1 to 100). The game
+# still caps both totals at 999999.
+# exp_multiplier = 1
+# bp_multiplier = 1
+
+[debug]
+# Record each session's controller input into recordings/ in the data
+# folder, with the memory card it started with, to play it back later with
+# PE2_REPLAY (docs/engine/BUILDING.md).
+# record_input = false

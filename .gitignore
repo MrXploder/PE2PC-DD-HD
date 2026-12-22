@@ -1,0 +1,21 @@
+# Instalación local: datos, discos, ejecutable y registros
+/data/
+/disk/
+/pe2.exe
+/game.log
+/proton/
+
+# Imágenes de disco y formatos derivados, en cualquier carpeta
+*.chd
+*.cue
+*.bin
+*.iso
+*.img
+*.mcd
+*.mcr
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

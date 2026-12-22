@@ -1,0 +1,149 @@
+# Roadmap de PE2DD
+
+Actualizado el 22 de diciembre de 2026.
+
+| Prioridad | Línea | Estado | Diseño |
+|---|---|---|---|
+| 1 | Reemplazo de modelos 3D | Fase 0 en curso | [MODELS.md](src/docs/MODELS.md) |
+| 2 | Pantalla panorámica 16:9 | Investigación terminada, sin prototipo | [WIDESCREEN.md](src/docs/WIDESCREEN.md) |
+| 3 | Robustez de configuración y cachés | Pendiente | Esta página |
+| 4 | Trazabilidad y red de seguridad | Pendiente | Esta página |
+| 5 | Pipeline de assets del mod pe2dd | Pendiente | Esta página |
+| 6 | Deuda técnica y documentación | Continuo | Esta página |
+| 7 | Distribución en Linux y Steam Deck | Pendiente | Esta página |
+
+Las líneas 3 a 7 salen de una revisión estática del código del 22 de diciembre de 2026 (runtime, mods y host). La línea 3 son cambios cortos que evitan perder configuración o mostrar recursos viejos; conviene hacerla antes del prototipo panorámico.
+
+Reglas para todas las líneas: cada paso es un cambio pequeño, medible y reversible, detrás de una opción que lo apaga; el comportamiento original es la referencia; compilación y checks se hacen en Windows (`i686-pc-windows-msvc`), y las pruebas visuales las hace el usuario ejecutando el programa.
+
+## 1. Reemplazo de modelos 3D
+
+Que un mod dibuje mallas de mayor detalle en lugar de los modelos originales, con texturas propias, sin cambiar colisiones, animación ni cámara. PE2DD aporta el enganche, el formato del mod, el dibujo en la GPU del host y la exportación de los modelos del disco del jugador a `dumps/`; las mallas las aporta el autor del mod.
+
+### Fases
+
+| Fase | Entrega | Cómo se prueba | Estado |
+|---|---|---|---|
+| 0. Inventario | Clave por modelo en `tmdCreateModel`; traza `PE2_TRACE=models`; después la exportación a `dumps/models/<clave>.glb`. | Recorrer una zona: el personaje jugable y cada enemigo tienen clave estable entre partidas y discos. Abrir los `.glb` en Blender. | Paso 1 escrito, sin compilar |
+| 1. Malla rígida | Marcador en la OT, `Op::Mesh`, pipeline con profundidad, carga de mallas, texturas propias, luz básica. | Un modelo de prueba (el original exportado con más subdivisión) en lugar del personaje jugable: misma posición, animación y oclusión. Comparar capturas con y sin mod. | Pendiente |
+| 2. Paridad de efectos | Semitransparencia, culling invertido, mezcla de color, fundidos, destello de daño, habilidades especiales, sombras. | Escenas de cada efecto frente al original. | Pendiente |
+| 3. 60 fps | `Op::Mesh` en el replay de `interp.rs`: interpolar las matrices por clave de parte. | Mismo recorrido con interpolación; sin saltos en cortes de cámara. | Pendiente |
+| 4. Piel | Pesos entre partes vecinas. | Personaje jugable caminando y apuntando sin grietas en codos y rodillas. | Pendiente |
+| 5. Herramientas | `--mod-check` de modelos, presupuestos de memoria, documentación en [MODDING.md](src/docs/engine/MODDING.md). | Checks automáticos y un mod de ejemplo con modelos propios. | Pendiente |
+
+La opción general `PE2_MODELS=0` para apagar el reemplazo se agrega en la fase 1.
+
+### Avance
+
+**22 de diciembre de 2026**
+
+- Análisis del pipeline de modelos en C (`TmdSource`, `TmdObject`, `tmdCreateModel`, `_tmdDrawModel`, `tmdDrawModelStream`) y en Rust (recorrido de la OT, `hw.rs`, claves de vértice de `pgxp.c` e `interp.rs`, reemplazo de texturas). Conclusiones y diseño en [MODELS.md](src/docs/MODELS.md).
+- Fase 0, paso 1, escrito y sin compilar:
+  - [models.rs](src/crates/pe2-host/src/mods/models.rs) (nuevo, registrado en `mods/mod.rs`): calcula la clave FNV-1a de 64 bits de cada `TmdSource` (número de partes, esqueleto y vértices) y la guarda por objeto. Con `PE2_TRACE=models` escribe en `game.log` cada modelo creado (`[models] created …`, o `not identified` si no se pudo leer) y la primera vez que se dibuja cada clave (`[models] drawn …`).
+  - [tmd.c](src/decomp/src/main/tmd.c): `tmdCreateModel` llama a `pc_model_created` detrás de `#ifdef PC_PORT`.
+  - [hasm.c](src/decomp/src/main/pc/hasm.c): `tmdDrawModelStream` llama a `pc_model_drawn` al empezar.
+  - No cambia lo que se dibuja.
+- [MODELS.md](src/docs/MODELS.md) creado y agregado a la lista de documentos de [AGENTS.md](AGENTS.md).
+
+### Siguiente paso
+
+1. En Windows: compilar (`gen_units.py`, `build_game.py`, `cargo build --release`) y pasar `cargo fmt --all --check`, `cargo clippy --release -p pe2-host --tests` y `python tools/check_psx_unchanged.py`.
+2. Jugar un tramo con `PE2_TRACE=models` y revisar en `game.log` que el personaje jugable y cada enemigo tengan siempre la misma clave, entre partidas y entre los dos discos. Anotar los modelos que salgan `not identified`.
+3. Con eso confirmado, fase 0 paso 2: la exportación `PE2_MODEL_DUMP=1` a `dumps/models/`.
+
+### Decisiones pendientes
+
+- **Lectura de las mallas** (antes de la fase 1): crate `gltf` (más simple, pero es una dependencia nueva con el build offline/locked) o un formato binario propio al que una herramienta de `pe2.exe` convierte los `.glb` antes de jugar.
+- **Marcadores en la OT**: uno por modelo (punto de partida) o uno por parte si la oclusión con el fondo lo pide.
+
+## 2. Pantalla panorámica 16:9
+
+Campo de visión 16:9 real, con 4:3 como predeterminado. Hallazgos, arquitectura y puntos de integración en [WIDESCREEN.md](src/docs/WIDESCREEN.md).
+
+### Hallazgos de la revisión del runtime (22 de diciembre de 2026)
+
+- **A favor**: la GTE no recorta a 320 px (SX satura en ±1024, [gte.c](src/port/src/gte.c)), la GPU solo descarta primitivas de más de 1023×511 ([hw.rs](src/crates/pe2-host/src/runtime/gpu/hw.rs)) y [hasm.c](src/decomp/src/main/pc/hasm.c) solo descarta por NCLIP: los vértices de los márgenes ya llegan al renderer. `Op`/`Chunk` graban el fotograma completo, el mismo mecanismo con el que `draw_between` lo repite.
+- **Bloqueos**:
+  - Un único `target` del tamaño de la VRAM escalada, un único uniform `size` en el vertex shader, y `scissor()`/`full()` contra ese ancho.
+  - `copy` y `ToScratch` suponen las mismas coordenadas en target y scratch.
+  - `Op::Picture` copia el fondo en (x, y), sin margen negativo.
+  - `latch_on_card` recorta a `target.size()`.
+  - `viewport` de [present.rs](src/crates/pe2-host/src/present.rs) fija 4:3, también en escalado entero.
+  - `between` y `before` miden lo mismo que el target.
+- **Memoria**: a 8× las cuatro capas (target, scratch, between, before) suman unos 512 MiB; la superficie ancha y sus capas de interpolación van encima.
+- **Prototipo mínimo para el paso 1**: volver a ejecutar los `Op::Draw` del búfer activo sobre un target ancho con uniform, bind group y scissor propios, desplazado unos 53 px por lado a 1×; `viewport` con aspecto configurable. Copias de VRAM y efectos siguen en 4:3 en esa primera iteración.
+- **Preparación**: antes del prototipo, sacar el WGSL de `hw.rs` a archivos `.wgsl` y el latch/front de [gpu/mod.rs](src/crates/pe2-host/src/runtime/gpu/mod.rs) a un módulo propio. La línea 1 (`Op::Mesh`) toca los mismos archivos.
+
+### Plan
+
+1. Modo experimental y superficie auxiliar GPU con márgenes limpios; verificar la alineación central con los fondos y máscaras actuales. Presentar 4:3 en escenas sin cobertura lateral si hace falta por jugabilidad. Un modo de diagnóstico puede mostrar los márgenes vacíos.
+2. Comprobar que los polígonos que cruzan los límites originales continúan en los márgenes. Instrumentar primero los descartes y modificar solo las comparaciones relevantes; conservar colisiones, velocidad y proyección GTE.
+3. Comparar capturas de la zona central en 4:3 y 16:9 a escala equivalente: personaje jugable, enemigos, armas, retículas, oclusores, cambios de cámara y efectos a distintas profundidades, incluyendo el intercambio de los dos búferes.
+4. Adaptar el HUD y las superficies de pantalla completa: subtítulos, inventario, mapa, radar, video, menús y cinemáticas. Revisar escenas que reutilizan capturas del framebuffer (reflejos, transiciones).
+5. Integrar con la interpolación y medir tiempos de render, consumo de GPU y estabilidad a 8×. Mantener los límites de caché y las optimizaciones de video existentes.
+6. Compilar y probar según [BUILDING.md](src/docs/engine/BUILDING.md) y [AGENTS.md](AGENTS.md). Comparar comportamiento y rendimiento con el modo original, incluyendo memcard, orden de profundidad y escenas animadas.
+7. Incorporar fondos y máscaras panorámicas cuando existan y ejecutar las verificaciones de recursos.
+
+### Estado
+
+Funciones e interfaces localizadas por revisión estática. Faltan prototipo ejecutable, mediciones de rendimiento y revisión de escenas concretas. No se ha modificado el motor.
+
+## 3. Robustez de configuración y cachés
+
+Problemas que pierden configuración, muestran recursos viejos sin avisar o llenan el disco. Cambios de pocos días.
+
+| Paso | Entrega | Cómo se prueba | Estado |
+|---|---|---|---|
+| 1. pe2.toml | Si pe2.toml no parsea, el launcher avisa y no escribe el ejemplo encima (`Launcher::new` y `save` en [launcher.rs](src/crates/pe2-host/src/launcher.rs)). El menú de pausa no reescribe valores que no están entre sus opciones (`save` en [settings.rs](src/crates/pe2-host/src/settings.rs): hoy `exp_multiplier = 50` se guarda como 10). Escritura atómica (temporal y renombrado) en los dos. | pe2.toml con un error de sintaxis: el launcher avisa y el archivo queda intacto. Con `exp_multiplier = 50`, abrir y cerrar Opciones: sigue en 50. | Pendiente |
+| 2. Caché RGBA | `rgba_cache::load` descarta el `.rgba` si el PNG es más nuevo o cambió de tamaño ([rgba_cache.rs](src/crates/pe2-host/src/mods/rgba_cache.rs)). | Retocar un fondo sin reconstruir la caché: se ve el nuevo. | Pendiente |
+| 3. Caché de máscaras | Versión del generador en la firma de [mask_cache.rs](src/crates/pe2-host/src/mods/mask_cache.rs) y línea en `game.log` cuando la firma no coincide y se descarta. | Cambiar la versión: la caché se descarta con aviso en el log. | Pendiente |
+| 4. Trazas | [camera_trace.rs](src/crates/pe2-host/src/camera_trace.rs) detrás de una opción (hoy se activa con `PE2_HOME`, que `play.cmd` siempre fija) y rotación de `camaras-8x.log` y `game.log`. | Sin la opción no se crea `camaras-8x.log`. | Pendiente |
+| 5. Películas | `reverse-pairs.tsv` se lee una vez, no en cada `start()` con el lock del estado tomado (`is_paired_backdrop` en [movies.rs](src/crates/pe2-host/src/mods/movies.rs)). | Mismos pares en el log; sin lecturas de disco por película. | Pendiente |
+| 6. Habilidades modernas | Clave `[video] modern_pe` en pe2.toml, activa por defecto; `PE2_MODERN_PE` sigue teniendo prioridad sobre el archivo ([gpu/mod.rs](src/crates/pe2-host/src/runtime/gpu/mod.rs), [config.rs](src/crates/pe2-host/src/config.rs), [pe2.example.toml](src/pe2.example.toml), [BUILDING.md](src/docs/engine/BUILDING.md)). | Con `modern_pe = false` las habilidades se ven como en la consola; sin la clave, con los efectos modernos. | Escrito, sin compilar. Agregar `modern_pe` a `data/pe2.toml` solo después de instalar el nuevo `pe2.exe`: el actual rechaza claves desconocidas y volvería a los valores por defecto |
+
+## 4. Trazabilidad y red de seguridad
+
+| Paso | Entrega | Cómo se prueba | Estado |
+|---|---|---|---|
+| 1. Versión embebida | `version.txt` con hash y fecha que alimenta `PE2_COMMIT` (hoy vale "unknown" sin `.git`, `build.rs`) y versión propia en lugar de 0.9.3, visible en `game.log` y el launcher. | La primera línea de `game.log` identifica el build. | Pendiente |
+| 2. Instalación del exe | Script que guarda el exe de referencia con su SHA-256, lo reemplaza de forma atómica y permite volver atrás (hoy solo descrito en [AGENTS.md](AGENTS.md)). | Instalar y revertir: los hashes coinciden. | Pendiente |
+| 3. Errores visibles | Aviso en pantalla cuando falla abrir un disco, el boot o la lectura de pe2.toml (hoy solo van a `game.log`), con acceso al log. | Lanzar con un CHD inexistente: aparece el aviso. | Pendiente |
+| 4. Tests acotados | Ida y vuelta y rechazo de archivos corruptos en `mask_cache` y `rgba_cache`; guardado de settings que conserve valores fuera del menú; `stream::allocate`; `interp::ways_back`; parseo de `reverse-pairs.tsv` y del índice `hash-frames` de películas. | `cargo test --release -p pe2-host`. | Pendiente |
+| 5. Build reproducible | `cargo fmt` en `camera_trace.rs` y `main.rs` (hoy fallaría `--check`), `rust-toolchain.toml` y versión de LLVM fijada en [BUILDING.md](src/docs/engine/BUILDING.md). | `cargo fmt --all --check` y `cargo clippy --release -p pe2-host --tests` sin avisos. | Pendiente |
+
+## 5. Pipeline de assets del mod pe2dd
+
+Hoy el mod tiene 1760 fondos (7,5 GB), 752 texturas por cámara (563 MB), 194 texturas globales y 46 películas.
+
+| Paso | Entrega | Cómo se prueba | Estado |
+|---|---|---|---|
+| 1. Validación | `--mod-check` exige a los fondos un múltiplo entero de 320×240, como el generador de máscaras; hoy solo pide 4:3 y un 1440×1080 pasa sin generar máscaras ni avisar ([kit.rs](src/crates/pe2-host/src/mods/kit.rs)). | Un fondo de prueba de 1440×1080 sale como error. | Pendiente |
+| 2. Cachés incrementales | `--build-mask-rgba-cache` no aborta si la carpeta existe y rehace solo lo que cambió; `--build-rgba-cache` detecta PNG cambiados. | Cambiar un PNG y reconstruir: solo se rehace ese. | Pendiente |
+| 3. Cobertura | Catálogo de lugares de fondo sacado del disco del jugador (`background-places.tsv` solo registra lo que el mod pide, así que no mide cobertura) e informe por etapa: cobertura, resolución 4×/8× y texturas por cámara. | El informe muestra stage5 (mayormente a 4×) y stage2 (39 texturas por cámara frente a 113–275 en las demás). | Pendiente |
+| 4. Poda | Correr `--dynamic-masks-audit` y decidir si sobran PNG de `textures-by-camera` que las máscaras generadas tapan siempre. | TSV de la auditoría guardado y lista de PNG nunca usadas. | Pendiente |
+| 5. Orquestación | Un comando que encadene check, cachés y auditoría, con resumen. | Un lote nuevo se valida con un solo comando. | Pendiente |
+| 6. Fondos panorámicos | Herramienta para ampliar los fondos por los lados y generar sus máscaras; la necesita el paso 7 de la línea 2. | Una cámara ampliada se ve alineada en 16:9. | Pendiente |
+
+## 6. Deuda técnica y documentación
+
+Se hace cuando otra línea toca el archivo, no como trabajo aparte.
+
+- **Una sola definición de opciones**: hoy hay cuatro (`config.rs`, `DEFS` de `settings.rs`, `Settings` de `launcher.rs`, `recomplauncher.json`) y ya divergen: sin la clave `scale`, el runtime usa 1× y el menú de pausa muestra 4×. `[cheats]` y `combat_menu_speed` solo se cambian desde el menú de pausa.
+- **Archivos grandes**: `hw.rs` (WGSL, seguimiento de áreas, reemplazos, imágenes, replay), `gpu/mod.rs` (GP0, libgpu, película de fondo, latch), `launcher.rs`, los modos de herramienta de `main.rs`, `movies.rs` y `mods/mod.rs`.
+- **Duplicación**: el LRU de `Library::trim` y el de `dynamic_masks`; dos formatos binarios de caché con la misma validación; tres lecturas del framebuffer casi iguales.
+- **Carga de recursos**: pool acotado en lugar de un hilo por archivo en `Library::get`; reintento de cargas fallidas, que hoy no se reintentan en la sesión; medir los presupuestos de memoria, que suman unos 1,28 GiB nominales en un proceso de 32 bits.
+- **Locks y panics**: un panic con un lock tomado envenena el Mutex y hace caer cada acceso posterior (27 `lock().unwrap()` en `movies.rs`); un panic dentro de un `extern "C"` aborta el proceso.
+- **Errores que se tragan**: un sector de CD que falla se entrega a ceros (`cdrom.rs`); `read_down` devuelve `None` sin aviso (`hw.rs`).
+- **Rendimiento**, solo si una medición lo pide: lecturas del framebuffer síncronas con buffer nuevo cada vez, un `Vec` por triángulo, un submit por `run`, `draw_between` que redibuja el fotograma completo.
+- **Documentación**: formato del mod pe2dd en [MODDING.md](src/docs/engine/MODDING.md) (`textures-by-camera`, máscaras dinámicas, cachés RGBA, `reverse-pairs.tsv`, `camaras-8x.log`); los modos `--*-check`, `--build-*-cache` y `--camera-pieces-from-backgrounds` en `USAGE` de `main.rs`.
+
+## 7. Distribución en Linux y Steam Deck
+
+- `play.sh` busca Proton en todas las bibliotecas de Steam (`libraryfolders.vdf`), no solo en la principal; en una Steam Deck con Proton en la tarjeta SD hoy no lo encontraría.
+- `PE2_HOME` definido una sola vez y un solo proceso escribiendo `game.log`; hoy lo hacen `play.sh` y `play.cmd`.
+- Perfil Steam Deck con escala 3–4× usando el `deck_mode` existente; `PE2DD.desktop` sin "8×" fijo en el nombre.
+
+## Fuera del roadmap
+
+- **Tirones en cambios de cámara y escenas mixtas**: resuelto. Lo que se ensayó y qué evitar queda en [TRANSITIONS.md](src/docs/TRANSITIONS.md). Se retoma solo si el usuario lo reabre.
+- **Funciones PSX no emuladas que el juego probablemente no usa**: CD-DA (`CdlPlay`), MDEC monocromo, ruido, modulación y barridos de la SPU, dithering. Se retoman solo si aparece un fallo concreto.
