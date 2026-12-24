@@ -2525,3 +2525,30 @@ fsync: up and running.
 [08:53:54.240] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
 [08:53:54.361] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
 [08:53:54.363] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+fsync: up and running.
+[09:01:53.027] pe2: PE2PC 0.9.3 (f4cb709b0)
+[09:01:53.028] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[09:01:53.048] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[09:01:53.049] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[09:01:53.053] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[09:01:53.136] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[09:01:53.136] pe2: game code: native, starting the game
+[09:01:54.863] pe2: mods: 1759 backgrounds by place found on the discs in 1.7 s
+[09:01:55.533] pe2: mod: PE2DD 0.1.0
+[09:01:55.684] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[09:01:55.689] pe2: mods: 46 movies
+[09:01:55.713] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[09:01:55.812] pe2: video: internal resolution 8x (2560x1920)
+[09:01:56.411] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[09:01:56.728] pe2: video: frame interpolation on (60 fps motion)
+[09:01:58.899] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.0 s
+[09:02:02.265] pe2: mods: characters of 160 dialogue files in 6.5 s
+[09:02:02.265] pe2: mods: 2094 texture sheets from 2 discs in 6.5 s
+[09:02:02.495] pe2: mods: 194 textures by place found
+[09:02:16.309] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[09:02:16.415] [models] recording 9dfdb95656d65363 (object 80092e70) for 30 s
+[09:02:16.425] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[09:02:16.425] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[09:02:16.544] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[09:02:16.546] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[09:02:46.497] [models] recorded 871 frames (30.02 s) of 9dfdb95656d65363: Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-recorded.glb
