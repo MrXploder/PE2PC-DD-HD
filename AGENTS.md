@@ -36,6 +36,33 @@ cargo build --release          # target/i686-pc-windows-msvc/release/pe2.exe
 
 Antes de reemplazar el `pe2.exe` instalado, guardar una copia con su SHA-256 y sustituirlo de forma atómica.
 
+### Compilación local en Steam Deck — verificado el 2026-12-23
+
+La instalación local está en `/home/deck/QuackedGames/PE2DD`, con el código fuente en `src/`. No es necesario usar Windows para compilar en este entorno: existe una toolchain local para compilación cruzada en `/home/deck/Documents/Codex/2026-12-11/si/work/pe2pc-toolchain/`.
+
+- Se verificó la existencia de `env.sh`, `bin/`, `cargo/`, `rustup/`, `sysroot/`, `windows-sdk/` y `windows-cache/`.
+- Tras cargar `env.sh`, funcionan `rustc 1.100.1` y `cargo 1.100.1`. Los targets instalados son `i686-pc-windows-msvc` y `x86_64-unknown-linux-gnu`.
+- Se verificó la existencia de `Cargo.toml`, `Cargo.lock`, `tools/gen_units.py` y `tools/build_game.py` dentro de `src/`.
+- La compilación anterior es de perfil `debug`, no `release`. Su resultado está en `src/target/i686-pc-windows-msvc/debug/pe2.exe`. No confundirlo con el ejecutable intermedio dentro de `debug/build/pe2-host/.../out/`.
+- El ejecutable instalado `pe2.exe` (31 MB, fechado el 21 de diciembre a las 18:56) y el resultado anterior de `debug` tienen el mismo SHA-256, confirmado por el usuario: `788ff5c224404901d2c08f828856cc37ed7001f123119abf1394470dbb8bbb5f`.
+
+Para recompilar localmente, conservando el ejecutable instalado:
+
+```bash
+cd /home/deck/QuackedGames/PE2DD/src &&
+source /home/deck/Documents/Codex/2026-12-11/si/work/pe2pc-toolchain/env.sh &&
+cp -a ../pe2.exe "../pe2.exe.backup-$(date +%Y%m%d-%H%M%S)" &&
+python tools/gen_units.py &&
+python tools/build_game.py &&
+cargo build --offline --locked --target i686-pc-windows-msvc -p pe2-host
+```
+
+Los operadores `&&` detienen la secuencia ante un error. El comando usa las dependencias locales y conserva el lockfile; no actualizar dependencias automáticamente. La compilación genera archivos dentro de `src/` y no debe sustituir el ejecutable instalado.
+
+Después de una compilación exitosa, comprobar los hashes del ejecutable instalado y del nuevo resultado, verificar el respaldo y realizar las pruebas pertinentes antes de instalarlo de forma atómica. Una compilación exitosa no implica aprobación visual.
+
+**Estado:** entorno, fuentes y coincidencia de ejecutables verificados. El comando de respaldo y recompilación fue proporcionado al usuario, pero todavía no consta su ejecución ni su resultado. No dar por realizado el respaldo, la nueva compilación ni la instalación.
+
 ## Tests y verificaciones
 
 ```sh
