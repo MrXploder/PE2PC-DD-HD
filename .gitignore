@@ -38,6 +38,14 @@ Thumbs.db
 !/data/dumps/
 !/data/dumps/**
 
+# Permitir versionar los modelos del mod
+!/data/mods/
+/data/mods/*
+!/data/mods/pe2dd/
+/data/mods/pe2dd/*
+!/data/mods/pe2dd/models/
+!/data/mods/pe2dd/models/**
+
 # Permitir versionar reports
 !/data/reports/
 !/data/reports/**

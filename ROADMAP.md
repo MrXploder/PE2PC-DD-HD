@@ -50,6 +50,8 @@ La opción general `PE2_MODELS=0` para apagar el reemplazo se agrega en la fase 
 - Fase 0, paso 2, escrito: [model_dump.rs](src/crates/pe2-host/src/mods/model_dump.rs) exporta cada modelo dibujado a `dumps/models/<clave>.glb` (y cada variante de paleta aparte) con malla, piel (una parte por hueso), texturas y materiales, para todos los tipos de cara que resuelve el programa; detalle en [MODELS.md](src/docs/MODELS.md). `PE2_MODEL_DUMP=1` (o `pose`), fijada en [play.cmd](play.cmd) si no viene definida. `read_vram` en [gpu/mod.rs](src/crates/pe2-host/src/runtime/gpu/mod.rs) lee la VRAM sin tocar el contador de generación.
 - `cargo check --release -p pe2-host --tests` pasó desde macOS, antes de agregar las caras planas, las de color por esquina, las capas y las variantes de paleta, con `pe2game.lib` vacío y un compilador C ficticio para `openh264-sys2`. Faltan `cargo fmt`, `clippy`, los tests y la prueba en el programa.
 - [MODELS.md](src/docs/MODELS.md) creado y agregado a la lista de documentos de [AGENTS.md](AGENTS.md).
+- Lectura de las mallas decidida: `pe2.exe` lee el `.glb` exportado de Blender directamente desde `models/<clave>.glb` del mod ([model_mesh.rs](src/crates/pe2-host/src/mods/model_mesh.rs)), lo valida contra el esqueleto en memoria y lo deja en unidades del programa con piel de hasta 4 influencias por vértice. Agrega `serde_json` como dependencia directa (ya estaba en `Cargo.lock`). La malla de alta resolución del modelo 10200 cumple con la misma validación hecha antes con un script: 5.138 vértices, 7.961 triángulos, 19 huesos idénticos al esqueleto, 3,7 % de peso descartado como máximo. Escrito sin compilar; aún no se dibuja.
+- Primer dump de la zona inicial (`data/dumps/models/`, 9 modelos): el modelo 10200 tiene la clave `9dfdb95656d65363` (variante de paleta `0006`), 19 partes, y su esqueleto en memoria coincide exactamente (traslaciones y padres) con el usado para la malla de alta resolución.
 
 ### Siguiente paso
 
@@ -59,7 +61,6 @@ La opción general `PE2_MODELS=0` para apagar el reemplazo se agrega en la fase 
 
 ### Decisiones pendientes
 
-- **Lectura de las mallas** (antes de la fase 1): crate `gltf` (más simple, pero es una dependencia nueva con el build offline/locked) o un formato binario propio al que una herramienta de `pe2.exe` convierte los `.glb` antes de jugar.
 - **Marcadores en la OT**: uno por modelo (punto de partida) o uno por parte si la oclusión con el fondo lo pide.
 
 ## 2. Pantalla panorámica 16:9

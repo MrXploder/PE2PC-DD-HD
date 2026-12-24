@@ -58,12 +58,11 @@ En `tmdDrawModelStream`, si el host tiene malla para la clave:
 mods/<mod>/models/<clave>.glb
 ```
 
-- glTF 2.0 binario, un archivo por modelo. Los nodos `part_00`, `part_01`… corresponden a las partes del original, con la pose de reposo. En la fase 1 cada malla cuelga de un nodo de parte; en la fase 4 se admiten mallas con piel cuyos huesos son esos nodos.
-- Unidades y ejes: los del programa (enteros de modelo), de modo que lo modelado sobre el original exportado encaja sin conversión.
-- Texturas embebidas en el `.glb` o PNG al lado.
-- Carga perezosa con presupuesto, como las texturas (`Library::scan`), y `--mod-check` que valide nombre, partes y límites.
-
-Pendiente, antes de la fase 1: leer glTF con el crate `gltf` (dependencia nueva; el build es offline/locked) o convertir offline a un formato binario propio con una herramienta de `pe2.exe`.
+- glTF 2.0 binario tal como sale de Blender, un archivo por modelo, sin conversión previa. Lo lee [model_mesh.rs](../crates/pe2-host/src/mods/model_mesh.rs) la primera vez que el programa crea un modelo con esa clave, en un hilo aparte; `game.log` registra `[models] loaded …` con un resumen o el motivo del rechazo. `PE2_MODELS=0` lo apaga y entonces se ve el original.
+- Contenido: una sola malla con piel y una textura de color PNG embebida. Normales, metalicidad y rugosidad no se usan.
+- Huesos: los nodos `part_NN` se asocian a la parte NN; con otros nombres, cada hueso se asocia a la parte cuya posición de reposo coincide. Los ejes y la escala se deducen de esa comparación con el esqueleto del `TmdSource` en memoria, así que sirve tanto lo modelado sobre el original exportado en unidades del programa como en metros con Y hacia arriba. Se rechaza el archivo si algún hueso queda a más de 2 unidades de su parte o está rotado respecto del reposo.
+- Cada vértice se lleva a la pose de reposo, en unidades y ejes del programa, y conserva las 4 influencias de mayor peso, renormalizadas. Para cada parte se guarda la inversa de su reposo; al dibujar, la matriz de cada parte es `workm` × esa inversa, mezclada por los pesos del vértice.
+- Carga con presupuesto de memoria y `--mod-check` de modelos: pendientes (fase 5).
 
 ### 5. Exportación de los originales
 

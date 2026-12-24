@@ -39,6 +39,7 @@ pub mod labels;
 pub mod load_captions;
 pub mod menuglyphs;
 pub mod model_dump;
+pub mod model_mesh;
 pub mod models;
 pub mod movies;
 pub mod music;
@@ -913,12 +914,17 @@ pub extern "C" fn pc_above_console() -> i32 {
 pub fn read_png(path: &Path, alpha: bool) -> Result<Picture, String> {
     let started = std::time::Instant::now();
     let file = std::fs::File::open(path).map_err(|e| e.to_string())?;
-    let mut decoder = png::Decoder::new(std::io::BufReader::new(file));
+    let picture = decode_png(std::io::BufReader::new(file), alpha)?;
+    crate::camera_trace::event(format_args!("png_read_decode {} us={}",path.display(),started.elapsed().as_micros()));
+    Ok(picture)
+}
+
+pub fn decode_png(reader: impl std::io::Read, alpha: bool) -> Result<Picture, String> {
+    let mut decoder = png::Decoder::new(reader);
     decoder.set_transformations(png::Transformations::normalize_to_color8());
     let mut reader = decoder.read_info().map_err(|e| e.to_string())?;
     let mut buf = vec![0; reader.output_buffer_size()];
     let info = reader.next_frame(&mut buf).map_err(|e| e.to_string())?;
-    crate::camera_trace::event(format_args!("png_read_decode {} us={}",path.display(),started.elapsed().as_micros()));
     let channels = info.color_type.samples();
     let rgba = buf[..info.buffer_size()]
         .chunks_exact(channels)

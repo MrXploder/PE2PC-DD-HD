@@ -71,6 +71,7 @@ pub extern "C" fn pc_model_created(object: u32) {
                     model.key, model.parts, model.vertices
                 );
             }
+            super::model_mesh::request(model.key, source);
             objects.insert(object, model);
         }
         None => {
