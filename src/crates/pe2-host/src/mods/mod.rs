@@ -40,6 +40,7 @@ pub mod load_captions;
 pub mod menuglyphs;
 pub mod model_dump;
 pub mod model_mesh;
+pub mod model_record;
 pub mod models;
 pub mod movies;
 pub mod music;

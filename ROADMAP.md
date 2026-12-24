@@ -54,6 +54,7 @@ La opción general `PE2_MODELS=0` para apagar el reemplazo se agrega en la fase 
 - Primer dump de la zona inicial (`data/dumps/models/`, 9 modelos): el modelo 10200 tiene la clave `9dfdb95656d65363` (variante de paleta `0006`), 19 partes, y su esqueleto en memoria coincide exactamente (traslaciones y padres) con el usado para la malla de alta resolución.
 - Cargador probado en la Steam Deck: `[models] loaded 9dfdb95656d65363 …: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048`. En pantalla se sigue viendo el original: falta el dibujo (fase 1 con piel).
 - Dibujo de la malla escrito, sin compilar: marca en la OT desde `tmdDrawModelStream`, pose con piel, luz y proyección de la GTE en la CPU y dibujo con la textura de la malla desde el atlas; detalle en [MODELS.md](src/docs/MODELS.md). Primera prueba en la Steam Deck: seguía viéndose el original porque `pc_model_mesh` exigía el workspace de dibujo en la RAM principal y vive en el scratchpad; corregido, y con `PE2_TRACE=models` el log dice por qué no se dibuja una malla (`[models] mesh not drawn …`).
+- **24 de diciembre de 2026**: el usuario aprobó en la Steam Deck el reemplazo del modelo 10200 por la malla de alta resolución en la zona inicial. Pendiente: efectos (semitransparencia y demás, hoy con el original), interpolación a 60 fps y oclusión por triángulo si hace falta.
 
 ### Siguiente paso
 

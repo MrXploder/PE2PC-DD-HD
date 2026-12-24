@@ -182,6 +182,7 @@ pub extern "C" fn pc_model_mesh(object: u32, ws: u32, packet: u32) -> i32 {
     if count as usize != mesh.inverse_bind.len() || count == 0 || count > 256 || !in_ram(coords, count * 0x50) {
         return skipped(key, "parts do not match");
     }
+    super::model_record::frame(key, object, &mesh, coords, count);
     let parts: Vec<([[f32; 3]; 3], [f32; 3])> = (0..count)
         .map(|p| {
             let base = coords + p * 0x50 + 0x24;

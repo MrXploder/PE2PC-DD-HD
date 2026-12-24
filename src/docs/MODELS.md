@@ -72,6 +72,10 @@ mods/<mod>/models/<clave>.glb
 - Se deja el original cuando el objeto es semitransparente o cuando el programa corre a 1× (sin atlas de texturas).
 - Limitaciones: sin profundidad por píxel dentro de la malla (orden de pintor por triángulo), todo el modelo ordenado con el fondo a una sola profundidad, sin interpolación a 60 fps ni efectos.
 
+### 4c. Grabar la animación para Blender
+
+`PE2_MODEL_RECORD=<segundos>` graba, desde el primer dibujo de cada modelo con malla de reemplazo, la matriz local de cada parte (`GfxCoord.coord`) en cada dibujo, y al cumplir el tiempo escribe `dumps/models/<clave>-recorded.glb`: el `.glb` del mod con una animación `recorded` agregada sobre sus propios huesos, en sus ejes y unidades. La raíz queda relativa a la primera muestra. Código en [model_record.rs](../crates/pe2-host/src/mods/model_record.rs).
+
 ### 5. Exportación de los originales
 
 `PE2_MODEL_DUMP=1` (`play.cmd` la fija si no viene definida; `pose` exporta la pose del momento en vez de la de reposo): la primera vez que se dibuja cada clave se escribe `dumps/models/<clave>.glb`. Código en [model_dump.rs](../crates/pe2-host/src/mods/model_dump.rs), llamado desde `pc_model_drawn`.

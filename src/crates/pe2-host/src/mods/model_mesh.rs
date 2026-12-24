@@ -30,6 +30,12 @@ pub struct Mesh {
     pub inverse_bind: Vec<[[f32; 4]; 3]>,
     pub texture: Picture,
     pub double_sided: bool,
+    pub source: PathBuf,
+    pub joint_nodes: Vec<(usize, usize)>,
+    pub axes: [f32; 3],
+    pub scale: f32,
+    pub parents: Vec<usize>,
+    pub rest: Vec<[f32; 3]>,
 }
 
 type V3 = [f64; 3];
@@ -768,7 +774,21 @@ pub fn parse(glb: &[u8], bones: &[Bone]) -> Result<(Mesh, String), String> {
         texture.width,
         texture.height
     );
-    Ok((Mesh { vertices, indices, inverse_bind, texture, double_sided }, summary))
+    let joint_nodes: Vec<(usize, usize)> = skin.joints.iter().copied().zip(assoc.parts.iter().copied()).collect();
+    let mesh = Mesh {
+        vertices,
+        indices,
+        inverse_bind,
+        texture,
+        double_sided,
+        source: PathBuf::new(),
+        joint_nodes,
+        axes: d.map(|x| x as f32),
+        scale: assoc.scale as f32,
+        parents: Vec::new(),
+        rest: Vec::new(),
+    };
+    Ok((mesh, summary))
 }
 
 static REQUESTED: LazyLock<Mutex<HashSet<u64>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
@@ -829,7 +849,10 @@ pub(super) fn request(key: u64, source: u32) {
     std::thread::spawn(move || {
         let result = std::fs::read(&path).map_err(|e| e.to_string()).and_then(|bytes| parse(&bytes, &bones));
         match result {
-            Ok((mesh, summary)) => {
+            Ok((mut mesh, summary)) => {
+                mesh.source = path.clone();
+                mesh.parents = bones.iter().map(|b| b.parent).collect();
+                mesh.rest = bones.iter().map(|b| b.translation).collect();
                 MESHES.lock().unwrap().insert(key, Arc::new(mesh));
                 eprintln!("[models] loaded {key:016x} {}: {summary}", path.display());
             }
