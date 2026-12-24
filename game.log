@@ -2405,3 +2405,72 @@ fsync: up and running.
 [00:23:10.989] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
 [00:23:11.105] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
 [00:23:11.106] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+fsync: up and running.
+[00:28:35.283] pe2: PE2PC 0.9.3 (0462f69af)
+[00:28:35.283] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[00:28:35.304] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[00:28:35.304] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[00:28:35.306] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[00:28:35.382] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[00:28:35.382] pe2: game code: native, starting the game
+[00:28:37.180] pe2: mods: 1759 backgrounds by place found on the discs in 1.8 s
+[00:28:37.883] pe2: mod: PE2DD 0.1.0
+[00:28:38.035] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[00:28:38.040] pe2: mods: 46 movies
+[00:28:38.063] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[00:28:38.171] pe2: video: internal resolution 8x (2560x1920)
+[00:28:38.924] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[00:28:39.206] pe2: video: frame interpolation on (60 fps motion)
+[00:28:41.628] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.4 s
+[00:28:45.145] pe2: mods: characters of 160 dialogue files in 7.0 s
+[00:28:45.145] pe2: mods: 2094 texture sheets from 2 discs in 7.0 s
+[00:28:45.399] pe2: mods: 194 textures by place found
+[00:29:04.573] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:29:04.700] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:29:04.702] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:29:04.820] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:29:04.821] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:30:12.133] pe2: modern PE: Healing particles
+[00:30:40.460] pe2: mods: movie 689f8a73ff35b3ca from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\689f8a73ff35b3ca.mp4
+[00:32:09.030] pe2: mods: movie f6864130b1373999 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\f6864130b1373999.mp4
+[00:32:19.290] pe2: mods: movie 7f4d6b2ae3e19239 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\7f4d6b2ae3e19239.mp4
+[00:32:23.210] pe2: mods: movie 1452228c58b97eab from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\1452228c58b97eab.mp4
+fsync: up and running.
+[00:34:01.033] pe2: PE2PC 0.9.3 (0462f69af)
+[00:34:01.033] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[00:34:01.053] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[00:34:01.054] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[00:34:01.056] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[00:34:01.137] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[00:34:01.137] pe2: game code: native, starting the game
+[00:34:02.871] pe2: mods: 1759 backgrounds by place found on the discs in 1.7 s
+[00:34:03.440] pe2: mod: PE2DD 0.1.0
+[00:34:03.555] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[00:34:03.559] pe2: mods: 46 movies
+[00:34:03.575] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[00:34:03.653] pe2: video: internal resolution 8x (2560x1920)
+[00:34:04.259] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[00:34:04.474] pe2: video: frame interpolation on (60 fps motion)
+[00:34:06.558] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 2.9 s
+[00:34:10.068] pe2: mods: characters of 160 dialogue files in 6.4 s
+[00:34:10.068] pe2: mods: 2094 texture sheets from 2 discs in 6.4 s
+[00:34:10.305] pe2: mods: 194 textures by place found
+[00:34:23.186] ##########DEMO START
+[00:34:23.286] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[00:34:23.287] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[00:34:35.157] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:34:35.342] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:34:35.344] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:34:35.466] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:34:35.468] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:34:35.470] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[00:35:44.693] ##########DEMO START
+[00:35:44.793] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[00:35:44.794] ####DEMO_CARD_RESTORE STAGE 2, SCENE 2
+[00:35:45.039] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
+[00:35:55.850] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\84efa296e3fa3dd2.glb parts 1 faces 71 materials 1
+[00:35:55.853] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[00:35:55.951] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[00:35:55.952] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[00:35:55.954] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\a4ab186b0274ab0e-0200.glb parts 18 faces 402 materials 2
+[00:36:07.200] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\c262ca76439de6a3.glb parts 1 faces 4 materials 1
