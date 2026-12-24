@@ -1260,6 +1260,7 @@ impl Hw {
         let key_atlas = super::atlas::TextureAtlasKey::Model(key);
         let (w, h) = (texture.width as i32, texture.height as i32);
         let mut index = self.atlas.index(key_atlas);
+        let added = index.is_none();
         if index.is_none() {
             index = self.atlas.add(key_atlas, texture, w, h);
         }
@@ -1267,6 +1268,15 @@ impl Hw {
             self.flush(vram);
             self.atlas.clear();
             index = self.atlas.add(key_atlas, texture, w, h);
+            if crate::runtime::trace("models") {
+                eprintln!("[models] {key:016x}: texture atlas full, started over");
+            }
+        }
+        if added && crate::runtime::trace("models") {
+            match index {
+                Some(i) => eprintln!("[models] {key:016x}: texture {w}x{h} in atlas entry {i}"),
+                None => eprintln!("[models] {key:016x}: texture {w}x{h} does not fit the atlas"),
+            }
         }
         let Some(index) = index else {
             static WARNED: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
@@ -1294,6 +1304,19 @@ impl Hw {
             })
             .collect();
         let scissor = self.scissor(st);
+        if crate::runtime::trace("models") {
+            static RENDERED: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
+            let mut rendered = RENDERED.lock().unwrap();
+            if !rendered.contains(&key) {
+                rendered.push(key);
+                eprintln!(
+                    "[models] {key:016x}: on screen, {} triangles, draw offset ({},{}), clip {scissor:?} at scale {s}",
+                    verts.len() / 3,
+                    offset.0,
+                    offset.1
+                );
+            }
+        }
         self.push_draw(Blend::None, scissor, &verts, &[]);
     }
 

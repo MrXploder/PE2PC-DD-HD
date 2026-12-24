@@ -23,7 +23,6 @@ Thumbs.db
 !/CLAUDE.md
 !/AGENTS.md
 
-
 # Toolchain: ignore downloaded binaries and caches
 /toolchain/*
 !/toolchain/*.sh
@@ -31,7 +30,6 @@ Thumbs.db
 !/toolchain/*.md
 !/toolchain/manifests/
 !/toolchain/manifests/**
-
 
 # Permitir versionar dumps
 !/data/dumps/
@@ -49,3 +47,6 @@ Thumbs.db
 !/data/reports/
 !/data/reports/**
 
+
+# Respaldos del ejecutable que deja build.sh --install
+*.exe.bak

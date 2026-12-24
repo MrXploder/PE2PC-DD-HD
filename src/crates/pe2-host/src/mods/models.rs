@@ -15,7 +15,7 @@ struct Model {
 
 static OBJECTS: LazyLock<Mutex<HashMap<u32, Model>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 static DRAWN: LazyLock<Mutex<HashSet<u64>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
-static MESHED: LazyLock<Mutex<HashSet<u64>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
+static STATUS: LazyLock<Mutex<HashMap<u64, (String, u32)>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 static DUMPED: LazyLock<Mutex<HashSet<(u64, u32)>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
 
 pub(super) fn word(addr: u32) -> u32 {
@@ -132,9 +132,32 @@ fn matrix(base: u32) -> [[f32; 3]; 3] {
     m
 }
 
+fn report(key: u64, status: &str, detail: impl FnOnce() -> String) {
+    if !trace("models") {
+        return;
+    }
+    let mut all = STATUS.lock().unwrap();
+    let (last, changes) = all.entry(key).or_insert_with(|| (String::new(), 0));
+    if last == status {
+        return;
+    }
+    *last = status.to_string();
+    *changes += 1;
+    match *changes {
+        1..=20 => eprintln!("[models] {key:016x}: {status}{}", detail()),
+        21 => eprintln!("[models] {key:016x}: changes too often, no longer logged"),
+        _ => {}
+    }
+}
+
+fn skipped(key: u64, reason: &str) -> i32 {
+    report(key, &format!("mesh not drawn ({reason})"), String::new);
+    -1
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn pc_model_mesh(object: u32, ws: u32, packet: u32) -> i32 {
-    if !in_ram(object, 0x34) || !in_ram(ws, 0x64) {
+    if !in_ram(object, 0x34) {
         return -1;
     }
     let Some(key) = OBJECTS.lock().unwrap().get(&object).map(|m| m.key) else {
@@ -143,13 +166,21 @@ pub extern "C" fn pc_model_mesh(object: u32, ws: u32, packet: u32) -> i32 {
     let Some(mesh) = super::model_mesh::mesh(key) else {
         return -1;
     };
-    if (word(object + 0x0C) & 0xFFFF) & 0x02 != 0 || !super::wants_textures() {
-        return -1;
+    let scratchpad = ws >= 0x1F80_0000 && ws.checked_add(0x64).is_some_and(|end| end <= 0x1F80_0400);
+    if !scratchpad && !in_ram(ws, 0x64) {
+        return skipped(key, "workspace outside RAM and scratchpad");
+    }
+    let flags = word(object + 0x0C) & 0xFFFF;
+    if flags & 0x02 != 0 {
+        return skipped(key, "semi-transparent");
+    }
+    if !super::wants_textures() {
+        return skipped(key, "no texture atlas at this scale");
     }
     let count = word(object + 0x30);
     let coords = word(object + 0x08);
     if count as usize != mesh.inverse_bind.len() || count == 0 || count > 256 || !in_ram(coords, count * 0x50) {
-        return -1;
+        return skipped(key, "parts do not match");
     }
     let parts: Vec<([[f32; 3]; 3], [f32; 3])> = (0..count)
         .map(|p| {
@@ -176,12 +207,32 @@ pub extern "C" fn pc_model_mesh(object: u32, ws: u32, packet: u32) -> i32 {
     let zsf3 = ctrl(29) as i32;
     let vlr = matrix(ws + 0x50);
     let Some((draw, depth)) = super::model_mesh::pose(key, &mesh, &parts, h, ofx, ofy, vlr, lcm, bk) else {
-        return -1;
+        return skipped(key, "pose failed");
     };
     let otz = ((i64::from(zsf3) * 3 * depth as i64) >> 12).clamp(0, 0xFFFF);
+    let st = &draw.stats;
+    let status = if st.drawn > 0 { "mesh drawn" } else { "mesh drawn, no triangle visible" };
+    report(key, status, || {
+        format!(
+            ": {}/{} triangles ({} facing away, {} too near, {} too large), flags 0x{flags:04X}, \
+             otz {otz}, depth {depth:.0}, screen ({:.0},{:.0})-({:.0},{:.0}), H {h}, \
+             centre ({ofx:.1},{ofy:.1}), colour {}..{}, background light ({:.2},{:.2},{:.2})",
+            st.drawn,
+            st.total,
+            st.back,
+            st.near,
+            st.large,
+            draw.bounds[0],
+            draw.bounds[1],
+            draw.bounds[2],
+            draw.bounds[3],
+            st.colour.0,
+            st.colour.1,
+            bk[0],
+            bk[1],
+            bk[2]
+        )
+    });
     super::model_mesh::put_marker(packet & 0xFF_FFFF, draw);
-    if trace("models") && MESHED.lock().unwrap().insert(key) {
-        eprintln!("[models] mesh drawn {key:016x}");
-    }
     otz as i32
 }

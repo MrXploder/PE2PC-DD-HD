@@ -814,6 +814,9 @@ pub(super) fn request(key: u64, source: u32) {
         return;
     }
     let Some(path) = find(key) else {
+        if crate::runtime::trace("models") {
+            eprintln!("[models] {key:016x}: no models/{key:016x}.glb in the mods");
+        }
         return;
     };
     let bones = match read_bones(source) {
@@ -844,18 +847,36 @@ pub struct MeshVertex {
     pub color: [u8; 3],
 }
 
+#[derive(Default)]
+pub struct PoseStats {
+    pub total: u32,
+    pub drawn: u32,
+    pub back: u32,
+    pub near: u32,
+    pub large: u32,
+    pub colour: (u8, u8),
+}
+
 pub struct MeshDraw {
     pub key: u64,
     pub mesh: Arc<Mesh>,
     pub vertices: Vec<MeshVertex>,
     pub bounds: [f32; 4],
+    pub stats: PoseStats,
 }
 
 static MARKERS: LazyLock<Mutex<HashMap<u32, MeshDraw>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 static PENDING: AtomicUsize = AtomicUsize::new(0);
 
 pub fn put_marker(addr: u32, draw: MeshDraw) {
+    static WARNED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     let mut markers = MARKERS.lock().unwrap();
+    if markers.len() >= 256 {
+        if !WARNED.swap(true, Ordering::Relaxed) {
+            eprintln!("[models] {} mesh markers never reached the screen; dropped", markers.len());
+        }
+        markers.clear();
+    }
     markers.insert(addr, draw);
     PENDING.store(markers.len(), Ordering::Release);
 }
@@ -955,10 +976,13 @@ pub fn pose(
 
     let mut triangles: Vec<(f32, [usize; 3])> = Vec::new();
     let mut bounds = [f32::MAX, f32::MAX, f32::MIN, f32::MIN];
+    let mut stats = PoseStats { colour: (255, 0), ..PoseStats::default() };
     for tri in mesh.indices.chunks_exact(3) {
+        stats.total += 1;
         let idx = [tri[0] as usize, tri[1] as usize, tri[2] as usize];
         let vs = idx.map(|i| projected.get(i)).into_iter().collect::<Option<Vec<_>>>()?;
         if vs.iter().any(|v| !v.valid) {
+            stats.near += 1;
             continue;
         }
         let xs = vs.iter().map(|v| v.screen[0]);
@@ -966,19 +990,27 @@ pub fn pose(
         let (x0, x1) = (xs.clone().fold(f32::MAX, f32::min), xs.fold(f32::MIN, f32::max));
         let (y0, y1) = (ys.clone().fold(f32::MAX, f32::min), ys.fold(f32::MIN, f32::max));
         if x1 - x0 > 1023.0 || y1 - y0 > 511.0 {
+            stats.large += 1;
             continue;
         }
         let n = [0, 1, 2].map(|a| vs[0].normal[a] + vs[1].normal[a] + vs[2].normal[a]);
         let p = [0, 1, 2].map(|a| vs[0].view[a] + vs[1].view[a] + vs[2].view[a]);
         if dot(n, p) >= 0.0 {
+            stats.back += 1;
             continue;
+        }
+        for v in &vs {
+            let (lo, hi) = (v.color.iter().copied().min().unwrap_or(0), v.color.iter().copied().max().unwrap_or(0));
+            stats.colour = (stats.colour.0.min(lo), stats.colour.1.max(hi));
         }
         bounds = [bounds[0].min(x0), bounds[1].min(y0), bounds[2].max(x1), bounds[3].max(y1)];
         triangles.push((vs[0].view[2] + vs[1].view[2] + vs[2].view[2], idx));
     }
     triangles.sort_by(|a, b| b.0.total_cmp(&a.0));
+    stats.drawn = triangles.len() as u32;
     if triangles.is_empty() {
         bounds = [0.0; 4];
+        stats.colour = (0, 0);
     }
     let mut vertices = Vec::with_capacity(triangles.len() * 3);
     for (_, idx) in &triangles {
@@ -996,5 +1028,5 @@ pub fn pose(
         }
     }
     let depth = parts.iter().map(|(_, t)| t[2]).sum::<f32>() / parts.len() as f32;
-    Some((MeshDraw { key, mesh: Arc::clone(mesh), vertices, bounds }, depth))
+    Some((MeshDraw { key, mesh: Arc::clone(mesh), vertices, bounds, stats }, depth))
 }
