@@ -18,5 +18,29 @@ fi
 
 source "$ROOT/toolchain/env.sh"
 
+install=1
+args=()
+
+for arg in "$@"; do
+    case "$arg" in
+        --no-install)
+            install=0
+            ;;
+        --install)
+            ;;
+        --check|--test|-h|--help)
+            install=0
+            args+=("$arg")
+            ;;
+        *)
+            args+=("$arg")
+            ;;
+    esac
+done
+
+if [[ "$install" == 1 ]]; then
+    args+=("--install")
+fi
+
 cd "$ROOT/src"
-exec python3 tools/build.py "$@"
+exec python3 tools/build.py "${args[@]}"

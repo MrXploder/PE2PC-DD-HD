@@ -27,7 +27,8 @@ if [[ ! -x "$proton" ]]; then
 fi
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam"
 export STEAM_COMPAT_DATA_PATH="$root/proton" SteamAppId=0 SteamGameId=0
-export PE2_HOME="Z:$root/data" PE2_MODS=1
+export PE2_HOME="Z:$root/data" PE2_MODS=1 PE2_MODEL_DUMP=1
+export PE2_MODEL_DUMP="${PE2_MODEL_DUMP:-1}"
 cd "$root"
 # Let Windows redirect the game's console directly; Proton may lose its
 # inherited console handle when launching the GUI executable from Steam.
