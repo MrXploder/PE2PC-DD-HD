@@ -9,13 +9,9 @@ use super::model_mesh::Mesh;
 use super::models::word;
 
 type Pose = ([[f32; 3]; 3], [f32; 3]);
+type Recordings = HashMap<u32, (Instant, Vec<(f32, Vec<Pose>)>)>;
 
-enum State {
-    Recording { object: u32, start: Instant, samples: Vec<(f32, Vec<Pose>)> },
-    Done,
-}
-
-static STATES: Mutex<Option<HashMap<u64, State>>> = Mutex::new(None);
+static STATES: Mutex<Option<HashMap<u64, Option<Recordings>>>> = Mutex::new(None);
 
 fn seconds() -> f32 {
     static SECONDS: OnceLock<f32> = OnceLock::new();
@@ -35,17 +31,14 @@ pub fn frame(key: u64, object: u32, mesh: &Arc<Mesh>, coords: u32, count: u32) {
     }
     let finished = {
         let mut guard = STATES.lock().unwrap();
-        let states = guard.get_or_insert_with(HashMap::new);
-        let state = states.entry(key).or_insert_with(|| {
-            eprintln!("[models] recording {key:016x} for {limit} s");
-            State::Recording { object, start: Instant::now(), samples: Vec::new() }
-        });
-        let State::Recording { object: owner, start, samples } = state else {
+        let slot = guard.get_or_insert_with(HashMap::new).entry(key).or_insert_with(|| Some(HashMap::new()));
+        let Some(objects) = slot.as_mut() else {
             return;
         };
-        if *owner != object {
-            return;
-        }
+        let (start, samples) = objects.entry(object).or_insert_with(|| {
+            eprintln!("[models] recording {key:016x} (object {object:08x}) for {limit} s");
+            (Instant::now(), Vec::new())
+        });
         let parts: Vec<Pose> = (0..count)
             .map(|p| {
                 let base = coords + p * 0x50;
@@ -62,7 +55,7 @@ pub fn frame(key: u64, object: u32, mesh: &Arc<Mesh>, coords: u32, count: u32) {
         samples.push((t, parts));
         if t >= limit {
             let taken = std::mem::take(samples);
-            *state = State::Done;
+            *slot = None;
             Some(taken)
         } else {
             None

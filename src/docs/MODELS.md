@@ -74,7 +74,7 @@ mods/<mod>/models/<clave>.glb
 
 ### 4c. Grabar la animación para Blender
 
-`PE2_MODEL_RECORD=<segundos>` graba, desde el primer dibujo de cada modelo con malla de reemplazo, la matriz local de cada parte (`GfxCoord.coord`) en cada dibujo, y al cumplir el tiempo escribe `dumps/models/<clave>-recorded.glb`: el `.glb` del mod con una animación `recorded` agregada sobre sus propios huesos, en sus ejes y unidades. La raíz queda relativa a la primera muestra. Código en [model_record.rs](../crates/pe2-host/src/mods/model_record.rs).
+`PE2_MODEL_RECORD=<segundos>` graba, desde el primer dibujo de cada modelo con malla de reemplazo, la matriz local de cada parte (`GfxCoord.coord`) en cada dibujo, y al cumplir el tiempo escribe `dumps/models/<clave>-recorded.glb`: el `.glb` del mod con una animación `recorded` agregada sobre sus propios huesos, en sus ejes y unidades. La raíz queda relativa a la primera muestra. Graba cada objeto por separado, porque el programa puede volver a crear el modelo (por ejemplo al cambiar de sala), y guarda el primero que cumple el tiempo; `game.log` anota `[models] recording <clave> (object <dirección>)` cada vez que empieza uno. Código en [model_record.rs](../crates/pe2-host/src/mods/model_record.rs).
 
 ### 5. Exportación de los originales
 
