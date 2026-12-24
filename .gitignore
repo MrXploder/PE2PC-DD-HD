@@ -1,5 +1,5 @@
 # Instalación local: datos, discos, ejecutable y registros
-/data/
+/data/*
 /disk/
 /pe2.exe
 /game.log
@@ -32,3 +32,8 @@ Thumbs.db
 !/toolchain/*.md
 !/toolchain/manifests/
 !/toolchain/manifests/**
+
+
+# Permitir versionar dumps
+!/data/dumps/
+!/data/dumps/**
