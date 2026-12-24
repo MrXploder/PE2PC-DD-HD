@@ -37,3 +37,8 @@ Thumbs.db
 # Permitir versionar dumps
 !/data/dumps/
 !/data/dumps/**
+
+# Permitir versionar reports
+!/data/reports/
+!/data/reports/**
+
