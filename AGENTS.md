@@ -163,3 +163,184 @@ La inspección final en reposo con materiales visibles fue satisfactoria. Persis
 7. Refinar los pesos únicamente si las pruebas reales revelan defectos relevantes. Actualizar `ROADMAP.md` y `src/docs/MODELS.md` cuando se complete cada paso verificable.
 
 Estado: rigging aprobado provisionalmente en Blender; exportación, sincronización, compatibilidad del recurso e integración en el runtime aún no confirmadas. No se han acreditado cambios de código ni compilaciones como parte de esta etapa de preparación del recurso.
+
+## Toolchain local y compilación reproducible
+
+### Entorno oficial de trabajo
+
+La ruta oficial del repositorio en todos los equipos es:
+
+    ~/Repos/PE2PC-DD-HD
+
+Distribución de responsabilidades:
+
+- Steam Deck: compilación, ejecución y pruebas.
+- Mac personal: desarrollo y edición de código.
+- Mac del trabajo: desarrollo y edición de código.
+- Git: sincronización del código, documentación y scripts.
+
+No se contempla la compilación desde macOS.
+El entorno oficial de compilación es SteamOS sobre Linux x86_64.
+
+### Independencia del entorno de compilación
+
+La toolchain reside dentro del repositorio, en `toolchain/`.
+
+No debe depender de directorios externos de trabajo, rutas absolutas,
+asistentes de programación ni instalaciones anteriores.
+
+La instalación es local, no requiere sudo y no modifica el sistema
+operativo.
+
+### Versiones de referencia
+
+| Componente | Versión |
+|---|---|
+| Clang | 22.1.8 |
+| LLVM | 22.1.8 |
+| LLD | 22.1.8 |
+| Compiler RT | 22.1.8 |
+| GCC | 16.1.1 |
+| Rust | 1.100.1 |
+| Cargo | 1.100.1 |
+| Xwin | 0.10.0 |
+| Microsoft CRT | 14.44.17.14 |
+| Windows SDK | 10.0.26100 |
+| Paquetes SteamOS | 3.9 |
+| Target | i686-pc-windows-msvc |
+
+No actualizar estas versiones automáticamente. Cualquier actualización
+debe ser intencional y validada mediante una compilación limpia.
+
+### Estructura de la toolchain
+
+    toolchain/
+      setup.sh
+      setup-linux.sh
+      env.sh
+      manifests/
+        steamos-x86_64.lock
+        rustup-linux.sha256
+        xwin-linux.sha256
+      bin/
+      cargo/
+      rustup/
+      packages/
+      sysroot/
+      windows-sdk/
+      windows-cache/
+
+Los scripts y manifiestos deben versionarse en Git.
+
+Los binarios, SDK, paquetes descargados, instaladores y caches deben
+permanecer excluidos mediante .gitignore.
+
+No distribuir el SDK de Windows a través del repositorio.
+
+### Instalación desde cero
+
+Desde la raíz del repositorio:
+
+    ./toolchain/setup.sh
+
+El instalador:
+
+1. Comprueba que el entorno sea Linux x86_64.
+2. Descarga los paquetes de compilación.
+3. Verifica los hashes SHA-256 de los paquetes.
+4. Extrae LLVM y sus dependencias en el sysroot local.
+5. Instala Rust y el target Windows x86.
+6. Descarga y verifica Xwin.
+7. Descarga y prepara el CRT y el SDK de Windows.
+8. Solicita la aceptación de la licencia cuando corresponde.
+
+La instalación no debe requerir privilegios de administrador.
+
+### Compilación
+
+Desde la raíz del repositorio:
+
+    ./build.sh
+
+Compilar e instalar:
+
+    ./build.sh --install
+
+Comprobar formato y análisis estático:
+
+    ./build.sh --check
+
+Ejecutar pruebas:
+
+    ./build.sh --test
+
+El script build.sh activa automáticamente toolchain/env.sh y ejecuta
+src/tools/build.py.
+
+No es necesario configurar manualmente las variables de entorno.
+
+El flujo de compilación permanece:
+
+1. Generación de unidades mediante gen_units.py.
+2. Compilación de la biblioteca C mediante build_game.py.
+3. Reenlace de símbolos mediante pclink.py.
+4. Generación de pe2game.lib.
+5. Compilación del ejecutable mediante Cargo.
+
+El ejecutable generado se encuentra en:
+
+    src/target/i686-pc-windows-msvc/release/pe2.exe
+
+No reemplazar el ejecutable instalado sin conservar su respaldo.
+Utilizar --install para mantener el procedimiento de respaldo existente.
+
+### Validación de instalaciones alternativas
+
+El instalador permite utilizar una ubicación alternativa mediante
+PE2_TOOLCHAIN_DIR.
+
+Ejemplo:
+
+    TEST_DIR="$(mktemp -d "$HOME/pe2pc-toolchain-test.XXXXXX")"
+    PE2_TOOLCHAIN_DIR="$TEST_DIR" ./toolchain/setup.sh
+
+Esto permite probar una instalación nueva sin modificar la toolchain
+principal.
+
+### Estado de validación al 2026-12-23
+
+- Toolchain original recuperada y copiada al repositorio.
+- Tamaño local aproximado: 3.3 GB.
+- Compiladores ejecutados correctamente desde la nueva ubicación.
+- Target Windows x86 instalado y verificado.
+- Exclusiones de Git verificadas.
+- Manifiestos de paquetes y hashes recuperados.
+- Instalador para Steam Deck creado.
+- Instalación alternativa desde cero completada.
+- Compilación con la instalación alternativa confirmada por el usuario.
+- Activación automática del entorno incorporada a build.sh.
+- Compilación desde macOS descartada por decisión del propietario.
+
+### Limitaciones y tareas pendientes
+
+- El instalador de Rustup todavía se obtiene desde su fuente oficial
+  sin verificar el hash histórico conservado en el manifiesto.
+- Las versiones del SDK y CRT se solicitan explícitamente, pero el
+  manifiesto remoto de Microsoft no está congelado.
+- Los paquetes de SteamOS dependen de la disponibilidad de sus
+  fuentes originales.
+- La reproducibilidad binaria exacta no ha sido demostrada.
+- Falta verificar el lanzador definitivo mediante una compilación.
+- No eliminar la toolchain original ni las instalaciones de prueba
+  hasta completar la validación final.
+
+### Reglas de mantenimiento
+
+- No introducir dependencias hacia directorios externos de trabajo.
+- No incorporar rutas absolutas específicas de un usuario.
+- No versionar compiladores, SDK, caches ni artefactos generados.
+- Mantener las versiones y hashes de las dependencias documentados.
+- Validar los cambios del instalador mediante una instalación aislada.
+- Mantener Steam Deck como entorno oficial de compilación.
+- Actualizar esta documentación cuando cambie el procedimiento.
+

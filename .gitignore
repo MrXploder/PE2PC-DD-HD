@@ -23,3 +23,12 @@ Thumbs.db
 # Instrucciones para agentes de código
 !/CLAUDE.md
 !/AGENTS.md
+
+
+# Toolchain: ignore downloaded binaries and caches
+/toolchain/*
+!/toolchain/*.sh
+!/toolchain/*.json
+!/toolchain/*.md
+!/toolchain/manifests/
+!/toolchain/manifests/**
