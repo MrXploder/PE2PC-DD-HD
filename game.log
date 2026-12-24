@@ -1,0 +1,2382 @@
+fsync: up and running.
+[17:14:07.765] pe2: PE2PC 0.9.3 (d7564cf8a)
+[17:14:07.765] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[17:14:07.790] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[17:14:07.791] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[17:14:07.794] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[17:14:07.905] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[17:14:07.906] pe2: game code: native, starting the game
+[17:14:08.885] pe2: mods: 46 movies
+[17:14:08.922] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[17:14:09.743] pe2: video: internal resolution 8x (2560x1920)
+[17:14:10.836] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[17:14:11.617] pe2: video: frame interpolation on (60 fps motion)
+[17:14:13.905] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 4.7 s
+[17:14:14.807] pe2: visual report saved in Z:\home\deck\Repos\PE2PC-DD-HD\data\reports\pe2_2026-12-22_17-14-14
+[17:14:21.925] pe2: mods: characters of 160 dialogue files in 12.2 s
+[17:14:21.926] pe2: mods: 2094 texture sheets from 2 discs in 12.2 s
+[17:14:22.339] pe2: mods: 194 textures by place found
+[17:14:25.828] pe2: mods: 1759 backgrounds by place found on the discs in 17.9 s
+[17:14:48.149] pe2: mod: PE2DD 0.1.0
+[17:14:48.149] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[17:15:09.352] ##########DEMO START
+[17:15:09.451] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[17:15:09.452] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[17:15:21.179] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:15:21.179] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[17:15:21.180] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:15:21.180] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:15:21.181] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:15:21.182] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[17:15:21.183] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[17:15:21.183] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:15:21.184] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:15:21.184] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:15:21.185] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:15:21.185] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:15:21.185] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[17:15:21.480] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[17:15:21.481] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[17:15:21.602] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[17:15:21.603] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[17:15:21.603] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[17:16:03.624] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:16:03.625] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:16:03.625] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:16:03.625] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:16:03.626] [models] created 0x800915E8 key 9dfdb95656d65363 parts 19 vertices 362
+[17:16:03.626] [models] created 0x80090E10 key 9dfdb95656d65363 parts 19 vertices 362
+[17:16:03.627] [models] created 0x80090BD8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:16:03.627] [models] created 0x80090B48 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:16:03.627] [models] created 0x80090AB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:16:03.628] [models] created 0x80090A28 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:16:03.628] [models] created 0x80090998 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:16:03.628] [models] created 0x80090908 key b719772e2db0fbd4 parts 1 vertices 32
+[17:16:03.725] [models] created 0x800907C8 key 8654fcf16c1a0305 parts 1 vertices 24
+[17:16:03.725] [models] created 0x800906E8 key 718ba65cb19b6f54 parts 1 vertices 24
+[17:16:03.727] [models] drawn key 8654fcf16c1a0305 parts 1 vertices 24 (0x800907C8)
+[17:16:03.727] [models] drawn key 718ba65cb19b6f54 parts 1 vertices 24 (0x800906E8)
+[17:17:12.396] ##########DEMO START
+[17:17:12.496] ####DEMO_CARD_RESTORE STAGE 1, SCENE 17
+[17:17:12.497] ####DEMO_CARD_RESTORE STAGE 2, SCENE 2
+[17:17:12.742] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
+[17:17:23.448] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:23.449] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:23.449] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:23.449] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:23.449] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:23.450] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:23.501] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092E70)
+[17:17:23.501] [models] drawn key 84efa296e3fa3dd2 parts 1 vertices 74 (0x80090F88)
+[17:17:23.603] [models] drawn key a4ab186b0274ab0e parts 18 vertices 266 (0x80091D60)
+[17:17:23.604] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091148)
+[17:17:23.604] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091068)
+[17:17:30.127] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:30.128] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.128] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.130] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.130] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.132] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.132] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.132] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.133] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.133] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.133] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.134] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.136] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.136] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.136] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.137] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.137] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.137] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.138] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:30.138] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:30.139] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:36.858] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:36.859] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:36.860] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:36.860] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:36.861] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:36.862] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:43.464] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:43.464] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.464] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.465] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.465] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.465] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.466] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.466] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.466] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.468] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.468] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.468] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.470] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.470] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.470] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.471] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.471] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.471] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.472] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:43.472] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:43.472] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:50.137] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:50.138] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:50.139] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:50.139] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:50.139] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:50.139] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:56.745] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:56.747] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.747] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.748] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.748] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.749] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.749] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.750] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.750] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.750] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.751] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.751] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.751] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.752] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.752] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.753] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.753] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.753] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.754] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.754] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.755] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.755] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.756] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.756] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.756] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.757] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.757] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:56.757] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:56.758] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:03.435] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:03.436] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:03.436] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:03.436] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:03.437] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:03.437] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:10.009] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:10.009] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.010] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.010] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.010] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.011] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.011] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.011] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.014] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.014] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.014] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.016] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.016] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.016] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.017] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:10.017] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:10.017] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:16.683] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:16.683] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:16.683] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:16.684] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:16.684] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:16.684] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:23.256] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:23.257] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.257] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.257] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.258] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.258] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.259] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.259] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.259] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.261] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.261] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.261] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.262] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.262] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.263] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.263] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.265] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.265] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.265] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:23.265] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:23.266] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:29.945] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:29.946] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:29.946] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:29.946] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:29.947] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:29.947] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:36.586] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:36.587] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.587] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.587] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.589] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.590] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.590] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.590] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.591] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.591] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.591] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.592] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.592] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.592] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.593] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.593] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.593] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.594] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.594] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.594] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.595] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.595] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.595] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:36.596] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:36.596] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:43.259] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:43.260] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:43.261] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:43.261] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:43.261] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:43.262] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:49.883] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:49.884] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.884] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.884] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.885] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.885] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.885] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.886] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.886] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.886] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.888] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.888] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.888] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.889] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.889] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.889] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.890] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.890] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.891] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.891] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.891] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.892] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.892] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:49.892] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:49.892] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:56.557] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:56.557] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:56.558] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:56.559] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:56.560] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:56.561] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:03.180] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:03.181] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.181] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.181] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.182] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.182] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.183] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.183] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.184] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.184] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.184] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.185] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.185] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.186] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.186] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.186] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.187] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.187] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.187] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.189] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.189] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.189] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.190] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:03.190] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:03.190] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:09.871] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:09.872] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:09.872] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:09.872] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:09.873] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:09.874] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:16.512] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:16.512] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.513] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.513] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.514] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.514] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.514] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.516] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.516] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.516] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.517] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.517] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.517] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.518] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.518] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.518] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.519] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.519] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.519] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.520] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.520] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.520] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.521] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:16.521] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:16.521] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:23.201] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:23.202] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:23.202] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:23.202] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:23.203] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:23.203] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:29.774] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:29.774] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.775] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.775] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.776] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.776] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.777] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.777] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.777] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.778] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.778] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.778] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.779] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.779] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.779] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.780] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.780] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.780] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.781] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.781] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.782] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.782] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.782] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.783] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.783] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.783] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.784] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:29.784] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:29.784] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:36.465] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:36.466] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:36.466] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:36.466] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:36.467] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:36.467] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:43.072] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:43.073] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.073] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.073] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.074] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.074] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.075] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.075] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.075] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.076] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.076] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.076] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.077] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.077] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.078] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.078] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.078] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.079] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.079] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.079] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.080] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.080] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.081] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.081] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.081] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.082] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.082] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:43.082] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:43.083] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:49.729] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:49.730] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:49.730] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:49.731] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:49.731] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:49.731] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:56.352] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:56.353] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.353] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.354] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.354] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.354] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.355] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.355] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.355] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.357] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.357] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.358] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.358] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.359] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.359] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.361] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.361] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.361] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.362] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:56.362] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:56.362] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:03.027] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:03.028] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:03.028] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:03.029] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:03.029] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:03.030] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:09.668] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:09.668] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.669] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.669] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.670] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.670] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.670] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.671] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.671] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.671] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.672] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.672] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.673] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.673] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.673] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.674] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.674] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.675] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.675] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.675] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.676] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.676] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.676] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.677] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.677] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.677] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.678] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:09.678] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:09.679] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:16.341] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:16.341] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:16.342] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:16.342] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:16.343] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:16.343] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:22.981] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:22.982] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.982] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.983] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.983] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.983] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.984] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.984] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.985] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.985] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.985] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.986] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.986] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.987] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.987] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.988] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.988] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.988] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.990] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.990] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.991] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.991] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.991] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:22.992] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:22.992] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:29.670] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:29.671] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:29.671] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:29.671] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:29.672] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:29.672] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:36.293] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:36.294] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.294] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.295] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.295] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.295] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.296] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.296] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.296] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.297] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.297] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.297] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.299] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.299] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.299] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.301] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.301] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.301] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.302] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:36.302] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:36.302] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:42.952] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:42.952] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:42.953] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:42.953] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:42.954] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:42.954] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:49.591] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:49.592] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.593] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.593] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.594] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.594] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.594] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.595] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.595] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.595] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.596] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.596] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.597] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.597] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.598] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.599] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.599] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.599] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.600] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.600] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.600] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.601] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.601] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.601] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.602] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.602] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.602] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:49.603] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:49.603] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:56.284] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:56.285] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:56.285] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:56.286] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:56.286] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:56.286] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:21:02.862] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:21:02.862] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.862] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.863] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.863] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.864] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.864] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.864] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.865] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.865] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.865] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.866] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.866] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.867] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.867] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.868] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.869] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.869] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.869] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.870] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.870] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.871] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.871] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.872] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.873] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.874] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.874] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:21:02.875] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:21:02.875] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:21:09.529] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:21:09.529] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:21:09.530] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:21:09.530] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:21:09.530] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:21:09.531] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:21:34.476] ##########DEMO START
+[17:21:34.576] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[17:21:34.577] ####DEMO_CARD_RESTORE STAGE 2, SCENE 38
+[17:21:45.526] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:21:45.527] [models] created 0x80091DC0 key e7c6b649cffc167d parts 18 vertices 257
+[17:21:45.527] [models] created 0x80091840 key 928c7b014bc71885 parts 1 vertices 23
+[17:21:45.528] [models] created 0x80091760 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:21:45.528] [models] created 0x80091680 key 26d709f5fee46ad2 parts 1 vertices 54
+[17:21:45.528] [models] created 0x80090B48 key e95548469d643350 parts 1 vertices 10
+[17:21:45.529] [models] created 0x80090A68 key 799fe3d381e1e572 parts 1 vertices 10
+[17:21:45.530] [models] drawn key e7c6b649cffc167d parts 18 vertices 257 (0x80091DC0)
+[17:21:45.530] [models] drawn key 26d709f5fee46ad2 parts 1 vertices 54 (0x80091680)
+[17:22:36.814] ##########DEMO START
+[17:22:36.913] ####DEMO_CARD_RESTORE STAGE 2, SCENE 38
+[17:22:36.914] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[17:22:48.612] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:22:48.613] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[17:22:48.613] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:22:48.613] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:22:48.614] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:22:48.614] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[17:22:48.614] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[17:22:48.615] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:22:48.615] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:22:48.615] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:22:48.616] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:22:48.616] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:22:48.616] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+fsync: up and running.
+[17:23:26.522] pe2: PE2PC 0.9.3 (d7564cf8a)
+[17:23:26.523] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[17:23:26.546] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[17:23:26.546] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[17:23:26.548] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[17:23:26.648] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[17:23:26.649] pe2: game code: native, starting the game
+[17:23:28.104] pe2: mods: 1759 backgrounds by place found on the discs in 1.5 s
+[17:23:28.684] pe2: mod: PE2DD 0.1.0
+[17:23:28.802] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[17:23:28.806] pe2: mods: 46 movies
+[17:23:28.824] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[17:23:28.913] pe2: video: internal resolution 8x (2560x1920)
+[17:23:29.203] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[17:23:29.473] pe2: video: frame interpolation on (60 fps motion)
+[17:23:33.255] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 4.2 s
+[17:23:38.900] pe2: mods: characters of 160 dialogue files in 10.0 s
+[17:23:38.900] pe2: mods: 2094 texture sheets from 2 discs in 10.0 s
+[17:23:39.148] pe2: mods: 194 textures by place found
+[17:23:49.410] ##########DEMO START
+[17:23:49.509] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[17:23:49.510] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[17:24:01.233] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:01.233] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[17:24:01.234] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:01.234] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:01.234] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.235] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:01.235] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:01.235] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:01.236] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:01.236] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.236] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:01.237] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:01.237] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.505] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[17:24:01.506] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[17:24:01.627] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[17:24:01.627] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[17:24:01.628] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[17:24:43.651] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:43.652] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:43.653] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:43.653] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:43.653] [models] created 0x800915E8 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:43.654] [models] created 0x80090E10 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:43.654] [models] created 0x80090BD8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:43.654] [models] created 0x80090B48 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:43.654] [models] created 0x80090AB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:43.655] [models] created 0x80090A28 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:43.655] [models] created 0x80090998 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:43.655] [models] created 0x80090908 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:43.768] [models] created 0x800907C8 key 8654fcf16c1a0305 parts 1 vertices 24
+[17:24:43.769] [models] created 0x800906E8 key 718ba65cb19b6f54 parts 1 vertices 24
+[17:24:43.770] [models] drawn key 8654fcf16c1a0305 parts 1 vertices 24 (0x800907C8)
+[17:24:43.771] [models] drawn key 718ba65cb19b6f54 parts 1 vertices 24 (0x800906E8)
+[17:24:50.562] [mc] func 2 -> 3
+[17:24:50.677] [mc] dir BASLUS-01042* -> 2 files
+[17:24:50.694] [mc] open BASLUS-01042AzRNTt1c -> 0
+[17:24:50.709] [mc] read 128 bytes at 512
+[17:24:50.710] [mc] func 5 -> 0
+[17:24:50.760] [mc] open BASLUS-01042B0iEUYk; -> 0
+[17:24:50.777] [mc] read 128 bytes at 512
+[17:24:50.777] [mc] func 5 -> 0
+[17:24:50.827] [mc] func 1 -> 0
+[17:24:50.859] [mc] func 1 -> 0
+[17:24:50.892] [mc] func 1 -> 0
+[17:24:50.925] [mc] func 1 -> 0
+[17:24:50.959] [mc] func 1 -> 0
+[17:24:50.992] [mc] func 1 -> 0
+[17:24:51.026] [mc] func 1 -> 0
+[17:24:51.059] [mc] func 1 -> 0
+[17:24:51.093] [mc] func 1 -> 0
+[17:24:51.126] [mc] func 1 -> 0
+[17:24:51.159] [mc] func 1 -> 0
+[17:24:51.193] [mc] func 1 -> 0
+[17:24:51.226] [mc] func 1 -> 0
+[17:24:51.259] [mc] func 1 -> 0
+[17:24:51.293] [mc] func 1 -> 0
+[17:24:51.326] [mc] func 1 -> 0
+[17:24:51.359] [mc] func 1 -> 0
+[17:24:51.393] [mc] func 1 -> 0
+[17:24:51.427] [mc] func 1 -> 0
+[17:24:51.460] [mc] func 1 -> 0
+[17:24:51.493] [mc] func 1 -> 0
+[17:24:51.526] [mc] func 1 -> 0
+[17:24:51.560] [mc] func 1 -> 0
+[17:24:51.593] [mc] func 1 -> 0
+[17:24:51.627] [mc] func 1 -> 0
+[17:24:51.660] [mc] func 1 -> 0
+[17:24:51.694] [mc] func 1 -> 0
+[17:24:51.744] [mc] func 1 -> 0
+[17:24:51.777] [mc] func 1 -> 0
+[17:24:51.810] [mc] func 1 -> 0
+[17:24:51.843] [mc] func 1 -> 0
+[17:24:51.860] [mc] open BASLUS-01042AzRNTt1c -> 0
+[17:24:51.893] [mc] read 512 bytes at 0
+[17:24:51.893] [mc] func 5 -> 0
+[17:24:51.960] [mc] read 4864 bytes at 512
+[17:24:51.961] [mc] func 5 -> 0
+[17:24:52.027] [mc] read 128 bytes at 5376
+[17:24:52.027] [mc] func 5 -> 0
+[17:24:52.094] [mc] read 256 bytes at 5504
+[17:24:52.094] [mc] func 5 -> 0
+[17:24:52.160] [mc] read 384 bytes at 5760
+[17:24:52.160] [mc] func 5 -> 0
+[17:24:52.226] [mc] read 128 bytes at 6144
+[17:24:52.227] [mc] func 5 -> 0
+[17:24:52.294] [mc] read 512 bytes at 6272
+[17:24:52.294] [mc] func 5 -> 0
+[17:24:52.360] [mc] read 384 bytes at 6784
+[17:24:52.361] [mc] func 5 -> 0
+[17:24:52.428] [mc] read 512 bytes at 7168
+[17:24:52.428] [mc] func 5 -> 0
+[17:24:52.974] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
+[17:25:04.468] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:25:04.469] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:25:04.469] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:25:04.470] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:26:08.229] [mark    0.000] F11 pressed
+[17:26:20.461] pe2: visual report saved in Z:\home\deck\Repos\PE2PC-DD-HD\data\reports\pe2_2026-12-22_17-26-19
+[17:27:01.736] pe2: visual report saved in Z:\home\deck\Repos\PE2PC-DD-HD\data\reports\pe2_2026-12-22_17-27-01
+fsync: up and running.
+[17:32:17.736] pe2: PE2PC 0.9.3 (94df8f027)
+[17:32:17.736] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[17:32:17.756] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[17:32:17.757] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[17:32:17.759] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[17:32:17.863] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[17:32:17.863] pe2: game code: native, starting the game
+[17:32:19.539] pe2: mods: 1759 backgrounds by place found on the discs in 1.7 s
+[17:32:20.211] pe2: mod: PE2DD 0.1.0
+[17:32:20.353] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[17:32:20.360] pe2: mods: 46 movies
+[17:32:20.385] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[17:32:20.526] pe2: video: internal resolution 8x (2560x1920)
+[17:32:20.944] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[17:32:21.383] pe2: video: frame interpolation on (60 fps motion)
+[17:32:25.387] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 4.7 s
+[17:32:32.153] pe2: mods: characters of 160 dialogue files in 11.6 s
+[17:32:32.154] pe2: mods: 2094 texture sheets from 2 discs in 11.6 s
+[17:32:32.462] pe2: mods: 194 textures by place found
+[17:32:34.104] pe2: visual report saved in Z:\home\deck\Repos\PE2PC-DD-HD\data\reports\pe2_2026-12-22_17-32-33
+[17:32:41.775] ##########DEMO START
+[17:32:41.874] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[17:32:41.877] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[17:32:47.380] pe2: visual report saved in Z:\home\deck\Repos\PE2PC-DD-HD\data\reports\pe2_2026-12-22_17-32-46
+[17:32:51.190] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
+[17:32:59.104] pe2: visual report saved in Z:\home\deck\Repos\PE2PC-DD-HD\data\reports\pe2_2026-12-22_17-32-58
+[17:33:02.687] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:33:02.688] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:33:02.688] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:33:02.689] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:33:02.994] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[17:33:02.995] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091CB8)
+[17:33:03.133] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091E78)
+[17:33:03.134] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x80091D98)
+[17:33:04.394] [move] stick (4096, 0) want 3304 yaw 3304 at (-2656, -7387)
+[17:33:04.434] [move] stick (4096, 0) want 3304 yaw 3304 at (-2656, -7387)
+[17:33:04.457] [move] stick (4096, 0) want 3304 yaw 3304 at (-2656, -7387)
+[17:33:04.490] [move] stick (4096, 0) want 3304 yaw 3304 at (-2656, -7387)
+[17:33:04.522] [move] stick (4096, 0) want 3304 yaw 3304 at (-2656, -7387)
+[17:33:04.556] [move] stick (4096, 0) want 3304 yaw 3304 at (-2690, -7375)
+[17:33:04.590] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -7363)
+[17:33:04.622] [move] stick (4096, 0) want 3304 yaw 3304 at (-2758, -7351)
+[17:33:04.657] [move] stick (4096, 0) want 3304 yaw 3304 at (-2792, -7339)
+[17:33:04.691] [move] stick (4096, 0) want 3304 yaw 3304 at (-2826, -7327)
+[17:33:04.722] [move] stick (4096, 0) want 3304 yaw 3304 at (-2860, -7315)
+[17:33:04.755] [move] stick (4096, 0) want 3304 yaw 3304 at (-2894, -7303)
+[17:33:04.789] [move] stick (4096, 0) want 3304 yaw 3304 at (-2928, -7291)
+[17:33:04.822] [move] stick (4096, 0) want 3304 yaw 3304 at (-2962, -7279)
+[17:33:04.856] [move] stick (4096, 0) want 3304 yaw 3304 at (-2996, -7267)
+[17:33:04.890] [move] stick (4096, 0) want 3304 yaw 3304 at (-3030, -7255)
+[17:33:04.923] [move] stick (4096, 0) want 3304 yaw 3304 at (-3064, -7243)
+[17:33:04.960] [move] stick (4096, 0) want 3304 yaw 3304 at (-3098, -7231)
+[17:33:04.992] [move] stick (4096, 0) want 3304 yaw 3304 at (-3132, -7219)
+[17:33:05.024] [move] stick (4096, 0) want 3304 yaw 3304 at (-3166, -7207)
+[17:33:05.060] [move] stick (4096, 0) want 3304 yaw 3304 at (-3200, -7195)
+[17:33:05.095] [move] stick (4096, 0) want 3304 yaw 3304 at (-3234, -7183)
+[17:33:05.126] [move] stick (4096, 0) want 3304 yaw 3304 at (-3268, -7171)
+[17:33:05.156] [move] stick (4096, 0) want 3304 yaw 3304 at (-3302, -7159)
+[17:33:05.190] [move] stick (4096, 0) want 3304 yaw 3304 at (-3336, -7147)
+[17:33:05.223] [move] stick (4096, 0) want 3304 yaw 3304 at (-3370, -7135)
+[17:33:05.256] [move] stick (4096, 4096) want 3815 yaw 3304 at (-3404, -7123)
+[17:33:05.369] [move] stick (0, 4096) want 232 yaw 3815 at (-3438, -7111)
+[17:33:05.588] [move] stick (0, 4096) want 232 yaw 231 at (-3453, -7078)
+[17:33:05.624] [move] stick (0, 4096) want 232 yaw 232 at (-3441, -7044)
+[17:33:05.657] [move] stick (0, 4096) want 232 yaw 232 at (-3429, -7010)
+[17:33:05.692] [move] stick (0, 4096) want 232 yaw 232 at (-3417, -6976)
+[17:33:05.727] [move] stick (0, 4096) want 232 yaw 232 at (-3405, -6942)
+[17:33:05.760] [move] stick (0, 4096) want 232 yaw 232 at (-3393, -6908)
+[17:33:05.791] [move] stick (0, 4096) want 232 yaw 232 at (-3381, -6874)
+[17:33:05.825] [move] stick (0, 4096) want 232 yaw 232 at (-3369, -6840)
+[17:33:05.863] [move] stick (0, 4096) want 232 yaw 232 at (-3357, -6806)
+[17:33:05.891] [move] stick (0, 4096) want 232 yaw 232 at (-3345, -6772)
+[17:33:05.924] [move] stick (0, 4096) want 232 yaw 232 at (-3333, -6738)
+[17:33:05.959] [move] stick (0, 4096) want 232 yaw 232 at (-3321, -6704)
+[17:33:05.991] [move] stick (0, 4096) want 232 yaw 232 at (-3309, -6670)
+[17:33:06.024] [move] stick (0, 4096) want 232 yaw 232 at (-3297, -6636)
+[17:33:06.058] [move] stick (0, 4096) want 232 yaw 232 at (-3285, -6602)
+[17:33:06.091] [move] stick (0, 4096) want 232 yaw 232 at (-3273, -6568)
+[17:33:06.125] [move] stick (0, 4096) want 232 yaw 232 at (-3261, -6534)
+[17:33:06.157] [move] stick (0, 4096) want 232 yaw 232 at (-3249, -6500)
+[17:33:06.193] [move] stick (0, 4096) want 232 yaw 232 at (-3237, -6466)
+[17:33:06.225] [move] stick (0, 4096) want 232 yaw 232 at (-3225, -6432)
+[17:33:06.258] [move] stick (0, 4096) want 232 yaw 232 at (-3213, -6398)
+[17:33:06.292] [move] stick (0, 4096) want 232 yaw 232 at (-3201, -6364)
+[17:33:06.325] [move] stick (0, 4096) want 232 yaw 232 at (-3189, -6330)
+[17:33:06.358] [move] stick (0, 4096) want 232 yaw 232 at (-3177, -6296)
+[17:33:06.392] [move] stick (0, 4096) want 232 yaw 232 at (-3165, -6262)
+[17:33:06.426] [move] stick (0, 4096) want 232 yaw 232 at (-3153, -6228)
+[17:33:06.458] [move] stick (0, 4096) want 232 yaw 232 at (-3141, -6194)
+[17:33:06.926] [move] stick (4096, 0) want 750 yaw 232 at (-3117, -6126)
+[17:33:06.958] [move] stick (4096, 0) want 750 yaw 744 at (-3117, -6126)
+[17:33:06.991] [move] stick (4096, 0) want 750 yaw 750 at (-3117, -6126)
+[17:33:07.025] [move] stick (4096, 0) want 750 yaw 750 at (-3117, -6126)
+[17:33:07.058] [move] stick (4096, 0) want 750 yaw 750 at (-3117, -6126)
+[17:33:07.092] [move] stick (4096, 0) want 750 yaw 750 at (-3084, -6112)
+[17:33:07.126] [move] stick (4096, 0) want 750 yaw 750 at (-3051, -6098)
+[17:33:07.159] [move] stick (4096, 0) want 750 yaw 750 at (-3018, -6084)
+[17:33:07.193] [move] stick (4096, 0) want 750 yaw 750 at (-2985, -6070)
+[17:33:07.226] [move] stick (4096, 0) want 750 yaw 750 at (-2952, -6056)
+[17:33:07.259] [move] stick (4096, 0) want 750 yaw 750 at (-2919, -6042)
+[17:33:07.292] [move] stick (4096, 0) want 750 yaw 750 at (-2886, -6028)
+[17:33:07.325] [move] stick (4096, 0) want 750 yaw 750 at (-2853, -6014)
+[17:33:07.360] [move] stick (4096, 0) want 750 yaw 750 at (-2820, -6000)
+[17:33:07.393] [move] stick (4096, 0) want 750 yaw 750 at (-2787, -5986)
+[17:33:07.426] [move] stick (4096, 0) want 750 yaw 750 at (-2754, -5972)
+[17:33:07.460] [move] stick (4096, 0) want 750 yaw 750 at (-2721, -5958)
+[17:33:07.492] [move] stick (4096, 0) want 750 yaw 750 at (-2688, -5944)
+[17:33:07.526] [move] stick (4096, 0) want 750 yaw 750 at (-2655, -5930)
+[17:33:07.559] [move] stick (4096, 0) want 750 yaw 750 at (-2622, -5916)
+[17:33:07.593] [move] stick (4096, 0) want 750 yaw 750 at (-2589, -5902)
+[17:33:07.626] [move] stick (4096, 0) want 750 yaw 750 at (-2556, -5888)
+[17:33:07.659] [move] stick (4096, 0) want 750 yaw 750 at (-2523, -5874)
+[17:33:07.693] [move] stick (4096, 0) want 750 yaw 750 at (-2490, -5860)
+[17:33:07.728] [move] stick (4096, 0) want 750 yaw 750 at (-2457, -5846)
+[17:33:07.760] [move] stick (4096, 0) want 750 yaw 750 at (-2424, -5832)
+[17:33:07.793] [move] stick (4096, 0) want 750 yaw 750 at (-2391, -5818)
+[17:33:07.893] [move] stick (-4096, 0) want 2798 yaw 750 at (-2325, -5790)
+[17:33:07.926] [move] stick (-4096, 0) want 2798 yaw 238 at (-2325, -5790)
+[17:33:07.960] [move] stick (-4096, 0) want 2798 yaw 3822 at (-2325, -5790)
+[17:33:07.993] [move] stick (-4096, 0) want 2798 yaw 3310 at (-2325, -5790)
+[17:33:08.027] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2325, -5790)
+[17:33:08.060] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2325, -5790)
+[17:33:08.093] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2325, -5790)
+[17:33:08.127] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2358, -5804)
+[17:33:08.160] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2391, -5818)
+[17:33:08.194] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2424, -5832)
+[17:33:08.227] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2457, -5846)
+[17:33:08.260] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2490, -5860)
+[17:33:08.293] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2523, -5874)
+[17:33:08.327] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2556, -5888)
+[17:33:08.360] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2589, -5902)
+[17:33:08.394] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2622, -5916)
+[17:33:08.427] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2655, -5930)
+[17:33:08.460] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2688, -5944)
+[17:33:08.493] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2721, -5958)
+[17:33:08.528] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2754, -5972)
+[17:33:08.561] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2787, -5986)
+[17:33:08.594] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2820, -6000)
+[17:33:08.628] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2853, -6014)
+[17:33:08.662] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2886, -6028)
+[17:33:08.694] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2919, -6042)
+[17:33:08.727] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2952, -6056)
+[17:33:08.760] [move] stick (-4096, 0) want 2798 yaw 2798 at (-2985, -6070)
+[17:33:08.793] [move] stick (-4096, 0) want 2798 yaw 2798 at (-3018, -6084)
+[17:33:08.828] [move] stick (-4096, -4096) want 3309 yaw 2798 at (-3051, -6098)
+[17:33:08.861] [move] stick (0, -4096) want 3822 yaw 3309 at (-3084, -6112)
+[17:33:08.894] [move] stick (0, -4096) want 3822 yaw 3821 at (-3118, -6099)
+[17:33:08.928] [move] stick (0, -4096) want 3822 yaw 3822 at (-3132, -6066)
+[17:33:08.960] [move] stick (0, -4096) want 3822 yaw 3822 at (-3146, -6033)
+[17:33:08.995] [move] stick (0, -4096) want 3822 yaw 3822 at (-3160, -6000)
+[17:33:09.028] [move] stick (0, -4096) want 3822 yaw 3822 at (-3174, -5967)
+[17:33:09.061] [move] stick (0, -4096) want 3822 yaw 3822 at (-3188, -5934)
+[17:33:09.094] [move] stick (0, -4096) want 3822 yaw 3822 at (-3202, -5901)
+[17:33:09.128] [move] stick (0, -4096) want 3822 yaw 3822 at (-3216, -5868)
+[17:33:09.161] [move] stick (0, -4096) want 3822 yaw 3822 at (-3230, -5835)
+[17:33:09.195] [move] stick (0, -4096) want 3822 yaw 3822 at (-3244, -5802)
+[17:33:09.227] [move] stick (0, -4096) want 3822 yaw 3822 at (-3244, -5802)
+[17:33:09.262] [move] stick (0, -4096) want 3822 yaw 3822 at (-3244, -5802)
+[17:33:09.294] [move] stick (0, -4096) want 3822 yaw 3822 at (-3244, -5802)
+[17:33:09.328] [move] stick (0, -4096) want 3822 yaw 3822 at (-3277, -5728)
+[17:33:09.361] [move] stick (0, -4096) want 3822 yaw 3822 at (-3310, -5654)
+[17:33:09.394] [move] stick (0, -4096) want 3822 yaw 3822 at (-3343, -5580)
+[17:33:09.427] [move] stick (0, -4096) want 3822 yaw 3822 at (-3376, -5506)
+[17:33:09.461] [move] stick (0, -4096) want 3822 yaw 3822 at (-3409, -5432)
+[17:33:09.494] [move] stick (4096, -4096) want 238 yaw 3822 at (-3442, -5358)
+[17:33:09.528] [move] stick (4096, 0) want 750 yaw 238 at (-3475, -5284)
+[17:33:09.561] [move] stick (4096, 0) want 750 yaw 750 at (-3446, -5208)
+[17:33:09.595] [move] stick (4096, 0) want 750 yaw 750 at (-3372, -5175)
+[17:33:09.628] [move] stick (4096, 0) want 750 yaw 750 at (-3298, -5142)
+[17:33:09.661] [move] stick (4096, 0) want 750 yaw 750 at (-3224, -5109)
+[17:33:09.694] [move] stick (4096, 0) want 750 yaw 750 at (-3150, -5076)
+[17:33:09.728] [move] stick (4096, 0) want 750 yaw 750 at (-3076, -5043)
+[17:33:09.762] [move] stick (4096, 0) want 750 yaw 750 at (-3002, -5010)
+[17:33:09.794] [move] stick (4096, 0) want 750 yaw 750 at (-2928, -4977)
+[17:33:09.828] [move] stick (4096, 0) want 750 yaw 750 at (-2854, -4944)
+[17:33:09.862] [move] stick (4096, 0) want 750 yaw 750 at (-2780, -4911)
+[17:33:09.895] [move] stick (4096, 0) want 750 yaw 750 at (-2706, -4878)
+[17:33:09.928] [move] stick (4096, 4096) want 1261 yaw 750 at (-2632, -4845)
+[17:33:09.961] [move] stick (0, 4096) want 1774 yaw 1261 at (-2558, -4812)
+[17:33:09.995] [move] stick (0, 4096) want 1774 yaw 1773 at (-2482, -4841)
+[17:33:10.029] [move] stick (0, 4096) want 1774 yaw 1774 at (-2449, -4915)
+[17:33:10.062] [move] stick (0, 4096) want 1774 yaw 1774 at (-2416, -4989)
+[17:33:10.096] [move] stick (0, 4096) want 1774 yaw 1774 at (-2383, -5063)
+[17:33:10.129] [move] stick (0, 4096) want 1774 yaw 1774 at (-2350, -5137)
+[17:33:10.162] [move] stick (0, 4096) want 1774 yaw 1774 at (-2317, -5211)
+[17:33:10.195] [move] stick (0, 4096) want 1774 yaw 1774 at (-2284, -5285)
+[17:33:10.229] [move] stick (0, 4096) want 1774 yaw 1774 at (-2251, -5359)
+[17:33:10.262] [move] stick (0, 4096) want 1774 yaw 1774 at (-2218, -5433)
+[17:33:10.295] [move] stick (0, 4096) want 1774 yaw 1774 at (-2185, -5507)
+[17:33:10.329] [move] stick (0, 4096) want 1774 yaw 1774 at (-2152, -5581)
+[17:33:10.362] [move] stick (0, 4096) want 1774 yaw 1774 at (-2119, -5655)
+[17:33:10.396] [move] stick (0, 4096) want 1774 yaw 1774 at (-2086, -5729)
+[17:33:10.429] [move] stick (0, 4096) want 1774 yaw 1774 at (-2053, -5803)
+[17:33:10.462] [move] stick (0, 4096) want 1774 yaw 1774 at (-2020, -5877)
+[17:33:10.496] [move] stick (0, 4096) want 1774 yaw 1774 at (-1987, -5951)
+[17:33:10.529] [move] stick (0, 4096) want 1774 yaw 1774 at (-1954, -6025)
+[17:33:10.563] [move] stick (0, 4096) want 1774 yaw 1774 at (-1921, -6099)
+[17:33:10.597] [move] stick (-4096, 4096) want 2286 yaw 1774 at (-1888, -6173)
+[17:33:10.629] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-1855, -6247)
+[17:33:10.663] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-1884, -6323)
+[17:33:10.696] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-1913, -6399)
+[17:33:10.729] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-1942, -6475)
+[17:33:10.762] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-1971, -6551)
+[17:33:10.797] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2000, -6627)
+[17:33:10.830] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2029, -6703)
+[17:33:10.863] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2058, -6779)
+[17:33:10.896] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2087, -6855)
+[17:33:10.929] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2116, -6931)
+[17:33:10.963] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2145, -7007)
+[17:33:10.996] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2174, -7083)
+[17:33:11.029] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2203, -7159)
+[17:33:11.063] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2232, -7235)
+[17:33:11.097] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2261, -7311)
+[17:33:11.129] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2290, -7387)
+[17:33:11.243] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2319, -7463)
+[17:33:11.279] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2348, -7539)
+[17:33:11.312] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2377, -7615)
+[17:33:11.346] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2406, -7691)
+[17:33:11.380] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2435, -7767)
+[17:33:11.414] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2464, -7843)
+[17:33:11.447] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2493, -7919)
+[17:33:11.481] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2522, -7995)
+[17:33:11.513] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2551, -8071)
+[17:33:11.548] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2580, -8147)
+[17:33:11.580] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2609, -8223)
+[17:33:11.614] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2638, -8299)
+[17:33:11.647] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2667, -8375)
+[17:33:11.680] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2696, -8451)
+[17:33:11.714] [move] stick (-4096, 4096) want 2286 yaw 2286 at (-2725, -8527)
+[17:33:11.747] [move] stick (0, 4096) want 1774 yaw 2286 at (-2754, -8603)
+[17:33:11.780] [move] stick (0, 4096) want 1774 yaw 1774 at (-2783, -8679)
+[17:33:11.814] [move] stick (0, 4096) want 1774 yaw 1774 at (-2750, -8753)
+[17:33:11.847] [move] stick (0, 4096) want 1774 yaw 1774 at (-2717, -8827)
+[17:33:11.880] [move] stick (0, 4096) want 1774 yaw 1774 at (-2684, -8901)
+[17:33:11.914] [move] stick (0, 4096) want 1774 yaw 1774 at (-2651, -8975)
+[17:33:11.947] [move] stick (0, 4096) want 1774 yaw 1774 at (-2618, -9049)
+[17:33:11.980] [move] stick (0, 4096) want 1774 yaw 1774 at (-2585, -9123)
+[17:33:12.014] [move] stick (0, 4096) want 1774 yaw 1774 at (-2552, -9197)
+[17:33:12.048] [move] stick (0, 4096) want 1774 yaw 1774 at (-2519, -9271)
+[17:33:12.081] [move] stick (0, 4096) want 1774 yaw 1774 at (-2486, -9345)
+[17:33:12.115] [move] stick (4096, 0) want 3304 yaw 1774 at (-2453, -9419)
+[17:33:12.148] [move] stick (4096, 0) want 3304 yaw 2286 at (-2420, -9493)
+[17:33:12.180] [move] stick (4096, 0) want 3304 yaw 2798 at (-2449, -9569)
+[17:33:12.214] [move] stick (4096, 0) want 3304 yaw 3304 at (-2523, -9602)
+[17:33:12.248] [move] stick (4096, 0) want 3304 yaw 3304 at (-2599, -9574)
+[17:33:12.281] [move] stick (4096, 0) want 3304 yaw 3304 at (-2675, -9546)
+[17:33:12.315] [move] stick (4096, 0) want 3304 yaw 3304 at (-2751, -9518)
+[17:33:12.348] [move] stick (4096, 0) want 3304 yaw 3304 at (-2827, -9490)
+[17:33:12.381] [move] stick (4096, 0) want 3304 yaw 3304 at (-2903, -9462)
+[17:33:12.415] [move] stick (4096, 0) want 3304 yaw 3304 at (-2979, -9434)
+[17:33:12.449] [move] stick (4096, 0) want 3304 yaw 3304 at (-3055, -9406)
+[17:33:12.481] [move] stick (4096, 0) want 3304 yaw 3304 at (-3131, -9378)
+[17:33:12.515] [move] stick (4096, 0) want 3304 yaw 3304 at (-3207, -9350)
+[17:33:12.548] [move] stick (4096, 0) want 3304 yaw 3304 at (-3283, -9322)
+[17:33:12.582] [move] stick (4096, 0) want 3304 yaw 3304 at (-3359, -9294)
+[17:33:12.615] [move] stick (4096, 0) want 3304 yaw 3304 at (-3435, -9266)
+[17:33:12.649] [move] stick (4096, 0) want 3304 yaw 3304 at (-3511, -9238)
+[17:33:12.682] [move] stick (4096, 0) want 3304 yaw 3304 at (-3587, -9210)
+[17:33:12.715] [move] stick (4096, 0) want 3304 yaw 3304 at (-3663, -9182)
+[17:33:12.749] [move] stick (4096, 0) want 3304 yaw 3304 at (-3739, -9154)
+[17:33:12.781] [move] stick (4096, 0) want 3304 yaw 3304 at (-3815, -9126)
+[17:33:12.815] [move] stick (4096, 0) want 3304 yaw 3304 at (-3891, -9098)
+[17:33:12.849] [move] stick (4096, 0) want 3304 yaw 3304 at (-3967, -9070)
+[17:33:12.882] [move] stick (4096, 4096) want 3815 yaw 3304 at (-4043, -9042)
+[17:33:12.915] [move] stick (4096, 4096) want 3815 yaw 3815 at (-4119, -9014)
+[17:33:12.949] [move] stick (0, 4096) want 232 yaw 3815 at (-4153, -8940)
+[17:33:12.982] [move] stick (0, 4096) want 232 yaw 231 at (-4187, -8866)
+[17:33:13.016] [move] stick (0, 4096) want 232 yaw 232 at (-4159, -8790)
+[17:33:13.049] [move] stick (0, 4096) want 232 yaw 232 at (-4131, -8714)
+[17:33:13.082] [move] stick (0, 4096) want 232 yaw 232 at (-4103, -8638)
+[17:33:13.116] [move] stick (0, 4096) want 232 yaw 232 at (-4075, -8562)
+[17:33:13.148] [move] stick (0, 4096) want 232 yaw 232 at (-4047, -8486)
+[17:33:13.183] [move] stick (0, 4096) want 232 yaw 232 at (-4019, -8410)
+[17:33:13.216] [move] stick (0, 4096) want 232 yaw 232 at (-3991, -8334)
+[17:33:13.250] [move] stick (0, 4096) want 232 yaw 232 at (-3963, -8258)
+[17:33:13.283] [move] stick (0, 4096) want 232 yaw 232 at (-3935, -8182)
+[17:33:13.317] [move] stick (0, 4096) want 232 yaw 232 at (-3907, -8106)
+[17:33:13.351] [move] stick (0, 4096) want 232 yaw 232 at (-3879, -8030)
+[17:33:13.384] [move] stick (0, 4096) want 232 yaw 232 at (-3851, -7954)
+[17:33:13.418] [move] stick (0, 4096) want 232 yaw 232 at (-3823, -7878)
+[17:33:13.451] [move] stick (0, 4096) want 232 yaw 232 at (-3795, -7802)
+[17:33:13.485] [move] stick (0, 4096) want 232 yaw 232 at (-3767, -7726)
+[17:33:13.516] [move] stick (0, 4096) want 232 yaw 232 at (-3739, -7650)
+[17:33:13.550] [move] stick (0, 4096) want 232 yaw 232 at (-3711, -7574)
+[17:33:13.584] [move] stick (0, 4096) want 232 yaw 232 at (-3683, -7498)
+[17:33:13.616] [move] stick (0, 4096) want 232 yaw 232 at (-3655, -7422)
+[17:33:13.650] [move] stick (0, 4096) want 232 yaw 232 at (-3627, -7346)
+[17:33:13.683] [move] stick (0, 4096) want 232 yaw 232 at (-3599, -7270)
+[17:33:13.716] [move] stick (0, 4096) want 232 yaw 232 at (-3571, -7194)
+[17:33:13.829] [move] stick (0, 4096) want 232 yaw 232 at (-3543, -7118)
+[17:33:13.866] [move] stick (0, 4096) want 232 yaw 232 at (-3515, -7042)
+[17:33:13.900] [move] stick (0, 4096) want 232 yaw 232 at (-3487, -6966)
+[17:33:13.932] [move] stick (0, 4096) want 232 yaw 232 at (-3459, -6890)
+[17:33:13.965] [move] stick (0, 4096) want 232 yaw 232 at (-3431, -6814)
+[17:33:14.000] [move] stick (0, 4096) want 232 yaw 232 at (-3403, -6738)
+[17:33:14.033] [move] stick (0, 4096) want 232 yaw 232 at (-3375, -6662)
+[17:33:14.066] [move] stick (0, 4096) want 232 yaw 232 at (-3347, -6586)
+[17:33:14.099] [move] stick (0, 4096) want 232 yaw 232 at (-3319, -6510)
+[17:33:14.132] [move] stick (0, 4096) want 232 yaw 232 at (-3291, -6434)
+[17:33:14.166] [move] stick (0, 4096) want 232 yaw 232 at (-3263, -6358)
+[17:33:14.200] [move] stick (0, 4096) want 232 yaw 232 at (-3235, -6282)
+[17:33:14.233] [move] stick (0, 4096) want 232 yaw 232 at (-3207, -6206)
+[17:33:14.266] [move] stick (0, 4096) want 232 yaw 232 at (-3179, -6130)
+[17:33:14.300] [move] stick (0, 4096) want 232 yaw 232 at (-3151, -6054)
+[17:33:14.334] [move] stick (0, 4096) want 232 yaw 232 at (-3123, -5978)
+[17:33:14.367] [move] stick (0, 4096) want 232 yaw 232 at (-3095, -5902)
+[17:33:14.401] [move] stick (0, 4096) want 232 yaw 232 at (-3067, -5826)
+[17:33:14.433] [move] stick (0, 4096) want 232 yaw 232 at (-3039, -5750)
+[17:33:14.468] [move] stick (0, 4096) want 232 yaw 232 at (-3011, -5674)
+[17:33:14.500] [move] stick (0, 4096) want 232 yaw 232 at (-2983, -5598)
+[17:33:14.535] [move] stick (0, 4096) want 232 yaw 232 at (-2955, -5522)
+[17:33:14.568] [move] stick (0, 4096) want 232 yaw 232 at (-2927, -5446)
+[17:33:14.601] [move] stick (0, 4096) want 232 yaw 232 at (-2899, -5370)
+[17:33:14.633] [move] stick (0, 4096) want 232 yaw 232 at (-2871, -5294)
+[17:33:14.667] [move] stick (0, 4096) want 232 yaw 232 at (-2843, -5218)
+[17:33:14.700] [move] stick (0, 4096) want 232 yaw 232 at (-2815, -5142)
+[17:33:14.734] [move] stick (0, 4096) want 232 yaw 232 at (-2787, -5066)
+[17:33:14.967] [move] stick (4096, 0) want 750 yaw 232 at (-2731, -4914)
+[17:33:15.003] [move] stick (4096, 0) want 750 yaw 744 at (-2731, -4914)
+[17:33:15.034] [move] stick (4096, 0) want 750 yaw 750 at (-2731, -4914)
+[17:33:15.233] [move] stick (0, 4096) want 1774 yaw 750 at (-2731, -4914)
+[17:33:15.268] [move] stick (0, 4096) want 1774 yaw 1262 at (-2731, -4914)
+[17:33:15.303] [move] stick (0, 4096) want 1774 yaw 1774 at (-2731, -4914)
+[17:33:15.333] [move] stick (0, 4096) want 1774 yaw 1774 at (-2731, -4914)
+[17:33:15.367] [move] stick (0, 4096) want 1774 yaw 1774 at (-2731, -4914)
+[17:33:15.403] [move] stick (0, 4096) want 1774 yaw 1774 at (-2698, -4988)
+[17:33:15.434] [move] stick (0, 4096) want 1774 yaw 1774 at (-2665, -5062)
+[17:33:15.470] [move] stick (0, 4096) want 1774 yaw 1774 at (-2632, -5136)
+[17:33:15.500] [move] stick (0, 4096) want 1774 yaw 1774 at (-2599, -5210)
+[17:33:15.534] [move] stick (0, 4096) want 1774 yaw 1774 at (-2566, -5284)
+[17:33:15.568] [move] stick (0, 4096) want 1774 yaw 1774 at (-2533, -5358)
+[17:33:15.601] [move] stick (0, 4096) want 1774 yaw 1774 at (-2500, -5432)
+[17:33:15.636] [move] stick (0, 4096) want 1774 yaw 1774 at (-2467, -5506)
+[17:33:15.669] [move] stick (0, 4096) want 1774 yaw 1774 at (-2434, -5580)
+[17:33:15.701] [move] stick (0, 4096) want 1774 yaw 1774 at (-2401, -5654)
+[17:33:15.735] [move] stick (0, 4096) want 1774 yaw 1774 at (-2368, -5728)
+[17:33:15.769] [move] stick (0, 4096) want 1774 yaw 1774 at (-2335, -5802)
+[17:33:15.801] [move] stick (4096, 4096) want 1261 yaw 1774 at (-2302, -5876)
+[17:33:15.836] [move] stick (4096, 0) want 750 yaw 1262 at (-2269, -5950)
+[17:33:15.870] [move] stick (4096, 0) want 750 yaw 750 at (-2193, -5979)
+[17:33:15.901] [move] stick (4096, 0) want 750 yaw 750 at (-2119, -5946)
+[17:33:15.934] [move] stick (4096, 0) want 750 yaw 750 at (-2045, -5913)
+[17:33:15.968] [move] stick (4096, 0) want 750 yaw 750 at (-1971, -5880)
+[17:33:16.001] [move] stick (4096, 0) want 750 yaw 750 at (-1897, -5847)
+[17:33:16.035] [move] stick (4096, 0) want 750 yaw 750 at (-1823, -5814)
+[17:33:16.068] [move] stick (4096, 0) want 750 yaw 750 at (-1749, -5781)
+[17:33:16.103] [move] stick (4096, 0) want 750 yaw 750 at (-1675, -5748)
+[17:33:16.135] [move] stick (4096, 0) want 750 yaw 750 at (-1601, -5715)
+[17:33:16.168] [move] stick (4096, 0) want 750 yaw 750 at (-1527, -5682)
+[17:33:16.202] [move] stick (4096, 0) want 750 yaw 750 at (-1453, -5649)
+[17:33:16.234] [move] stick (4096, 0) want 750 yaw 750 at (-1379, -5616)
+[17:33:16.269] [move] stick (4096, 0) want 750 yaw 750 at (-1305, -5583)
+[17:33:16.301] [move] stick (4096, 0) want 750 yaw 750 at (-1231, -5550)
+[17:33:16.335] [move] stick (4096, 0) want 750 yaw 750 at (-1157, -5517)
+[17:33:16.369] [move] stick (4096, 0) want 750 yaw 750 at (-1083, -5484)
+[17:33:16.402] [move] stick (4096, 0) want 750 yaw 750 at (-1009, -5451)
+[17:33:16.437] [move] stick (4096, 0) want 750 yaw 750 at (-935, -5418)
+[17:33:16.471] [move] stick (4096, 0) want 750 yaw 750 at (-861, -5385)
+[17:33:16.501] [move] stick (4096, 0) want 750 yaw 750 at (-787, -5352)
+[17:33:16.535] [move] stick (0, 4096) want 1774 yaw 750 at (-795, -5352)
+[17:33:16.569] [move] stick (0, 4096) want 1774 yaw 1262 at (-795, -5352)
+[17:33:16.603] [move] stick (0, 4096) want 1774 yaw 1774 at (-795, -5352)
+[17:33:16.636] [move] stick (0, -4096) want 3822 yaw 1774 at (-781, -5385)
+[17:33:16.671] [move] stick (0, -4096) want 3822 yaw 1262 at (-781, -5418)
+[17:33:16.704] [move] stick (0, -4096) want 3822 yaw 750 at (-795, -5418)
+[17:33:16.737] [move] stick (0, -4096) want 3822 yaw 238 at (-795, -5418)
+[17:33:16.768] [move] stick (0, -4096) want 3822 yaw 3822 at (-795, -5418)
+[17:33:17.002] [move] stick (0, -4096) want 3822 yaw 3822 at (-795, -5418)
+[17:33:17.038] [move] stick (0, -4096) want 3822 yaw 3822 at (-795, -5418)
+[17:33:17.069] [move] stick (0, -4096) want 3822 yaw 3822 at (-795, -5418)
+[17:33:17.102] [move] stick (0, -4096) want 3822 yaw 3822 at (-795, -5418)
+[17:33:17.135] [move] stick (0, -4096) want 3822 yaw 3822 at (-795, -5418)
+[17:33:17.169] [move] stick (0, -4096) want 3822 yaw 3822 at (-828, -5344)
+[17:33:17.203] [move] stick (0, -4096) want 3822 yaw 3822 at (-861, -5270)
+[17:33:17.236] [move] stick (0, -4096) want 3822 yaw 3822 at (-894, -5196)
+[17:33:17.270] [move] stick (0, -4096) want 3822 yaw 3822 at (-927, -5122)
+[17:33:17.303] [move] stick (0, -4096) want 3822 yaw 3822 at (-960, -5048)
+[17:33:17.336] [move] stick (0, -4096) want 3822 yaw 3822 at (-993, -4974)
+[17:33:17.369] [move] stick (0, -4096) want 3822 yaw 3822 at (-1026, -4900)
+[17:33:17.403] [move] stick (0, -4096) want 3822 yaw 3822 at (-1059, -4826)
+[17:33:17.436] [move] stick (0, -4096) want 3822 yaw 3822 at (-1092, -4752)
+[17:33:17.469] [move] stick (0, -4096) want 3822 yaw 3822 at (-1125, -4678)
+[17:33:17.504] [move] stick (0, -4096) want 3822 yaw 3822 at (-1158, -4604)
+[17:33:17.536] [move] stick (0, -4096) want 3822 yaw 3822 at (-1191, -4530)
+[17:33:17.569] [move] stick (4096, 0) want 750 yaw 3822 at (-1224, -4456)
+[17:33:17.602] [move] stick (4096, 0) want 750 yaw 238 at (-1257, -4382)
+[17:33:17.637] [move] stick (4096, 0) want 750 yaw 750 at (-1228, -4306)
+[17:33:17.670] [move] stick (4096, 0) want 750 yaw 750 at (-1154, -4273)
+[17:33:17.706] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -4240)
+[17:33:21.739] [move] stick (0, -4096) want 3815 yaw 750 at (-932, -4174)
+[17:33:21.773] [move] stick (0, -4096) want 3815 yaw 238 at (-932, -4174)
+[17:33:21.806] [move] stick (0, -4096) want 3815 yaw 3822 at (-932, -4174)
+[17:33:21.840] [move] stick (0, -4096) want 3815 yaw 3815 at (-932, -4174)
+[17:33:21.873] [move] stick (0, -4096) want 3815 yaw 3815 at (-932, -4174)
+[17:33:21.907] [move] stick (4096, 0) want 743 yaw 3815 at (-947, -4141)
+[17:33:21.940] [move] stick (4096, 0) want 743 yaw 231 at (-962, -4108)
+[17:33:21.974] [move] stick (4096, 0) want 743 yaw 743 at (-950, -4074)
+[17:33:22.007] [move] stick (4096, 0) want 743 yaw 743 at (-917, -4059)
+[17:33:22.040] [move] stick (4096, 0) want 743 yaw 743 at (-884, -4044)
+[17:33:22.073] [move] stick (4096, 0) want 743 yaw 743 at (-851, -4029)
+[17:33:22.107] [move] stick (4096, 0) want 743 yaw 743 at (-818, -4014)
+[17:33:22.140] [move] stick (4096, 0) want 743 yaw 743 at (-785, -3999)
+[17:33:22.173] [move] stick (4096, 0) want 743 yaw 743 at (-762, -3984)
+[17:33:22.206] [move] stick (4096, 0) want 743 yaw 743 at (-769, -3988)
+[17:33:22.240] [move] stick (4096, -4096) want 231 yaw 743 at (-767, -3986)
+[17:33:22.274] [move] stick (0, -4096) want 3815 yaw 231 at (-769, -3987)
+[17:33:22.308] [move] stick (0, -4096) want 3815 yaw 3815 at (-790, -3968)
+[17:33:22.340] [move] stick (4096, 0) want 743 yaw 3815 at (-820, -3961)
+[17:33:22.373] [move] stick (4096, 0) want 743 yaw 231 at (-843, -3951)
+[17:33:22.407] [move] stick (4096, 0) want 743 yaw 743 at (-840, -3943)
+[17:33:22.441] [move] stick (4096, 0) want 743 yaw 743 at (-819, -3963)
+[17:33:22.474] [move] stick (4096, 0) want 743 yaw 743 at (-794, -3971)
+[17:33:22.507] [move] stick (4096, 0) want 743 yaw 743 at (-771, -3978)
+[17:33:22.540] [move] stick (4096, 0) want 743 yaw 743 at (-771, -3986)
+[17:33:22.607] [move] stick (0, -4096) want 3815 yaw 743 at (-768, -3987)
+[17:33:22.641] [move] stick (0, -4096) want 3815 yaw 231 at (-802, -4002)
+[17:33:22.674] [move] stick (0, -4096) want 3815 yaw 3815 at (-802, -4002)
+[17:33:22.707] [move] stick (0, -4096) want 3815 yaw 3815 at (-802, -4002)
+[17:33:22.740] [move] stick (0, -4096) want 3815 yaw 3815 at (-802, -4002)
+[17:33:22.775] [move] stick (0, -4096) want 3815 yaw 3815 at (-817, -3969)
+[17:33:22.807] [move] stick (4096, -4096) want 231 yaw 3815 at (-839, -3954)
+[17:33:22.841] [move] stick (4096, 0) want 743 yaw 231 at (-863, -3945)
+[17:33:22.874] [move] stick (4096, 0) want 743 yaw 743 at (-860, -3937)
+[17:33:22.908] [move] stick (4096, 0) want 743 yaw 743 at (-839, -3957)
+[17:33:22.941] [move] stick (4096, 0) want 743 yaw 743 at (-814, -3965)
+[17:33:22.974] [move] stick (4096, 0) want 743 yaw 743 at (-789, -3972)
+[17:33:23.007] [move] stick (0, -4096) want 3815 yaw 743 at (-771, -3980)
+[17:33:23.042] [move] stick (0, -4096) want 3815 yaw 231 at (-770, -3985)
+[17:33:23.075] [move] stick (0, -4096) want 3815 yaw 3815 at (-790, -3967)
+[17:33:23.110] [move] stick (0, -4096) want 3815 yaw 3815 at (-820, -3960)
+[17:33:23.141] [move] stick (0, -4096) want 3815 yaw 3815 at (-844, -3951)
+[17:33:23.177] [move] stick (0, -4096) want 3815 yaw 3815 at (-868, -3944)
+[17:33:23.210] [move] stick (0, -4096) want 3815 yaw 3815 at (-892, -3937)
+[17:33:23.242] [move] stick (0, -4096) want 3815 yaw 3815 at (-916, -3929)
+[17:33:23.274] [move] stick (0, -4096) want 3815 yaw 3815 at (-940, -3921)
+[17:33:23.308] [move] stick (0, -4096) want 3815 yaw 3815 at (-964, -3914)
+[17:33:23.342] [move] stick (0, -4096) want 3815 yaw 3815 at (-988, -3907)
+[17:33:23.375] [move] stick (0, -4096) want 3815 yaw 3815 at (-1012, -3899)
+[17:33:23.408] [move] stick (0, -4096) want 3815 yaw 3815 at (-1036, -3892)
+[17:33:23.440] [move] stick (-4096, -4096) want 3303 yaw 3815 at (-1060, -3884)
+[17:33:23.474] [move] stick (-4096, -4096) want 3303 yaw 3303 at (-1084, -3876)
+[17:33:23.508] [move] stick (-4096, -4096) want 3303 yaw 3303 at (-1127, -3891)
+[17:33:23.542] [move] stick (-4096, 0) want 2791 yaw 3303 at (-1161, -3879)
+[17:33:23.575] [move] stick (-4096, 0) want 2791 yaw 2791 at (-1197, -3869)
+[17:33:23.608] [move] stick (-4096, 0) want 2791 yaw 2791 at (-1230, -3884)
+[17:33:23.641] [move] stick (-4096, 0) want 2791 yaw 2791 at (-1263, -3899)
+[17:33:23.675] [move] stick (-4096, 0) want 2791 yaw 2791 at (-1296, -3914)
+[17:33:23.709] [move] stick (-4096, 0) want 2791 yaw 2791 at (-1329, -3929)
+[17:33:23.775] [move] stick (4096, 0) want 743 yaw 2791 at (-1395, -3959)
+[17:33:23.808] [move] stick (4096, 0) want 743 yaw 2279 at (-1395, -3959)
+[17:33:23.842] [move] stick (4096, 0) want 743 yaw 1767 at (-1395, -3959)
+[17:33:23.875] [move] stick (4096, 0) want 743 yaw 1255 at (-1395, -3959)
+[17:33:23.908] [move] stick (4096, 0) want 743 yaw 743 at (-1395, -3959)
+[17:33:24.142] [move] stick (0, -4096) want 3815 yaw 743 at (-1395, -3959)
+[17:33:24.177] [move] stick (0, -4096) want 3815 yaw 231 at (-1395, -3959)
+[17:33:24.210] [move] stick (0, -4096) want 3815 yaw 3815 at (-1395, -3959)
+[17:33:24.243] [move] stick (0, -4096) want 3815 yaw 3815 at (-1395, -3959)
+[17:33:24.277] [move] stick (0, -4096) want 3815 yaw 3815 at (-1395, -3959)
+[17:33:24.310] [move] stick (0, -4096) want 3815 yaw 3815 at (-1410, -3926)
+[17:33:24.343] [move] stick (0, -4096) want 3815 yaw 3815 at (-1425, -3893)
+[17:33:24.376] [move] stick (0, -4096) want 3815 yaw 3815 at (-1440, -3860)
+[17:33:24.409] [move] stick (0, -4096) want 3815 yaw 3815 at (-1455, -3827)
+[17:33:24.443] [move] stick (0, -4096) want 3815 yaw 3815 at (-1470, -3794)
+[17:33:24.476] [move] stick (0, -4096) want 3815 yaw 3815 at (-1485, -3761)
+[17:33:24.509] [move] stick (0, -4096) want 3815 yaw 3815 at (-1500, -3728)
+[17:33:24.541] [move] stick (4096, 0) want 743 yaw 3815 at (-1515, -3695)
+[17:33:24.576] [move] stick (4096, 0) want 743 yaw 231 at (-1530, -3662)
+[17:33:24.609] [move] stick (4096, 0) want 743 yaw 743 at (-1518, -3628)
+[17:33:24.642] [move] stick (4096, 0) want 743 yaw 743 at (-1485, -3613)
+[17:33:24.676] [move] stick (4096, 0) want 743 yaw 743 at (-1452, -3598)
+[17:33:24.709] [move] stick (4096, 0) want 743 yaw 743 at (-1419, -3583)
+[17:33:24.743] [move] stick (4096, 0) want 743 yaw 743 at (-1386, -3568)
+[17:33:24.777] [move] stick (4096, 0) want 743 yaw 743 at (-1353, -3553)
+[17:33:24.810] [move] stick (4096, 0) want 743 yaw 743 at (-1320, -3538)
+[17:33:24.844] [move] stick (4096, 0) want 743 yaw 743 at (-1287, -3523)
+[17:33:24.876] [move] stick (4096, 0) want 743 yaw 743 at (-1254, -3508)
+[17:33:24.910] [move] stick (4096, 0) want 743 yaw 743 at (-1221, -3493)
+[17:33:24.944] [move] stick (4096, 0) want 743 yaw 743 at (-1188, -3478)
+[17:33:24.977] [move] stick (4096, 0) want 743 yaw 743 at (-1155, -3463)
+[17:33:25.010] [move] stick (4096, 0) want 743 yaw 743 at (-1122, -3448)
+[17:33:25.044] [move] stick (4096, 0) want 743 yaw 743 at (-1089, -3433)
+[17:33:25.078] [move] stick (4096, 0) want 743 yaw 743 at (-1082, -3418)
+[17:33:25.112] [move] stick (4096, 0) want 743 yaw 743 at (-1081, -3403)
+[17:33:25.144] [move] stick (4096, 0) want 743 yaw 743 at (-1081, -3388)
+[17:33:26.695] [move] stick (0, 4096) want 1767 yaw 743 at (-1114, -3358)
+[17:33:26.730] [move] stick (0, 4096) want 1767 yaw 1255 at (-1114, -3358)
+[17:33:26.762] [move] stick (0, 4096) want 1767 yaw 1767 at (-1114, -3358)
+[17:33:26.796] [move] stick (0, 4096) want 1767 yaw 1767 at (-1114, -3358)
+[17:33:26.829] [move] stick (0, 4096) want 1767 yaw 1767 at (-1114, -3358)
+[17:33:26.862] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3391)
+[17:33:26.896] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3424)
+[17:33:26.931] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3457)
+[17:33:26.963] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3490)
+[17:33:26.997] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3523)
+[17:33:27.030] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3556)
+[17:33:27.063] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3589)
+[17:33:27.097] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3622)
+[17:33:27.130] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3655)
+[17:33:27.164] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3688)
+[17:33:27.200] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3721)
+[17:33:27.232] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3754)
+[17:33:27.265] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3787)
+[17:33:27.297] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3820)
+[17:33:27.332] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3853)
+[17:33:27.363] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3886)
+[17:33:27.397] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3919)
+[17:33:27.430] [move] stick (0, 4096) want 1767 yaw 1767 at (-1099, -3952)
+[17:33:27.463] [move] stick (0, 4096) want 1767 yaw 1767 at (-1100, -3985)
+[17:33:27.496] [move] stick (0, 4096) want 1767 yaw 1767 at (-1085, -4018)
+[17:33:27.530] [move] stick (0, 4096) want 1767 yaw 1767 at (-1070, -4051)
+[17:33:27.563] [move] stick (0, 4096) want 1767 yaw 1767 at (-1055, -4084)
+[17:33:27.596] [move] stick (0, 4096) want 1767 yaw 1767 at (-1040, -4117)
+[17:33:27.630] [move] stick (0, 4096) want 1767 yaw 1767 at (-1025, -4150)
+[17:33:27.663] [move] stick (0, 4096) want 1767 yaw 1767 at (-1010, -4183)
+[17:33:27.697] [move] stick (0, 4096) want 1767 yaw 1767 at (-995, -4216)
+[17:33:27.731] [move] stick (0, 4096) want 1767 yaw 1767 at (-980, -4249)
+[17:33:27.764] [move] stick (0, 4096) want 1767 yaw 1767 at (-965, -4282)
+[17:33:27.800] [move] stick (0, 4096) want 1767 yaw 1767 at (-950, -4315)
+[17:33:27.832] [move] stick (0, 4096) want 1767 yaw 1767 at (-935, -4348)
+[17:33:27.865] [move] stick (0, 4096) want 1767 yaw 1767 at (-920, -4381)
+[17:33:27.898] [move] stick (0, 4096) want 1767 yaw 1767 at (-905, -4414)
+[17:33:27.933] [move] stick (0, 4096) want 1767 yaw 1767 at (-890, -4447)
+[17:33:27.964] [move] stick (0, 4096) want 1767 yaw 1767 at (-875, -4480)
+[17:33:27.998] [move] stick (0, 4096) want 1767 yaw 1767 at (-860, -4513)
+[17:33:28.031] [move] stick (0, 4096) want 1767 yaw 1767 at (-845, -4546)
+[17:33:28.065] [move] stick (0, 4096) want 1767 yaw 1767 at (-830, -4579)
+[17:33:28.097] [move] stick (0, 4096) want 1767 yaw 1767 at (-815, -4612)
+[17:33:28.130] [move] stick (0, 4096) want 1767 yaw 1767 at (-800, -4645)
+[17:33:28.163] [move] stick (0, 4096) want 1767 yaw 1767 at (-785, -4678)
+[17:33:28.197] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -4711)
+[17:33:28.230] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -4744)
+[17:33:28.344] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -4777)
+[17:33:28.383] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -4810)
+[17:33:28.413] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -4843)
+[17:33:28.447] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -4876)
+[17:33:28.480] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -4909)
+[17:33:28.514] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -4942)
+[17:33:28.547] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -4975)
+[17:33:28.581] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -5008)
+[17:33:28.614] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5041)
+[17:33:28.647] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -5074)
+[17:33:28.680] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -5107)
+[17:33:28.714] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -5140)
+[17:33:28.747] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5173)
+[17:33:28.781] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5206)
+[17:33:28.814] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5239)
+[17:33:28.848] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5272)
+[17:33:28.881] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5305)
+[17:33:28.914] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5338)
+[17:33:28.949] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -5371)
+[17:33:28.981] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5404)
+[17:33:29.014] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5437)
+[17:33:29.048] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5470)
+[17:33:29.081] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5503)
+[17:33:29.114] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5536)
+[17:33:29.148] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5569)
+[17:33:29.181] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5602)
+[17:33:29.215] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5635)
+[17:33:29.248] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5668)
+[17:33:29.281] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5701)
+[17:33:29.315] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5734)
+[17:33:29.348] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5767)
+[17:33:29.382] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5800)
+[17:33:29.415] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5833)
+[17:33:29.450] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5866)
+[17:33:29.482] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -5899)
+[17:33:29.515] [move] stick (-4096, 4096) want 2279 yaw 1767 at (-780, -5932)
+[17:33:29.548] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-780, -5965)
+[17:33:29.582] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-807, -5999)
+[17:33:29.615] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-819, -6033)
+[17:33:29.648] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-831, -6067)
+[17:33:29.682] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-843, -6101)
+[17:33:29.716] [move] stick (0, 4096) want 1767 yaw 2279 at (-855, -6135)
+[17:33:29.749] [move] stick (0, 4096) want 1767 yaw 1767 at (-867, -6169)
+[17:33:29.782] [move] stick (0, 4096) want 1767 yaw 1767 at (-852, -6202)
+[17:33:29.816] [move] stick (0, 4096) want 1767 yaw 1767 at (-837, -6235)
+[17:33:29.849] [move] stick (0, 4096) want 1767 yaw 1767 at (-822, -6268)
+[17:33:29.882] [move] stick (0, 4096) want 1767 yaw 1767 at (-807, -6301)
+[17:33:29.915] [move] stick (0, 4096) want 1767 yaw 1767 at (-792, -6334)
+[17:33:29.948] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -6367)
+[17:33:29.982] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6400)
+[17:33:30.015] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6433)
+[17:33:30.048] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6466)
+[17:33:30.083] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -6499)
+[17:33:30.116] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6532)
+[17:33:30.149] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -6565)
+[17:33:30.184] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6598)
+[17:33:30.216] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -6631)
+[17:33:30.249] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6664)
+[17:33:30.282] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -6697)
+[17:33:30.316] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6730)
+[17:33:30.349] [move] stick (0, 4096) want 1767 yaw 1767 at (-780, -6763)
+[17:33:30.382] [move] stick (0, 4096) want 1767 yaw 1767 at (-781, -6796)
+[17:33:30.416] [move] stick (-4096, 4096) want 2279 yaw 1767 at (-780, -6829)
+[17:33:30.449] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-781, -6862)
+[17:33:30.483] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-808, -6896)
+[17:33:30.516] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-820, -6930)
+[17:33:30.549] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-832, -6964)
+[17:33:30.584] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-844, -6998)
+[17:33:30.616] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-856, -7032)
+[17:33:30.649] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-873, -7056)
+[17:33:30.683] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-896, -7063)
+[17:33:30.716] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-918, -7071)
+[17:33:30.750] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-940, -7079)
+[17:33:30.783] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-963, -7086)
+[17:33:30.816] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-986, -7093)
+[17:33:30.850] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1008, -7101)
+[17:33:30.884] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1030, -7109)
+[17:33:30.917] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1052, -7117)
+[17:33:30.950] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1074, -7125)
+[17:33:30.983] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1097, -7131)
+[17:33:31.016] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1119, -7139)
+[17:33:31.050] [move] stick (-4096, 4096) want 2279 yaw 2279 at (-1141, -7147)
+[17:33:31.083] [move] stick (0, 4096) want 1767 yaw 2279 at (-1163, -7155)
+[17:33:31.117] [move] stick (0, 4096) want 1767 yaw 1767 at (-1186, -7162)
+[17:33:31.150] [move] stick (0, 4096) want 1767 yaw 1767 at (-1171, -7195)
+[17:33:31.184] [move] stick (0, 4096) want 1767 yaw 1767 at (-1178, -7168)
+[17:33:31.217] [move] stick (4096, 4096) want 1255 yaw 1767 at (-1176, -7167)
+[17:33:31.250] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1174, -7166)
+[17:33:31.284] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1152, -7145)
+[17:33:31.317] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1127, -7136)
+[17:33:31.350] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1101, -7128)
+[17:33:31.383] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1079, -7140)
+[17:33:31.417] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1079, -7152)
+[17:33:31.450] [move] stick (4096, 4096) want 1255 yaw 1255 at (-1079, -7164)
+[17:33:31.484] [move] stick (4096, 0) want 750 yaw 1255 at (-1079, -7176)
+[17:33:31.517] [move] stick (4096, 0) want 750 yaw 750 at (-1079, -7188)
+[17:33:31.550] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7174)
+[17:33:31.583] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7160)
+[17:33:31.617] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7146)
+[17:33:31.651] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7132)
+[17:33:31.685] [move] stick (4096, 0) want 750 yaw 750 at (-1059, -7087)
+[17:33:31.716] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7073)
+[17:33:31.750] [move] stick (0, 4096) want 1774 yaw 750 at (-1080, -7059)
+[17:33:31.783] [move] stick (0, 4096) want 1774 yaw 1262 at (-1079, -7045)
+[17:33:31.817] [move] stick (0, 4096) want 1774 yaw 1774 at (-1079, -7058)
+[17:33:31.850] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7091)
+[17:33:31.884] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7124)
+[17:33:31.918] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7157)
+[17:33:31.951] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7190)
+[17:33:31.984] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7223)
+[17:33:32.018] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7256)
+[17:33:32.051] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7289)
+[17:33:32.085] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7322)
+[17:33:32.118] [move] stick (4096, 0) want 750 yaw 1774 at (-1100, -7355)
+[17:33:32.151] [move] stick (4096, 0) want 750 yaw 1262 at (-1100, -7388)
+[17:33:32.184] [move] stick (4096, 0) want 750 yaw 750 at (-1079, -7401)
+[17:33:32.217] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7387)
+[17:33:32.251] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7373)
+[17:33:32.284] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7359)
+[17:33:32.318] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7345)
+[17:33:32.354] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7331)
+[17:33:32.385] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7317)
+[17:33:32.419] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7303)
+[17:33:32.451] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7289)
+[17:33:32.484] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7275)
+[17:33:32.518] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7261)
+[17:33:32.550] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7247)
+[17:33:32.584] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7233)
+[17:33:32.618] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7219)
+[17:33:32.651] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7205)
+[17:33:32.685] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7191)
+[17:33:32.718] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7177)
+[17:33:33.283] [move] stick (0, 4096) want 1774 yaw 750 at (-1113, -7149)
+[17:33:33.317] [move] stick (0, 4096) want 1774 yaw 1262 at (-1113, -7149)
+[17:33:33.352] [move] stick (0, 4096) want 1774 yaw 1774 at (-1113, -7149)
+[17:33:33.385] [move] stick (0, 4096) want 1774 yaw 1774 at (-1113, -7149)
+[17:33:33.418] [move] stick (0, 4096) want 1774 yaw 1774 at (-1113, -7149)
+[17:33:33.451] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7182)
+[17:33:33.484] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7215)
+[17:33:33.517] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7248)
+[17:33:33.552] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7281)
+[17:33:33.585] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7314)
+[17:33:33.618] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7347)
+[17:33:33.651] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7380)
+[17:33:33.685] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7413)
+[17:33:33.717] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7446)
+[17:33:33.751] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7479)
+[17:33:33.784] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7512)
+[17:33:33.818] [move] stick (4096, 4096) want 1261 yaw 1774 at (-1099, -7545)
+[17:33:33.851] [move] stick (4096, 0) want 750 yaw 1262 at (-1100, -7578)
+[17:33:33.885] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7591)
+[17:33:33.918] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7577)
+[17:33:33.951] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7563)
+[17:33:33.985] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7549)
+[17:33:34.018] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7535)
+[17:33:34.051] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7521)
+[17:33:34.085] [move] stick (4096, 0) want 750 yaw 750 at (-1080, -7507)
+[17:33:34.118] [move] stick (4096, 0) want 750 yaw 750 at (-1081, -7493)
+[17:33:35.019] [move] stick (0, 4096) want 1774 yaw 750 at (-1114, -7465)
+[17:33:35.052] [move] stick (0, 4096) want 1774 yaw 1262 at (-1114, -7465)
+[17:33:35.087] [move] stick (0, 4096) want 1774 yaw 1774 at (-1114, -7465)
+[17:33:35.120] [move] stick (0, 4096) want 1774 yaw 1774 at (-1114, -7465)
+[17:33:35.154] [move] stick (0, 4096) want 1774 yaw 1774 at (-1114, -7465)
+[17:33:35.186] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7498)
+[17:33:35.220] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7531)
+[17:33:35.253] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7564)
+[17:33:35.286] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7597)
+[17:33:35.320] [move] stick (0, 4096) want 1774 yaw 1774 at (-1100, -7630)
+[17:33:35.354] [move] stick (0, 4096) want 1774 yaw 1774 at (-1099, -7663)
+[17:33:35.387] [move] stick (0, 4096) want 1774 yaw 1774 at (-1114, -7663)
+[17:33:35.419] [move] stick (0, 4096) want 1774 yaw 1774 at (-1114, -7663)
+[17:33:35.453] [move] stick (0, 4096) want 1774 yaw 1774 at (-1114, -7663)
+[17:33:35.488] [move] stick (0, 4096) want 1774 yaw 1774 at (-1081, -7737)
+[17:33:35.520] [move] stick (0, 4096) want 1774 yaw 1774 at (-1081, -7811)
+[17:33:35.634] [move] stick (0, 4096) want 1774 yaw 1774 at (-1081, -7885)
+[17:33:35.683] [move] stick (0, 4096) want 1774 yaw 1774 at (-1080, -7959)
+[17:33:35.721] [move] stick (0, 4096) want 1774 yaw 1774 at (-1081, -8033)
+[17:33:35.753] [move] stick (0, 4096) want 1774 yaw 1774 at (-1048, -8107)
+[17:33:35.787] [move] stick (0, 4096) want 1774 yaw 1774 at (-1015, -8181)
+[17:33:35.821] [move] stick (0, 4096) want 1774 yaw 1774 at (-982, -8255)
+[17:33:35.855] [move] stick (0, 4096) want 1774 yaw 1774 at (-949, -8329)
+[17:33:35.888] [move] stick (0, 4096) want 1774 yaw 1774 at (-916, -8403)
+[17:33:35.921] [move] stick (0, 4096) want 1774 yaw 1774 at (-883, -8477)
+[17:33:35.954] [move] stick (0, 4096) want 1774 yaw 1774 at (-850, -8551)
+[17:33:35.987] [move] stick (0, 4096) want 1774 yaw 1774 at (-817, -8625)
+[17:33:36.020] [move] stick (0, 4096) want 1774 yaw 1774 at (-784, -8699)
+[17:33:36.054] [move] stick (0, 4096) want 1774 yaw 1774 at (-761, -8773)
+[17:33:36.088] [move] stick (0, 4096) want 1774 yaw 1774 at (-762, -8847)
+[17:33:36.121] [move] stick (0, 4096) want 1774 yaw 1774 at (-762, -8921)
+[17:33:36.888] [move] stick (0, -4096) want 2280 yaw 1774 at (-795, -9069)
+[17:33:36.922] [move] stick (0, -4096) want 2280 yaw 2280 at (-795, -9069)
+[17:33:36.956] [move] stick (0, -4096) want 2280 yaw 2280 at (-795, -9069)
+[17:33:36.989] [move] stick (0, -4096) want 2280 yaw 2280 at (-795, -9069)
+[17:33:37.024] [move] stick (0, -4096) want 2280 yaw 2280 at (-795, -9069)
+[17:33:37.056] [move] stick (0, -4096) want 2280 yaw 2280 at (-823, -9145)
+[17:33:37.090] [move] stick (0, -4096) want 2280 yaw 2280 at (-851, -9221)
+[17:33:37.123] [move] stick (0, -4096) want 2280 yaw 2280 at (-879, -9297)
+[17:33:37.156] [move] stick (0, -4096) want 2280 yaw 2280 at (-907, -9373)
+[17:33:37.189] [move] stick (0, -4096) want 2280 yaw 2280 at (-935, -9449)
+[17:33:37.222] [move] stick (0, -4096) want 2280 yaw 2280 at (-963, -9525)
+[17:33:37.256] [move] stick (0, -4096) want 2280 yaw 2280 at (-991, -9601)
+[17:33:37.289] [move] stick (0, -4096) want 2280 yaw 2280 at (-1019, -9677)
+[17:33:37.322] [move] stick (0, -4096) want 2280 yaw 2280 at (-1047, -9753)
+[17:33:37.356] [move] stick (4096, -4096) want 2793 yaw 2280 at (-1075, -9829)
+[17:33:37.389] [move] stick (4096, -4096) want 2793 yaw 2792 at (-1103, -9905)
+[17:33:37.422] [move] stick (4096, 0) want 3304 yaw 2793 at (-1177, -9939)
+[17:33:37.457] [move] stick (4096, 0) want 3304 yaw 3304 at (-1251, -9973)
+[17:33:37.490] [move] stick (4096, 0) want 3304 yaw 3304 at (-1327, -9945)
+[17:33:37.525] [move] stick (4096, 0) want 3304 yaw 3304 at (-1403, -9917)
+[17:33:37.557] [move] stick (4096, 0) want 3304 yaw 3304 at (-1479, -9889)
+[17:33:37.590] [move] stick (4096, 0) want 3304 yaw 3304 at (-1555, -9861)
+[17:33:37.624] [move] stick (4096, 0) want 3304 yaw 3304 at (-1631, -9833)
+[17:33:37.658] [move] stick (4096, 0) want 3304 yaw 3304 at (-1707, -9805)
+[17:33:37.692] [move] stick (4096, 0) want 3304 yaw 3304 at (-1783, -9777)
+[17:33:37.724] [move] stick (4096, 0) want 3304 yaw 3304 at (-1859, -9749)
+[17:33:37.758] [move] stick (4096, 0) want 3304 yaw 3304 at (-1935, -9721)
+[17:33:37.791] [move] stick (4096, 0) want 3304 yaw 3304 at (-2011, -9693)
+[17:33:37.826] [move] stick (4096, 0) want 3304 yaw 3304 at (-2087, -9665)
+[17:33:37.858] [move] stick (4096, 0) want 3304 yaw 3304 at (-2163, -9637)
+[17:33:37.891] [move] stick (4096, 0) want 3304 yaw 3304 at (-2239, -9609)
+[17:33:37.924] [move] stick (4096, 0) want 3304 yaw 3304 at (-2315, -9581)
+[17:33:37.957] [move] stick (4096, 0) want 3304 yaw 3304 at (-2391, -9553)
+[17:33:37.990] [move] stick (4096, 0) want 3304 yaw 3304 at (-2467, -9525)
+[17:33:38.023] [move] stick (0, -4096) want 2280 yaw 3304 at (-2543, -9497)
+[17:33:38.057] [move] stick (0, -4096) want 2280 yaw 2792 at (-2619, -9469)
+[17:33:38.090] [move] stick (0, -4096) want 2280 yaw 2280 at (-2693, -9503)
+[17:33:38.125] [move] stick (0, -4096) want 2280 yaw 2280 at (-2721, -9579)
+[17:33:38.158] [move] stick (0, -4096) want 2280 yaw 2280 at (-2749, -9655)
+[17:33:38.190] [move] stick (0, -4096) want 2280 yaw 2280 at (-2777, -9731)
+[17:33:38.224] [move] stick (0, -4096) want 2280 yaw 2280 at (-2805, -9731)
+[17:33:38.259] [move] stick (0, -4096) want 2280 yaw 2280 at (-2833, -9731)
+[17:33:38.291] [move] stick (0, -4096) want 2280 yaw 2280 at (-2861, -9731)
+[17:33:38.326] [move] stick (0, -4096) want 2280 yaw 2280 at (-2889, -9731)
+[17:33:38.360] [move] stick (0, -4096) want 2280 yaw 2280 at (-2917, -9731)
+[17:33:38.391] [move] stick (0, -4096) want 2280 yaw 2280 at (-2945, -9731)
+[17:33:38.424] [move] stick (0, -4096) want 2280 yaw 2280 at (-2973, -9731)
+[17:33:39.025] [move] stick (0, -4096) want 2280 yaw 2280 at (-3029, -9654)
+[17:33:39.057] [move] stick (0, -4096) want 2280 yaw 2280 at (-3029, -9654)
+[17:33:39.093] [move] stick (0, -4096) want 2280 yaw 2280 at (-3029, -9654)
+[17:33:39.123] [move] stick (0, -4096) want 2280 yaw 2280 at (-3029, -9654)
+[17:33:39.157] [move] stick (0, -4096) want 2280 yaw 2280 at (-3029, -9654)
+[17:33:39.191] [move] stick (0, -4096) want 2280 yaw 2280 at (-3057, -9730)
+[17:33:39.224] [move] stick (0, -4096) want 2280 yaw 2280 at (-3085, -9731)
+[17:33:39.259] [move] stick (0, -4096) want 2280 yaw 2280 at (-3113, -9730)
+[17:33:39.291] [move] stick (-4096, -4096) want 1767 yaw 2280 at (-3141, -9731)
+[17:33:39.327] [move] stick (-4096, -4096) want 1767 yaw 1768 at (-3169, -9731)
+[17:33:39.359] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-3135, -9728)
+[17:33:39.392] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-3101, -9729)
+[17:33:39.425] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-3067, -9729)
+[17:33:39.459] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-3033, -9729)
+[17:33:39.492] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2999, -9729)
+[17:33:39.526] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2965, -9729)
+[17:33:39.557] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2931, -9729)
+[17:33:39.592] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2897, -9729)
+[17:33:39.625] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2863, -9729)
+[17:33:39.658] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2829, -9729)
+[17:33:39.693] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2795, -9729)
+[17:33:39.726] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2761, -9729)
+[17:33:39.761] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2727, -9729)
+[17:33:39.794] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2693, -9729)
+[17:33:39.825] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2659, -9729)
+[17:33:39.859] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2625, -9728)
+[17:33:39.891] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2591, -9729)
+[17:33:39.925] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2557, -9729)
+[17:33:39.961] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2523, -9729)
+[17:33:39.991] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2489, -9729)
+[17:33:40.025] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2455, -9729)
+[17:33:40.057] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2421, -9729)
+[17:33:40.093] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2387, -9729)
+[17:33:40.126] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2353, -9729)
+[17:33:40.158] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2319, -9729)
+[17:33:40.194] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2285, -9729)
+[17:33:40.225] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2251, -9729)
+[17:33:40.260] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2217, -9729)
+[17:33:40.293] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2183, -9803)
+[17:33:40.326] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2149, -9877)
+[17:33:40.358] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2115, -9951)
+[17:33:40.392] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2081, -10025)
+[17:33:40.425] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2047, -10099)
+[17:33:40.459] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-2013, -10173)
+[17:33:40.492] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1979, -10247)
+[17:33:40.525] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1945, -10321)
+[17:33:40.559] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1911, -10395)
+[17:33:40.592] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1877, -10469)
+[17:33:40.625] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1843, -10543)
+[17:33:40.659] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1809, -10617)
+[17:33:40.692] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1775, -10691)
+[17:33:40.729] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1741, -10765)
+[17:33:40.758] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1707, -10839)
+[17:33:40.791] [move] stick (0, -4096) want 2280 yaw 1767 at (-1673, -10913)
+[17:33:40.825] [move] stick (0, -4096) want 2280 yaw 2279 at (-1639, -10987)
+[17:33:40.858] [move] stick (0, -4096) want 2280 yaw 2280 at (-1667, -11063)
+[17:33:41.025] [move] stick (4096, 0) want 3304 yaw 2280 at (-1723, -11201)
+[17:33:41.059] [move] stick (4096, 0) want 3304 yaw 2792 at (-1723, -11201)
+[17:33:41.092] [move] stick (4096, 0) want 3304 yaw 3304 at (-1723, -11201)
+[17:33:41.126] [move] stick (4096, 0) want 3304 yaw 3304 at (-1723, -11201)
+[17:33:41.159] [move] stick (4096, 0) want 3304 yaw 3304 at (-1723, -11201)
+[17:33:41.193] [move] stick (4096, 0) want 3304 yaw 3304 at (-1757, -11189)
+[17:33:41.226] [move] stick (4096, 0) want 3304 yaw 3304 at (-1791, -11177)
+[17:33:41.260] [move] stick (4096, 0) want 3304 yaw 3304 at (-1825, -11165)
+[17:33:41.293] [move] stick (4096, 0) want 3304 yaw 3304 at (-1859, -11153)
+[17:33:41.326] [move] stick (4096, 0) want 3304 yaw 3304 at (-1893, -11141)
+[17:33:41.360] [move] stick (4096, 0) want 3304 yaw 3304 at (-1927, -11129)
+[17:33:41.395] [move] stick (4096, 0) want 3304 yaw 3304 at (-1961, -11117)
+[17:33:41.428] [move] stick (4096, 0) want 3304 yaw 3304 at (-1995, -11105)
+[17:33:41.459] [move] stick (4096, 0) want 3304 yaw 3304 at (-2029, -11093)
+[17:33:41.492] [move] stick (4096, 0) want 3304 yaw 3304 at (-2063, -11081)
+[17:33:41.526] [move] stick (4096, 0) want 3304 yaw 3304 at (-2097, -11069)
+[17:33:41.559] [move] stick (4096, 0) want 3304 yaw 3304 at (-2131, -11057)
+[17:33:41.592] [move] stick (4096, 0) want 3304 yaw 3304 at (-2165, -11045)
+[17:33:41.626] [move] stick (4096, 0) want 3304 yaw 3304 at (-2199, -11033)
+[17:33:41.659] [move] stick (4096, 0) want 3304 yaw 3304 at (-2233, -11021)
+[17:33:41.693] [move] stick (4096, 0) want 3304 yaw 3304 at (-2267, -11009)
+[17:33:41.728] [move] stick (4096, 0) want 3304 yaw 3304 at (-2301, -10997)
+[17:33:41.759] [move] stick (4096, 0) want 3304 yaw 3304 at (-2335, -10985)
+[17:33:41.795] [move] stick (4096, 0) want 3304 yaw 3304 at (-2369, -10973)
+[17:33:41.825] [move] stick (4096, 0) want 3304 yaw 3304 at (-2403, -10961)
+[17:33:41.859] [move] stick (4096, 0) want 3304 yaw 3304 at (-2437, -10949)
+[17:33:41.893] [move] stick (4096, 0) want 3304 yaw 3304 at (-2471, -10937)
+[17:33:41.926] [move] stick (4096, 0) want 3304 yaw 3304 at (-2505, -10925)
+[17:33:41.960] [move] stick (4096, 0) want 3304 yaw 3304 at (-2539, -10913)
+[17:33:41.994] [move] stick (4096, 0) want 3304 yaw 3304 at (-2573, -10901)
+[17:33:42.026] [move] stick (4096, 0) want 3304 yaw 3304 at (-2607, -10889)
+[17:33:42.062] [move] stick (4096, 0) want 3304 yaw 3304 at (-2641, -10877)
+[17:33:42.094] [move] stick (4096, 0) want 3304 yaw 3304 at (-2675, -10865)
+[17:33:42.127] [move] stick (4096, 0) want 3304 yaw 3304 at (-2709, -10853)
+[17:33:42.160] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10841)
+[17:33:42.194] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10829)
+[17:33:42.227] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10817)
+[17:33:42.259] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10805)
+[17:33:42.294] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10793)
+[17:33:42.329] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10781)
+[17:33:42.360] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10769)
+[17:33:42.393] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10757)
+[17:33:42.427] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10745)
+[17:33:42.460] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10733)
+[17:33:42.495] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10721)
+[17:33:42.529] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10709)
+[17:33:42.560] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10697)
+[17:33:42.595] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10685)
+[17:33:42.627] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10673)
+[17:33:42.660] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10661)
+[17:33:42.694] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10649)
+[17:33:42.728] [move] stick (4096, 0) want 3304 yaw 3304 at (-2724, -10638)
+[17:33:42.760] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10638)
+[17:33:42.796] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10638)
+[17:33:42.830] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10638)
+[17:33:42.861] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10638)
+[17:33:42.895] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10638)
+[17:33:43.029] [move] stick (0, 4096) want 232 yaw 3304 at (-2691, -10650)
+[17:33:43.062] [move] stick (0, 4096) want 232 yaw 3816 at (-2691, -10650)
+[17:33:43.094] [move] stick (0, 4096) want 232 yaw 232 at (-2691, -10650)
+[17:33:43.128] [move] stick (0, 4096) want 232 yaw 232 at (-2691, -10650)
+[17:33:43.161] [move] stick (0, 4096) want 232 yaw 232 at (-2691, -10650)
+[17:33:43.194] [move] stick (0, 4096) want 232 yaw 232 at (-2679, -10616)
+[17:33:43.228] [move] stick (-4096, 4096) want 745 yaw 232 at (-2667, -10616)
+[17:33:43.261] [move] stick (-4096, 4096) want 745 yaw 744 at (-2655, -10617)
+[17:33:43.296] [move] stick (-4096, 4096) want 745 yaw 745 at (-2622, -10635)
+[17:33:43.327] [move] stick (-4096, 0) want 1256 yaw 745 at (-2589, -10635)
+[17:33:43.361] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2556, -10635)
+[17:33:43.394] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2522, -10662)
+[17:33:43.428] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2522, -10662)
+[17:33:43.461] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2522, -10662)
+[17:33:43.495] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2522, -10662)
+[17:33:43.528] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2446, -10690)
+[17:33:43.561] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2370, -10718)
+[17:33:43.595] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2294, -10746)
+[17:33:43.628] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2218, -10774)
+[17:33:43.662] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2142, -10802)
+[17:33:43.696] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2066, -10830)
+[17:33:43.729] [move] stick (-4096, 4096) want 745 yaw 1256 at (-1990, -10858)
+[17:33:43.764] [move] stick (-4096, 4096) want 745 yaw 745 at (-1914, -10886)
+[17:33:43.795] [move] stick (-4096, 4096) want 745 yaw 745 at (-1840, -10852)
+[17:33:43.829] [move] stick (0, 4096) want 232 yaw 745 at (-1766, -10818)
+[17:33:43.862] [move] stick (0, 4096) want 232 yaw 233 at (-1692, -10784)
+[17:33:43.895] [move] stick (0, 4096) want 232 yaw 232 at (-1664, -10708)
+[17:33:43.928] [move] stick (0, 4096) want 232 yaw 232 at (-1636, -10632)
+[17:33:43.961] [move] stick (0, 4096) want 232 yaw 232 at (-1608, -10556)
+[17:33:43.996] [move] stick (0, 4096) want 232 yaw 232 at (-1580, -10480)
+[17:33:44.028] [move] stick (0, 4096) want 232 yaw 232 at (-1552, -10404)
+[17:33:44.062] [move] stick (0, 4096) want 232 yaw 232 at (-1524, -10328)
+[17:33:44.095] [move] stick (0, 4096) want 232 yaw 232 at (-1496, -10252)
+[17:33:44.128] [move] stick (0, 4096) want 232 yaw 232 at (-1468, -10176)
+[17:33:44.162] [move] stick (0, 4096) want 232 yaw 232 at (-1440, -10100)
+[17:33:44.197] [move] stick (0, 4096) want 232 yaw 232 at (-1412, -10024)
+[17:33:44.231] [move] stick (0, 4096) want 232 yaw 232 at (-1384, -9948)
+[17:33:44.263] [move] stick (0, 4096) want 232 yaw 232 at (-1356, -9872)
+[17:33:44.296] [move] stick (0, 4096) want 232 yaw 232 at (-1328, -9796)
+[17:33:44.329] [move] stick (0, 4096) want 232 yaw 232 at (-1300, -9720)
+[17:33:44.363] [move] stick (0, 4096) want 232 yaw 232 at (-1272, -9644)
+[17:33:44.396] [move] stick (0, 4096) want 232 yaw 232 at (-1244, -9568)
+[17:33:44.429] [move] stick (0, 4096) want 232 yaw 232 at (-1216, -9492)
+[17:33:44.462] [move] stick (0, 4096) want 232 yaw 232 at (-1188, -9416)
+[17:33:44.497] [move] stick (0, 4096) want 232 yaw 232 at (-1160, -9340)
+[17:33:44.529] [move] stick (0, 4096) want 232 yaw 232 at (-1132, -9264)
+[17:33:44.563] [move] stick (0, 4096) want 232 yaw 232 at (-1104, -9188)
+[17:33:44.595] [move] stick (0, 4096) want 232 yaw 232 at (-1076, -9112)
+[17:34:38.982] [move] stick (0, -4096) want 2280 yaw 232 at (-1020, -8960)
+[17:34:39.015] [move] stick (0, -4096) want 2280 yaw 3816 at (-1020, -8960)
+[17:34:39.049] [move] stick (0, -4096) want 2280 yaw 3304 at (-1020, -8960)
+[17:34:39.083] [move] stick (0, -4096) want 2280 yaw 2792 at (-1020, -8960)
+[17:34:39.116] [move] stick (0, -4096) want 2280 yaw 2280 at (-1037, -8960)
+[17:34:39.149] [move] stick (0, -4096) want 2280 yaw 2280 at (-1037, -8960)
+[17:34:39.182] [move] stick (0, -4096) want 2280 yaw 2280 at (-1037, -8960)
+[17:34:39.215] [move] stick (0, -4096) want 2280 yaw 2280 at (-1065, -9036)
+[17:34:39.249] [move] stick (0, -4096) want 2280 yaw 2280 at (-1093, -9112)
+[17:34:39.283] [move] stick (0, -4096) want 2280 yaw 2280 at (-1121, -9188)
+[17:34:39.317] [move] stick (0, -4096) want 2280 yaw 2280 at (-1149, -9264)
+[17:34:39.349] [move] stick (0, -4096) want 2280 yaw 2280 at (-1177, -9340)
+[17:34:39.382] [move] stick (0, -4096) want 2280 yaw 2280 at (-1205, -9416)
+[17:34:39.416] [move] stick (0, -4096) want 2280 yaw 2280 at (-1233, -9492)
+[17:34:39.449] [move] stick (0, -4096) want 2280 yaw 2280 at (-1261, -9568)
+[17:34:39.484] [move] stick (0, -4096) want 2280 yaw 2280 at (-1289, -9644)
+[17:34:39.516] [move] stick (0, -4096) want 2280 yaw 2280 at (-1317, -9720)
+[17:34:39.549] [move] stick (0, -4096) want 2280 yaw 2280 at (-1345, -9796)
+[17:34:39.582] [move] stick (0, -4096) want 2280 yaw 2280 at (-1373, -9872)
+[17:34:39.616] [move] stick (0, -4096) want 2280 yaw 2280 at (-1401, -9948)
+[17:34:39.650] [move] stick (0, -4096) want 2280 yaw 2280 at (-1429, -10024)
+[17:34:39.683] [move] stick (0, -4096) want 2280 yaw 2280 at (-1457, -10100)
+[17:34:39.716] [move] stick (0, -4096) want 2280 yaw 2280 at (-1485, -10176)
+[17:34:39.750] [move] stick (0, -4096) want 2280 yaw 2280 at (-1513, -10252)
+[17:34:39.783] [move] stick (4096, -4096) want 2793 yaw 2280 at (-1541, -10328)
+[17:34:39.817] [move] stick (4096, -4096) want 2793 yaw 2792 at (-1569, -10404)
+[17:34:39.850] [move] stick (4096, -4096) want 2793 yaw 2793 at (-1643, -10438)
+[17:34:39.884] [move] stick (4096, -4096) want 2793 yaw 2793 at (-1717, -10472)
+[17:34:39.916] [move] stick (4096, 0) want 3304 yaw 2793 at (-1791, -10506)
+[17:34:39.951] [move] stick (4096, 0) want 3304 yaw 3304 at (-1865, -10540)
+[17:34:39.983] [move] stick (4096, 0) want 3304 yaw 3304 at (-1941, -10512)
+[17:34:40.017] [move] stick (4096, 0) want 3304 yaw 3304 at (-2017, -10484)
+[17:34:40.051] [move] stick (4096, 0) want 3304 yaw 3304 at (-2093, -10456)
+[17:34:40.083] [move] stick (4096, 0) want 3304 yaw 3304 at (-2169, -10428)
+[17:34:40.117] [move] stick (4096, 0) want 3304 yaw 3304 at (-2245, -10400)
+[17:34:40.150] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -10372)
+[17:34:40.183] [move] stick (4096, 0) want 3304 yaw 3304 at (-2304, -10344)
+[17:34:40.217] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -10316)
+[17:34:40.250] [move] stick (4096, 0) want 3304 yaw 3304 at (-2304, -10288)
+[17:34:40.282] [move] stick (4096, 0) want 3304 yaw 3304 at (-2304, -10260)
+[17:34:40.317] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -10232)
+[17:34:40.350] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -10204)
+[17:34:40.383] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -10176)
+[17:34:40.417] [move] stick (4096, 0) want 3304 yaw 3304 at (-2309, -10146)
+[17:34:40.451] [move] stick (4096, 0) want 3304 yaw 3304 at (-2310, -10116)
+[17:34:40.484] [move] stick (4096, 0) want 3304 yaw 3304 at (-2309, -10086)
+[17:34:40.517] [move] stick (4096, 0) want 3304 yaw 3304 at (-2310, -10056)
+[17:34:40.551] [move] stick (4096, 0) want 3304 yaw 3304 at (-2312, -10026)
+[17:34:40.584] [move] stick (4096, 0) want 3304 yaw 3304 at (-2311, -9996)
+[17:34:40.618] [move] stick (4096, 0) want 3304 yaw 3304 at (-2313, -9966)
+[17:34:40.652] [move] stick (4096, 0) want 3304 yaw 3304 at (-2312, -9936)
+[17:34:40.685] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -9908)
+[17:34:40.719] [move] stick (4096, 0) want 3304 yaw 3304 at (-2305, -9880)
+[17:34:40.751] [move] stick (4096, 0) want 3304 yaw 3304 at (-2381, -9852)
+[17:34:40.784] [move] stick (4096, 0) want 3304 yaw 3304 at (-2457, -9824)
+[17:34:40.817] [move] stick (4096, 0) want 3304 yaw 3304 at (-2533, -9796)
+[17:34:40.850] [move] stick (4096, 0) want 3304 yaw 3304 at (-2609, -9768)
+[17:34:40.884] [move] stick (4096, 0) want 3304 yaw 3304 at (-2685, -9740)
+[17:34:40.917] [move] stick (4096, 0) want 3304 yaw 3304 at (-2761, -9712)
+[17:34:40.950] [move] stick (4096, 0) want 3304 yaw 3304 at (-2837, -9684)
+[17:34:40.985] [move] stick (4096, 0) want 3304 yaw 3304 at (-2913, -9656)
+[17:34:41.018] [move] stick (4096, 0) want 3304 yaw 3304 at (-2989, -9628)
+[17:34:41.050] [move] stick (4096, -4096) want 2793 yaw 3304 at (-3065, -9600)
+[17:34:41.083] [move] stick (4096, -4096) want 2793 yaw 2793 at (-3141, -9572)
+[17:34:41.118] [move] stick (0, -4096) want 2280 yaw 2793 at (-3215, -9606)
+[17:34:41.151] [move] stick (0, -4096) want 2280 yaw 2281 at (-3289, -9640)
+[17:34:41.184] [move] stick (0, -4096) want 2280 yaw 2280 at (-3317, -9716)
+[17:34:41.217] [move] stick (0, -4096) want 2280 yaw 2280 at (-3345, -9730)
+[17:34:41.251] [move] stick (0, -4096) want 2280 yaw 2280 at (-3373, -9731)
+[17:34:41.284] [move] stick (0, -4096) want 2280 yaw 2280 at (-3401, -9730)
+[17:34:41.318] [move] stick (0, -4096) want 2280 yaw 2280 at (-3429, -9730)
+[17:34:41.352] [move] stick (-4096, -4096) want 1767 yaw 2280 at (-3457, -9731)
+[17:34:41.384] [move] stick (-4096, -4096) want 1767 yaw 1768 at (-3485, -9730)
+[17:34:41.419] [move] stick (-4096, 0) want 1256 yaw 1767 at (-3451, -9729)
+[17:34:41.451] [move] stick (-4096, 0) want 1256 yaw 1256 at (-3417, -9728)
+[17:34:41.485] [move] stick (-4096, 0) want 1256 yaw 1256 at (-3341, -9683)
+[17:34:41.518] [move] stick (-4096, 0) want 1256 yaw 1256 at (-3265, -9683)
+[17:34:41.551] [move] stick (-4096, 0) want 1256 yaw 1256 at (-3189, -9683)
+[17:34:41.585] [move] stick (-4096, 0) want 1256 yaw 1256 at (-3113, -9683)
+[17:34:41.618] [move] stick (-4096, 0) want 1256 yaw 1256 at (-3037, -9682)
+[17:34:41.653] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2961, -9683)
+[17:34:41.685] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2885, -9683)
+[17:34:41.718] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2809, -9683)
+[17:34:41.753] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2733, -9683)
+[17:34:41.784] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2657, -9683)
+[17:34:41.819] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2581, -9683)
+[17:34:41.851] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2505, -9683)
+[17:34:41.885] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2429, -9683)
+[17:34:41.918] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2353, -9683)
+[17:34:41.952] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2277, -9683)
+[17:34:41.984] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2201, -9682)
+[17:34:42.019] [move] stick (-4096, 0) want 1256 yaw 1256 at (-2125, -9710)
+[17:34:42.051] [move] stick (-4096, -4096) want 1767 yaw 1256 at (-2049, -9738)
+[17:34:42.085] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1973, -9766)
+[17:34:42.118] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1939, -9840)
+[17:34:42.152] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1905, -9914)
+[17:34:42.185] [move] stick (-4096, -4096) want 1767 yaw 1767 at (-1871, -9988)
+[17:34:42.219] [move] stick (0, -4096) want 2280 yaw 1767 at (-1837, -10062)
+[17:34:42.251] [move] stick (0, -4096) want 2280 yaw 2279 at (-1803, -10136)
+[17:34:42.285] [move] stick (0, -4096) want 2280 yaw 2280 at (-1831, -10212)
+[17:34:42.318] [move] stick (0, -4096) want 2280 yaw 2280 at (-1859, -10288)
+[17:34:42.352] [move] stick (0, -4096) want 2280 yaw 2280 at (-1887, -10364)
+[17:34:42.387] [move] stick (0, -4096) want 2280 yaw 2280 at (-1915, -10440)
+[17:34:42.418] [move] stick (4096, -4096) want 2793 yaw 2280 at (-1943, -10516)
+[17:34:42.452] [move] stick (4096, -4096) want 2793 yaw 2792 at (-1971, -10592)
+[17:34:42.486] [move] stick (4096, -4096) want 2793 yaw 2793 at (-2045, -10626)
+[17:34:42.518] [move] stick (4096, 0) want 3304 yaw 2793 at (-2119, -10660)
+[17:34:42.552] [move] stick (4096, 0) want 3304 yaw 3304 at (-2193, -10694)
+[17:34:42.585] [move] stick (4096, 0) want 3304 yaw 3304 at (-2269, -10666)
+[17:34:42.620] [move] stick (4096, 0) want 3304 yaw 3304 at (-2345, -10638)
+[17:34:42.652] [move] stick (4096, 0) want 3304 yaw 3304 at (-2421, -10622)
+[17:34:42.686] [move] stick (4096, 0) want 3304 yaw 3304 at (-2497, -10622)
+[17:34:42.719] [move] stick (4096, 0) want 3304 yaw 3304 at (-2573, -10622)
+[17:34:42.752] [move] stick (4096, 0) want 3304 yaw 3304 at (-2649, -10621)
+[17:34:42.786] [move] stick (4096, 0) want 3304 yaw 3304 at (-2725, -10622)
+[17:34:42.819] [move] stick (4096, 0) want 3304 yaw 3304 at (-2766, -10622)
+[17:34:42.852] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:42.886] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:42.919] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:42.953] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:42.987] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.020] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.054] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.086] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.119] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.153] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.187] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.220] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.253] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.286] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.319] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.353] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.387] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:43.419] [move] stick (4096, 0) want 3304 yaw 3304 at (-2767, -10622)
+[17:34:44.518] [models] created 0x80092ED0 key 9dfdb95656d65363 parts 19 vertices 362
+[17:34:44.518] [models] created 0x80091CD0 key eee328e92a331fc6 parts 21 vertices 303
+[17:34:44.519] [models] created 0x80091548 key eee328e92a331fc6 parts 21 vertices 303
+[17:34:44.519] [models] created 0x80090FC8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:34:44.519] [models] created 0x80090EE8 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:34:44.520] [models] created 0x80090E08 key b719772e2db0fbd4 parts 1 vertices 32
+[17:34:44.803] pe2: mods: movie a78a1206a93c8ac6 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\a78a1206a93c8ac6.mp4
+[17:34:45.018] [models] created 0x8008F518 key 7f36edb6a4bcda38 parts 1 vertices 171
+[17:34:45.019] [models] drawn key 7f36edb6a4bcda38 parts 1 vertices 171 (0x8008F518)
+[17:34:50.457] [models] drawn key eee328e92a331fc6 parts 21 vertices 303 (0x80091CD0)
+[17:34:50.649] [move] stick (4096, 4096) want 3413 yaw 3392 at (883, 9025)
+[17:34:50.683] [move] stick (4096, 4096) want 3413 yaw 3413 at (904, 9014)
+[17:34:50.715] [move] stick (4096, 4096) want 3413 yaw 3413 at (904, 9014)
+[17:34:50.751] [move] stick (4096, 4096) want 3413 yaw 3413 at (904, 9014)
+[17:34:50.783] [move] stick (4096, 4096) want 3413 yaw 3413 at (904, 9014)
+[17:34:50.816] [move] stick (4096, 4096) want 3413 yaw 3413 at (833, 9054)
+[17:34:50.849] [move] stick (4096, 4096) want 3413 yaw 3413 at (762, 9094)
+[17:34:50.884] [move] stick (4096, 4096) want 3413 yaw 3413 at (691, 9134)
+[17:34:50.916] [move] stick (4096, 4096) want 3413 yaw 3413 at (620, 9174)
+[17:34:50.951] [move] stick (4096, 0) want 2901 yaw 3413 at (549, 9214)
+[17:34:50.985] [move] stick (4096, 0) want 2901 yaw 2901 at (478, 9254)
+[17:34:51.016] [move] stick (4096, 0) want 2901 yaw 2901 at (399, 9233)
+[17:34:51.049] [move] stick (4096, 0) want 2901 yaw 2901 at (320, 9212)
+[17:34:51.082] [move] stick (4096, 0) want 2901 yaw 2901 at (241, 9191)
+[17:34:51.116] [move] stick (4096, 0) want 2901 yaw 2901 at (162, 9170)
+[17:34:51.150] [move] stick (4096, 0) want 2901 yaw 2901 at (83, 9149)
+[17:34:51.184] [move] stick (4096, 0) want 2901 yaw 2901 at (4, 9128)
+[17:34:51.216] [move] stick (4096, 0) want 2901 yaw 2901 at (-75, 9107)
+[17:34:51.249] [move] stick (4096, 0) want 2901 yaw 2901 at (-154, 9086)
+[17:34:51.283] [move] stick (4096, 0) want 2901 yaw 2901 at (-233, 9065)
+[17:34:51.316] [move] stick (4096, -4096) want 2390 yaw 2901 at (-312, 9044)
+[17:34:51.349] [move] stick (4096, -4096) want 2390 yaw 2390 at (-391, 9023)
+[17:34:51.384] [move] stick (0, -4096) want 1878 yaw 2390 at (-432, 8953)
+[17:34:51.417] [move] stick (0, -4096) want 1878 yaw 1878 at (-473, 8883)
+[17:34:51.451] [move] stick (0, -4096) want 1878 yaw 1878 at (-452, 8804)
+[17:34:51.483] [move] stick (0, -4096) want 1878 yaw 1878 at (-431, 8725)
+[17:34:51.516] [move] stick (0, -4096) want 1878 yaw 1878 at (-410, 8646)
+[17:34:51.549] [move] stick (0, -4096) want 1878 yaw 1878 at (-389, 8567)
+[17:34:51.585] [move] stick (0, -4096) want 1878 yaw 1878 at (-368, 8488)
+[17:34:51.617] [move] stick (0, -4096) want 1878 yaw 1878 at (-347, 8409)
+[17:34:51.650] [move] stick (0, -4096) want 1878 yaw 1878 at (-326, 8330)
+[17:34:51.682] [move] stick (0, -4096) want 1878 yaw 1878 at (-305, 8251)
+[17:34:51.717] [move] stick (0, -4096) want 1878 yaw 1878 at (-284, 8172)
+[17:34:51.751] [move] stick (-4096, -4096) want 1365 yaw 1878 at (-263, 8093)
+[17:34:51.783] [move] stick (-4096, -4096) want 1365 yaw 1366 at (-242, 8014)
+[17:34:51.816] [move] stick (-4096, -4096) want 1365 yaw 1365 at (-172, 7973)
+[17:34:51.850] [move] stick (0, -4096) want 1878 yaw 1365 at (-101, 7932)
+[17:34:51.882] [move] stick (0, -4096) want 1878 yaw 1877 at (-30, 7891)
+[17:34:51.916] [move] stick (0, -4096) want 1878 yaw 1878 at (-9, 7812)
+[17:34:51.949] [move] stick (0, -4096) want 1878 yaw 1878 at (12, 7733)
+[17:34:51.982] [move] stick (0, -4096) want 1878 yaw 1878 at (33, 7654)
+[17:34:52.016] [move] stick (0, -4096) want 1878 yaw 1878 at (54, 7575)
+[17:34:52.050] [move] stick (0, -4096) want 1878 yaw 1878 at (75, 7496)
+[17:34:52.083] [move] stick (0, -4096) want 1878 yaw 1878 at (96, 7417)
+[17:34:52.117] [move] stick (0, -4096) want 1878 yaw 1878 at (117, 7338)
+[17:34:52.149] [move] stick (0, -4096) want 1878 yaw 1878 at (138, 7259)
+[17:34:52.183] [move] stick (0, -4096) want 1878 yaw 1878 at (159, 7180)
+[17:34:52.216] [move] stick (0, -4096) want 1878 yaw 1878 at (180, 7101)
+[17:34:52.250] [move] stick (0, -4096) want 1878 yaw 1878 at (201, 7022)
+[17:34:52.283] [move] stick (0, -4096) want 1878 yaw 1878 at (222, 6943)
+[17:34:52.316] [move] stick (0, -4096) want 1878 yaw 1878 at (243, 6864)
+[17:34:52.349] [move] stick (0, -4096) want 1878 yaw 1878 at (264, 6785)
+[17:34:52.383] [move] stick (0, -4096) want 1878 yaw 1878 at (285, 6706)
+[17:34:52.416] [move] stick (0, -4096) want 1878 yaw 1878 at (306, 6627)
+[17:34:52.452] [move] stick (0, -4096) want 1878 yaw 1878 at (327, 6548)
+[17:34:52.486] [move] stick (0, -4096) want 1878 yaw 1878 at (348, 6469)
+[17:34:52.517] [move] stick (0, -4096) want 1878 yaw 1878 at (369, 6390)
+[17:34:52.550] [move] stick (0, -4096) want 1878 yaw 1878 at (390, 6311)
+[17:34:52.588] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 6230)
+[17:34:52.617] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 6149)
+[17:34:52.651] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 6068)
+[17:34:59.051] pe2: modern PE: Pyrokinesis core
+[17:34:59.085] pe2: modern PE: Pyrokinesis embers
+[17:34:59.617] pe2: modern PE: Pyrokinesis trail
+[17:35:05.562] [move] stick (0, -4096) want 1878 yaw 2109 at (378, 5985)
+[17:35:05.595] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5985)
+[17:35:05.629] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5985)
+[17:35:05.662] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5985)
+[17:35:05.696] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5985)
+[17:35:05.729] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5906)
+[17:35:05.762] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5825)
+[17:35:05.795] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5744)
+[17:35:05.830] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5663)
+[17:35:05.862] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5582)
+[17:35:05.896] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5501)
+[17:35:05.929] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 5420)
+[17:35:05.962] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 5339)
+[17:35:05.996] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 5258)
+[17:35:12.536] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5175)
+[17:35:12.567] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5175)
+[17:35:12.602] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5175)
+[17:35:12.635] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5175)
+[17:35:12.668] [move] stick (0, -4096) want 1878 yaw 1878 at (378, 5175)
+[17:35:12.702] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 5096)
+[17:35:12.735] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 5015)
+[17:35:12.771] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4934)
+[17:35:12.804] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4853)
+[17:35:12.840] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 4772)
+[17:35:12.871] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4691)
+[17:35:12.904] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 4610)
+[17:35:12.939] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4529)
+[17:35:12.972] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4448)
+[17:35:13.004] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4367)
+[17:35:13.041] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4286)
+[17:35:13.074] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4205)
+[17:35:13.107] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4124)
+[17:35:13.137] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 4043)
+[17:35:13.170] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 3962)
+[17:35:13.203] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 3881)
+[17:35:13.236] [move] stick (0, -4096) want 1878 yaw 1878 at (399, 3800)
+[17:35:13.268] [move] stick (0, -4096) want 1878 yaw 1878 at (400, 3719)
+[17:35:13.380] [move] stick (4096, -4096) want 2390 yaw 1878 at (400, 3638)
+[17:35:13.418] [move] stick (4096, -4096) want 2390 yaw 2390 at (400, 3557)
+[17:35:13.448] [move] stick (4096, -4096) want 2390 yaw 2390 at (338, 3485)
+[17:35:13.482] [move] stick (4096, -4096) want 2390 yaw 2390 at (297, 3415)
+[17:35:13.515] [move] stick (4096, -4096) want 2390 yaw 2390 at (256, 3345)
+[17:35:13.548] [move] stick (4096, -4096) want 2390 yaw 2390 at (215, 3275)
+[17:35:13.583] [move] stick (4096, -4096) want 2390 yaw 2390 at (174, 3205)
+[17:35:13.618] [move] stick (4096, -4096) want 2390 yaw 2390 at (133, 3135)
+[17:35:13.649] [move] stick (4096, -4096) want 2390 yaw 2390 at (92, 3065)
+[17:35:13.683] [move] stick (4096, -4096) want 2390 yaw 2390 at (51, 2995)
+[17:35:13.718] [move] stick (4096, -4096) want 2390 yaw 2390 at (10, 2925)
+[17:35:13.750] [move] stick (4096, -4096) want 2390 yaw 2390 at (-31, 2855)
+[17:35:13.782] [move] stick (4096, -4096) want 2390 yaw 2390 at (-72, 2785)
+[17:35:13.816] [move] stick (4096, -4096) want 2390 yaw 2390 at (-113, 2715)
+[17:35:13.850] [move] stick (4096, -4096) want 2390 yaw 2390 at (-154, 2645)
+[17:35:13.883] [move] stick (4096, -4096) want 2390 yaw 2390 at (-195, 2575)
+[17:35:13.916] [move] stick (4096, -4096) want 2390 yaw 2390 at (-236, 2505)
+[17:35:13.950] [move] stick (4096, -4096) want 2390 yaw 2390 at (-277, 2435)
+[17:35:13.983] [move] stick (4096, -4096) want 2390 yaw 2390 at (-318, 2365)
+[17:35:14.017] [move] stick (4096, -4096) want 2390 yaw 2390 at (-359, 2295)
+[17:35:14.050] [move] stick (4096, -4096) want 2390 yaw 2390 at (-400, 2225)
+[17:35:14.084] [move] stick (4096, -4096) want 2390 yaw 2390 at (-441, 2155)
+[17:35:14.118] [move] stick (4096, -4096) want 2390 yaw 2390 at (-482, 2085)
+[17:35:14.150] [move] stick (4096, -4096) want 2390 yaw 2390 at (-523, 2015)
+[17:35:14.184] [move] stick (4096, -4096) want 2390 yaw 2390 at (-564, 1945)
+[17:35:14.219] [move] stick (4096, -4096) want 2390 yaw 2390 at (-605, 1875)
+[17:35:14.251] [move] stick (4096, -4096) want 2390 yaw 2390 at (-646, 1805)
+[17:35:14.284] [move] stick (4096, -4096) want 2390 yaw 2390 at (-687, 1735)
+[17:35:14.317] [move] stick (4096, -4096) want 2390 yaw 2390 at (-728, 1665)
+[17:35:14.351] [move] stick (4096, -4096) want 2390 yaw 2390 at (-769, 1595)
+[17:35:14.385] [move] stick (4096, -4096) want 2390 yaw 2390 at (-810, 1525)
+[17:35:14.417] [move] stick (4096, -4096) want 2390 yaw 2390 at (-851, 1455)
+[17:35:14.452] [move] stick (4096, -4096) want 2390 yaw 2390 at (-892, 1385)
+[17:35:14.483] [move] stick (0, -4096) want 1878 yaw 2390 at (-933, 1315)
+[17:35:14.517] [move] stick (0, -4096) want 1878 yaw 1878 at (-974, 1245)
+[17:35:14.550] [move] stick (0, -4096) want 1878 yaw 1878 at (-953, 1166)
+[17:35:14.583] [move] stick (0, -4096) want 1878 yaw 1878 at (-932, 1087)
+[17:35:14.617] [move] stick (0, -4096) want 1878 yaw 1878 at (-911, 1008)
+[17:35:14.650] [move] stick (0, -4096) want 1878 yaw 1878 at (-890, 929)
+[17:35:14.684] [move] stick (0, -4096) want 1878 yaw 1878 at (-869, 850)
+[17:35:14.717] [move] stick (0, -4096) want 1878 yaw 1878 at (-848, 771)
+[17:35:14.751] [move] stick (0, -4096) want 1878 yaw 1878 at (-827, 692)
+[17:35:14.785] [move] stick (0, -4096) want 1878 yaw 1878 at (-806, 613)
+[17:35:14.818] [move] stick (0, -4096) want 1878 yaw 1878 at (-785, 534)
+[17:35:14.851] [move] stick (0, -4096) want 1878 yaw 1878 at (-764, 455)
+[17:35:14.885] [move] stick (0, -4096) want 1878 yaw 1878 at (-743, 376)
+[17:35:14.918] [move] stick (0, -4096) want 1878 yaw 1878 at (-722, 297)
+[17:35:14.952] [move] stick (0, -4096) want 1878 yaw 1878 at (-701, 218)
+[17:35:14.984] [move] stick (0, -4096) want 1878 yaw 1878 at (-680, 139)
+[17:35:15.097] [move] stick (0, -4096) want 1878 yaw 1878 at (-659, 60)
+[17:35:15.136] [move] stick (0, -4096) want 1878 yaw 1878 at (-638, -19)
+[17:35:15.167] [move] stick (0, -4096) want 1878 yaw 1878 at (-617, -98)
+[17:35:15.200] [move] stick (0, -4096) want 1878 yaw 1878 at (-596, -177)
+[17:35:15.235] [move] stick (0, -4096) want 1878 yaw 1878 at (-575, -256)
+[17:35:15.269] [move] stick (0, -4096) want 1878 yaw 1878 at (-554, -335)
+[17:35:15.303] [move] stick (0, -4096) want 1878 yaw 1878 at (-533, -414)
+[17:35:15.336] [move] stick (0, -4096) want 1878 yaw 1878 at (-512, -493)
+[17:35:15.369] [move] stick (0, -4096) want 1878 yaw 1878 at (-491, -572)
+[17:35:15.403] [move] stick (0, -4096) want 1878 yaw 1878 at (-470, -651)
+[17:35:15.435] [move] stick (0, -4096) want 1878 yaw 1878 at (-449, -730)
+[17:35:15.469] [move] stick (0, -4096) want 1878 yaw 1878 at (-428, -809)
+[17:35:15.502] [move] stick (0, -4096) want 1878 yaw 1878 at (-407, -888)
+[17:35:15.536] [move] stick (0, -4096) want 1878 yaw 1878 at (-386, -967)
+[17:35:15.569] [move] stick (0, -4096) want 1878 yaw 1878 at (-365, -1046)
+[17:35:15.603] [move] stick (0, -4096) want 1878 yaw 1878 at (-344, -1125)
+[17:35:15.636] [move] stick (0, -4096) want 1878 yaw 1878 at (-323, -1204)
+[17:35:15.669] [move] stick (0, -4096) want 1878 yaw 1878 at (-302, -1283)
+[17:35:15.703] [move] stick (0, -4096) want 1878 yaw 1878 at (-281, -1362)
+[17:35:15.737] [move] stick (0, -4096) want 1878 yaw 1878 at (-260, -1441)
+[17:35:15.770] [move] stick (0, -4096) want 1878 yaw 1878 at (-239, -1520)
+[17:35:15.806] [move] stick (0, -4096) want 1878 yaw 1878 at (-218, -1599)
+[17:35:15.837] [move] stick (0, -4096) want 1878 yaw 1878 at (-197, -1678)
+[17:35:15.870] [move] stick (0, -4096) want 1878 yaw 1878 at (-176, -1757)
+[17:35:15.904] [move] stick (0, -4096) want 1878 yaw 1878 at (-155, -1836)
+[17:35:15.937] [move] stick (0, -4096) want 1878 yaw 1878 at (-134, -1915)
+[17:35:15.970] [move] stick (0, -4096) want 1878 yaw 1878 at (-113, -1994)
+[17:35:16.003] [move] stick (0, -4096) want 1878 yaw 1878 at (-92, -2073)
+[17:35:16.037] [move] stick (0, -4096) want 1878 yaw 1878 at (-71, -2152)
+[17:35:16.070] [move] stick (0, -4096) want 1878 yaw 1878 at (-50, -2231)
+[17:35:16.103] [move] stick (0, -4096) want 1878 yaw 1878 at (-29, -2310)
+[17:35:16.137] [move] stick (-4096, -4096) want 1365 yaw 1878 at (-8, -2389)
+[17:35:16.170] [move] stick (-4096, -4096) want 1365 yaw 1366 at (13, -2468)
+[17:35:16.203] [move] stick (-4096, -4096) want 1365 yaw 1365 at (83, -2509)
+[17:35:16.236] [move] stick (-4096, -4096) want 1365 yaw 1365 at (154, -2550)
+[17:35:16.270] [move] stick (-4096, -4096) want 1365 yaw 1365 at (225, -2591)
+[17:35:16.303] [move] stick (-4096, -4096) want 1365 yaw 1365 at (274, -2632)
+[17:35:16.336] [move] stick (-4096, -4096) want 1365 yaw 1365 at (274, -2673)
+[17:35:16.372] [move] stick (-4096, -4096) want 1365 yaw 1365 at (274, -2714)
+[17:35:16.403] [move] stick (-4096, -4096) want 1365 yaw 1365 at (274, -2755)
+[17:35:16.437] [move] stick (-4096, -4096) want 1365 yaw 1365 at (274, -2796)
+[17:35:16.471] [move] stick (0, -4096) want 1878 yaw 1365 at (274, -2837)
+[17:35:16.504] [move] stick (0, -4096) want 1878 yaw 1877 at (274, -2878)
+[17:35:16.538] [move] stick (0, -4096) want 1878 yaw 1878 at (224, -2957)
+[17:35:16.571] [move] stick (0, -4096) want 1878 yaw 1878 at (224, -3036)
+[17:35:16.604] [move] stick (0, -4096) want 1878 yaw 1878 at (224, -3115)
+[17:35:16.638] [move] stick (0, -4096) want 1878 yaw 1878 at (224, -3194)
+[17:35:16.671] [move] stick (4096, -4096) want 2390 yaw 1878 at (245, -3273)
+[17:35:16.704] [move] stick (4096, -4096) want 2390 yaw 2390 at (266, -3352)
+[17:35:16.740] [move] stick (4096, -4096) want 2390 yaw 2390 at (225, -3422)
+[17:35:16.772] [move] stick (4096, -4096) want 2390 yaw 2390 at (184, -3492)
+[17:35:16.804] [move] stick (4096, 0) want 1200 yaw 2390 at (143, -3562)
+[17:35:16.838] [move] stick (4096, 0) want 1200 yaw 1878 at (102, -3632)
+[17:35:16.871] [move] stick (4096, 0) want 1200 yaw 1366 at (123, -3711)
+[17:35:16.904] [move] stick (4096, 0) want 1200 yaw 1200 at (193, -3752)
+[17:35:16.937] [move] stick (4096, 0) want 1200 yaw 1200 at (271, -3773)
+[17:35:16.972] [move] stick (4096, 0) want 1200 yaw 1200 at (349, -3794)
+[17:35:17.004] [move] stick (4096, 0) want 1200 yaw 1200 at (427, -3815)
+[17:35:17.037] [move] stick (4096, 0) want 1200 yaw 1200 at (505, -3836)
+[17:35:17.072] [move] stick (4096, 0) want 1200 yaw 1200 at (583, -3857)
+[17:35:17.104] [move] stick (4096, 0) want 1200 yaw 1200 at (661, -3878)
+[17:35:17.138] [move] stick (4096, 0) want 1200 yaw 1200 at (739, -3899)
+[17:35:17.171] [move] stick (4096, 0) want 1200 yaw 1200 at (811, -3920)
+[17:35:17.205] [move] stick (4096, -4096) want 688 yaw 1200 at (811, -3941)
+[17:35:17.238] [move] stick (4096, -4096) want 688 yaw 688 at (810, -3962)
+[17:35:17.272] [move] stick (4096, -4096) want 688 yaw 688 at (804, -3922)
+[17:35:17.305] [move] stick (0, -4096) want 176 yaw 688 at (803, -3882)
+[17:35:17.339] [move] stick (0, -4096) want 176 yaw 176 at (804, -3842)
+[17:35:17.372] [move] stick (0, -4096) want 176 yaw 176 at (753, -3764)
+[17:35:17.406] [move] stick (0, -4096) want 176 yaw 176 at (753, -3686)
+[17:35:17.440] [move] stick (0, -4096) want 176 yaw 176 at (753, -3608)
+[17:35:17.472] [move] stick (0, -4096) want 176 yaw 176 at (754, -3530)
+[17:35:17.506] [move] stick (-4096, -4096) want 3760 yaw 176 at (754, -3452)
+[17:35:17.538] [move] stick (-4096, 0) want 3248 yaw 3760 at (754, -3374)
+[17:35:17.571] [move] stick (-4096, 0) want 3248 yaw 3248 at (692, -3303)
+[17:35:17.606] [move] stick (-4096, 0) want 3248 yaw 3248 at (614, -3282)
+[17:35:17.638] [move] stick (-4096, 0) want 3248 yaw 3248 at (536, -3261)
+[17:35:17.672] [move] stick (-4096, 0) want 3248 yaw 3248 at (458, -3240)
+[17:35:17.706] [move] stick (-4096, 0) want 3248 yaw 3248 at (380, -3219)
+[17:35:17.740] [move] stick (-4096, 0) want 3248 yaw 3248 at (302, -3198)
+[17:35:17.771] [move] stick (-4096, 0) want 3248 yaw 3248 at (224, -3177)
+[17:35:17.805] [move] stick (-4096, 0) want 3248 yaw 3248 at (146, -3156)
+[17:35:17.839] [move] stick (-4096, 0) want 3248 yaw 3248 at (68, -3135)
+[17:35:17.872] [move] stick (-4096, 0) want 3248 yaw 3248 at (-10, -3114)
+[17:35:17.905] [move] stick (-4096, 4096) want 2736 yaw 3248 at (-88, -3093)
+[17:35:17.939] [move] stick (-4096, 4096) want 2736 yaw 2736 at (-166, -3072)
+[17:35:17.973] [move] stick (0, 4096) want 2224 yaw 2736 at (-237, -3112)
+[17:35:18.006] [move] stick (0, 4096) want 2224 yaw 2224 at (-308, -3152)
+[17:35:18.040] [move] stick (0, 4096) want 2224 yaw 2224 at (-329, -3230)
+[17:35:18.072] [move] stick (0, 4096) want 2224 yaw 2224 at (-350, -3308)
+[17:35:18.105] [move] stick (0, 4096) want 2224 yaw 2224 at (-371, -3386)
+[17:35:18.139] [move] stick (0, 4096) want 2224 yaw 2224 at (-392, -3464)
+[17:35:18.173] [move] stick (0, 4096) want 2224 yaw 2224 at (-413, -3542)
+[17:35:18.205] [move] stick (0, 4096) want 2224 yaw 2224 at (-434, -3620)
+[17:35:18.240] [move] stick (0, 4096) want 2224 yaw 2224 at (-455, -3698)
+[17:35:18.273] [move] stick (0, 4096) want 2224 yaw 2224 at (-476, -3776)
+[17:35:18.306] [move] stick (0, 4096) want 2224 yaw 2224 at (-497, -3854)
+[17:35:18.340] [move] stick (0, 4096) want 2224 yaw 2224 at (-518, -3932)
+[17:35:18.373] [move] stick (0, 4096) want 2224 yaw 2224 at (-539, -4010)
+[17:35:18.406] [move] stick (0, 4096) want 2224 yaw 2224 at (-560, -4088)
+[17:35:18.439] [move] stick (0, 4096) want 2224 yaw 2224 at (-581, -4166)
+[17:35:18.474] [move] stick (0, 4096) want 2224 yaw 2224 at (-602, -4244)
+[17:35:18.506] [move] stick (0, 4096) want 2224 yaw 2224 at (-623, -4322)
+[17:35:18.540] [move] stick (0, 4096) want 2224 yaw 2224 at (-644, -4400)
+[17:35:18.572] [move] stick (0, 4096) want 2224 yaw 2224 at (-665, -4478)
+[17:35:18.606] [move] stick (0, 4096) want 2224 yaw 2224 at (-686, -4556)
+[17:35:18.640] [move] stick (0, 4096) want 2224 yaw 2224 at (-707, -4634)
+[17:35:18.674] [move] stick (0, 4096) want 2224 yaw 2224 at (-728, -4712)
+[17:35:18.706] [move] stick (0, 4096) want 2224 yaw 2224 at (-749, -4790)
+[17:35:18.740] [move] stick (0, 4096) want 2224 yaw 2224 at (-770, -4868)
+[17:35:18.773] [move] stick (0, 4096) want 2224 yaw 2224 at (-791, -4946)
+[17:35:19.674] [move] stick (0, 4096) want 2224 yaw 2224 at (-833, -5102)
+[17:35:19.708] [move] stick (0, 4096) want 2224 yaw 2224 at (-833, -5102)
+[17:35:19.740] [move] stick (0, 4096) want 2224 yaw 2224 at (-833, -5102)
+[17:35:19.775] [move] stick (0, 4096) want 2224 yaw 2224 at (-833, -5102)
+[17:35:19.809] [move] stick (0, 4096) want 2224 yaw 2224 at (-833, -5102)
+[17:35:19.840] [move] stick (0, 4096) want 2224 yaw 2224 at (-842, -5137)
+[17:35:19.953] [move] stick (0, 4096) want 2224 yaw 2224 at (-851, -5172)
+[17:35:19.993] [move] stick (0, 4096) want 2224 yaw 2224 at (-860, -5207)
+[17:35:20.022] [move] stick (0, 4096) want 2224 yaw 2224 at (-869, -5242)
+[17:35:20.055] [move] stick (0, 4096) want 2224 yaw 2224 at (-878, -5277)
+[17:35:20.089] [move] stick (0, 4096) want 2224 yaw 2224 at (-887, -5312)
+[17:35:20.123] [move] stick (0, 4096) want 2224 yaw 2224 at (-896, -5347)
+[17:35:20.157] [move] stick (0, 4096) want 2224 yaw 2224 at (-905, -5382)
+[17:35:20.190] [move] stick (0, 4096) want 2224 yaw 2224 at (-914, -5417)
+[17:35:20.223] [move] stick (0, 4096) want 2224 yaw 2224 at (-923, -5452)
+[17:35:20.257] [move] stick (0, 4096) want 2224 yaw 2224 at (-932, -5487)
+[17:35:20.290] [move] stick (0, 4096) want 2224 yaw 2224 at (-941, -5522)
+[17:35:20.323] [move] stick (0, 4096) want 2224 yaw 2224 at (-950, -5557)
+[17:35:20.357] [move] stick (0, 4096) want 2224 yaw 2224 at (-959, -5592)
+[17:35:20.390] [move] stick (0, 4096) want 2224 yaw 2224 at (-968, -5627)
+[17:35:20.424] [move] stick (0, 4096) want 2224 yaw 2224 at (-977, -5662)
+[17:35:20.457] [move] stick (0, 4096) want 2224 yaw 2224 at (-986, -5697)
+[17:35:20.491] [move] stick (0, 4096) want 2224 yaw 2224 at (-995, -5732)
+[17:35:20.524] [move] stick (0, 4096) want 2224 yaw 2224 at (-1004, -5767)
+[17:35:20.557] [move] stick (0, 4096) want 2224 yaw 2224 at (-1013, -5802)
+[17:35:20.591] [move] stick (0, 4096) want 2224 yaw 2224 at (-1022, -5837)
+[17:35:20.623] [move] stick (0, 4096) want 2224 yaw 2224 at (-1031, -5872)
+[17:35:20.657] [move] stick (0, 4096) want 2224 yaw 2224 at (-1040, -5907)
+[17:35:20.691] [move] stick (0, 4096) want 2224 yaw 2224 at (-1049, -5942)
+[17:35:20.723] [move] stick (0, 4096) want 2224 yaw 2224 at (-1058, -5977)
+[17:35:20.758] [move] stick (0, 4096) want 2224 yaw 2224 at (-1067, -6012)
+[17:35:20.790] [move] stick (0, 4096) want 2224 yaw 2224 at (-1076, -6047)
+[17:35:20.824] [move] stick (0, 4096) want 2224 yaw 2224 at (-1085, -6082)
+[17:35:20.857] [move] stick (0, 4096) want 2224 yaw 2224 at (-1094, -6117)
+[17:35:20.891] [move] stick (0, 4096) want 2224 yaw 2224 at (-1103, -6152)
+[17:35:20.924] [move] stick (0, 4096) want 2224 yaw 2224 at (-1112, -6187)
+[17:35:20.958] [move] stick (0, 4096) want 2224 yaw 2224 at (-1112, -6187)
+[17:35:20.990] [move] stick (0, 4096) want 2224 yaw 2224 at (-1112, -6187)
+[17:35:21.025] [move] stick (0, 4096) want 2224 yaw 2224 at (-1112, -6187)
+[17:35:21.057] [move] stick (0, 4096) want 2224 yaw 2224 at (-1133, -6265)
+[17:35:21.091] [move] stick (0, 4096) want 2224 yaw 2224 at (-1154, -6343)
+[17:35:21.125] [move] stick (0, 4096) want 2224 yaw 2224 at (-1175, -6421)
+[17:35:21.157] [move] stick (0, 4096) want 2224 yaw 2224 at (-1196, -6499)
+[17:35:21.191] [move] stick (0, 4096) want 2224 yaw 2224 at (-1217, -6577)
+[17:35:21.224] [move] stick (0, 4096) want 2224 yaw 2224 at (-1238, -6655)
+[17:35:21.258] [move] stick (0, 4096) want 2224 yaw 2224 at (-1259, -6733)
+[17:35:21.292] [move] stick (0, 4096) want 2224 yaw 2224 at (-1280, -6811)
+[17:35:21.324] [move] stick (0, 4096) want 2224 yaw 2224 at (-1301, -6889)
+[17:35:21.358] [move] stick (0, 4096) want 2224 yaw 2224 at (-1322, -6967)
+[17:35:21.392] [move] stick (0, 4096) want 2224 yaw 2224 at (-1343, -7045)
+[17:35:21.425] [move] stick (0, 4096) want 2224 yaw 2224 at (-1364, -7123)
+[17:35:21.458] [move] stick (0, 4096) want 2224 yaw 2224 at (-1385, -7201)
+[17:35:21.491] [move] stick (0, 4096) want 2224 yaw 2224 at (-1406, -7279)
+[17:35:21.524] [move] stick (0, 4096) want 2224 yaw 2224 at (-1427, -7357)
+[17:35:21.558] [move] stick (0, 4096) want 2224 yaw 2224 at (-1448, -7435)
+[17:35:21.591] [move] stick (0, 4096) want 2224 yaw 2224 at (-1469, -7513)
+[17:35:21.625] [move] stick (0, 4096) want 2224 yaw 2224 at (-1490, -7591)
+[17:35:21.658] [move] stick (0, 4096) want 2224 yaw 2224 at (-1511, -7669)
+[17:35:21.691] [move] stick (0, 4096) want 2224 yaw 2224 at (-1532, -7747)
+[17:35:21.725] [move] stick (0, 4096) want 2224 yaw 2224 at (-1553, -7825)
+[17:35:21.758] [move] stick (0, 4096) want 2224 yaw 2224 at (-1551, -7845)
+[17:35:21.791] [move] stick (0, 4096) want 2224 yaw 2224 at (-1542, -7848)
+[17:35:21.824] [move] stick (0, 4096) want 2224 yaw 2224 at (-1563, -7926)
+[17:35:21.858] [move] stick (-4096, 4096) want 2736 yaw 2224 at (-1584, -8004)
+[17:35:21.892] [move] stick (-4096, 4096) want 2736 yaw 2736 at (-1561, -8058)
+[17:35:21.925] [move] stick (-4096, 4096) want 2736 yaw 2736 at (-1583, -8071)
+[17:35:21.958] [move] stick (-4096, 4096) want 2736 yaw 2736 at (-1582, -8072)
+[17:35:21.991] [move] stick (-4096, 0) want 3229 yaw 2736 at (-1581, -8073)
+[17:35:22.025] [move] stick (-4096, 0) want 3229 yaw 3229 at (-1582, -8075)
+[17:35:22.058] [move] stick (-4096, 0) want 3229 yaw 3229 at (-1589, -8017)
+[17:35:22.092] [move] stick (-4096, 0) want 3229 yaw 3229 at (-1614, -7968)
+[17:35:22.125] [move] stick (-4096, 0) want 3229 yaw 3229 at (-1641, -7920)
+[17:35:22.158] [move] stick (-4096, 0) want 3229 yaw 3229 at (-1667, -7872)
+[17:35:22.792] [move] stick (0, 4096) want 2205 yaw 3229 at (-1667, -7747)
+[17:35:22.827] [move] stick (0, 4096) want 2205 yaw 2717 at (-1667, -7747)
+[17:35:22.861] [move] stick (0, 4096) want 2205 yaw 2205 at (-1667, -7747)
+[17:35:22.895] [move] stick (0, 4096) want 2205 yaw 2205 at (-1667, -7747)
+[17:35:22.927] [move] stick (0, 4096) want 2205 yaw 2205 at (-1667, -7747)
+[17:35:22.960] [move] stick (0, 4096) want 2205 yaw 2205 at (-1675, -7782)
+fsync: up and running.
+[23:32:00.863] pe2: PE2PC 0.9.3 (94df8f027)
+[23:32:00.863] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[23:32:00.888] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[23:32:00.889] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[23:32:00.894] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[23:32:01.011] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[23:32:01.012] pe2: game code: native, starting the game
+[23:32:03.648] pe2: mods: 1759 backgrounds by place found on the discs in 2.6 s
+[23:32:04.552] pe2: mod: PE2DD 0.1.0
+[23:32:04.779] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[23:32:04.787] pe2: mods: 46 movies
+[23:32:04.823] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[23:32:04.981] pe2: video: internal resolution 8x (2560x1920)
+[23:32:06.585] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[23:32:07.321] pe2: video: frame interpolation on (60 fps motion)
+[23:32:10.338] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 5.2 s
+[23:32:18.790] pe2: mods: characters of 160 dialogue files in 13.8 s
+[23:32:18.790] pe2: mods: 2094 texture sheets from 2 discs in 13.8 s
+[23:32:19.327] pe2: mods: 194 textures by place found
+fsync: up and running.
+[23:42:31.839] pe2: PE2PC 0.9.3 (d0d2d5b61)
+[23:42:31.839] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[23:42:31.855] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[23:42:31.856] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[23:42:31.857] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[23:42:31.932] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[23:42:31.932] pe2: game code: native, starting the game
+[23:42:33.707] pe2: mods: 1759 backgrounds by place found on the discs in 1.8 s
+[23:42:34.385] pe2: mod: PE2DD 0.1.0
+[23:42:34.531] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[23:42:34.536] pe2: mods: 46 movies
+[23:42:34.563] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[23:42:34.683] pe2: video: internal resolution 8x (2560x1920)
+[23:42:35.345] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[23:42:35.781] pe2: video: frame interpolation on (60 fps motion)
+[23:42:37.791] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.1 s
+[23:42:41.121] pe2: mods: characters of 160 dialogue files in 6.4 s
+[23:42:41.122] pe2: mods: 2094 texture sheets from 2 discs in 6.4 s
+[23:42:41.338] pe2: mods: 194 textures by place found
+[23:42:55.160] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[23:42:55.163] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[23:42:55.279] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[23:42:55.281] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[23:43:04.396] pe2: mods: movie 689f8a73ff35b3ca from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\689f8a73ff35b3ca.mp4
+[23:43:23.054] pe2: mods: movie f6864130b1373999 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\f6864130b1373999.mp4
+[23:43:26.189] pe2: mods: movie 7f4d6b2ae3e19239 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\7f4d6b2ae3e19239.mp4
+[23:43:29.692] pe2: mods: movie 1452228c58b97eab from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\1452228c58b97eab.mp4
+[23:43:31.377] pe2: mods: movie 5169ca16f7b2d7a3 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\5169ca16f7b2d7a3.mp4
+[23:43:38.072] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\6e4bb5521b876846-0301.glb parts 4 faces 36 materials 1
+[23:43:38.074] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e710e62ba7429de6-0402.glb parts 7 faces 121 materials 1
+[23:43:51.182] pe2: modern PE: Pyrokinesis core
+[23:43:51.215] pe2: modern PE: Pyrokinesis embers
+[23:43:51.715] pe2: modern PE: Pyrokinesis trail
+[23:43:58.465] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\4d06844efcfe7f32.glb parts 1 faces 4 materials 1
+[23:44:07.577] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\beba4f6a12e517ed.glb parts 1 faces 8 materials 1
+[23:44:07.691] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ab29ec2f48eb41b5-0200.glb parts 19 faces 436 materials 2
+[23:44:35.476] pe2: mods: movie 1452228c58b97eab from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\1452228c58b97eab.mp4
+[23:44:37.328] pe2: mods: movie 7f4d6b2ae3e19239 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\7f4d6b2ae3e19239.mp4
+[23:44:39.981] pe2: mods: movie f6864130b1373999 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\f6864130b1373999.mp4
+[23:44:47.303] pe2: mods: movie f6864130b1373999: frame 108 after frame 109, 6168 ms later
+fsync: up and running.
+[00:00:03.945] pe2: PE2PC 0.9.3 (9e2ba59ed)
+[00:00:03.945] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[00:00:03.967] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[00:00:03.967] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[00:00:03.969] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[00:00:04.046] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[00:00:04.046] pe2: game code: native, starting the game
+[00:00:05.775] pe2: mods: 1759 backgrounds by place found on the discs in 1.7 s
+[00:00:06.438] pe2: mod: PE2DD 0.1.0
+[00:00:06.589] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[00:00:06.594] pe2: mods: 46 movies
+[00:00:06.617] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[00:00:06.712] pe2: video: internal resolution 8x (2560x1920)
+[00:00:07.337] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[00:00:07.663] pe2: video: frame interpolation on (60 fps motion)
+[00:00:09.738] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.0 s
+[00:00:13.116] pe2: mods: characters of 160 dialogue files in 6.4 s
+[00:00:13.117] pe2: mods: 2094 texture sheets from 2 discs in 6.4 s
+[00:00:13.343] pe2: mods: 194 textures by place found
+[00:00:27.150] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:00:27.260] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:00:27.264] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:00:27.382] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:00:27.383] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:00:36.520] pe2: mods: movie 689f8a73ff35b3ca from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\689f8a73ff35b3ca.mp4
+[00:00:41.269] pe2: mods: movie 689f8a73ff35b3ca: frame 72 after frame 70, 66 ms later
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2084, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2042, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/deck/.local/share/Steam/steamapps/common/Proton 10.0/proton", line 2013, in <module>
+    rc = g_session.run()
+  File "/home/deck/.local/share/Steam/steamapps/common/Proton 10.0/proton", line 1973, in run
+    rc = self.run_proc(adverb + argv + sys.argv[2:] + self.cmdlineappend)
+  File "/home/deck/.local/share/Steam/steamapps/common/Proton 10.0/proton", line 1947, in run_proc
+    return subprocess.call(args, env=local_env, stderr=self.log_file, stdout=self.log_file)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 398, in call
+    return p.wait(timeout=timeout)
+           ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1292, in wait
+    self._wait(timeout=sigint_timeout)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2078, in _wait
+    time.sleep(delay)
+    ~~~~~~~~~~^^^^^^^
+KeyboardInterrupt
+fsync: up and running.
+[00:05:00.428] pe2: PE2PC 0.9.3 (9e2ba59ed)
+[00:05:00.428] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[00:05:00.443] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[00:05:00.444] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[00:05:00.446] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[00:05:00.521] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[00:05:00.521] pe2: game code: native, starting the game
+[00:05:02.353] pe2: mods: 1759 backgrounds by place found on the discs in 1.8 s
+[00:05:03.077] pe2: mod: PE2DD 0.1.0
+[00:05:03.244] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[00:05:03.249] pe2: mods: 46 movies
+[00:05:03.275] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[00:05:03.387] pe2: video: internal resolution 8x (2560x1920)
+[00:05:04.189] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[00:05:04.459] pe2: video: frame interpolation on (60 fps motion)
+[00:05:06.867] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.4 s
+[00:05:10.331] pe2: mods: characters of 160 dialogue files in 6.9 s
+[00:05:10.331] pe2: mods: 2094 texture sheets from 2 discs in 6.9 s
+[00:05:10.558] pe2: mods: 194 textures by place found
+[00:05:23.542] ##########DEMO START
+[00:05:23.642] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[00:05:23.644] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[00:05:35.484] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:05:35.659] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:05:35.662] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:05:35.788] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:05:35.792] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:05:35.793] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[00:06:13.272] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
