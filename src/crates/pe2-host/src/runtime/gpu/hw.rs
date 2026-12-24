@@ -327,6 +327,26 @@ fn fs(o: Out) -> @location(0) vec4<f32> {
         }
         return vec4<f32>(rgb15(px), mask);
     }
+    if (kind == 3u) {
+        let d = atlas_table[o.repl - 1u];
+        let origin = vec2<i32>(i32(d.x & 0xFFFFu), i32(d.x >> 16u));
+        let size = vec2<i32>(i32(max(d.y & 0xFFFFu, 1u)), i32(max(d.y >> 16u, 1u)));
+        let layer = i32(d.z & 0x3FFFFFFFu);
+        let p = fract(o.uv) * vec2<f32>(size) - vec2<f32>(0.5);
+        let at0 = vec2<i32>(floor(p));
+        let f = p - floor(p);
+        let hi = size - vec2<i32>(1);
+        let t00 = textureLoad(atlas, origin + clamp(at0, vec2<i32>(0), hi), layer, 0);
+        let t10 = textureLoad(atlas, origin + clamp(at0 + vec2<i32>(1, 0), vec2<i32>(0), hi), layer, 0);
+        let t01 = textureLoad(atlas, origin + clamp(at0 + vec2<i32>(0, 1), vec2<i32>(0), hi), layer, 0);
+        let t11 = textureLoad(atlas, origin + clamp(at0 + vec2<i32>(1, 1), vec2<i32>(0), hi), layer, 0);
+        let s = mix(mix(t00, t10, f.x), mix(t01, t11, f.x), f.y);
+        if (s.a < 0.5) {
+            discard;
+        }
+        let lit = floor(o.color);
+        return vec4<f32>(min(floor(s.rgb * 255.0) * lit / 128.0, vec3<f32>(255.0)) / 255.0, 0.0);
+    }
     if (kind == 2u) {
         let c = textureLoad(scratch, vec2<u32>(floor(o.uv)), 0);
         if (((o.mode >> 28u) & 1u) != 0u) {
@@ -653,6 +673,7 @@ const KIND_UPLOAD: u32 = 1 << 26;
 const INDEXED_KEY: u64 = u64::MAX;
 const UPLOAD_SMOOTH: u32 = 1 << 28;
 const KIND_COPY: u32 = 2 << 26;
+const KIND_MESH: u32 = 3 << 26;
 /// A copy drawn as the game's grey screen negative of what it copies.
 const COPY_NEGATIVE: u32 = 1 << 28;
 
@@ -1225,6 +1246,55 @@ impl Hw {
         if crate::mods::wants_textures() {
             self.tracker.write(x, y, w, h);
         }
+    }
+
+    pub fn mesh(
+        &mut self,
+        vram: &mut Vram,
+        st: &DrawState,
+        key: u64,
+        texture: &crate::mods::Picture,
+        vertices: &[crate::mods::model_mesh::MeshVertex],
+        offset: (f32, f32),
+    ) {
+        let key_atlas = super::atlas::TextureAtlasKey::Model(key);
+        let (w, h) = (texture.width as i32, texture.height as i32);
+        let mut index = self.atlas.index(key_atlas);
+        if index.is_none() {
+            index = self.atlas.add(key_atlas, texture, w, h);
+        }
+        if index.is_none() {
+            self.flush(vram);
+            self.atlas.clear();
+            index = self.atlas.add(key_atlas, texture, w, h);
+        }
+        let Some(index) = index else {
+            static WARNED: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
+            let mut warned = WARNED.lock().unwrap();
+            if !warned.contains(&key) {
+                warned.push(key);
+                eprintln!("[models] no atlas room for {key:016x}");
+            }
+            return;
+        };
+        if self.too_much() {
+            self.flush(vram);
+        }
+        let s = self.scale as f32;
+        let verts: Vec<GpuVertex> = vertices
+            .iter()
+            .map(|v| GpuVertex {
+                pos: [(v.x + offset.0) * s, (v.y + offset.1) * s],
+                color: rgb(i32::from(v.color[0]), i32::from(v.color[1]), i32::from(v.color[2])),
+                uv: [v.u, v.v],
+                mode: KIND_MESH,
+                w: v.z,
+                repl: index,
+                ..Default::default()
+            })
+            .collect();
+        let scissor = self.scissor(st);
+        self.push_draw(Blend::None, scissor, &verts, &[]);
     }
 
     /// A primitive recorded for the card changes `x, y, w, h`, which the

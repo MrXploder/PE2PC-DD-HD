@@ -381,6 +381,8 @@ u32* Tmd_DispatchStream(TmdStreamWorkspace* ws, s32 flags, u32* stream)
 /* The model part being drawn (its coordinate block), for vertex keys. */
 static u32 tmdPartKey;
 
+static u32 tmdLinkPacket(TmdStreamWorkspace* ws, u8* packet, u32 otz, u32 bytes);
+
 /// See src/main/hasm/tmdDrawModelStream.s: for each part of the object
 /// with a stream group, loads the GTE with the part's rotation (RT), the
 /// light matrix rotated into the part's frame (LLM = viewLightRotation *
@@ -395,8 +397,17 @@ void tmdDrawModelStream(TmdStreamWorkspace* ws, u32 flags, void* streamArg, TmdO
     u8* coord   = (u8*)node->coords;
     const u32* light = (const u32*)((u8*)ws + 0x50); /* viewLightRotation, as words */
     extern void pc_model_drawn(TmdObject* model);
+    extern s32 pc_model_mesh(TmdObject* model, TmdStreamWorkspace* ws, u32 packet);
+    s32 meshOtz;
 
     pc_model_drawn(node);
+    meshOtz = pc_model_mesh(node, ws, (u32)(uintptr_t)ws->primWrite);
+    if (meshOtz >= 0) {
+        u8* meshPacket = ws->primWrite;
+        *(u32*)meshPacket = tmdLinkPacket(ws, meshPacket, (u32)meshOtz, 4);
+        ws->primWrite     = meshPacket + 4;
+        return;
+    }
     tmdPartKey = (u32)(uintptr_t)coord;
     for (;; stream++, parts--, coord += 0x50) {
         u32 word = stream[0];

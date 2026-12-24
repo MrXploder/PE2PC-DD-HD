@@ -652,6 +652,21 @@ impl Gpu {
         len
     }
 
+    fn mesh(&mut self, draw: &crate::mods::model_mesh::MeshDraw) {
+        if draw.vertices.is_empty() {
+            return;
+        }
+        let st = self.state;
+        let offset = (st.offset_x as f32, st.offset_y as f32);
+        self.hw.mesh(&mut self.vram, &st, draw.key, &draw.mesh.texture, &draw.vertices, offset);
+        let x0 = (draw.bounds[0] + offset.0).floor() as i32;
+        let y0 = (draw.bounds[1] + offset.1).floor() as i32;
+        let x1 = (draw.bounds[2] + offset.0).ceil() as i32;
+        let y1 = (draw.bounds[3] + offset.1).ceil() as i32;
+        let area = clip_area(&st, x0, y0, x1, y1);
+        self.hw.drew(area.0, area.1, area.2, area.3);
+    }
+
     fn lines(&mut self, words: &[u32]) -> usize {
         let op = words[0] >> 24;
         let gouraud = op & 0x10 != 0;
@@ -1027,6 +1042,8 @@ pub extern "C" fn pcrt_DrawOTag(p: *const u32) {
                 words.extend((1..=len).map(|i| unsafe { node.add(i).read() }));
                 g.cur_packet = node as u32;
                 g.run(&words, node as u32 + 4);
+            } else if let Some(draw) = crate::mods::model_mesh::take_marker(node as u32 & 0x00FF_FFFF) {
+                g.mesh(&draw);
             }
             packets += 1;
             if tag & 0x00FF_FFFF == 0x00FF_FFFF || packets > 1_000_000 {

@@ -3,6 +3,10 @@ use std::sync::{LazyLock, Mutex, OnceLock};
 
 use crate::runtime::trace;
 
+unsafe extern "C" {
+    fn pcgte_read_ctrl(reg: u32) -> u32;
+}
+
 struct Model {
     key: u64,
     parts: u32,
@@ -11,6 +15,7 @@ struct Model {
 
 static OBJECTS: LazyLock<Mutex<HashMap<u32, Model>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 static DRAWN: LazyLock<Mutex<HashSet<u64>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
+static MESHED: LazyLock<Mutex<HashSet<u64>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
 static DUMPED: LazyLock<Mutex<HashSet<(u64, u32)>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
 
 pub(super) fn word(addr: u32) -> u32 {
@@ -113,4 +118,70 @@ pub extern "C" fn pc_model_drawn(object: u32) {
             model.key, model.parts, model.vertices
         );
     }
+}
+
+fn half(base: u32, e: u32) -> f32 {
+    f32::from((word(base + e / 2 * 4) >> (e % 2 * 16)) as u16 as i16)
+}
+
+fn matrix(base: u32) -> [[f32; 3]; 3] {
+    let mut m = [[0f32; 3]; 3];
+    for e in 0..9u32 {
+        m[(e / 3) as usize][(e % 3) as usize] = half(base, e) / 4096.0;
+    }
+    m
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn pc_model_mesh(object: u32, ws: u32, packet: u32) -> i32 {
+    if !in_ram(object, 0x34) || !in_ram(ws, 0x64) {
+        return -1;
+    }
+    let Some(key) = OBJECTS.lock().unwrap().get(&object).map(|m| m.key) else {
+        return -1;
+    };
+    let Some(mesh) = super::model_mesh::mesh(key) else {
+        return -1;
+    };
+    if (word(object + 0x0C) & 0xFFFF) & 0x02 != 0 || !super::wants_textures() {
+        return -1;
+    }
+    let count = word(object + 0x30);
+    let coords = word(object + 0x08);
+    if count as usize != mesh.inverse_bind.len() || count == 0 || count > 256 || !in_ram(coords, count * 0x50) {
+        return -1;
+    }
+    let parts: Vec<([[f32; 3]; 3], [f32; 3])> = (0..count)
+        .map(|p| {
+            let base = coords + p * 0x50 + 0x24;
+            (matrix(base), [0x14u32, 0x18, 0x1C].map(|o| word(base + o) as i32 as f32))
+        })
+        .collect();
+    let ctrl = |reg: u32| unsafe { pcgte_read_ctrl(reg) };
+    let packed = |first: u32| -> [i16; 10] {
+        let mut out = [0i16; 10];
+        for i in 0..5u32 {
+            let w = ctrl(first + i);
+            out[i as usize * 2] = w as u16 as i16;
+            out[i as usize * 2 + 1] = (w >> 16) as u16 as i16;
+        }
+        out
+    };
+    let lc = packed(16);
+    let lcm = [0, 1, 2].map(|r| [0, 1, 2].map(|c| f32::from(lc[r * 3 + c]) / 4096.0));
+    let bk = [13u32, 14, 15].map(|r| ctrl(r) as i32 as f32 / 4096.0);
+    let h = (ctrl(26) & 0xFFFF) as f32;
+    let ofx = ctrl(24) as i32 as f32 / 65536.0;
+    let ofy = ctrl(25) as i32 as f32 / 65536.0;
+    let zsf3 = ctrl(29) as i32;
+    let vlr = matrix(ws + 0x50);
+    let Some((draw, depth)) = super::model_mesh::pose(key, &mesh, &parts, h, ofx, ofy, vlr, lcm, bk) else {
+        return -1;
+    };
+    let otz = ((i64::from(zsf3) * 3 * depth as i64) >> 12).clamp(0, 0xFFFF);
+    super::model_mesh::put_marker(packet & 0xFF_FFFF, draw);
+    if trace("models") && MESHED.lock().unwrap().insert(key) {
+        eprintln!("[models] mesh drawn {key:016x}");
+    }
+    otz as i32
 }

@@ -42,6 +42,7 @@ pub enum TextureAtlasKey {
     Camera(CameraTextureKey),
     GeneratedCamera(CameraTextureKey, usize),
     Indexed(TextureKey),
+    Model(u64),
 }
 
 #[cfg(test)]

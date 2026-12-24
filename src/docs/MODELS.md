@@ -64,6 +64,14 @@ mods/<mod>/models/<clave>.glb
 - Cada vértice se lleva a la pose de reposo, en unidades y ejes del programa, y conserva las 4 influencias de mayor peso, renormalizadas. Para cada parte se guarda la inversa de su reposo; al dibujar, la matriz de cada parte es `workm` × esa inversa, mezclada por los pesos del vértice.
 - Carga con presupuesto de memoria y `--mod-check` de modelos: pendientes (fase 5).
 
+### 4b. Dibujo (primera versión)
+
+- `tmdDrawModelStream` pregunta a `pc_model_mesh` ([models.rs](../crates/pe2-host/src/mods/models.rs)) si hay malla para el objeto. Si la hay, no recorre el flujo original: enlaza en la OT un paquete de solo etiqueta (longitud 0) en el cajón de profundidad del modelo (promedio de las `z` de las partes, con `ZSF3` como `AVSZ3`) y vuelve. Si no, todo sigue igual.
+- `pose` ([model_mesh.rs](../crates/pe2-host/src/mods/model_mesh.rs)) calcula en la CPU, con el `workm` de cada parte, la luz de la GTE (`viewLightRotation`, `LCM`, `BK`) y su proyección (`H`, `OFX`, `OFY`), la posición en pantalla, la profundidad y el color de cada vértice. Descarta caras traseras por las normales de vértice y lo que la GTE rechazaría (`2z ≤ H`, más de 1023×511), y ordena los triángulos de lejos a cerca. El resultado queda registrado por la dirección del paquete.
+- `pcrt_DrawOTag`, al llegar a ese paquete, dibuja los triángulos con el entorno de dibujo vigente (offset y recorte), con la textura de la malla en el atlas de texturas (`TextureAtlasKey::Model`) y un tipo de vértice propio (`KIND_MESH`: muestreo bilineal, color × luz / 128, opaco).
+- Se deja el original cuando el objeto es semitransparente o cuando el programa corre a 1× (sin atlas de texturas).
+- Limitaciones: sin profundidad por píxel dentro de la malla (orden de pintor por triángulo), todo el modelo ordenado con el fondo a una sola profundidad, sin interpolación a 60 fps ni efectos.
+
 ### 5. Exportación de los originales
 
 `PE2_MODEL_DUMP=1` (`play.cmd` la fija si no viene definida; `pose` exporta la pose del momento en vez de la de reposo): la primera vez que se dibuja cada clave se escribe `dumps/models/<clave>.glb`. Código en [model_dump.rs](../crates/pe2-host/src/mods/model_dump.rs), llamado desde `pc_model_drawn`.

@@ -1,5 +1,6 @@
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 
 use serde::Deserialize;
@@ -832,4 +833,168 @@ pub(super) fn request(key: u64, source: u32) {
             Err(e) => eprintln!("[models] {}: {e}", path.display()),
         }
     });
+}
+
+pub struct MeshVertex {
+    pub x: f32,
+    pub y: f32,
+    pub z: f32,
+    pub u: f32,
+    pub v: f32,
+    pub color: [u8; 3],
+}
+
+pub struct MeshDraw {
+    pub key: u64,
+    pub mesh: Arc<Mesh>,
+    pub vertices: Vec<MeshVertex>,
+    pub bounds: [f32; 4],
+}
+
+static MARKERS: LazyLock<Mutex<HashMap<u32, MeshDraw>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
+static PENDING: AtomicUsize = AtomicUsize::new(0);
+
+pub fn put_marker(addr: u32, draw: MeshDraw) {
+    let mut markers = MARKERS.lock().unwrap();
+    markers.insert(addr, draw);
+    PENDING.store(markers.len(), Ordering::Release);
+}
+
+pub fn take_marker(addr: u32) -> Option<MeshDraw> {
+    if PENDING.load(Ordering::Acquire) == 0 {
+        return None;
+    }
+    let mut markers = MARKERS.lock().unwrap();
+    let draw = markers.remove(&addr);
+    PENDING.store(markers.len(), Ordering::Release);
+    draw
+}
+
+struct Projected {
+    view: [f32; 3],
+    normal: [f32; 3],
+    screen: [f32; 2],
+    color: [u8; 3],
+    valid: bool,
+}
+
+fn rotate(m: &[[f32; 3]; 3], v: [f32; 3]) -> [f32; 3] {
+    [
+        m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2],
+        m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2],
+        m[2][0] * v[0] + m[2][1] * v[1] + m[2][2] * v[2],
+    ]
+}
+
+fn dot(a: [f32; 3], b: [f32; 3]) -> f32 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn pose(
+    key: u64,
+    mesh: &Arc<Mesh>,
+    parts: &[([[f32; 3]; 3], [f32; 3])],
+    h: f32,
+    ofx: f32,
+    ofy: f32,
+    vlr: [[f32; 3]; 3],
+    lcm: [[f32; 3]; 3],
+    bk: [f32; 3],
+) -> Option<(MeshDraw, f32)> {
+    if parts.is_empty() || parts.len() != mesh.inverse_bind.len() {
+        return None;
+    }
+    if mesh.vertices.iter().any(|v| v.parts.iter().zip(&v.weights).any(|(&p, &w)| w > 0.0 && p as usize >= parts.len()))
+    {
+        return None;
+    }
+    let projected: Vec<Projected> = mesh
+        .vertices
+        .iter()
+        .map(|v| {
+            let mut view = [0f32; 3];
+            let mut normal = [0f32; 3];
+            for k in 0..4 {
+                let w = v.weights[k];
+                if w <= 0.0 {
+                    continue;
+                }
+                let p = v.parts[k] as usize;
+                let ib = &mesh.inverse_bind[p];
+                let (r, t) = &parts[p];
+                let local = [
+                    ib[0][0] * v.position[0] + ib[0][1] * v.position[1] + ib[0][2] * v.position[2] + ib[0][3],
+                    ib[1][0] * v.position[0] + ib[1][1] * v.position[1] + ib[1][2] * v.position[2] + ib[1][3],
+                    ib[2][0] * v.position[0] + ib[2][1] * v.position[1] + ib[2][2] * v.position[2] + ib[2][3],
+                ];
+                let n_local = [
+                    ib[0][0] * v.normal[0] + ib[0][1] * v.normal[1] + ib[0][2] * v.normal[2],
+                    ib[1][0] * v.normal[0] + ib[1][1] * v.normal[1] + ib[1][2] * v.normal[2],
+                    ib[2][0] * v.normal[0] + ib[2][1] * v.normal[1] + ib[2][2] * v.normal[2],
+                ];
+                let moved = rotate(r, local);
+                let turned = rotate(r, n_local);
+                for a in 0..3 {
+                    view[a] += w * (moved[a] + t[a]);
+                    normal[a] += w * turned[a];
+                }
+            }
+            let len = dot(normal, normal).sqrt();
+            if len > 0.0 {
+                normal = normal.map(|c| c / len);
+            }
+            let intensity = rotate(&vlr, normal).map(|i| i.max(0.0));
+            let light = rotate(&lcm, intensity);
+            let color = [0, 1, 2].map(|c| (128.0 * (bk[c] + light[c])).clamp(0.0, 255.0) as u8);
+            let valid = 2.0 * view[2] > h;
+            let screen = if valid { [ofx + h * view[0] / view[2], ofy + h * view[1] / view[2]] } else { [0.0; 2] };
+            Projected { view, normal, screen, color, valid }
+        })
+        .collect();
+
+    let mut triangles: Vec<(f32, [usize; 3])> = Vec::new();
+    let mut bounds = [f32::MAX, f32::MAX, f32::MIN, f32::MIN];
+    for tri in mesh.indices.chunks_exact(3) {
+        let idx = [tri[0] as usize, tri[1] as usize, tri[2] as usize];
+        let vs = idx.map(|i| projected.get(i)).into_iter().collect::<Option<Vec<_>>>()?;
+        if vs.iter().any(|v| !v.valid) {
+            continue;
+        }
+        let xs = vs.iter().map(|v| v.screen[0]);
+        let ys = vs.iter().map(|v| v.screen[1]);
+        let (x0, x1) = (xs.clone().fold(f32::MAX, f32::min), xs.fold(f32::MIN, f32::max));
+        let (y0, y1) = (ys.clone().fold(f32::MAX, f32::min), ys.fold(f32::MIN, f32::max));
+        if x1 - x0 > 1023.0 || y1 - y0 > 511.0 {
+            continue;
+        }
+        let n = [0, 1, 2].map(|a| vs[0].normal[a] + vs[1].normal[a] + vs[2].normal[a]);
+        let p = [0, 1, 2].map(|a| vs[0].view[a] + vs[1].view[a] + vs[2].view[a]);
+        if dot(n, p) >= 0.0 {
+            continue;
+        }
+        bounds = [bounds[0].min(x0), bounds[1].min(y0), bounds[2].max(x1), bounds[3].max(y1)];
+        triangles.push((vs[0].view[2] + vs[1].view[2] + vs[2].view[2], idx));
+    }
+    triangles.sort_by(|a, b| b.0.total_cmp(&a.0));
+    if triangles.is_empty() {
+        bounds = [0.0; 4];
+    }
+    let mut vertices = Vec::with_capacity(triangles.len() * 3);
+    for (_, idx) in &triangles {
+        for &i in idx {
+            let pv = &projected[i];
+            let src = &mesh.vertices[i];
+            vertices.push(MeshVertex {
+                x: pv.screen[0],
+                y: pv.screen[1],
+                z: pv.view[2],
+                u: src.uv[0],
+                v: src.uv[1],
+                color: pv.color,
+            });
+        }
+    }
+    let depth = parts.iter().map(|(_, t)| t[2]).sum::<f32>() / parts.len() as f32;
+    Some((MeshDraw { key, mesh: Arc::clone(mesh), vertices, bounds }, depth))
 }

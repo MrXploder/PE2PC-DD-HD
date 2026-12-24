@@ -52,6 +52,8 @@ La opción general `PE2_MODELS=0` para apagar el reemplazo se agrega en la fase 
 - [MODELS.md](src/docs/MODELS.md) creado y agregado a la lista de documentos de [AGENTS.md](AGENTS.md).
 - Lectura de las mallas decidida: `pe2.exe` lee el `.glb` exportado de Blender directamente desde `models/<clave>.glb` del mod ([model_mesh.rs](src/crates/pe2-host/src/mods/model_mesh.rs)), lo valida contra el esqueleto en memoria y lo deja en unidades del programa con piel de hasta 4 influencias por vértice. Agrega `serde_json` como dependencia directa (ya estaba en `Cargo.lock`). La malla de alta resolución del modelo 10200 cumple con la misma validación hecha antes con un script: 5.138 vértices, 7.961 triángulos, 19 huesos idénticos al esqueleto, 3,7 % de peso descartado como máximo. Escrito sin compilar; aún no se dibuja.
 - Primer dump de la zona inicial (`data/dumps/models/`, 9 modelos): el modelo 10200 tiene la clave `9dfdb95656d65363` (variante de paleta `0006`), 19 partes, y su esqueleto en memoria coincide exactamente (traslaciones y padres) con el usado para la malla de alta resolución.
+- Cargador probado en la Steam Deck: `[models] loaded 9dfdb95656d65363 …: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048`. En pantalla se sigue viendo el original: falta el dibujo (fase 1 con piel).
+- Dibujo de la malla escrito, sin compilar: marca en la OT desde `tmdDrawModelStream`, pose con piel, luz y proyección de la GTE en la CPU y dibujo con la textura de la malla desde el atlas; detalle en [MODELS.md](src/docs/MODELS.md). Falta probarlo en la Steam Deck.
 
 ### Siguiente paso
 
