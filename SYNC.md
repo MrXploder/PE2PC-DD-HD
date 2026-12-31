@@ -2,9 +2,20 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Mac M2 · 31 de diciembre de 2026 · 1.1 en curso
+## Deck · 31 de diciembre de 2026 · 1.1 completa
 
-En la Deck, en `64bits`, ejecutar `./build.sh --toolchain-check` y `./build.sh --no-install`. Verificar `src/build/game/pe2game.lib` y `src/target/i686-pc-windows-msvc/release/pe2.exe`, registrar sus SHA-256 y comprobar que el instalado conserva la huella de A. Si pasa, cerrar 1.1 y seguir con 1.2 en el M2. Mantener la reescritura de C y un commit local por etapa. Quedan 28 tareas, incluida 1.1.
+Seguir con [1.2 en el M2](PLAN-64bits.md). Enlazar la prueba mínima de C y Rust por separado del programa. Verificar con `file` y `otool -L` que sea Mach-O ARM64 y ejecutarla de forma nativa sin biblioteca i686, pantalla ni discos. Comprobar el rechazo de reservas por debajo de 4 GiB y repetir la reserva de la ventana alineada. Mantener la reescritura de C y un commit local por etapa. Quedan 27 tareas.
+
+### 1.1 · Separación de destinos
+
+- Deck, rama `64bits`, revisión `f29dcfa`. Pasaron `./build.sh --toolchain-check` y `./build.sh --no-install` en release. Los objetos de prueba de C y Rust son COFF i386 y quedaron en las rutas de `i686-pc-windows-msvc/release` de cada herramienta.
+- La compilación incremental reutilizó las 606 unidades de C. Se regeneró la biblioteca y se verificaron sus 635 objetos COFF i386. El nuevo ejecutable es PE32 i386. A conservó su SHA-256 antes y después. Sin instalación ni ejecución del programa. Registros, versiones y huellas en `.local-codex/fase11/`.
+
+```
+2aed2750af5cdd20125677fff8d944c638f8da90df7a927e446906b3de0f1daf  src/build/game/pe2game.lib
+cecb42806d359005c6f505549b1376311f6143a26f8d3af786abbe36e4a84968  src/target/i686-pc-windows-msvc/release/pe2.exe
+66489786eb7faf964650d7ef98b1f8820981edffcf0a36f7d3b62d595459b8a8  pe2.exe
+```
 
 - M2 con SDK 26.5, Python 3.12.13, Rust y Cargo 1.100.1 y LLVM 22.1.8. Se verificaron los seis archivos de [herramientas](toolchain/manifests/macos-arm64.sha256) y la inclusión de `clang/Tooling/Tooling.h` con Clang++. Enlace de LibTooling pendiente.
 - `./build.sh --toolchain-check` y la variante con `--profile debug` generaron cuatro objetos Mach-O ARM64. Se comprobó por separado un objeto C i686 COFF con `build_game.py --target i686-pc-windows-msvc --toolchain-check`. Pasaron las 14 pruebas de Python con el LLVM local. Sin enlace del programa ni instalación.
