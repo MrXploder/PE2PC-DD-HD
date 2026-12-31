@@ -1,0 +1,12 @@
+test_conditions (test_compare_cases.Cases) ... ok
+test_equal (test_compare_cases.Cases) ... ok
+test_first_difference (test_compare_cases.Cases) ... ok
+test_incomplete (test_compare_cases.Cases) ... ok
+test_replay (test_compare_cases.Cases) ... ok
+test_skipped (test_compare_cases.Cases) ... ok
+test_swap (test_compare_cases.Cases) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.024s
+
+OK

@@ -11,7 +11,7 @@ Actualizado el 31 de diciembre de 2026.
 | 5 | Pipeline de assets del mod pe2dd | Pendiente | Esta página |
 | 6 | Deuda técnica y documentación | Continuo | Esta página |
 | 7 | Distribución en Linux y Steam Deck | Pendiente | Esta página |
-| 8 | Migración a 64 bits | Plan revisado, implementación en pausa antes de la tarea 0.1 | [PLAN-64bits.md](PLAN-64bits.md) |
+| 8 | Migración a 64 bits | 0.3 y 0.4 completas, 0.1 y 0.2 aplazadas | [PLAN-64bits.md](PLAN-64bits.md) |
 
 Las líneas 3 a 7 salen de una revisión estática del código del 22 de diciembre de 2026 (runtime, mods y host). La línea 3 son cambios cortos que evitan perder configuración o mostrar recursos viejos; conviene hacerla antes del prototipo panorámico.
 
@@ -264,6 +264,8 @@ Se hace cuando otra línea toca el archivo, no como trabajo aparte.
 La fase 2 de la línea 8 ejecuta el programa en SteamOS sin Proton; al cerrarla dejan de aplicar los puntos de esta línea que dependen de Proton y el límite de memoria de 32 bits de la línea 6.
 
 ## 8. Migración a 64 bits
+
+El 31 de diciembre se definió el [formato de casos](src/docs/engine/CASES.md) y se verificó el comparador con siete pruebas sintéticas en Python 3.9.6. Pendientes las referencias de la Deck.
 
 Pruebas de referencia en la Deck, luego macOS ARM64, Linux x86-64 y Windows x64, con paridad completa en cada destino. Diseño, restricciones de plataforma, reglas de la reescritura de direcciones y avance en [PLAN-64bits.md](PLAN-64bits.md).
 

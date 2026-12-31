@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Por decisión del usuario, las tareas 0.1 y 0.2 se aplazan hasta una sesión en la Steam Deck; al hacerlas, verificar allí el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. El trabajo sigue con 0.3 y 0.4, que no requieren compilar. Traspaso y notas en `sync/sync.md`. Las 36 tareas siguen pendientes.
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Por decisión del usuario, las tareas 0.1 y 0.2 se aplazan hasta una sesión en la Steam Deck; al hacerlas, verificar allí el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. Se completaron 0.3 y 0.4 con Python 3.9.6. Traspaso y notas en `sync/sync.md`. Quedan 34 tareas pendientes.
 
 ## Decisiones de arquitectura
 
@@ -77,9 +77,11 @@ Versionar código, scripts, manifiestos y casos sintéticos. Excluir SDK, paquet
 
 - **0.2 · Medir el estado inicial.** Con el entorno de la Deck y el ejecutor de pruebas activos, correr `./build.sh --check` y `./build.sh --test`. Este último solo cubre `pe2-host`. Como el entorno de `build.sh` termina con el script, cargar `toolchain/env.sh` desde la raíz, incluir `src/tools` en `PATH` y definir `CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=pe2-test-proton` si no hay ejecutor personalizado. Desde `src/`, añadir `cargo test --release -p pe2-lang-import` y `python3 tools/probe_units.py`. Conservar por separado fallos previos, advertencias y casos sin ejecutar.
 
-- **0.3 · Definir un resultado comparable.** Registrar por caso la revisión, arquitectura, configuración, semilla, entradas, eventos, estados y resultado final. Usar direcciones originales, valores de campos y orden lógico. Excluir punteros del proceso, bytes de relleno y marcas de tiempo absolutas. Guardar las mediciones temporales en una serie aparte.
+- **0.3 · Completada · Definir un resultado comparable.** Registrar por caso la revisión, arquitectura, configuración, semilla, entradas, eventos, estados y resultado final. Usar direcciones originales, valores de campos y orden lógico. Excluir punteros del proceso, bytes de relleno y marcas de tiempo absolutas. Guardar las mediciones temporales en una serie aparte.
 
-- **0.4 · Probar el comparador.** Repetir un caso idéntico y exigir coincidencia. Alterar a propósito un campo en una actualización conocida, cambiar el orden de dos eventos, truncar un registro y omitir el final. Exigir el primer punto de divergencia y el motivo, incluso si el proceso devuelve cero.
+- **0.4 · Completada · Probar el comparador.** Repetir un caso idéntico y exigir coincidencia. Alterar a propósito un campo en una actualización conocida, cambiar el orden de dos eventos, truncar un registro y omitir el final. Exigir el primer punto de divergencia y el motivo, incluso si el proceso devuelve cero.
+
+El [formato y los comandos](src/docs/engine/CASES.md) incluyen la revisión directa de una reproducción. Siete pruebas sintéticas pasaron en Python 3.9.6.
 
 - **0.5 · Ampliar pruebas de código.** Con el formato de 0.3, preparar los casos sintéticos de abajo. Añadir pruebas de límites, conversiones, cancelación y formatos de archivo junto al código que ejercitan. Verificar que una entrada inválida deja intactos los resultados válidos y produce un diagnóstico. Conectar al build `src/port/tests/gte_test.c`, que existe y hoy no se compila.
 
@@ -272,4 +274,4 @@ En cada tarea registrar revisión, destino, entorno, comando, resultado, primer 
 
 Al completar cada paso verificable, actualizar `ROADMAP.md` y la documentación aplicable en `src/docs/engine/`. Actualizar `AGENTS.md` al incorporar la compilación en Mac y los nuevos destinos de la Deck. Las rutas de prueba deben seguir separadas de la instalación. Una futura sustitución de `pe2.exe` requiere respaldo verificado por SHA-256, reemplazo atómico y posibilidad de recuperar la copia anterior.
 
-**Primer avance comprobable.** Conservar los hashes de A y B, ejecutar las pruebas existentes y demostrar que el comparador localiza una diferencia conocida y rechaza un registro incompleto. Hasta ahora solo se inspeccionó el repositorio y se preparó el plan.
+**Primer avance comprobable.** Conservar los hashes de A y B, ejecutar las pruebas existentes y demostrar que el comparador localiza una diferencia conocida y rechaza un registro incompleto. El comparador pasó las pruebas sintéticas. Faltan las referencias A y B.

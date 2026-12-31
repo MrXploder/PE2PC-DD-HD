@@ -1,0 +1,12 @@
+coinciden
+/var/folders/j8/2m8r6c0j1tj1cbdc67dck52m0000gn/T/tmpyygg42dj/a:2 seq=1 / /var/folders/j8/2m8r6c0j1tj1cbdc67dck52m0000gn/T/tmpyygg42dj/b:2 seq=1: $.fields.x: valor distinto
+/var/folders/j8/2m8r6c0j1tj1cbdc67dck52m0000gn/T/tmpyygg42dj/b:3: registro truncado
+/var/folders/j8/2m8r6c0j1tj1cbdc67dck52m0000gn/T/tmpyygg42dj/b:3: final ausente
+/var/folders/j8/2m8r6c0j1tj1cbdc67dck52m0000gn/T/tmpyygg42dj/b: pendiente: pending
+3.9.6 (default, May 22 2026, 11:13:45)
+[Clang 21.0.0 (clang-2100.1.1.101)]
+exit 0
+exit 1
+exit 2
+exit 2
+exit 3
