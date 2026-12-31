@@ -8,21 +8,7 @@ Trabajar solo en la rama local `64bits`, creada desde `master` (`5398643`). Comm
 
 ### Estado
 
-- [PLAN-64bits.md](../PLAN-64bits.md) revisado contra el código: referencias corregidas, sección «Restricciones de plataforma verificadas» y subsección «Reglas de la reescritura» en la fase 1. [ROADMAP.md](../ROADMAP.md) tiene la línea 8 y [AGENTS.md](../AGENTS.md) una excepción a la regla de no compilar en macOS a partir de la tarea 1.1.
-- Decisión del usuario: el C del programa se convierte con el reescritor de fuentes del plan. Se descartó compilarlo como módulo aparte de 32 bits. No volver a proponerlo salvo que el piloto de la fase 1 demuestre que la reescritura no es viable.
-- Tareas 0.1 y 0.2 aplazadas por el usuario hasta una sesión en la Deck. Siguen 0.3 y 0.4, que se hacen en Python y no requieren compilar; el Mac tiene Python 3.9.6, así que el código debe funcionar con 3.9.
-- No hay código nuevo todavía. Las 36 tareas siguen pendientes.
-
-### Propuesta para 0.3 y 0.4
-
-Es un punto de partida, no un diseño cerrado. Ajustarlo si el código lo pide y dejar la decisión en el plan.
-
-- **Formato.** Un archivo JSON Lines por caso. La primera línea es `case`: versión del formato, nombre del caso, revisión, arquitectura, configuración, semilla y entradas. Le siguen `event` (`seq`, nombre y datos, en orden lógico) y `state` (`seq`, nombre y campos, con direcciones originales en texto `0x8xxxxxxx`). La última línea es `end`: estado `ok`, `fail` o `skipped` con motivo, y el número de registros. Las mediciones de tiempo van a un archivo aparte, `<caso>.timing.jsonl`, que el comparador no lee.
-- **Datos excluidos.** Las claves que empiezan con `_` son informativas y no se comparan. Una cadena `0x` de más de 8 dígitos se rechaza como posible puntero del proceso. No se registran bytes de relleno ni horas absolutas.
-- **Comparador** (`src/tools/compare_cases.py`). Revisión y arquitectura no se comparan. Configuración, semilla y entradas sí; si difieren, la comparación es inválida. Informa el primer punto de divergencia, con la línea y el `seq` de cada archivo, la ruta del campo y el motivo: valor distinto, dos registros intercambiados, registros de más o de menos, registro truncado (la última línea no es JSON válido) o final ausente. Un caso `skipped` queda pendiente, nunca coincide. El código de salida del proceso que generó el registro no cuenta. El comparador sale con 0 si coinciden, 1 si divergen, 2 si un registro está incompleto o es inválido, y 3 si queda pendiente.
-- **Reproducciones.** `runtime/replay.rs` escribe en stderr `pe2: replay: out of step at update N: …` (posición u orientación distintas, líneas 369–393), `pe2: replay: update N came after X blanks, Y when recorded` (temporal: a la serie aparte) y `pe2: replay: done at update N`. Sin la línea `done`, la reproducción está incompleta aunque `PE2_REPLAY_EXIT` cierre con código 0 (líneas 297–318). Un adaptador puede convertir esas líneas de `game.log` al formato de arriba.
-- **Pruebas de 0.4.** Con `unittest`, pocas y precisas: un caso repetido coincide; un campo alterado diverge en su `seq`; dos eventos intercambiados se informan como tales; un registro truncado y uno sin final dan 2, también si el proceso terminó con 0; un `skipped` da 3.
-- Documentar el formato en un archivo nuevo de `src/docs/engine/` y actualizar `PLAN-64bits.md` y `ROADMAP.md` al cerrar cada tarea.
+Completadas 0.3 y 0.4 en `877eff0`. Quedan 34 tareas. Las referencias 0.1 y 0.2 siguen aplazadas hasta la Deck. La siguiente tarea local es 0.5. Mantener la decisión de reescribir el C del programa según el plan.
 
 ### Notas para 0.1, cuando se retome en la Deck
 
@@ -41,7 +27,11 @@ Es un punto de partida, no un diseño cerrado. Ajustarlo si el código lo pide y
 
 ### Respuesta
 
-Reescribir esta sección con lo hecho, los comandos, los resultados, los fallos y los commits. Dejar las evidencias en `sync/20261231-64bits/`. El usuario volverá a pedir «lee sync.md».
+Se documentó el [formato](../src/docs/engine/CASES.md), se actualizó el plan y el roadmap y se implementó el comparador. La opción `--replay game.log` revisa una ejecución directamente. Para las pruebas reales queda pendiente generar los registros y la serie temporal.
+
+- `python3 -B -m unittest discover -s src/tools -p test_compare_cases.py -v` pasó siete pruebas con Python 3.9.6. [Resultados](20261231-64bits/tests.txt).
+- `python3 src/tools/compare_cases.py a.jsonl b.jsonl` devolvió 0, 1, 2, 2 y 3 para coincidencia, cambio de campo, truncamiento, final ausente y caso pendiente. [Salida](20261231-64bits/cli.txt).
+- Se corrigió un espacio final en la evidencia y pasó `git diff --cached --check`. Sin compilación, ejecución del programa ni push.
 
 ## Deck · 29 de diciembre · Fase 6 simplificada
 
