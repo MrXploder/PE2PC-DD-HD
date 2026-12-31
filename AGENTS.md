@@ -242,7 +242,9 @@ Usar `./build.sh --toolchain-check` con `--profile release` (predeterminado)
 o `--profile debug`. El destino del M2 es `aarch64-apple-darwin`. Los objetos
 de prueba se separan en `src/build/<destino>/<perfil>/` para C y
 `src/target/<destino>/<perfil>/` para Rust. Usar `./build.sh --pilot` para enlazar la prueba aislada de C y Rust y ejecutar
-cinco comprobaciones de la ventana de memoria. Admite `--profile debug`.
+cinco veces las comprobaciones de la ventana de memoria y de `TmdSource` con
+`main/tmd` convertido. Admite `--profile debug`. El reescritor de direcciones se
+usa con `build_game.py --addr32` (ver `src/docs/engine/ABI.md`).
 El programa completo sigue sin enlazarse en ARM64.
 En la Deck usar `./build.sh --no-install` para recompilar sin instalar.
 

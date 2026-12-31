@@ -72,3 +72,21 @@ Repetir `./build.sh --pilot` en release y con `--profile debug`. Cada ejecución
 La compilación ARM64 trata como errores `int-conversion`, `incompatible-function-pointer-types` e `implicit-function-declaration`, para que una dirección que el reescritor no convirtió no compile en silencio.
 
 Las macros que el reescritor no puede convertir se corrigen bajo `PC_PORT` y dejan el texto original en `#else`. En `main/scratch.h` el cursor del área temporal se guarda como palabra `u32` y se lee y escribe con `pc_ptr` y `pc_addr`. `SCRATCH_STACK_CURSOR` sigue siendo el lvalue original porque unos 173 sitios lo asignan o toman su dirección; `tmd.c` usa `SCRATCH_STACK_GET_CURSOR` y `SCRATCH_STACK_SET_CURSOR`. El resto de usos queda para 1.9.
+
+## Reescritor y piloto de `TmdSource` · 1.5
+
+Desde `src/` en macOS ARM64, con la toolchain de `toolchain/mac` en el `PATH`:
+
+```sh
+python3.12 tools/build_game.py --target aarch64-apple-darwin --addr32 --layouts --filter main/tmd
+python3.12 tools/build_game.py --target aarch64-apple-darwin --addr32 --measure
+python3.12 -m unittest discover -s tools
+```
+
+`tools/addr32/` se compila con LibTooling del LLVM 22.1.8 de la toolchain en `build/aarch64-apple-darwin/tools/addr32`. Analiza cada unidad como i686, escribe sus fuentes y encabezados convertidos en `build/addr32/aarch64-apple-darwin/<imagen>/<objeto>/` y los compila para ARM64 en `build/aarch64-apple-darwin/<perfil>/obj/`. `--measure` escribe y compila aunque haya detenciones; `--layouts` compara la disposición con i686. Dos generaciones dan los mismos bytes.
+
+`./build.sh --pilot` genera `main/tmd` del perfil elegido, lo enlaza con `tools/pilot_tmd.c` y ejecuta un `TmdSource` sintético de tres partes en las dos ventanas. `tmdCreateModel` copia la pose de cada hueso, enlaza los padres con direcciones originales, deja `lightMtx`, `colorMtx` y `source` en sus direcciones PSX y llama a `pc_model_created` con la dirección del objeto. `tmdAllocPrimitiveBuffer` lee después `bufferHalfBytes`, reserva el búfer y restituye el cursor del área temporal. `mods/tmd_source.rs` lee los desplazamientos 0x0C, 0x10, 0x14 y 0x1C para `models.rs` y para el piloto, y el esqueleto que lee coincide con el que copió C. Las palabras originales coinciden entre ventanas. Las funciones que el caso no debe alcanzar abortan con su nombre.
+
+Medición sobre las 604 unidades, 617 pares de unidad e imagen, tras corregir `scratch.h`: 156 pares generados y 461 detenidos. Casi todas las detenciones vienen de macros. En número de líneas detenidas dominan la familia `SCRATCH_STACK_CURSOR` (unas 6.100), `setaddr` (284), `PSX_GTE_SET_MATRIX` (140), `gte_SetTransMatrix` (100), `TASK_MESSAGE_DISPATCH_POINTER` (54) y `ARRAY_SIZE` (44). Fuera de las macros quedan 10 structs anónimos definidos en la declaración, 10 direcciones nativas guardadas en `main/pc/menu.c`, 5 funciones sin símbolo PSX usadas como valor, 4 declaraciones implícitas, 2 llamadas indirectas variádicas y 1 sin prototipo. Es el trabajo de 1.9.
+
+El `size_t` del programa sigue siendo el de 32 bits de `port/include/psyq`. Una función nativa que lo implemente o lo reciba debe declarar el parámetro como `uint32_t`: en ARM64 los 32 bits altos de un argumento de 32 bits no están definidos.

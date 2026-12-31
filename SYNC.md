@@ -2,9 +2,29 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## M2 · 31 de diciembre de 2026 · 1.4 completa
+## M5 · 31 de diciembre de 2026 · 1.5 completa
 
-Seguir con [1.5](PLAN-64bits.md) en el M2. Probar el reescritor con `TmdSource` en C y Rust, comparar con i686 y detener la generación ante un caso ambiguo con archivo y línea. Mantener un commit local por etapa. Quedan 24 tareas.
+Siguiente: en la Deck, comprobar i686 con los cambios de 1.5 (abajo). Después, [1.6](PLAN-64bits.md) en un Mac. Mantener un commit local por etapa. Quedan 23 tareas.
+
+### Tarea para la Deck
+
+Rama `64bits` con los commits de 1.5 (del `6a5fb649` al último). 1.5 cambió código que también usa la referencia i686: `port/include/pc/memory.h` (sin `<stddef.h>`, con `pc_low` y `pc_post_add`), la rama `PC_PORT` de `decomp/include/main/scratch.h` y de `tmdCreateModel` en `decomp/src/main/tmd.c`, y `mods/models.rs`, que ahora lee `TmdSource` con `mods/tmd_source.rs`. En el Mac solo se pudo comprobar la sintaxis i686 de las 604 unidades.
+
+1. Registrar la revisión y el SHA-256 de `pe2.exe` instalado (A, `66489786eb7f…`) antes y después. No instalar nada.
+2. `./build.sh --no-install`, `./build.sh --check --test` y `./build.sh --quick`. Comparar con 0.8 (120 pruebas del programa, 604 unidades, 4 del importador). Separar fallos nuevos de los previos.
+3. Solo informar, sin instalar nada: si `toolchain/sysroot` trae `libclangTooling.a` y `clang/Tooling/Tooling.h` del LLVM 22.1.8, necesarios para compilar `tools/addr32` en la Deck.
+4. Reescribir esta sección con los resultados, y dejar los registros en `.local-codex/fase15-deck/`.
+
+### 1.5 · Conversión híbrida
+
+- Mac del trabajo (Apple M5, SDK 26.5). `./toolchain/setup.sh` verificó los seis paquetes de `toolchain/manifests/macos-arm64.sha256` y Python 3.12.16 se instaló para el usuario con `uv`. El piloto de 1.4 dio los mismos resultados que en el M2. Registros en `.local-codex/m5/` y `.local-codex/fase15/`.
+- [Reescritor y piloto](src/docs/engine/ABI.md). `tools/addr32` (LibTooling) aplica las reglas 1 a 7 y escribe la unidad convertida en `build/addr32/`. `main/tmd` se genera sin detenciones, compila para ARM64 con `int-conversion`, `incompatible-function-pointer-types` e `implicit-function-declaration` como errores y conserva la disposición i686 de cada record salvo `GsOT_TAG`, que pasa de 8 a 4 bytes como en la consola. Dos generaciones dan los mismos bytes.
+- `./build.sh --pilot` y `--profile debug`: cinco procesos correctos por perfil. Además del caso de memoria, el `tmd.o` convertido crea un modelo desde un `TmdSource` sintético, copia la pose inicial, reserva el búfer y llama a `pc_model_created` con la dirección original. Rust lee las mismas palabras con `tmd_source.rs` y coinciden en las dos ventanas. Pasaron 28 pruebas de Python, `rustfmt` y la comprobación sintáctica de 604 unidades i686.
+- Correcciones manuales bajo `PC_PORT` con la rama PSX idéntica (`clang -E -P` sin `PC_PORT`, comparado byte a byte): el cursor del área temporal en `main/scratch.h` y su uso en `tmd.c`. `pc_model_created` pasa a recibir `u32`, como la declara Rust.
+- Medición para 1.9: se generan 156 de 617 pares de unidad e imagen. Casi todas las detenciones vienen de unas pocas macros, sobre todo la familia `SCRATCH_STACK_CURSOR`, `setaddr` y las de matrices GTE. La regla 8 (cadenas en la ventana) queda para 1.10: guardar la dirección de una cadena detiene la generación.
+- Sin instalación, sin discos y sin ejecutar el programa.
+
+## M2 · 31 de diciembre de 2026 · 1.4 completa
 
 ### 1.4 · Direcciones de datos
 

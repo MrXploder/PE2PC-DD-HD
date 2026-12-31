@@ -197,11 +197,12 @@ class Addr32(unittest.TestCase):
                 f"-I{generated}", f"-I{build_game.ROOT / 'port' / 'include'}", "-include", "pc/memory.h",
                 "-include", str(generated / "pc_calls.h")]
 
-    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None):
+    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None, defines=()):
         return subprocess.run(
             [self.binary, "--root", root, "--out", out, "--image", "main", "--object", Path(source).stem,
              *(["--symbols", symbols] if symbols else []), "--", "--target=i686-pc-windows-msvc",
-             f"-resource-dir={self.resource_dir}", "-w", "-Wno-error=implicit-function-declaration", source],
+             f"-resource-dir={self.resource_dir}", "-w", "-Wno-error=implicit-function-declaration", *defines,
+             source],
             cwd=root, capture_output=True, text=True)
 
     def test_identical_and_deterministic(self):
@@ -320,6 +321,23 @@ class Addr32(unittest.TestCase):
             self.assertIn("macro.c:2:9: addr32: macro 'SET'", proc.stderr)
             self.assertIn("macro.c:5 and macro.c:6", proc.stderr)
             self.assertFalse(out.exists() and any(out.rglob("*")))
+
+    def test_manual_fix_under_pc_port_keeps_psx_branch(self):
+        original = ("struct S { char *p; int i; };\n#define SET(f, v) ((f) = (v))\n"
+                    "void g(struct S *s, char *q, int n)\n{\n    SET(s->p, q);\n    SET(s->i, n);\n}\n")
+        fixed = original.replace("    SET(s->p, q);\n",
+                                 "#ifdef PC_PORT\n    s->p = q;\n#else\n    SET(s->p, q);\n#endif\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            (root / "original.c").write_text(original)
+            (root / "fixed.c").write_text(fixed)
+            proc = self.run_tool(root, Path(tmp) / "out", "fixed.c", defines=("-DPC_PORT",))
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            psx = [subprocess.run(["clang", "--target=i686-pc-windows-msvc", "-E", "-P", root / name],
+                                  capture_output=True, text=True, env=self.env, check=True).stdout
+                   for name in ("original.c", "fixed.c")]
+            self.assertEqual(psx[0], psx[1])
 
 
 if __name__ == "__main__":
