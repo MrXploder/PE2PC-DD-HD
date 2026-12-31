@@ -23,6 +23,8 @@ export PATH="$PATH:$ROOT/src/tools"
 export CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER="${CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER:-pe2-test-proton}"
 
 install=1
+explicit_install=0
+validation=0
 args=()
 
 for arg in "$@"; do
@@ -31,6 +33,12 @@ for arg in "$@"; do
             install=0
             ;;
         --install)
+            explicit_install=1
+            ;;
+        --quick|--extended|quick|extended)
+            validation=1
+            install=0
+            args+=("$arg")
             ;;
         --check|--test|-h|--help)
             install=0
@@ -42,7 +50,7 @@ for arg in "$@"; do
     esac
 done
 
-if [[ "$install" == 1 ]]; then
+if [[ "$install" == 1 || "$validation" == 1 && "$explicit_install" == 1 ]]; then
     args+=("--install")
 fi
 

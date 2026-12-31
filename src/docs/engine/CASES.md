@@ -88,3 +88,22 @@ python3 src/tools/replay_session.py replay .local-codex/tramo-01 --exe .local-co
 Sin opciones se parte de una tarjeta vacía, sin mods, a 8×. Al grabar, `--card ruta.mcd` copia una tarjeta de 128 KiB y `--mods` copia los mods locales. Reservar espacio para una copia de los mods en la carpeta de referencia y otra por ejecución. El perfil inicial, los controles y la tarjeta se comprueban por SHA-256. Cada ejecución tiene su propio ejecutable, prefijo, configuración, tarjeta de trabajo y `session.log`. Conservar la carpeta completa fuera de Git.
 
 El código 1 indica una diferencia de posición, orientación o temporización. El 2 indica un error de ejecución o una reproducción sin confirmar, incluido el límite de 600 segundos, ajustable con `--timeout`. El 0 al reproducir confirma el inicio y el final esperados sin diferencias notificadas. El número de posiciones indica cuántas se grabaron. El programa no confirma cada comparación individual. Con cero posiciones solo se comprueba el recorrido de los controles y su temporización. La presentación, el audio y el guardado requieren comprobaciones aparte.
+
+## Validación automática en la Deck
+
+Desde la raíz de una copia de trabajo con la toolchain local, Proton y las dependencias de Cargo ya disponibles, ejecutar `./build.sh --quick`. Usa el snapshot, comprueba las 604 unidades de C, ejecuta las pruebas de Python y de ambos paquetes de Rust y valida los doce casos sintéticos. Los casos de cola y audio requieren la biblioteca de 32 bits de Linux descrita arriba. Añadir `--check` para incluir formato y Clippy. Ambos modos de validación usan las carpetas de compilación de la copia de trabajo y rechazan la instalación.
+
+Para repetir los doce casos y comparar los registros, usar `./build.sh --extended`. Con las dos referencias y FFmpeg con libx264 también ejecuta los 16 casos externos, que requieren Vulkan. Las rutas de `--a`, `--b` y los recursos pueden ser absolutas o relativas a la raíz. Este ejemplo usa las copias locales preparadas en la Deck y muestra las rutas predeterminadas de A y B.
+
+```bash
+D=.local-codex/fase0/pe2dd
+PE2_TEST_VULKAN=1 \
+PE2_TEST_SURFACE_GLB="$D/models/bb455a4fa4b6bf73.glb" \
+PE2_TEST_PORCH="$D/backgrounds/stage2_201_file7_1.png" \
+PE2_TEST_FLOOR="$D/backgrounds/stage2_101_file2_1.png" \
+PE2_TEST_STREET="$D/backgrounds/stage2_201_file2_1.png" \
+PE2_TEST_WEATHER="$D/restored/stage2_201_file2_1.png" \
+./build.sh --extended --a pe2.exe --b .local-codex/fase0/B-release.exe
+```
+
+Cada lote crea `.local-codex/validacion.XXXXXXXX/`. Revisar primero `omisiones.log`. El contador de Rust incluye pruebas que retornan antes de comprobar un recurso ausente. El código cero solo cubre las comprobaciones ejecutadas. Un fallo interrumpe el lote y muestra el comando y su registro. Repetir el mismo comando de validación con las mismas variables. Para revisar un caso, comparar `1/<caso>.jsonl` y `2/<caso>.jsonl` con `compare_cases.py`. Las salidas externas quedan en `externos/A/` y `externos/B/`. Los perfiles, tarjetas y prefijos de Proton de las pruebas se guardan aparte de los de uso normal.

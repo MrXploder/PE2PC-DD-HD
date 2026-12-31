@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.7 en la Deck sin discos. Seguir con 0.8. Quedan 29 tareas. [Referencias y resultados de la Deck](SYNC.md).
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.8 en la Deck sin discos. Seguir con 1.1 en el Mac M2. Quedan 28 tareas. [Referencias y resultados de la Deck](SYNC.md).
 
 ## Decisiones de arquitectura
 
@@ -95,7 +95,9 @@ El [formato y los comandos](src/docs/engine/CASES.md) incluyen la revisión dire
 
 - **0.7 · Completada · Preparar recorridos breves.** [Grabar y reproducir](src/docs/engine/CASES.md) controles con perfiles aislados, una copia de la tarjeta inicial y comprobación de inicio, final, temporización y diferencias de posición. Se verificó el flujo con entradas sintéticas. La primera sesión real queda pendiente para cuando haya una versión funcional de 64 bits.
 
-- **0.8 · Automatizar y documentar.** Integrar la ejecución rápida sin discos y otra ampliada con requisitos explícitos en el flujo de `src/tools/build.py`. Documentar desde qué equipo se ejecuta cada grupo y qué comando reproduce un fallo. Una ejecución sin recursos debe identificar exactamente lo que faltó probar.
+- **0.8 · Completada · Automatizar y documentar.** En la Deck, [validación rápida y ampliada](src/docs/engine/CASES.md) con `./build.sh --quick` y `./build.sh --extended`. Los dos modos rechazan la instalación y detallan las omisiones de recursos.
+
+**Resultado de 0.8.** Pasaron las 604 unidades de C, 12 pruebas de Python y 4 del importador. En las dos pasadas ampliadas con Vulkan y los cinco recursos locales pasaron 120 pruebas del programa por pasada. Coincidieron los doce casos internos repetidos y los 16 externos de A y B. La fase 0 queda cerrada con el alcance sin discos acordado.
 
 ## Pruebas rápidas sin discos
 

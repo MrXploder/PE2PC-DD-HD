@@ -4,7 +4,13 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md).
 
 ## Deck · 31 de diciembre de 2026 · Referencias y pruebas iniciales
 
-Completadas 0.1 a 0.7 en la Deck sin discos. Quedan 29 tareas del [plan](PLAN-64bits.md). Seguir con **0.8** en `64bits`. Guardar un commit local por etapa. Mantener la reescritura de C prevista.
+Fase 0 completa en la Deck con el alcance acordado sin discos. Quedan 28 tareas del [plan](PLAN-64bits.md). Seguir con **1.1 en el Mac M2** en `64bits`. Separar los destinos de compilación y preparar las herramientas ARM64 locales sin alterar la referencia i686. Guardar un commit local por etapa. Mantener la reescritura de C prevista.
+
+### 0.8 · Validación automática
+
+- [Comandos y requisitos](src/docs/engine/CASES.md). Usar `./build.sh --quick` para una pasada y `./build.sh --extended` para repetir, comparar y probar los recursos disponibles. Revisar `omisiones.log` en cada lote. Con las cinco entradas y Vulkan, las dos pasadas ampliadas dieron 120 pruebas correctas cada una. Pasaron las 604 unidades de C, 12 pruebas de Python y 4 del importador. Coincidieron los 12 casos sintéticos repetidos y los 16 externos de A y B.
+- Controles negativos separados. Se rechazaron registros ausentes, truncados, alterados y omitidos, así como cuatro combinaciones incompatibles de opciones. Sin recursos ni referencias se identificaron siete omisiones. Los recorridos, la revisión visual, el audio real y la lectura cruzada quedan pendientes.
+- Se usó el worktree de pruebas `pe2-pruebas/PE2PC-DD-HD`, base `43ebc15` con las fuentes locales sincronizadas. Registros de la rápida en `.local-codex/validacion.o_bczxbv/` y de la ampliada en `.local-codex/validacion.c5s56d5e/` de esa copia. A y B conservaron sus huellas. No se instaló ningún ejecutable.
 
 ### 0.7 · Recorridos breves
 
