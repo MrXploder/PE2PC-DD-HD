@@ -2,9 +2,14 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## M2 · 31 de diciembre de 2026 · 1.2 completa
+## M2 · 31 de diciembre de 2026 · 1.3 completa
 
-Seguir con [1.3 en el M2](PLAN-64bits.md). Inventariar los supuestos de 32 bits, contar avisos por unidad y comparar las disposiciones de estructuras i686 y ARM64, incluidos los campos de bits. Mantener la reescritura de C y un commit local por etapa. Quedan 26 tareas.
+Seguir con [1.4](PLAN-64bits.md) en el M2. Reutilizar la reserva de 1.2 para la ventana y los espejos. Probar el contrato común de C y Rust para `pc_ptr` y `pc_addr`, incluidos cero, límites, alineación, alias, vida útil y dos bases distintas. Mantener la reescritura de C y un commit local por etapa. Quedan 25 tareas.
+
+### 1.3 · Inventario de 32 bits
+
+- [Procedimiento y casos prioritarios](src/docs/engine/ABI.md). Clang 22.1.8, 604 unidades y 566 fuentes. Compilaron 604 en i686 y 4 en ARM64. En ARM64 se registraron 66.540 errores y 28.161 avisos, incluidas repeticiones de encabezados. No se desactivaron las comprobaciones de tamaño.
+- 1.032 variantes iguales y 919 diferentes. En `GsOT_TAG` cambia la posición de `num`. Revisar también `TmdSource`, `GfxCoord` y `TaskSpawnArg` antes de la conversión. Pasaron 21 pruebas de Python. Resultados en `.local-codex/fase13/compile/` y `.local-codex/fase13/sources*.tsv`. Sin cambios de comportamiento, instalación ni acceso a discos.
 
 ### 1.2 · Piloto nativo
 

@@ -1,0 +1,44 @@
+# Inventario de 32 bits · 1.3
+
+Desde la raíz en macOS ARM64, con la instalación de 1.1.
+
+```sh
+export PATH="${PE2_TOOLCHAIN_DIR:-$PWD/toolchain/mac}/llvm/bin:$PATH"
+out=.local-codex/fase13
+python3.12 src/tools/audit_sources.py "$out"
+python3.12 src/tools/audit_abi.py "$out/compile"
+python3.12 -m unittest discover -s src/tools
+```
+
+Se usa el orden de `src/snapshot/units.json`, con índice desde cero. Se conservan los defines de cada unidad y las opciones de `probe_units.py`, sin silenciar avisos. En ARM64 se retiran las opciones de SSE, MMX y secciones de datos. Se genera el encabezado del port y se compila a objeto descartando la salida binaria. Los errores de C se registran para el inventario. El éxito del script indica que terminó el análisis, no que haya compilado cada unidad.
+
+- `compile/units.json` contiene los recuentos por unidad y destino. Las categorías ausentes valen cero. `compile/diagnostics.json` agrupa mensajes idénticos con su ubicación, unidades y revisión. Un mismo encabezado puede generar avisos en cientos de unidades.
+- `compile/layouts.json` agrupa pares de disposiciones del AST, incluidos los campos anidados y sus posiciones de bits. Se emparejan por nombre y orden de aparición dentro de cada unidad. Los anónimos incluyen ubicación. Se excluyen los registros internos de cadenas y argumentos variables del compilador. Una variante es un par de volcados distintos de los demás, no necesariamente un tipo único. Verificar manualmente homónimos y registros de unidades con errores antes de generar conversiones.
+- `compile/raw/` conserva diagnósticos y volcados por índice y destino. Usar `--report-only` solo con las mismas entradas y volcados completos.
+- `sources-files.tsv` identifica los archivos por SHA-256. `sources.tsv` indica línea, primera columna por categoría y revisión, con rutas relativas a `src/`. El barrido léxico incluye ramas inactivas, macros, encabezados, ensamblador, el port y Rust. Puede marcar multiplicaciones como punteros y declaraciones como operaciones con signo. No resuelve alias ni infiere tipos. Los candidatos requieren revisión antes de cambiar código.
+
+## Casos para el piloto
+
+| Lugar en src/ | Hallazgo y comprobación |
+|---|---|
+| port/include/pc/memory.h:35 | `pc_psx_ptr` usa la dirección como puntero. En 1.4 probar ida y vuelta, cero, espejos y límites. |
+| port/src/gte.c:329 y libpress.c:303 | Se reducen direcciones a 32 bits para una clave y para restar un límite. En 1.4 probar direcciones con los mismos bits bajos y rechazar punteros externos. |
+| decomp/include/main/tmd_types.h:48 | `TmdSource` pasa de 36 a 56 bytes por cinco punteros. En 1.5 conservar las cinco palabras originales y validar cada desplazamiento. |
+| decomp/include/main/coord.h:55 | `GfxCoord` pasa de 80 a 120 bytes. Verificar los componentes `long` de las matrices y la alineación de 4 bytes. |
+| decomp/include/main/task_types.h:321 | `TaskSpawnArg` pasa de 4 a 8 bytes y pierde la unión transparente. Probar argumentos con signo, sin signo y direcciones en la misma palabra. |
+| port/include/psyq/libgs.h:34 | `GsOT_TAG` pasa de 8 a 4 bytes. Tras los 24 bits de `p`, `num` cambia del byte 4 al 3. Contrastar bytes con la referencia antes de decidir la representación. |
+| port/src/dispatch.s:11, port/src/boot.c:34 y crates/pe2-host/src/runtime/mod.rs:33 | El salto relativo x86 y la conversión directa a función dependen del destino. En 1.6 probar resolución por imagen, pila, retorno y llamadas de cero a cuatro argumentos. |
+| port/include/pc/thunks.h:14 | `PcThunk` combina dirección original y función nativa. Verificar tamaños y posiciones en ambos lados de la interfaz sin truncar la función. |
+
+## Medición del 31 de diciembre de 2026
+
+Clang 22.1.8 sobre 604 unidades y 566 fuentes distintas. Los totales incluyen cada inclusión de un encabezado.
+
+| Destino | Unidades compiladas | Avisos | Errores |
+|---|---:|---:|---:|
+| i686 MSVC | 604 | 12.944 | 0 |
+| ARM64 macOS | 4 | 28.161 | 66.540 |
+
+En ARM64 hubo 14.541 avisos de puntero a entero, 6.279 reducciones de 64 a 32 bits, 65 firmas de función incompatibles y 5 declaraciones implícitas. Las cuatro unidades que compilaron corresponden a `main/main.c`, `main/gpuext.c`, `main/mem.c` y `debug/nmc_names/nmc_names.c` bajo `decomp/src/`.
+
+Se compararon 1.951 variantes. Coincidieron 1.032 y cambiaron 919, una de ellas con diferencias en campos de bits. El barrido de 2.000 archivos produjo 228.027 candidatos, incluidas 378 líneas con `unsafe`. Estas cifras miden cobertura y repeticiones. No estiman el número de correcciones.
