@@ -247,16 +247,20 @@ def llvm_config(env: dict, *flags: str) -> list[str]:
 
 def build_addr32() -> Path:
     sources = sorted(ADDR32_SOURCES.glob("*.cpp"))
-    if not outdated(ADDR32_BIN, [*sources, Path(__file__)]):
-        return ADDR32_BIN
     env = tool_env()
-    ADDR32_BIN.parent.mkdir(parents=True, exist_ok=True)
     libdir = llvm_config(env, "--libdir")[0]
     cmd = ["clang++", "-O2", "-nostdlib++", *llvm_config(env, "--cxxflags"), *sources, "-o", ADDR32_BIN,
            *llvm_config(env, "--ldflags"), *(f"-l{n}" for n in CLANG_LIBS),
            *llvm_config(env, "--libs"), *llvm_config(env, "--system-libs"),
            f"{libdir}/libc++.a", f"{libdir}/libc++abi.a", f"{libdir}/libunwind.a"]
+    stamp = ADDR32_BIN.with_name("addr32.cmd")
+    signature = " ".join(str(c) for c in cmd)
+    if (not outdated(ADDR32_BIN, [*sources, *ADDR32_SOURCES.glob("*.h")]) and stamp.exists()
+            and stamp.read_text(encoding="utf-8") == signature):
+        return ADDR32_BIN
+    ADDR32_BIN.parent.mkdir(parents=True, exist_ok=True)
     run(cmd, env=env)
+    stamp.write_text(signature, encoding="utf-8")
     return ADDR32_BIN
 
 
@@ -269,16 +273,49 @@ def addr32_args(unit: dict, resource_dir: str) -> list[str]:
     return args
 
 
-def run_addr32(binary: Path, unit: dict, image: str, resource_dir: str) -> tuple[str, str, str]:
+def run_addr32(binary: Path, unit: dict, image: str, resource_dir: str, measure: bool) -> tuple[str, str, str]:
     out = ADDR32_OUT / image / unit["object"]
     symbols = [ROOT / "snapshot" / "symbols" / f"{n}.tsv" for n in dict.fromkeys([image, "main"])]
-    cmd = [binary, "--root", ROOT, "--out", out, "--image", image,
+    cmd = [binary, "--root", ROOT, "--out", out, "--image", image, *(["--keep-output"] if measure else []),
            *(a for s in symbols for a in ("--symbols", s)), "--", *addr32_args(unit, resource_dir)]
     proc = subprocess.run([str(c) for c in cmd], cwd=DECOMP, capture_output=True, text=True, errors="replace")
     return image, unit["object"], proc.stderr if proc.returncode else ""
 
 
-def addr32_mode(filter_prefix: str) -> None:
+def addr32_compile_args(generated: Path, unit: dict, profile: str) -> list:
+    root = ROOT.resolve()
+    skip = ("--target=", "-mno-sse", "-mno-mmx", "-fdata-sections")
+    flags = [f for f in GAME_CFLAGS if not f.startswith(skip) and f not in ("-O2", "-g0")]
+    flags += ["-O2", "-g0"] if profile == "release" else ["-O0", "-g"]
+    mapped = [generated / p.resolve().relative_to(root) if p.resolve().is_relative_to(root) else p
+              for p in INCLUDES]
+    args = [*flags, "--target=aarch64-apple-darwin", "-ffp-contract=off", "-ferror-limit=0",
+            *(f"-I{p}" for p in mapped), f"-I{ROOT / 'port' / 'include'}", "-include", "pc/memory.h"]
+    for name, value in unit["defines"].items():
+        args.append(f"-D{name}" if value is None else f"-D{name}={value}")
+    return args
+
+
+def compile_addr32(unit: dict, image: str, env: dict, profile: str) -> str:
+    generated = ADDR32_OUT / image / unit["object"]
+    source = generated / (DECOMP / unit["source"]).resolve().relative_to(ROOT.resolve())
+    obj = BUILD / ADDR32_TARGET / profile / "obj" / image / f"{unit['object']}.o"
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run(["clang", *addr32_compile_args(generated, unit, profile), "-c", "-o", obj, source],
+                          capture_output=True, text=True, errors="replace", env=env)
+    if proc.returncode:
+        obj.unlink(missing_ok=True)
+    return proc.stderr if proc.returncode else ""
+
+
+def error_kind(line: str) -> str:
+    message = line.split(": error: ", 1)[1]
+    message = re.sub(r"'[^']*'", "'_'", message)
+    message = re.sub(r"\"[^\"]*\"", '"_"', message)
+    return re.sub(r"\d+", "N", message)
+
+
+def addr32_mode(filter_prefix: str, profile: str, measure: bool) -> None:
     run([sys.executable, ROOT / "tools" / "gen_port_headers.py"])
     binary = build_addr32()
     units = json.loads((BUILD / "units.json").read_text())
@@ -288,14 +325,31 @@ def addr32_mode(filter_prefix: str) -> None:
     resource_dir = subprocess.run(["clang", "-print-resource-dir"], capture_output=True, text=True, check=True,
                                   env=env).stdout.strip()
     pairs = [(u, image) for u in units for image in u["overlays"]]
+
+    def job(pair):
+        unit, image = pair
+        image, obj, stop = run_addr32(binary, unit, image, resource_dir, measure)
+        return image, obj, stop, "" if stop and not measure else compile_addr32(unit, image, env, profile)
+
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
-        results = list(pool.map(lambda p: run_addr32(binary, p[0], p[1], resource_dir), pairs))
-    failed = [r for r in results if r[2]]
-    print(f"{len(results) - len(failed)} of {len(results)} pairs generated")
-    for image, obj, message in failed:
+        results = list(pool.map(job, pairs))
+    stopped = [r for r in results if r[2]]
+    broken = [r for r in results if r[3]]
+    compiled = [r for r in results if not r[3] and (measure or not r[2])]
+    print(f"{len(results) - len(stopped)} of {len(results)} pairs generated, "
+          f"{len(compiled)} compiled for {ADDR32_TARGET}")
+    for image, obj, message, _ in stopped:
         print(f"[{image}] {obj}")
         sys.stderr.write(message)
-    if failed:
+    kinds: dict[str, int] = {}
+    for image, obj, _, errors in broken:
+        print(f"[{image}] {obj}: compile errors")
+        for line in errors.splitlines():
+            if ": error: " in line:
+                kinds[error_kind(line)] = kinds.get(error_kind(line), 0) + 1
+    for kind, count in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"{count:7d}  {kind}")
+    if stopped:
         raise SystemExit(1)
 
 
@@ -314,6 +368,8 @@ def main() -> None:
                              "indexing at run time ([ubsan] lines on stderr)")
     parser.add_argument("--addr32", action="store_true",
                         help="rewrite each unit's sources with the addr32 tool (aarch64-apple-darwin)")
+    parser.add_argument("--measure", action="store_true",
+                        help="with --addr32: write the output and compile it even when generation stops")
     parser.add_argument("--filter", default="", help="with --addr32: only objects starting with this prefix")
     args = parser.parse_args()
     if args.addr32:
@@ -321,10 +377,10 @@ def main() -> None:
             parser.error("--addr32 requires --target aarch64-apple-darwin")
         if args.toolchain_check or args.clean or args.route_calls or args.sanitize:
             parser.error("--addr32 must run separately")
-        addr32_mode(args.filter)
+        addr32_mode(args.filter, args.profile, args.measure)
         return
-    if args.filter:
-        parser.error("--filter requires --addr32")
+    if args.filter or args.measure:
+        parser.error("--filter and --measure require --addr32")
     if args.toolchain_check:
         if args.clean or args.route_calls or args.sanitize:
             parser.error("--toolchain-check must run separately")

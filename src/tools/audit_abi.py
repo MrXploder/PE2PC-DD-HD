@@ -49,6 +49,46 @@ def records(text):
     return result
 
 
+def layout_shape(rows):
+    size, fields = None, []
+    for row in rows:
+        offset, _, text = row.partition("|")
+        text = text.strip()
+        if text.startswith("[sizeof="):
+            match = re.match(r"\[sizeof=(\d+),.*?align=(\d+)", text)
+            size = (int(match[1]), int(match[2]))
+        elif text:
+            fields.append((offset.strip(), text.split()[-1]))
+    return size, fields
+
+
+def layout_differences(original, generated):
+    def shapes(text):
+        result, seen = {}, Counter()
+        for (name, _), rows in records(re.sub(r"\((unnamed|anonymous)[^)]*\)", r"(\1)", text)).items():
+            size, fields = layout_shape(rows)
+            anonymous = "(unnamed)" in name or "(anonymous)" in name
+            key = (name, tuple(f[1] for f in fields) if anonymous else ())
+            seen[key] += 1
+            result[key + (seen[key],)] = (size, fields)
+        return result
+
+    a, b = shapes(original), shapes(generated)
+    result = []
+    for key in sorted(a):
+        name = key[0] if key[2] == 1 else f"{key[0]} #{key[2]}"
+        if key not in b:
+            result.append(f"{name}: missing from generated")
+            continue
+        (size_a, fields_a), (size_b, fields_b) = a[key], b[key]
+        if size_a != size_b:
+            result.append(f"{name}: size and alignment {size_a} versus {size_b}")
+        for x, y in zip(fields_a, fields_b):
+            if x != y:
+                result.append(f"{name}.{x[1]}: offset {x[0]} versus {y[0]}")
+    return result
+
+
 def bits(rows):
     return tuple(r for r in rows or () if re.match(r"\d+:", r))
 

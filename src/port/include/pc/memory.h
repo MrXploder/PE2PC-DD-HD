@@ -2,7 +2,6 @@
 #ifndef PC_MEMORY_H
 #define PC_MEMORY_H
 
-#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -31,7 +30,7 @@ int pc_memory_init(void);
  * Use pc_span for checked RAM/scratchpad accesses. */
 int pc_bind_window(uintptr_t base);
 void* pc_ptr(uint32_t addr);
-void* pc_span(uint32_t addr, size_t length, size_t alignment, int optional);
+void* pc_span(uint32_t addr, __SIZE_TYPE__ length, __SIZE_TYPE__ alignment, int optional);
 int pc_try_addr(const void* ptr, uint32_t* out);
 uint32_t pc_addr_at(const void* ptr, const char* file, int line);
 #define pc_addr(ptr) pc_addr_at((ptr), __FILE__, __LINE__)
@@ -41,6 +40,13 @@ static inline uint32_t pc_addr(const void* ptr) { return (uint32_t)(uintptr_t)pt
 #endif
 
 static inline void* pc_psx_ptr(uint32_t addr) { return pc_ptr(addr); }
+static inline uint32_t pc_low(const void* ptr) { return (uint32_t)(uintptr_t)ptr; }
+static inline uint32_t pc_post_add(uint32_t* slot, int32_t delta)
+{
+    uint32_t original = *slot;
+    *slot = original + (uint32_t)delta;
+    return original;
+}
 
 #ifdef __cplusplus
 }
