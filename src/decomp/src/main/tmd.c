@@ -467,12 +467,20 @@ void tmdBuildBufferHalf(TmdObject* model)
 
     useOffsetLayer                           = 0;
     source                                   = model->source;
+#ifdef PC_PORT
+    scratchEnd                               = SCRATCH_STACK_GET_CURSOR(TmdStreamWorkspace);
+#else
     scratchEnd                               = SCRATCH_STACK_CURSOR(TmdStreamWorkspace);
+#endif
     stream                                   = source->stream;
     stageAreaKey                             = GAME_LOCATION_WORD(gGameSession->location);
     reservedWorkspace                        = scratchEnd - 1;
     stageAreaKey                            &= GAME_LOCATION_STAGE_AREA_MASK;
+#ifdef PC_PORT
+    SCRATCH_STACK_SET_CURSOR(TmdStreamWorkspace, reservedWorkspace);
+#else
     SCRATCH_STACK_CURSOR(TmdStreamWorkspace) = reservedWorkspace;
+#endif
     if ((stageAreaKey == GAME_LOCATION_KEY(GAME_STAGE_DRYFIELD, GAME_AREA_DRYFIELD_PARKING_LOT, 0, 0)) ||
         (stageAreaKey == GAME_LOCATION_KEY(GAME_STAGE_DRYFIELD, GAME_AREA_DRYFIELD_TOILET, 0, 0))) {
         useOffsetLayer = 1;

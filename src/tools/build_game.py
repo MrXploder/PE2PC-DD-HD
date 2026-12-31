@@ -285,7 +285,8 @@ def run_addr32(binary: Path, unit: dict, image: str, resource_dir: str, measure:
 
 def addr32_compile_args(generated: Path, unit: dict, profile: str) -> list:
     root = ROOT.resolve()
-    skip = ("--target=", "-mno-sse", "-mno-mmx", "-fdata-sections")
+    skip = ("--target=", "-mno-sse", "-mno-mmx", "-fdata-sections", "-Wno-error=int-conversion",
+            "-Wno-error=incompatible-function-pointer-types", "-Wno-error=implicit-function-declaration")
     flags = [f for f in GAME_CFLAGS if not f.startswith(skip) and f not in ("-O2", "-g0")]
     flags += ["-O2", "-g0"] if profile == "release" else ["-O0", "-g"]
     mapped = [generated / p.resolve().relative_to(root) if p.resolve().is_relative_to(root) else p
@@ -310,6 +311,26 @@ def compile_addr32(unit: dict, image: str, env: dict, profile: str) -> str:
     return proc.stderr if proc.returncode else ""
 
 
+def addr32_layouts(unit: dict, image: str, env: dict, resource_dir: str) -> list[str]:
+    import audit_abi
+    generated = ADDR32_OUT / image / unit["object"]
+    source = generated / (DECOMP / unit["source"]).resolve().relative_to(ROOT.resolve())
+    dump = ["-c", "-o", os.devnull, "-Xclang", "-fdump-record-layouts", "-Xclang", "-fdump-record-layouts-complete"]
+    original = subprocess.run(["clang", *addr32_args(unit, resource_dir)[:-1], *dump, unit["source"]], cwd=DECOMP,
+                              capture_output=True, text=True, errors="replace", env=env)
+    rewritten = subprocess.run(["clang", *addr32_compile_args(generated, unit, "release"), *dump, source],
+                               capture_output=True, text=True, errors="replace", env=env)
+    return audit_abi.layout_differences(without_ot_tag(original.stdout), without_ot_tag(rewritten.stdout))
+
+
+def without_ot_tag(dump: str) -> str:
+    marker = "*** Dumping AST Record Layout"
+    head, *blocks = dump.split(marker)
+    kept = [b for b in blocks
+            if not (re.search(r"\| +unsigned int p$", b, re.M) and re.search(r"\| +unsigned char num$", b, re.M))]
+    return marker.join([head, *kept])
+
+
 def error_kind(line: str) -> str:
     message = line.split(": error: ", 1)[1]
     message = re.sub(r"'[^']*'", "'_'", message)
@@ -317,7 +338,7 @@ def error_kind(line: str) -> str:
     return re.sub(r"\d+", "N", message)
 
 
-def addr32_mode(filter_prefix: str, profile: str, measure: bool) -> None:
+def addr32_mode(filter_prefix: str, profile: str, measure: bool, layouts: bool) -> None:
     run([sys.executable, ROOT / "tools" / "gen_port_headers.py"])
     binary = build_addr32()
     units = json.loads((BUILD / "units.json").read_text())
@@ -331,27 +352,36 @@ def addr32_mode(filter_prefix: str, profile: str, measure: bool) -> None:
     def job(pair):
         unit, image = pair
         image, obj, stop = run_addr32(binary, unit, image, resource_dir, measure)
-        return image, obj, stop, "" if stop and not measure else compile_addr32(unit, image, env, profile)
+        errors = "" if stop and not measure else compile_addr32(unit, image, env, profile)
+        differences = addr32_layouts(unit, image, env, resource_dir) if layouts and not errors else []
+        return image, obj, stop, errors, differences
 
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
         results = list(pool.map(job, pairs))
     stopped = [r for r in results if r[2]]
     broken = [r for r in results if r[3]]
+    different = [r for r in results if r[4]]
     compiled = [r for r in results if not r[3] and (measure or not r[2])]
     print(f"{len(results) - len(stopped)} of {len(results)} pairs generated, "
           f"{len(compiled)} compiled for {ADDR32_TARGET}")
-    for image, obj, message, _ in stopped:
+    for image, obj, message, *_ in stopped:
         print(f"[{image}] {obj}")
         sys.stderr.write(message)
     kinds: dict[str, int] = {}
-    for image, obj, _, errors in broken:
+    for image, obj, _, errors, _ in broken:
         print(f"[{image}] {obj}: compile errors")
         for line in errors.splitlines():
             if ": error: " in line:
                 kinds[error_kind(line)] = kinds.get(error_kind(line), 0) + 1
     for kind, count in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])):
         print(f"{count:7d}  {kind}")
-    if stopped:
+    for image, obj, _, _, differences in different:
+        print(f"[{image}] {obj}: layout differences")
+        for difference in differences:
+            print(f"  {difference}")
+    if layouts:
+        print(f"{sum(len(r[4]) for r in results)} layout differences in {len(different)} pairs")
+    if stopped or different:
         raise SystemExit(1)
 
 
@@ -372,6 +402,8 @@ def main() -> None:
                         help="rewrite each unit's sources with the addr32 tool (aarch64-apple-darwin)")
     parser.add_argument("--measure", action="store_true",
                         help="with --addr32: write the output and compile it even when generation stops")
+    parser.add_argument("--layouts", action="store_true",
+                        help="with --addr32: compare record layouts of the original and the generated unit")
     parser.add_argument("--filter", default="", help="with --addr32: only objects starting with this prefix")
     args = parser.parse_args()
     if args.addr32:
@@ -379,10 +411,10 @@ def main() -> None:
             parser.error("--addr32 requires --target aarch64-apple-darwin")
         if args.toolchain_check or args.clean or args.route_calls or args.sanitize:
             parser.error("--addr32 must run separately")
-        addr32_mode(args.filter, args.profile, args.measure)
+        addr32_mode(args.filter, args.profile, args.measure, args.layouts)
         return
-    if args.filter or args.measure:
-        parser.error("--filter and --measure require --addr32")
+    if args.filter or args.measure or args.layouts:
+        parser.error("--filter, --measure and --layouts require --addr32")
     if args.toolchain_check:
         if args.clean or args.route_calls or args.sanitize:
             parser.error("--toolchain-check must run separately")

@@ -26,7 +26,13 @@ enum { SCRATCH_STACK_HEAD_BYTE_OFFSET = 0x3FC };
 /// below the slot and clear of other live scratchpad storage. Reservations
 /// move the cursor down and releases move it up in reverse order. No bounds or
 /// lifetime checks are provided; released blocks must not remain in use.
+#ifdef PC_PORT
+#include "pc/memory.h"
+#define SCRATCH_STACK_CURSOR_WORD ((u32*)pc_ptr(0x1F800000u + SCRATCH_STACK_HEAD_BYTE_OFFSET))
+#define SCRATCH_STACK_CURSOR_SLOT ((void**)SCRATCH_STACK_CURSOR_WORD)
+#else
 #define SCRATCH_STACK_CURSOR_SLOT ((void**)PLAYSTATION_SCRATCHPAD_ADDRESS(SCRATCH_STACK_HEAD_BYTE_OFFSET))
+#endif
 
 /// Writable `type*` view of the shared downward-growing scratch-stack cursor.
 ///
@@ -49,6 +55,10 @@ enum { SCRATCH_STACK_HEAD_BYTE_OFFSET = 0x3FC };
 /// released storage can be reused, and resetting the cursor ends all current
 /// reservations.
 #define SCRATCH_STACK_CURSOR(type) (*(type**)SCRATCH_STACK_CURSOR_SLOT)
+#ifdef PC_PORT
+#define SCRATCH_STACK_GET_CURSOR(type) ((type*)pc_ptr(*SCRATCH_STACK_CURSOR_WORD))
+#define SCRATCH_STACK_SET_CURSOR(type, value) (*SCRATCH_STACK_CURSOR_WORD = pc_addr((type*)(value)))
+#endif
 
 /// Replaces the shared scratch-stack cursor with an absolute scratchpad pointer.
 ///
@@ -61,10 +71,17 @@ enum { SCRATCH_STACK_HEAD_BYTE_OFFSET = 0x3FC };
 /// Writes the cursor slot once without reading its old value or touching block
 /// data. Performs no clearing, bounds or alignment checks. The untyped pointer
 /// carries an address only; it does not establish a block's type or extent.
+#ifdef PC_PORT
+static inline void _scratchStackSetCursor(void* cursor)
+{
+    *SCRATCH_STACK_CURSOR_WORD = pc_addr(cursor);
+}
+#else
 static inline void _scratchStackSetCursor(void* cursor)
 {
     SCRATCH_STACK_CURSOR(void) = cursor;
 }
+#endif
 
 /// Reserves one uninitialized block on the downward-growing scratch stack.
 ///
@@ -82,7 +99,11 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// The cursor slot is read and written once. Both occurrences of `blockType`
 /// supply a type, with no value argument to evaluate and no caller variables
 /// captured. The result is a pointer value, not a writable cursor lvalue.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RESERVE_BLOCK(blockType) (*SCRATCH_STACK_CURSOR_WORD -= (u32)sizeof(blockType), (blockType*)pc_ptr(*SCRATCH_STACK_CURSOR_WORD))
+#else
 #define SCRATCH_STACK_RESERVE_BLOCK(blockType) ((blockType*)(*SCRATCH_STACK_CURSOR_SLOT = (u8*)*SCRATCH_STACK_CURSOR_SLOT - sizeof(blockType)))
+#endif
 
 /// Releases one block from the downward-growing scratch stack.
 ///
@@ -100,7 +121,11 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// The slot is read and written once. Released bytes are untouched, but become
 /// available for reuse by subsequent reservations. This expression captures no
 /// caller variables and evaluates no value argument.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RELEASE_BLOCK(blockType) (*SCRATCH_STACK_CURSOR_WORD += (u32)sizeof(blockType), (blockType*)pc_ptr(*SCRATCH_STACK_CURSOR_WORD))
+#else
 #define SCRATCH_STACK_RELEASE_BLOCK(blockType) ((blockType*)(*SCRATCH_STACK_CURSOR_SLOT = (u8*)*SCRATCH_STACK_CURSOR_SLOT + sizeof(blockType)))
+#endif
 
 /// Reserves `byteCount` uninitialized bytes on the downward-growing scratch stack.
 ///
@@ -122,7 +147,11 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// and written once. `byteCount` is evaluated once. This expression captures
 /// no caller variables. The result is a pointer value, not a writable cursor
 /// lvalue.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RESERVE_BYTES(byteCount) (*SCRATCH_STACK_CURSOR_WORD -= (u32)(byteCount), pc_ptr(*SCRATCH_STACK_CURSOR_WORD))
+#else
 #define SCRATCH_STACK_RESERVE_BYTES(byteCount) (*SCRATCH_STACK_CURSOR_SLOT = (u8*)*SCRATCH_STACK_CURSOR_SLOT - (byteCount))
+#endif
 
 /// Releases `byteCount` bytes from the downward-growing scratch stack.
 ///
@@ -139,7 +168,11 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// read and written once. Released bytes are untouched, but become available
 /// for reuse by subsequent reservations. `byteCount` is evaluated once. This
 /// expression captures no caller variables.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RELEASE_BYTES(byteCount) (*SCRATCH_STACK_CURSOR_WORD += (u32)(byteCount), pc_ptr(*SCRATCH_STACK_CURSOR_WORD))
+#else
 #define SCRATCH_STACK_RELEASE_BYTES(byteCount) (*SCRATCH_STACK_CURSOR_SLOT = (u8*)*SCRATCH_STACK_CURSOR_SLOT + (byteCount))
+#endif
 
 /// Writable typed view of the scratch-stack cursor through a caller-held slot address.
 ///

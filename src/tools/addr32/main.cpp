@@ -218,7 +218,9 @@ public:
         }
         Res rb = resolve(bl), re = resolve(el);
         if (rb.body != re.body) {
-            why = "expression crosses a macro argument and its body";
+            SourceLocation inBody = rb.body ? rb.loc : re.loc;
+            why = "expression crosses a macro argument and its body of macro '" +
+                  Lexer::getImmediateMacroNameForDiagnostics(inBody, sm, lo).str() + "'";
             return Stop;
         }
         if (!rb.body) {
@@ -237,7 +239,9 @@ public:
         }
         FileID ib = sm.getFileID(rb.loc), ie = sm.getFileID(re.loc);
         if (ib != ie) {
-            why = "expression crosses several macro expansions";
+            why = "expression crosses several macro expansions, from macro '" +
+                  Lexer::getImmediateMacroNameForDiagnostics(rb.loc, sm, lo).str() + "' to macro '" +
+                  Lexer::getImmediateMacroNameForDiagnostics(re.loc, sm, lo).str() + "'";
             return Stop;
         }
         SourceLocation sb = sm.getSpellingLoc(rb.loc), se = sm.getSpellingLoc(re.loc);
