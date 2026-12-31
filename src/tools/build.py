@@ -83,7 +83,12 @@ def main() -> None:
             objects = []
             pilot = output / "pilot"
             release = args.profile == "release"
-            for source in ("tools/window_macos.c", "port/src/address.c", "tools/pilot_memory.c"):
+            step("tmd object", [sys.executable, "tools/build_game.py", "--target", native, "--addr32", "--layouts",
+                                "--filter", "main/tmd", "--profile", args.profile])
+            tmd = ROOT / "build" / native / args.profile / "obj" / "main" / "main" / "tmd.o"
+            objects.extend(["-C", f"link-arg={tmd}"])
+            for source in ("tools/window_macos.c", "port/src/address.c", "tools/pilot_memory.c",
+                           "tools/pilot_tmd.c"):
                 obj = directory / Path(source).with_suffix(".o").name
                 step(source, ["clang", f"--target={native}", "-O2" if release else "-g",
                               "-Iport/include", "-Wall", "-Werror", "-c", source, "-o", obj])

@@ -4,6 +4,9 @@ const WINDOW: u64 = 1 << 32;
 mod memory;
 use memory::{pc_addr, pc_ptr, span};
 
+#[path = "../crates/pe2-host/src/mods/tmd_source.rs"]
+mod tmd_source;
+
 unsafe extern "C" {
     fn map_window(base: u64) -> i32;
     fn pc_bind_window(base: usize) -> i32;
@@ -13,6 +16,15 @@ unsafe extern "C" {
     fn reserve_window(base: *mut u64) -> i32;
     fn release_window(base: u64) -> i32;
     fn probe_page(address: u64) -> i32;
+    fn pilot_tmd_reset(start: u32, end: u32);
+    fn pilot_tmd_create(source: u32, flags: i32) -> u32;
+    fn pilot_tmd_alloc(model: u32) -> i32;
+    fn pilot_tmd_free(model: u32);
+    fn pilot_tmd_created() -> u32;
+    fn pilot_tmd_last_size() -> u32;
+    fn pilot_tmd_last_aux() -> u32;
+    fn pilot_tmd_freed() -> u32;
+    fn pilot_tmd_calls() -> u32;
 }
 
 const RAM: u32 = 0x8000_0000;
@@ -77,6 +89,101 @@ fn exercise(base: u64, other: u64) -> Vec<u32> {
     words
 }
 
+fn put(address: u32, value: u32) {
+    unsafe { pc_ptr(address).cast::<u32>().write_volatile(value) };
+}
+
+fn get(address: u32) -> u32 {
+    unsafe { pilot_load(address) }
+}
+
+fn tmd_case(base: u64) -> Vec<u32> {
+    const SOURCE: u32 = 0x8010_0000;
+    const SKELETON: u32 = 0x8010_0100;
+    const COUNTS: u32 = 0x8010_0200;
+    const VERTS: u32 = 0x8010_0300;
+    const NORMALS: u32 = 0x8010_0400;
+    const STREAM: u32 = 0x8010_0500;
+    const SESSION: u32 = 0x8011_0000;
+    const HEAP: u32 = 0x8014_0000;
+    const SESSION_SLOT: u32 = 0x8005_ed64;
+    const VIEW_COORD: u32 = 0x8007_0f10;
+    const LIGHT: u32 = 0x8007_40a0;
+    const COLOR: u32 = 0x8007_4080;
+    const CURSOR: u32 = SPAD + 0x3fc;
+    const PARENTS: [u32; 3] = [1, 1, 0];
+
+    assert_eq!(unsafe { pc_bind_window(base as usize) }, 1);
+    unsafe { pilot_tmd_reset(HEAP, HEAP + 0x4_0000) };
+    put(SESSION_SLOT, SESSION);
+    put(CURSOR, CURSOR);
+    for (word, value) in
+        [(0, 0), (1, 0x40), (2, 0x10), (3, 3), (4, COUNTS), (5, VERTS), (6, NORMALS), (7, SKELETON), (8, STREAM)]
+    {
+        put(SOURCE + word * 4, value);
+    }
+    for part in 0..3u32 {
+        for word in 0..8 {
+            put(SKELETON + part * 0x24 + word * 4, (part + 1) << 28 | 0x100 + word);
+        }
+        put(SKELETON + part * 0x24 + 0x20, PARENTS[part as usize]);
+        put(COUNTS + part * 4, part + 1);
+    }
+    put(STREAM, 0xffff_ffff);
+
+    let object = unsafe { pilot_tmd_create(SOURCE, 1) };
+    assert_eq!(object, HEAP);
+    assert_eq!(unsafe { pilot_tmd_calls() }, 1);
+    assert_eq!(unsafe { pilot_tmd_last_size() }, 0x34 + 3 * 0x50);
+    assert_eq!(unsafe { pilot_tmd_last_aux() }, 0);
+    assert_eq!(unsafe { pilot_tmd_created() }, object);
+    assert_eq!(get(SOURCE), 1);
+    let coords = object + 0x34;
+    assert_eq!(get(object + 8), coords);
+    assert_eq!(get(object + 0xc), 0x84);
+    assert_eq!(get(object + 0x10), SOURCE);
+    assert_eq!(get(object + 0x14), 0x40 << 16);
+    assert_eq!(get(object + 0x18), 0);
+    assert_eq!(get(object + 0x1c), LIGHT);
+    assert_eq!(get(object + 0x20), COLOR);
+    assert_eq!(get(object + 0x30), 3);
+
+    let shared = tmd_source::read(SOURCE, get);
+    assert_eq!((shared.parts, shared.counts, shared.verts, shared.skeleton), (3, COUNTS, VERTS, SKELETON));
+    let mut words = vec![object, coords, get(object + 0xc), get(object + 0x14)];
+    for part in 0..3u32 {
+        let coord = coords + part * 0x50;
+        assert_eq!(get(coord), 0);
+        for word in 0..8 {
+            let copied = get(coord + 4 + word * 4);
+            assert_eq!(copied, get(shared.skeleton + part * 0x24 + word * 4));
+            words.push(copied);
+        }
+        let parent = get(coord + 0x4c);
+        let index = get(shared.skeleton + part * 0x24 + 0x20);
+        assert_eq!(parent, if index == part { VIEW_COORD } else { coords + index * 0x50 });
+        words.push(parent);
+    }
+    assert_eq!(get(coords + 0x4c + 0x50), VIEW_COORD);
+
+    assert_eq!(unsafe { pilot_tmd_alloc(object) }, 1);
+    assert_eq!(unsafe { pilot_tmd_calls() }, 2);
+    assert_eq!(unsafe { pilot_tmd_last_size() }, 0x80);
+    assert_eq!(unsafe { pilot_tmd_last_aux() }, 1);
+    let buffer = get(object + 0x18);
+    assert_eq!(buffer, (object + 0x34 + 3 * 0x50 + 15) & !15);
+    assert_eq!(get(object + 0x14), 0x40 << 16);
+    assert_eq!(get(CURSOR), CURSOR);
+    assert_eq!(unsafe { pilot_tmd_alloc(object) }, 0);
+    assert_eq!(unsafe { pilot_tmd_calls() }, 2);
+    unsafe { pilot_tmd_free(object) };
+    assert_eq!(unsafe { pilot_tmd_freed() }, buffer);
+    assert_eq!(get(object + 0x18), 0);
+    words.push(buffer);
+    assert_eq!(unsafe { pc_bind_window(0) }, 1);
+    words
+}
+
 fn main() {
     assert_eq!(unsafe { width() } as usize, std::mem::size_of::<usize>());
     assert_eq!(std::mem::size_of::<usize>(), 8);
@@ -99,9 +206,11 @@ fn main() {
         assert_eq!(unsafe { map_window(start) }, 0);
     }
     assert_eq!(exercise(base, other), exercise(other, base));
+    assert_eq!(tmd_case(base), tmd_case(other));
     for start in [base, other] {
         assert_eq!(unsafe { release_window(start) }, 0);
         assert_eq!(unsafe { probe_page(start) }, 0);
     }
+    println!("tmd OK");
     println!("memory OK {base:#x} {other:#x}");
 }

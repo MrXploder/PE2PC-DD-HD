@@ -49,6 +49,7 @@ pub(crate) mod rgba_cache;
 pub mod rooms;
 pub mod sheets;
 pub mod strings;
+mod tmd_source;
 pub mod translate;
 
 pub use backgrounds::{

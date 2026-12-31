@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::{LazyLock, Mutex, OnceLock};
 
+use super::tmd_source::{self, TmdSource};
 use crate::runtime::memory::pc_ptr;
 use crate::runtime::trace;
 
@@ -37,10 +38,7 @@ fn identify(source: u32) -> Option<Model> {
     if !in_ram(source, 0x24) {
         return None;
     }
-    let parts = word(source + 0x0C);
-    let counts = word(source + 0x10);
-    let verts = word(source + 0x14);
-    let skeleton = word(source + 0x1C);
+    let TmdSource { parts, counts, verts, skeleton } = tmd_source::read(source, word);
     if parts > 256 || !in_ram(skeleton, parts * 0x24) {
         return None;
     }

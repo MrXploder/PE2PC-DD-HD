@@ -704,8 +704,8 @@ TmdObject* tmdCreateModel(TmdSource* source, s32 bufferFlags)
         }
 #ifdef PC_PORT
         {
-            extern void pc_model_created(TmdObject* model);
-            pc_model_created(model);
+            extern void pc_model_created(u32 object);
+            pc_model_created(pc_addr(model));
         }
 #endif
     }
