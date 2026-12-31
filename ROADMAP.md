@@ -1,6 +1,6 @@
 # Roadmap de PE2DD
 
-Actualizado el 29 de diciembre de 2026.
+Actualizado el 31 de diciembre de 2026.
 
 | Prioridad | Línea | Estado | Diseño |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Actualizado el 29 de diciembre de 2026.
 | 5 | Pipeline de assets del mod pe2dd | Pendiente | Esta página |
 | 6 | Deuda técnica y documentación | Continuo | Esta página |
 | 7 | Distribución en Linux y Steam Deck | Pendiente | Esta página |
+| 8 | Migración a 64 bits | Plan revisado, implementación en pausa antes de la tarea 0.1 | [PLAN-64bits.md](PLAN-64bits.md) |
 
 Las líneas 3 a 7 salen de una revisión estática del código del 22 de diciembre de 2026 (runtime, mods y host). La línea 3 son cambios cortos que evitan perder configuración o mostrar recursos viejos; conviene hacerla antes del prototipo panorámico.
 
@@ -259,6 +260,12 @@ Se hace cuando otra línea toca el archivo, no como trabajo aparte.
 - `play.sh` busca Proton en todas las bibliotecas de Steam (`libraryfolders.vdf`), no solo en la principal; en una Steam Deck con Proton en la tarjeta SD hoy no lo encontraría.
 - `PE2_HOME` definido una sola vez y un solo proceso escribiendo `game.log`; hoy lo hacen `play.sh` y `play.cmd`.
 - Perfil Steam Deck con escala 3–4× usando el `deck_mode` existente; `PE2DD.desktop` sin "8×" fijo en el nombre.
+
+La fase 2 de la línea 8 ejecuta el programa en SteamOS sin Proton; al cerrarla dejan de aplicar los puntos de esta línea que dependen de Proton y el límite de memoria de 32 bits de la línea 6.
+
+## 8. Migración a 64 bits
+
+Pruebas de referencia en la Deck, luego macOS ARM64, Linux x86-64 y Windows x64, con paridad completa en cada destino. Diseño, restricciones de plataforma, reglas de la reescritura de direcciones y avance en [PLAN-64bits.md](PLAN-64bits.md).
 
 ## Fuera del roadmap
 

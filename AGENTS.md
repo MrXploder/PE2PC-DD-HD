@@ -221,6 +221,9 @@ Distribución de responsabilidades:
 
 No se contempla la compilación desde macOS.
 El entorno oficial de compilación es SteamOS sobre Linux x86_64.
+Excepción: la migración a 64 bits (`PLAN-64bits.md`) incorpora la
+compilación nativa en macOS ARM64 a partir de su tarea 1.1. Hasta
+entonces rige lo anterior.
 
 ### Independencia del entorno de compilación
 
