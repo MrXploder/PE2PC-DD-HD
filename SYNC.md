@@ -4,7 +4,15 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md).
 
 ## Deck · 31 de diciembre de 2026 · Referencias y pruebas iniciales
 
-Completadas 0.1 a 0.5 en la Deck. Quedan 31 tareas. Seguir con **0.6** en `64bits`. Comparar A y B por separado con las mismas entradas externas disponibles. Conservar las dos salidas. Usar una copia instrumentada para las pruebas internas y no atribuir sus resultados a A. Mantener la reescritura de C del [plan](PLAN-64bits.md).
+Completadas 0.1 a 0.6 en la Deck con las entradas disponibles sin discos. Quedan 30 tareas del plan. Seguir con **0.7** en `64bits`. El usuario realiza los recorridos reales de A y B con el mismo perfil de energía, escala 8×, mods activos e inactivos y copias de las tarjetas iniciales. Registrar arranque, carga, movimiento, cámaras, pausa, reinicio, guardado, lectura y cambio de disco. Separar lógica, presentación y audio. Mantener la reescritura de C del [plan](PLAN-64bits.md). Guardar un commit local al completar cada etapa.
+
+### 0.6 · Comparación externa
+
+- Coincidieron los 16 casos de A y B. [Manifiesto](sync/20261231-64bits/externas.json) y [procedimiento](src/docs/engine/CASES.md). Salidas originales separadas en `.local-codex/fase06/externas/A/` y `B/`. Se comprobaron las huellas de los ejecutables y de las 16 entradas. Los 11 archivos generados por cada versión coinciden byte a byte.
+- Vulkan a 8×. Coincidieron los recuentos de 18 efectos y las 21 verificaciones de pantalla, incluida la carga en frío de un fondo sintético. Las siete búsquedas de vídeo devolvieron el fotograma exacto. Las duraciones se conservaron aparte y no sirven para estimar el rendimiento de una sesión.
+- Ambas referencias rechazaron el fotograma cero, el índice 16 en 4 bits, un PNG truncado y el escalado por 9 de una textura de 256 píxeles de ancho. Este último devolvió 1 sin mensaje capturado y conservó la salida válida de 2048 píxeles.
+- Solo en la copia instrumentada con las pruebas de 0.5 se ejecutó `python3 tools/build_game.py --sanitize` seguido de `cargo test --offline --locked --release -p pe2-host`. Pasaron 120 pruebas sin avisos de UBSan. Sus seis registros lógicos coincidieron con 0.5. Clang pedía una biblioteca externa al enlazar. Con `-fno-rtlib-defaultlib` usa los manejadores de `src/port/src/ubsan.c`. Un control separado detectó un desplazamiento de 32 y un índice 2 en un arreglo de dos elementos. Evidencias en `.local-codex/fase06/`.
+- Las comprobaciones de cámaras, máscaras y sesiones que requieren los discos permanecen pendientes. Tampoco se probó la captura final en pantalla. No se accedió a discos ni partidas originales ni se sustituyó el ejecutable instalado.
 
 ### 0.5 · Pruebas sintéticas
 

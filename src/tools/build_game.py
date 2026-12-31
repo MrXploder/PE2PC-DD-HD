@@ -87,7 +87,7 @@ GAME_CFLAGS = [
 # --sanitize: undefined behaviour whose result differs from the R3000's,
 # reported at run time by port/src/ubsan.c. Left shifts of negative values
 # are left out: with -fwrapv they behave as on the console.
-SANITIZE_CFLAGS = ["-fsanitize=shift-exponent,array-bounds"]
+SANITIZE_CFLAGS = ["-fsanitize=shift-exponent,array-bounds", "-fno-rtlib-defaultlib"]
 RUNTIME_CFLAGS = [f"--target={TARGET}", "-O2", "-Wall", "-Wextra", "-Wno-unused-parameter",
                   f"-I{ROOT / 'port' / 'include'}"]
 

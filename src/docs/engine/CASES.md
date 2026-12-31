@@ -55,3 +55,22 @@ Comprobar primero la salida de las pruebas. El comparador acepta dos fallos idé
 | `audio_*` | Reinicio en reposo, cancelación inmediata, reducción de volumen, apertura pendiente y falta de fin de lectura. En el último caso se espera que el supervisor detecte la espera y termine únicamente el proceso de prueba. |
 
 Para aislar el diagnóstico de C después de generar las unidades, ejecutar desde `src/` el comando `python3 -B tools/probe_units.py --show 5`. Comparte opciones y cabeceras con el compilador. Devuelve 0 si todas las unidades seleccionadas pasan, 1 ante errores de compilación y 2 si la selección está vacía.
+
+## Comparación externa de dos ejecutables i686
+
+Desde la raíz en la Deck, con Proton y FFmpeg con libx264. Elegir un directorio de salida que aún no exista. Los ejecutables de entrada deben ser las dos referencias locales verificadas.
+
+```bash
+python3 -B src/tools/reference_cases.py pe2.exe .local-codex/fase0/B-release.exe .local-codex/comparacion-01
+```
+
+El ejecutor genera una sola vez las entradas sintéticas, comprueba sus huellas y ejecuta una copia de cada binario con el mismo lote de comandos. Usa un prefijo de Proton exclusivo del lote y separa el directorio de trabajo, la configuración, la tarjeta y los temporales de A y B. El límite es de 180 segundos por versión. Cada carpeta conserva los registros originales, códigos de salida, archivos producidos y registros JSONL. No se reemplaza una referencia previa. Ante una divergencia, conservar ambas carpetas, comprobar las huellas de las entradas, repetir en otro directorio y revisar el primer campo distinto antes de aprobar el caso.
+
+| Grupo | Qué se compara |
+|---|---|
+| `effects`, `screen`, `cold` | A escala 8×, recuentos de píxeles de 18 efectos y recortes normales e invertidos. El segundo recorrido de pantalla añade un fondo sintético cargado en frío. |
+| `seek`, `zero` | Siete búsquedas exactas en un vídeo H.264 de 45 fotogramas sin audio y rechazo del fotograma cero. Los tiempos quedan en `seek.timing.jsonl`. |
+| `indexed`, `invalid`, `truncated`, `scale`, `overflow`, `convert`, `roundtrip` | Texturas de 4 y 8 bits, índice fuera de rango, PNG truncado, límite de 2048, conservación de la salida válida tras excederlo, conversión desde una escala de grises y relectura. |
+| `prepare`, `finish`, `mod`, `cache` | Preparación y acabado de una textura, comparación con un fondo y una textura sintéticos, dimensiones y contenido de las cachés RGBA. |
+
+Se comparan los campos lógicos y las huellas de las salidas, con tiempos y mensajes de entorno separados. Los casos negativos deben devolver 1. Se comprueba también el estado final de cada caso, ya que dos fallos idénticos pueden coincidir. Las pruebas internas instrumentadas se ejecutan aparte. Las cámaras, máscaras y recorridos que dependen de discos necesitan una sesión local con los recursos del usuario.

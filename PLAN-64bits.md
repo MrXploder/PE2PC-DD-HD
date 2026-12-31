@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.5 en la Deck. Seguir con 0.6. Quedan 31 tareas. [Referencias y resultados de la Deck](SYNC.md).
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.6 en la Deck con las entradas disponibles sin discos. Seguir con 0.7. Quedan 30 tareas. [Referencias y resultados de la Deck](SYNC.md).
 
 ## Decisiones de arquitectura
 
@@ -89,7 +89,9 @@ El [formato y los comandos](src/docs/engine/CASES.md) incluyen la revisión dire
 
 **Resultado de 0.5.** Pasaron 120 pruebas bajo Proton y seis casos de cola y audio en Linux i686. Coincidieron los doce [registros sintéticos](src/docs/engine/CASES.md) en dos ejecuciones. Se corrigió una entrega durante la pausa. KUSEG usó la vista canónica al no estar disponible el espejo físico. Repetir la comprobación directa cuando sea posible y reutilizar las entradas en el piloto de 64 bits.
 
-- **0.6 · Comparar A y B.** Ejecutar en ambas las pruebas externas que admitan. Las pruebas internas nuevas corresponden a B instrumentada por separado. Nunca atribuirlas a A. Si divergen, repetir con las mismas entradas y acordar el resultado esperado antes de aprobar el caso. Conservar ambas salidas sin regenerar automáticamente la referencia.
+- **0.6 · Completada sin discos · Comparar A y B.** Ejecutar en ambas las pruebas externas que admitan. Las pruebas internas nuevas corresponden a B instrumentada por separado. Nunca atribuirlas a A. Si divergen, repetir con las mismas entradas y acordar el resultado esperado antes de aprobar el caso. Conservar ambas salidas sin regenerar automáticamente la referencia.
+
+**Resultado de 0.6.** Coincidieron los [16 casos externos](sync/20261231-64bits/externas.json) y los 11 archivos de salida. La copia instrumentada pasó las 120 pruebas sin avisos de índices o desplazamientos. Se verificaron ambos avisos con un control separado. La validación de cámara, máscaras y sesiones con datos reales sigue pendiente.
 
 - **0.7 · Cubrir sesiones reales.** Medir además en la Deck la presentación a 8× con el mismo perfil de energía en A y B. Con registros locales aportados por el usuario, comparar arranque, carga, movimiento, cambios de cámara, pausa, reinicio, guardado, lectura y cambio de disco. Repetir con mods activos e inactivos. Contrastar estado lógico, presentación y audio por separado.
 

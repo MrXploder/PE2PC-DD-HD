@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "architecture": "i686",
+  "runner": "022c9611b35b55fd326cba161b1d77d40cdadfb3891774f0cb6e860807db6021",
+  "inputs": {
+    "0123456789abcdef-4bit.png": "b7386fce209ddcc720f8bd86222854b31e7317b83d1004154060b7306920a003",
+    "bad/0123456789abcdef-4bit.idx.png": "fc65d489d589726425081e71cad9c88d331a0822a42b1bd47ee7bb61e305b0be",
+    "bad/0123456789abcdef-4bit.idx.toml": "32350b3d9f81e0a519a30fd110f4c7135e3ed4f6dad4102d2910e1d373a22884",
+    "home/dumps/backgrounds/0123456789abcdef.png": "19e532467231ef38908ea7fc498494647f3cbacfbc90fbc1301f237839b900c3",
+    "home/dumps/textures/0123456789abcdef.png": "18be61681ae6dcf65ccd7aa04d44398fdb8a13536e3bd310a65ec0aacee9c311",
+    "home/dumps/textures/index.txt": "6a3b3cad4cfa0e38bb49ff3616a39ee9c7708c840f4790b4e8eaa0000948f466",
+    "home/dumps/textures-indexed/0123456789abcdef-4bit.idx.png": "be8afb6f4230d0d118c6af5013fceb14f0ad83d6e35073769daea7a05d4674db",
+    "home/dumps/textures-indexed/0123456789abcdef-4bit.idx.toml": "32350b3d9f81e0a519a30fd110f4c7135e3ed4f6dad4102d2910e1d373a22884",
+    "home/dumps/textures-indexed/0123456789abcdef-8bit.idx.png": "7d15a9fea5aac021e01aa403e4aa4c7e8fa212095ac2aa105c7f48d5d697dbbe",
+    "home/dumps/textures-indexed/0123456789abcdef-8bit.idx.toml": "a101d6c1a8401255638765ddeef90654725647d5f94f6c4fc3c9b4363be0c119",
+    "home/mods/test/backgrounds/dcd9e8bef9fcac99.png": "9809769f3befe954c0a61b4ee80f3fd00728776fa0a778050dae610592461cfd",
+    "mod/backgrounds/0123456789abcdef.png": "de86cfb9075e2996104a5e896843080a192d0fafaa523d8bab6b6ce557103e3f",
+    "mod/textures/0123456789abcdef.png": "548328fa86422df12315f0d32e50d548fa1fde6a717c58f4148c4d4b3d8a530b",
+    "seek.mp4": "06d540be977fdc41b294db795426241efc0f7e648b8650533503d3770d1e8655",
+    "short/0123456789abcdef-8bit.idx.png": "578ff0506e03bf6a05a2baa11c8e7cb481d7185267f3d1905a96786b018e1a1e",
+    "short/0123456789abcdef-8bit.idx.toml": "a101d6c1a8401255638765ddeef90654725647d5f94f6c4fc3c9b4363be0c119"
+  },
+  "references": {
+    "A": "66489786eb7faf964650d7ef98b1f8820981edffcf0a36f7d3b62d595459b8a8",
+    "B": "cd7c1c00aec7832b7c6d143098978e71c53aa4c9e7b59a076e24cf2a52309163"
+  },
+  "cases": {
+    "effects": {
+      "args": "--pe-effects-check",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {},
+        "counts": [
+          [
+            1,
+            46945,
+            46945,
+            0
+          ],
+          [
+            2,
+            46097,
+            46097,
+            0
+          ],
+          [
+            3,
+            62410,
+            62410,
+            0
+          ],
+          [
+            4,
+            48246,
+            48246,
+            0
+          ],
+          [
+            5,
+            33753,
+            33753,
+            0
+          ],
+          [
+            6,
+            33611,
+            33611,
+            0
+          ],
+          [
+            7,
+            51119,
+            51119,
+            0
+          ],
+          [
+            8,
+            51119,
+            51119,
+            0
+          ],
+          [
+            9,
+            51115,
+            0,
+            51115
+          ],
+          [
+            10,
+            51093,
+            51093,
+            0
+          ],
+          [
+            11,
+            51092,
+            51092,
+            0
+          ],
+          [
+            12,
+            51094,
+            51094,
+            0
+          ],
+          [
+            13,
+            51094,
+            51094,
+            0
+          ],
+          [
+            14,
+            51094,
+            51094,
+            0
+          ],
+          [
+            15,
+            51084,
+            51084,
+            0
+          ],
+          [
+            16,
+            51107,
+            51107,
+            0
+          ],
+          [
+            17,
+            51084,
+            51084,
+            0
+          ],
+          [
+            18,
+            51094,
+            51094,
+            0
+          ]
+        ]
+      },
+      "records": {
+        "A": "5e1cdc55ca49cf91086879a00600cb2f68c3ce6b77f558f3f7f6ae43e0475977",
+        "B": "60087dfb12d13859325c85c5a5db062e9524462192d1f1281691823124509ec9"
+      }
+    },
+    "screen": {
+      "args": "--screen-effects-check",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {},
+        "crops": [
+          [
+            2560,
+            1856,
+            8,
+            false,
+            4751360
+          ],
+          [
+            2560,
+            1912,
+            1,
+            false,
+            4894720
+          ],
+          [
+            2560,
+            1912,
+            0,
+            false,
+            4894720
+          ],
+          [
+            2560,
+            1856,
+            0,
+            false,
+            4751360
+          ],
+          [
+            2560,
+            1920,
+            0,
+            false,
+            4915200
+          ],
+          [
+            2560,
+            1920,
+            0,
+            true,
+            4915200
+          ],
+          [
+            2560,
+            1856,
+            8,
+            true,
+            4751360
+          ],
+          [
+            2560,
+            1912,
+            1,
+            true,
+            4894720
+          ],
+          [
+            2560,
+            1912,
+            0,
+            true,
+            4894720
+          ],
+          [
+            2560,
+            1856,
+            0,
+            true,
+            4751360
+          ]
+        ]
+      },
+      "records": {
+        "A": "2b5a32896ccf1de9732d5308fcba07b62f96953e30b1b04a1f063ae97da15c4e",
+        "B": "cb65eedd8022b64354a6511f6c4159e414aa99f34986654bc21f58ace6776610"
+      }
+    },
+    "cold": {
+      "args": "--screen-effects-check",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": true
+      },
+      "results": {
+        "exit": 0,
+        "files": {},
+        "crops": [
+          [
+            2560,
+            1856,
+            0,
+            false,
+            4751360
+          ],
+          [
+            2560,
+            1856,
+            8,
+            false,
+            4751360
+          ],
+          [
+            2560,
+            1912,
+            1,
+            false,
+            4894720
+          ],
+          [
+            2560,
+            1912,
+            0,
+            false,
+            4894720
+          ],
+          [
+            2560,
+            1856,
+            0,
+            false,
+            4751360
+          ],
+          [
+            2560,
+            1920,
+            0,
+            false,
+            4915200
+          ],
+          [
+            2560,
+            1920,
+            0,
+            true,
+            4915200
+          ],
+          [
+            2560,
+            1856,
+            8,
+            true,
+            4751360
+          ],
+          [
+            2560,
+            1912,
+            1,
+            true,
+            4894720
+          ],
+          [
+            2560,
+            1912,
+            0,
+            true,
+            4894720
+          ],
+          [
+            2560,
+            1856,
+            0,
+            true,
+            4751360
+          ]
+        ]
+      },
+      "records": {
+        "A": "5d646bfbf08d804c040cfcab94fd1e8e978d1e9dec3d7fd5d7975fed145526bd",
+        "B": "b4fde04be917a34fd60fcfeed6748aa469c19d7065a1498c6e42e7e77a0ef3f7"
+      }
+    },
+    "seek": {
+      "args": "--backdrop-seek-check seek.mp4 1 16 45 2 30 15 16",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {},
+        "frames": [
+          1,
+          16,
+          45,
+          2,
+          30,
+          15,
+          16
+        ]
+      },
+      "records": {
+        "A": "f7264223c88ac6b2f4eac5601c0998d1009e43164c96903210fd41484c69f0ec",
+        "B": "29a474bfd6a7452c69ce657e8dc00fa063db9a7c60c099eb840267f3853873d3"
+      }
+    },
+    "zero": {
+      "args": "--backdrop-seek-check seek.mp4 0",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 1,
+        "files": {}
+      },
+      "records": {
+        "A": "9e1348d8c17571ce13daf85d16f8f121eb2c03545a64c10a68145a1f4b40f2d2",
+        "B": "73a95e976d1bfbb0567f322edf23f3bab74d31c7a7ff128bd3ecbfe157736ae0"
+      }
+    },
+    "indexed": {
+      "args": "--indexed-check home/dumps/textures-indexed/0123456789abcdef-4bit.idx.png home/dumps/textures-indexed/0123456789abcdef-8bit.idx.png",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {},
+        "sheets": [
+          [
+            4,
+            256,
+            16,
+            256,
+            16,
+            1
+          ],
+          [
+            8,
+            128,
+            16,
+            128,
+            16,
+            1
+          ]
+        ]
+      },
+      "records": {
+        "A": "2fff7cd9e3a26fee38265daab56f62c24bb5ebe6400d95f7d0ddef24ed956309",
+        "B": "d341357191c24d4bfefa2b6012a87de8b18d915cd78bbbf16301ce84e69c56d7"
+      }
+    },
+    "invalid": {
+      "args": "--indexed-check bad/0123456789abcdef-4bit.idx.png",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 1,
+        "files": {}
+      },
+      "records": {
+        "A": "80a678a8da7929fb9f3d739fdd80c0e700f6431a87849ef6eee0005ed33dbac9",
+        "B": "bd50983ff529c74570b3a02f9c26dbd2cc7bf398ad2fc12c4d7b521640752d0e"
+      }
+    },
+    "truncated": {
+      "args": "--indexed-check short/0123456789abcdef-8bit.idx.png",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 1,
+        "files": {}
+      },
+      "records": {
+        "A": "add294b33a1bc4acd007f2af63e55b5ef752cfe515cf3dd7a3874f1e097900eb",
+        "B": "ab4750023db8f89594101454d25e088d2dc5c4f18a2228496b44c581df139e2a"
+      }
+    },
+    "scale": {
+      "args": "--indexed-scale home/dumps/textures-indexed/0123456789abcdef-4bit.idx.png 8 scaled",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {
+          "0123456789abcdef-4bit.idx.png": "b467242be6bc2171f1d703a96cf7eec1f40fb3111ffe4c5bbf371c9ce3b25d69",
+          "0123456789abcdef-4bit.idx.toml": "38c399110714464bc65ce427b9c4502e729625267d9d1af2b1451a3be118231a"
+        }
+      },
+      "records": {
+        "A": "a95e84d0632e371e03c3b813624732050ffaf2f4e06fb0f136fa18f158dddee1",
+        "B": "675c297bf1c697c529d11b2407717b5992a1aa388dde298ef5414aefc04c9095"
+      }
+    },
+    "overflow": {
+      "args": "--indexed-scale home/dumps/textures-indexed/0123456789abcdef-4bit.idx.png 9 scaled",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 1,
+        "files": {},
+        "preserved": true
+      },
+      "records": {
+        "A": "4391a7cb8c372243fad889f84534352bb3ae141162e07e2f700969b59f32f939",
+        "B": "2510f2a5b82412f86e23c3f4d4d7409611ece8b35b3879c2c88b400fcbcb9763"
+      }
+    },
+    "convert": {
+      "args": "--indexed-from-upscale 0123456789abcdef-4bit.png converted",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {
+          "0123456789abcdef-4bit.idx.png": "50c198dd9069a5ac268359c11c82367cb713575f55983da57ddbd72d7bdaf71b",
+          "0123456789abcdef-4bit.idx.toml": "6c842ca773a320cb36a82fff3d6d8e8dce2b4c9033787a4e66cd87469343c69d"
+        }
+      },
+      "records": {
+        "A": "0c92637ff1cda0bde24c232240fab7f21bfa22858a24008da99a49b06fab30bb",
+        "B": "7c9b4f65b1f90d982f59466a842a711b747539e5072e873604391325efbe519a"
+      }
+    },
+    "roundtrip": {
+      "args": "--indexed-check scaled/0123456789abcdef-4bit.idx.png converted/0123456789abcdef-4bit.idx.png",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {},
+        "sheets": [
+          [
+            4,
+            256,
+            16,
+            2048,
+            128,
+            8
+          ],
+          [
+            4,
+            256,
+            16,
+            512,
+            32,
+            2
+          ]
+        ]
+      },
+      "records": {
+        "A": "8e795b15b55c41c040c28eb115bf16bb30917915a6a6f5a757da148e37b0921f",
+        "B": "f1a3455fc6ad69bc2428b0f4e7633a93f117bee2f7e3ac573d233d01b3fe6daf"
+      }
+    },
+    "prepare": {
+      "args": "--upscale-prepare prepared",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {
+          "0123456789abcdef.png": "1d642534a9be753d838b6da11962f44a00616a392fbc7f716f2bcc848653717d"
+        }
+      },
+      "records": {
+        "A": "e42bb35517a26f94fb97f3c4693541c2d6f911239b6289c6fb507a0778809c38",
+        "B": "fc64281e3a37ad323ad6c32b21ea3a70f1b84c653f1e768602aa8879a77b8cc9"
+      }
+    },
+    "finish": {
+      "args": "--upscale-finish mod/textures finished",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {
+          "textures/0123456789abcdef.png": "b3522c134c771c593c0a17585f1ecbde32004c805ca6c08a5c9f3f7a877eebc2"
+        }
+      },
+      "records": {
+        "A": "1cfc2280b0aa2bf69d7b0290c2ae3753a39e802289b66b366995feb84c91122b",
+        "B": "f7344170530d29b115d17f698bec29c996a11aff4edd969cdbf8f1c2b5ffa41b"
+      }
+    },
+    "mod": {
+      "args": "--mod-check mod report",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {
+          "backgrounds/0123456789abcdef.png": "3ed81addb7a7ae9774e1aa6e091c78916c0bf0cf5b0b0fb01cb53619f06cc3bc",
+          "report.txt": "9dc307aada65746a13a781b61fd9bf5b9d4c4f62d03cc30cbeed63721b0c29bb",
+          "textures/0123456789abcdef.png": "a3b451a1b3723710db92c9c4555b214ad8bfd3243f312a1a9e32f95857cc4724"
+        }
+      },
+      "records": {
+        "A": "924ac9d51f39a1ef47647d7530091ad1e2cf5f2c976105887e0b01f00fbf05e8",
+        "B": "74f48661e97fa6eb16c11398e5fe63c4e916e889e850bab7ddb99f2c2f7b58d6"
+      }
+    },
+    "cache": {
+      "args": "--build-rgba-cache mod cache",
+      "config": {
+        "scale": 8,
+        "modern_pe": true,
+        "mods": false
+      },
+      "results": {
+        "exit": 0,
+        "files": {
+          "backgrounds/0123456789abcdef.rgba": "02b5f6b797da55a94cbf100b675fc668f97f95be7efa4c3da9070a2e8ec1ca68",
+          "textures/0123456789abcdef.rgba": "b5fd2b5a6dc640c2bdc326128a68dbd26a7e27286bb4210f5bd4bbc66cb535f1"
+        }
+      },
+      "records": {
+        "A": "d8d0e83673c8a395cdf0f2131f954ed60311b484dc38431db33b207ef53d8207",
+        "B": "e50df77732261eca7eb056cf5fdaa7ed7547c4ff2a1bc7bce637e1d10b893f7f"
+      }
+    }
+  }
+}
