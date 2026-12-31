@@ -2,6 +2,47 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](../AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
+## Mac · 31 de diciembre de 2026 · Migración a 64 bits, traspaso a Codex
+
+Trabajar solo en la rama local `64bits`, creada desde `master` (`5398643`). Commits del día: `4d177b0`, `4491204`, `dd0f996` y el de este traspaso. Se pueden hacer los commits que hagan falta. Nunca hacer push: lo hace el usuario.
+
+### Estado
+
+- [PLAN-64bits.md](../PLAN-64bits.md) revisado contra el código: referencias corregidas, sección «Restricciones de plataforma verificadas» y subsección «Reglas de la reescritura» en la fase 1. [ROADMAP.md](../ROADMAP.md) tiene la línea 8 y [AGENTS.md](../AGENTS.md) una excepción a la regla de no compilar en macOS a partir de la tarea 1.1.
+- Decisión del usuario: el C del programa se convierte con el reescritor de fuentes del plan. Se descartó compilarlo como módulo aparte de 32 bits. No volver a proponerlo salvo que el piloto de la fase 1 demuestre que la reescritura no es viable.
+- Tareas 0.1 y 0.2 aplazadas por el usuario hasta una sesión en la Deck. Siguen 0.3 y 0.4, que se hacen en Python y no requieren compilar; el Mac tiene Python 3.9.6, así que el código debe funcionar con 3.9.
+- No hay código nuevo todavía. Las 36 tareas siguen pendientes.
+
+### Propuesta para 0.3 y 0.4
+
+Es un punto de partida, no un diseño cerrado. Ajustarlo si el código lo pide y dejar la decisión en el plan.
+
+- **Formato.** Un archivo JSON Lines por caso. La primera línea es `case`: versión del formato, nombre del caso, revisión, arquitectura, configuración, semilla y entradas. Le siguen `event` (`seq`, nombre y datos, en orden lógico) y `state` (`seq`, nombre y campos, con direcciones originales en texto `0x8xxxxxxx`). La última línea es `end`: estado `ok`, `fail` o `skipped` con motivo, y el número de registros. Las mediciones de tiempo van a un archivo aparte, `<caso>.timing.jsonl`, que el comparador no lee.
+- **Datos excluidos.** Las claves que empiezan con `_` son informativas y no se comparan. Una cadena `0x` de más de 8 dígitos se rechaza como posible puntero del proceso. No se registran bytes de relleno ni horas absolutas.
+- **Comparador** (`src/tools/compare_cases.py`). Revisión y arquitectura no se comparan. Configuración, semilla y entradas sí; si difieren, la comparación es inválida. Informa el primer punto de divergencia, con la línea y el `seq` de cada archivo, la ruta del campo y el motivo: valor distinto, dos registros intercambiados, registros de más o de menos, registro truncado (la última línea no es JSON válido) o final ausente. Un caso `skipped` queda pendiente, nunca coincide. El código de salida del proceso que generó el registro no cuenta. El comparador sale con 0 si coinciden, 1 si divergen, 2 si un registro está incompleto o es inválido, y 3 si queda pendiente.
+- **Reproducciones.** `runtime/replay.rs` escribe en stderr `pe2: replay: out of step at update N: …` (posición u orientación distintas, líneas 369–393), `pe2: replay: update N came after X blanks, Y when recorded` (temporal: a la serie aparte) y `pe2: replay: done at update N`. Sin la línea `done`, la reproducción está incompleta aunque `PE2_REPLAY_EXIT` cierre con código 0 (líneas 297–318). Un adaptador puede convertir esas líneas de `game.log` al formato de arriba.
+- **Pruebas de 0.4.** Con `unittest`, pocas y precisas: un caso repetido coincide; un campo alterado diverge en su `seq`; dos eventos intercambiados se informan como tales; un registro truncado y uno sin final dan 2, también si el proceso terminó con 0; un `skipped` da 3.
+- Documentar el formato en un archivo nuevo de `src/docs/engine/` y actualizar `PLAN-64bits.md` y `ROADMAP.md` al cerrar cada tarea.
+
+### Notas para 0.1, cuando se retome en la Deck
+
+- A es el `pe2.exe` instalado en la Deck. El `pe2.exe` local del Mac es del 21 de diciembre y no sirve como A.
+- Para identificar A: SHA-256, tamaño, fecha y ruta del PDB que guarda el ejecutable (registro CodeView), que indica perfil y carpeta de compilación. Compararlo con `src/target/i686-pc-windows-msvc/{debug,release}/pe2.exe` y con los respaldos `pe2-*.exe.bak`. Registrar `HEAD` y `git status` del árbol de la Deck.
+- Ajustes y mods: hashes de `data/pe2.toml`, `play.sh`, `play.cmd` y `PE2DD.desktop`, las variables que fijan y un manifiesto de `data/mods/` con ruta, tamaño y SHA-256. Si el manifiesto es grande, dejarlo fuera de Git y anotar su hash.
+- B se compila en un worktree del commit base (`git merge-base 64bits master`), no en el árbol principal, para no tocar `src/target/` ni `pe2.exe`. El worktree no trae los binarios de `toolchain/`, que están ignorados, y `build.sh` los busca en su propia carpeta. Enlazar `bin`, `cargo`, `rustup`, `sysroot`, `windows-sdk`, `windows-cache` y `packages` de la toolchain principal dentro del `toolchain/` del worktree (quedan ignorados) y ejecutar allí `./build.sh --no-install`. Sin `src/decomp/build`, `gen_units.py` usa `snapshot/`: registrar qué fuente usó. `PE2_COMMIT` sale del git del worktree.
+- Al terminar, comprobar que el hash de A no cambió y que `git status` del árbol principal sigue igual.
+
+### Preferencias del usuario
+
+- Español en respuestas y documentos; con el usuario, lenguaje llano y sin jerga.
+- Código nuevo sin comentarios ni docstrings. Constantes e interfaces de un solo uso, escritas donde se usan.
+- Pruebas pocas, acotadas y precisas; no probar textos ni registros.
+- Commits en Conventional Commits, con tipo y ámbito en inglés y descripción en español. Sin créditos a IA ni `Co-Authored-By`, y sin mencionar otros proyectos.
+
+### Respuesta
+
+Reescribir esta sección con lo hecho, los comandos, los resultados, los fallos y los commits. Dejar las evidencias en `sync/20261231-64bits/`. El usuario volverá a pedir «lee sync.md».
+
 ## Deck · 29 de diciembre · Fase 6 simplificada
 
 Instalada la variante con cielo animado y polvo ligero solamente. Respaldo `pe2-133ea4ab41e3.exe.bak`. En `sync/20261229-cielo-polvo/` constan las huellas y las 114 pruebas correctas, incluida Vulkan sin ventana. Queda pendiente comprobar en pantalla. El programa sigue cerrado.

@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. La implementación queda en pausa antes de la tarea 0.1. Al retomar, verificar en la Steam Deck el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. Las 36 tareas siguen pendientes.
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Por decisión del usuario, las tareas 0.1 y 0.2 se aplazan hasta una sesión en la Steam Deck; al hacerlas, verificar allí el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. El trabajo sigue con 0.3 y 0.4, que no requieren compilar. Traspaso y notas en `sync/sync.md`. Las 36 tareas siguen pendientes.
 
 ## Decisiones de arquitectura
 
