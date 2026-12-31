@@ -1,4 +1,7 @@
 [build]
-# Phase 1 targets 32-bit: game structs overlay disc data and assume 4-byte
-# pointers. 64-bit is a later improvement (see docs/engine/ARCHITECTURE.md).
+# Direct Cargo commands retain the reference target. build.py selects the
+# native target via CARGO_BUILD_TARGET before invoking Cargo.
 target = "i686-pc-windows-msvc"
+
+[target.aarch64-apple-darwin]
+linker = "clang"

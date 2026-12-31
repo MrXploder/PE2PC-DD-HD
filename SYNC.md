@@ -2,9 +2,13 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Deck · 31 de diciembre de 2026 · Referencias y pruebas iniciales
+## Mac M2 · 31 de diciembre de 2026 · 1.1 en curso
 
-Fase 0 completa en la Deck con el alcance acordado sin discos. Quedan 28 tareas del [plan](PLAN-64bits.md). Seguir con **1.1 en el Mac M2** en `64bits`. Separar los destinos de compilación y preparar las herramientas ARM64 locales sin alterar la referencia i686. Guardar un commit local por etapa. Mantener la reescritura de C prevista.
+En la Deck, en `64bits`, ejecutar `./build.sh --toolchain-check` y `./build.sh --no-install`. Verificar `src/build/game/pe2game.lib` y `src/target/i686-pc-windows-msvc/release/pe2.exe`, registrar sus SHA-256 y comprobar que el instalado conserva la huella de A. Si pasa, cerrar 1.1 y seguir con 1.2 en el M2. Mantener la reescritura de C y un commit local por etapa. Quedan 28 tareas, incluida 1.1.
+
+- M2 con SDK 26.5, Python 3.12.13, Rust y Cargo 1.100.1 y LLVM 22.1.8. Se verificaron los seis archivos de [herramientas](toolchain/manifests/macos-arm64.sha256) y la inclusión de `clang/Tooling/Tooling.h` con Clang++. Enlace de LibTooling pendiente.
+- `./build.sh --toolchain-check` y la variante con `--profile debug` generaron cuatro objetos Mach-O ARM64. Se comprobó por separado un objeto C i686 COFF con `build_game.py --target i686-pc-windows-msvc --toolchain-check`. Pasaron las 14 pruebas de Python con el LLVM local. Sin enlace del programa ni instalación.
+- La fase 0 terminó en la Deck sin discos. Las referencias siguientes corresponden a esa máquina.
 
 ### 0.8 · Validación automática
 

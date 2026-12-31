@@ -222,6 +222,10 @@ def compile_unit(unit: dict, keep: list[str], cflags: list[str], stamp: Path) ->
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    default = "aarch64-apple-darwin" if sys.platform == "darwin" else TARGET
+    parser.add_argument("--target", choices=(TARGET, "aarch64-apple-darwin"), default=default)
+    parser.add_argument("--profile", choices=("debug", "release"), default="release")
+    parser.add_argument("--toolchain-check", action="store_true")
     parser.add_argument("--clean", action="store_true")
     parser.add_argument("--route-calls", action="store_true",
                         help="debug build: calls between game functions go through the dispatcher, "
@@ -230,6 +234,22 @@ def main() -> None:
                         help="debug build: report shifts by 32 or more and out-of-bounds array "
                              "indexing at run time ([ubsan] lines on stderr)")
     args = parser.parse_args()
+    if args.toolchain_check:
+        if args.clean or args.route_calls or args.sanitize:
+            parser.error("--toolchain-check must run separately")
+        directory = BUILD / args.target / args.profile
+        directory.mkdir(parents=True, exist_ok=True)
+        obj = directory / "toolchain.o"
+        archive = directory / ("toolchain.lib" if args.target == TARGET else "libtoolchain.a")
+        width = 4 if args.target == TARGET else 8
+        run(["clang", f"--target={args.target}", "-ffp-contract=off",
+             "-O2" if args.profile == "release" else "-g", "-x", "c", "-c", "-", "-o", obj],
+            input=f'_Static_assert(sizeof(void *) == {width}, "ABI"); int width(void) {{ return sizeof(void *); }}')
+        run(["llvm-ar", "rcs", archive, obj])
+        print(archive)
+        return
+    if args.target != TARGET:
+        parser.error("ARM64 port pending; use --toolchain-check")
     if args.clean:
         for d in (OBJ_DIR, LINK_DIR, GAME_DIR, BUILD / "port_include"):
             shutil.rmtree(d, ignore_errors=True)

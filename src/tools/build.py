@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -11,7 +12,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXE = ROOT / "target" / "i686-pc-windows-msvc" / "release" / "pe2.exe"
+I686 = "i686-pc-windows-msvc"
+ARM64 = "aarch64-apple-darwin"
 INSTALLED = ROOT.parent / "pe2.exe"
 
 
@@ -27,7 +29,7 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def install() -> None:
+def install(exe: Path) -> None:
     if INSTALLED.exists():
         old = sha256(INSTALLED)
         backup = INSTALLED.with_name(f"pe2-{old[:12]}.exe.bak")
@@ -35,13 +37,17 @@ def install() -> None:
             shutil.copy2(INSTALLED, backup)
         print(f"== backup {backup.name} sha256 {old}")
     tmp = INSTALLED.with_name("pe2.exe.tmp")
-    shutil.copy2(EXE, tmp)
+    shutil.copy2(exe, tmp)
     os.replace(tmp, INSTALLED)
     print(f"== installed {INSTALLED} sha256 {sha256(INSTALLED)}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    native = ARM64 if (platform.system(), platform.machine()) == ("Darwin", "arm64") else I686
+    parser.add_argument("--target", choices=(ARM64, I686), default=native)
+    parser.add_argument("--profile", choices=("debug", "release"), default="release")
+    parser.add_argument("--toolchain-check", action="store_true", help="compile isolated C and Rust objects")
     parser.add_argument("--check", action="store_true", help="also run cargo fmt --check and clippy")
     parser.add_argument("--test", action="store_true", help="also run the pe2-host tests")
     parser.add_argument("--install", action="store_true", help="replace ../pe2.exe, keeping a backup by its sha256")
@@ -57,6 +63,29 @@ def main() -> None:
             parser.error(f"unknown task {task}")
         setattr(args, task, True)
 
+    if args.target != native:
+        parser.error(f"this host requires {native}")
+    os.environ["CARGO_BUILD_TARGET"] = native
+    os.environ["CARGO_TARGET_DIR"] = str(ROOT / "target")
+    output = ROOT / "target" / native / args.profile
+    print(f"{platform.system()} {platform.machine()} -> {native} ({args.profile}) {output}", flush=True)
+    if args.toolchain_check:
+        if any((args.install, args.quick, args.extended, args.check, args.test, args.a, args.b)):
+            parser.error("--toolchain-check must run separately")
+        step("C archive", [sys.executable, "tools/build_game.py", "--target", native,
+                           "--profile", args.profile, "--toolchain-check"])
+        output.mkdir(parents=True, exist_ok=True)
+        obj = output / "toolchain.o"
+        subprocess.run(["rustc", "--target", native, "--crate-type=lib", "--emit=obj",
+                        "-O" if args.profile == "release" else "-g", "-", "-o", obj],
+                       input=b'pub fn width() -> usize { std::mem::size_of::<usize>() }', check=True)
+        print(f"{obj} sha256 {sha256(obj)}")
+        return
+    if native == ARM64:
+        parser.error("ARM64 host linking pending; use --toolchain-check")
+    if args.profile == "debug" and (args.quick or args.extended or args.install):
+        parser.error("validation and installation require release")
+    profile = ["--release"] if args.profile == "release" else []
     if args.quick and args.extended:
         parser.error("choose --quick or --extended")
     if (args.a or args.b) and not args.extended:
@@ -70,15 +99,15 @@ def main() -> None:
         return
 
     step("units", [sys.executable, "tools/gen_units.py"])
-    step("game library", [sys.executable, "tools/build_game.py"])
-    step("host", ["cargo", "build", "--release"])
+    step("game library", [sys.executable, "tools/build_game.py", "--target", native])
+    step("host", ["cargo", "build", *profile])
     if args.check:
         step("format", ["cargo", "fmt", "--all", "--check"])
-        step("clippy", ["cargo", "clippy", "--release", "-p", "pe2-host", "--tests"])
+        step("clippy", ["cargo", "clippy", *profile, "-p", "pe2-host", "--tests"])
     if args.test:
-        step("tests", ["cargo", "test", "--release", "-p", "pe2-host"])
+        step("tests", ["cargo", "test", *profile, "-p", "pe2-host"])
     if args.install:
-        install()
+        install(output / "pe2.exe")
 
 
 if __name__ == "__main__":
