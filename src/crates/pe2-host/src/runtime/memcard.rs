@@ -98,22 +98,32 @@ fn image_path() -> PathBuf {
     crate::paths::user_dir().join("memcards").join("pe2_card1.mcd")
 }
 
-fn load() -> Card {
-    let path = image_path();
-    let data = match std::fs::read(&path) {
-        Ok(d) if d.len() == CARD_SIZE => d,
-        Ok(d) => {
-            eprintln!("pe2: {}: not a 128 KB card image ({} bytes); using a blank card", path.display(), d.len());
-            formatted()
+fn read_image(path: &std::path::Path) -> std::io::Result<Vec<u8>> {
+    let data = std::fs::read(path)?;
+    if data.len() != CARD_SIZE {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            format!("expected {CARD_SIZE} bytes, got {}", data.len()),
+        ));
+    }
+    Ok(data)
+}
+
+fn load(path: PathBuf) -> Card {
+    let data = match read_image(&path) {
+        Ok(data) => data,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => formatted(),
+        Err(e) => {
+            eprintln!("pe2: cannot read memory card {}: {e}", path.display());
+            vec![0; CARD_SIZE]
         }
-        Err(_) => formatted(),
     };
     Card { path, data, new_card: true }
 }
 
 fn with_state<R>(f: impl FnOnce(&mut State) -> R) -> R {
     let mut s = STATE.lock().unwrap();
-    f(s.get_or_insert_with(|| State { card: load(), open: None, pending: None }))
+    f(s.get_or_insert_with(|| State { card: load(image_path()), open: None, pending: None }))
 }
 
 fn set_checksum(frame: &mut [u8]) {
@@ -206,7 +216,7 @@ impl Card {
     /// Copies between the file at `first` (from byte `ofs`) and `buf`.
     fn file_io(&mut self, first: usize, ofs: usize, buf: &mut [u8], write: bool) -> bool {
         let chain = self.chain(first);
-        if ofs + buf.len() > chain.len() * BLOCK {
+        if ofs.checked_add(buf.len()).is_none_or(|end| end > chain.len() * BLOCK) {
             return false;
         }
         for (i, byte) in buf.iter_mut().enumerate() {
@@ -557,6 +567,60 @@ pub extern "C" fn pcrt_MemCardSync(_mode: i32, cmds: *mut i32, rslt: *mut i32) -
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn card_roundtrip_and_truncated_input() {
+        let _case = crate::synthetic::case("memcard");
+        check_card_files().unwrap();
+    }
+
+    fn check_card_files() -> std::io::Result<()> {
+        let dir = std::env::temp_dir().join(format!(
+            "pe2-card-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
+        ));
+        std::fs::create_dir(&dir)?;
+        let path = dir.join("valid.mcr");
+        let bad = dir.join("partial.mcr");
+        let mut card = load(path.clone());
+        assert_eq!(card.create(b"CASE", 2), MC_ERR_NONE);
+        let first = card.find(b"CASE").unwrap();
+        let mut bytes: Vec<u8> = (0..=255).collect();
+        assert!(card.file_io(first, BLOCK - 1, &mut bytes, true));
+        assert!(card.file_io(first, 2 * BLOCK - 1, &mut [0x80], true));
+        let expected = card.data.clone();
+        for ofs in [2 * BLOCK - 1, usize::MAX] {
+            assert!(!card.file_io(first, ofs, &mut bytes, true));
+            assert_eq!(card.data, expected);
+        }
+        card.save();
+        drop(card);
+        let mut reopened = load(path.clone());
+        let first = reopened.find(b"CASE").unwrap();
+        let mut result = [0; 256];
+        assert!(reopened.file_io(first, BLOCK - 1, &mut result, false));
+        assert_eq!(result.as_slice(), bytes);
+        assert_eq!(reopened.data, expected);
+        std::fs::write(&bad, &expected[..CARD_SIZE - 1])?;
+        assert_eq!(read_image(&bad).unwrap_err().kind(), std::io::ErrorKind::InvalidData);
+        let rejected = load(bad.clone());
+        assert!(!rejected.is_formatted());
+        assert_eq!(rejected.find(b"CASE"), None);
+        assert_eq!(std::fs::read(&bad)?, &expected[..CARD_SIZE - 1]);
+        assert_eq!(read_image(&path)?, expected);
+        crate::synthetic::record(
+            "reopen",
+            &[
+                ("size", expected.len() as u64),
+                ("last", expected[3 * BLOCK - 1].into()),
+                ("truncated", (CARD_SIZE - 1) as u64),
+            ],
+        );
+        std::fs::remove_file(bad)?;
+        std::fs::remove_file(path)?;
+        std::fs::remove_dir(dir)
+    }
 
     #[test]
     fn create_write_read_list() {

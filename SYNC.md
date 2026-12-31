@@ -1,29 +1,62 @@
-# sync.md
+# SYNC.md
 
-Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](../AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
+Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Deck · 31 de diciembre de 2026 · Retomar la fase 0
+## Deck · 31 de diciembre de 2026 · Referencias y pruebas iniciales
 
-El historial se reescribió en el Mac. Antes de actualizar la Deck, revisar el estado y los cambios locales, conservar una copia de las referencias anteriores y comprobar que el remoto contiene la nueva base y este traspaso. Evitar fusionar ambos historiales.
+Completadas 0.1 a 0.5 en la Deck. Quedan 31 tareas. Seguir con **0.6** en `64bits`. Comparar A y B por separado con las mismas entradas externas disponibles. Conservar las dos salidas. Usar una copia instrumentada para las pruebas internas y no atribuir sus resultados a A. Mantener la reescritura de C del [plan](PLAN-64bits.md).
 
-### Estado
+### 0.5 · Pruebas sintéticas
 
-Completadas 0.3 y 0.4 en `0cedfb1`. Quedan 34 tareas. Retomar **0.1 y 0.2** en la Deck antes de 0.5. Mantener la decisión de reescribir el C del programa según el plan. Los cambios desde la base `5732c23` afectan documentación, herramientas de comparación y evidencias. La comparación inicial usa dos ejecutables i686.
+- El diagnóstico de C comparte las opciones de `build_game.py`. Pasaron 604/604 unidades. La prueba de regresión comprueba una unidad válida, una con error y un filtro vacío (salidas 0, 1 y 2). También pasaron las siete pruebas del comparador.
+- Dos ejecuciones con 120 pruebas de `pe2-host` aprobadas en cada una. Las pruebas de memoria y GTE se enlazan desde `pe2tests.lib` solo en el ejecutable de pruebas. Se activaron Vulkan sin ventana y las cinco rutas opcionales de recursos de 0.2. Los seis casos de cola y audio usan un proceso Linux i686 aparte. Los [doce registros lógicos](src/docs/engine/CASES.md) coincidieron al repetirlos. Los tiempos de entrega se guardan aparte.
+- La prueba de interrupciones reprodujo una entrega durante la pausa. En el estado 3 se registró una entrega con el programa suspendido. Al comprobar la pausa antes de entregar el evento ya extraído de la cola, el valor bajó a cero. Tras reanudar se entregaron los siete eventos previstos. El comparador detectó la primera diferencia en `seq=3`, campo `delivered`.
+- Las tarjetas inexistentes se crean al guardar. Una lectura fallida o de tamaño incorrecto se diagnostica y queda como tarjeta sin formato. Se comprobó la reapertura de una partida temporal y el rechazo de una copia truncada.
+- En estas ejecuciones se pudo mapear KSEG1. KUSEG en `0x00010000` no estaba disponible y se comprobó la vista canónica. Quedan por validar ese espejo físico, el piloto en el Mac y las direcciones del proceso por encima de 4 GiB. La falta del fin de lectura se detectó tras el cuarto VBlank sin tocar el bucle del programa.
+- Evidencias locales en `.local-codex/fase05/`, con `irq-antes/`, `uno/` y `dos/`. La copia de pruebas parte de `43ebc159d` con cambios locales. A y B conservan sus huellas. No se instaló nada ni se abrió el programa.
 
-### Orden en la Deck
+### Historial
 
-1. Verificar el entorno, el espacio disponible y el estado del árbol. Identificar A antes de compilar. Confirmar el commit base y usar un worktree separado para B. Ver las notas de 0.1 abajo.
-2. En el worktree de B, ejecutar `./build.sh --no-install`. Guardar el hash del resultado y comprobar de nuevo A. El comando sin opciones instala por defecto.
-3. En el mismo worktree ejecutar por separado `./build.sh --check` y `./build.sh --test`. Para las pruebas adicionales, desde la raíz de B cargar `source toolchain/env.sh`, añadir `export PATH="$PATH:$PWD/src/tools"` y fijar `export CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER="${CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER:-pe2-test-proton}"`. Desde `src/` ejecutar `cargo test --release -p pe2-lang-import` y `python3 tools/probe_units.py`.
-4. En la rama `64bits` repetir `python3 -B -m unittest discover -s src/tools -p test_compare_cases.py -v`. Guardar resultados, advertencias y omisiones por comando. Dejar los registros completos fuera de Git y actualizar el [plan](../PLAN-64bits.md), el [roadmap](../ROADMAP.md) y este archivo con los resultados verificados.
+Al empezar, `64bits` en `43ebc159d29055de1278160cae014234469de27c`, árbol limpio. El cambio de historial ya estaba hecho. Se verificaron en el remoto ambas puntas y la base común. Se conservó el antiguo `master` desde el historial local en `refs/backup/20261231/master` (`e7f825d674965ce6806f77edcb18813ee3ee84f8`). Sin fusionar ramas ni instalar nada.
 
-### Notas para 0.1, cuando se retome en la Deck
+### 0.1 · Dos ejecutables i686
 
-- A es el `pe2.exe` instalado en la Deck. El `pe2.exe` local del Mac es del 21 de diciembre y no sirve como A.
-- Para identificar A: SHA-256, tamaño, fecha y ruta del PDB que guarda el ejecutable (registro CodeView), que indica perfil y carpeta de compilación. Compararlo con `src/target/i686-pc-windows-msvc/{debug,release}/pe2.exe` y con los respaldos `pe2-*.exe.bak`. Registrar `HEAD` y `git status` del árbol de la Deck.
-- Ajustes y mods: hashes de `data/pe2.toml`, `play.sh`, `play.cmd` y `PE2DD.desktop`, las variables que fijan y un manifiesto de `data/mods/` con ruta, tamaño y SHA-256. Si el manifiesto es grande, dejarlo fuera de Git y anotar su hash.
-- B se compila en un worktree del commit base (`git merge-base 64bits master`), no en el árbol principal, para no tocar `src/target/` ni `pe2.exe`. El worktree no trae los binarios de `toolchain/`, que están ignorados, y `build.sh` los busca en su propia carpeta. Enlazar `bin`, `cargo`, `rustup`, `sysroot`, `windows-sdk`, `windows-cache` y `packages` de la toolchain principal dentro del `toolchain/` del worktree (quedan ignorados) y ejecutar allí `./build.sh --no-install`. Sin `src/decomp/build`, `gen_units.py` usa `snapshot/`: registrar qué fuente usó. `PE2_COMMIT` sale del git del worktree.
-- Al terminar, comprobar que el hash de A no cambió y que `git status` del árbol principal sigue igual.
+- **A**, instalado, versión 0.9.3, revisión incrustada `e7f825d67`. 27 395 072 bytes, 30 de diciembre a las 14:09:17 −03. CodeView solo indica `pe2.pdb`. El perfil se confirmó por coincidencia con `src/target/i686-pc-windows-msvc/release/pe2.exe`. Sin binario debug ni coincidencias entre los 15 respaldos. SHA-256 antes y después de las pruebas, `66489786eb7faf964650d7ef98b1f8820981edffcf0a36f7d3b62d595459b8a8`.
+- **B**, base de `64bits` y `master` en `5732c234017d93a1e199d870a5cb588c76c7851c`. Copia de trabajo independiente `pe2-fase0/PE2PC-DD-HD`, sin rama ni cambios locales. Versión 0.9.3, 27 390 464 bytes. Salida inicial en `src/target/i686-pc-windows-msvc/release/pe2.exe` de esa copia. SHA-256 `cd7c1c00aec7832b7c6d143098978e71c53aa4c9e7b59a076e24cf2a52309163`.
+- La revisión incrustada de A no basta para reconstruirlo. Su huella coincide con la instalación de capturas finales registrada en `master` (`72f9b31:sync/20261230-capturas/verified.sha256`). El árbol `src` de la revisión antigua es idéntico al de la base de B. Los cambios de captura de `72f9b31` quedan fuera de B. Tenerlo en cuenta al comparar imágenes.
+
+### Configuración de A
+
+`PE2DD.desktop` abre `play.sh`, que selecciona Proton según `PROTON_PATH` o la instalación local, fija `STEAM_COMPAT_CLIENT_INSTALL_PATH`, `STEAM_COMPAT_DATA_PATH` en el directorio local `proton/`, `SteamAppId=0`, `SteamGameId=0`, `PE2_HOME` en `data/`, `PE2_MODS=1` y `PE2_MODEL_DUMP=1`. `play.cmd` fija raíz, datos, mods y las rutas de ambos discos. Por defecto usa `PE2_MODEL_LIGHT=pixel`, `PE2_MODEL_DEPTH=1`, `PE2_MODEL_DUMP=1` y `PE2_TRACE=models`.
+
+Modo experimental, escala 8, pantalla completa, fuentes HD, FXAA y filtro bicúbico. Mando automático con vibración y movimiento tipo tanque. Ajustes completos en la copia local `ajustes.toml`. Manifiesto ordenado por ruta, con SHA-256, tamaño en bytes y ruta separados por tabuladores. 2757 archivos, 10 362 819 276 bytes.
+
+```
+5e9801b06d4167c3f50494b15d5cec225dfd109e50594a77077641ab41607635  data/pe2.toml
+6daa970f76085444fcc787431e665a850d9f2523c273cc17b13c022702bf8cf3  play.sh
+118710f2e073cd570a7a7d11d20874d77c7fe872a0d0cc5895f71705d82840b2  play.cmd
+24dac0400f0e83f657b2f6bac0e7afc0d3f25ef91e730726bbed454aa9b43e0f  PE2DD.desktop
+baaf0486898b6cc9678195d23397c69099fbe2af1f41ad7398fccb5170e521c1  mods.tsv
+```
+
+### 0.2 · Resultados en la Deck
+
+Linux x86-64, 265 GiB disponibles al inicio. Rust 1.100.1, Cargo 1.100.1, Clang 22.1.8 y Python 3.14.6. Enlaces locales a `bin`, `cargo`, `rustup`, `sysroot`, `windows-sdk` y `packages` en `toolchain/`. No existía `windows-cache`. Se usó el ejecutor `pe2-test-proton` con prefijo independiente. Registros completos y manifiesto en `.local-codex/fase0/` del repositorio principal, excluido por `.gitignore`. Los materiales anteriores están en `.local-codex/anterior/`. Usar el repositorio como espacio de trabajo.
+
+| Comando | Resultado |
+|---|---|
+| `./build.sh --no-install` | Correcto. 604 unidades de `snapshot/` y dos del port. Sin advertencias en la salida. |
+| `./build.sh --check` | Formato y Clippy correctos, sin advertencias. |
+| `./build.sh --test` | 114 pruebas correctas, 0 fallidas, 0 ignoradas. Sin advertencias. Proton inicializó el prefijo de pruebas. |
+| `cargo test --release -p pe2-lang-import` | 4 correctas, 0 fallidas, 0 ignoradas. Sin advertencias. |
+| `python3 tools/probe_units.py` | **187/604 correctas, 417 con errores**, aunque devuelve 0. El script silencia las advertencias con `-w`. |
+| `python3 -B -m unittest discover -s src/tools -p test_compare_cases.py -v` en `64bits` | 7 correctas, sin omisiones ni advertencias. |
+
+Para repetir las pruebas adicionales, desde la raíz de B cargar `source toolchain/env.sh`, añadir `src/tools` al PATH, exportar `CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=pe2-test-proton` y entrar en `src/`. Se aislaron `PE2_HOME`, `PE2_MEMCARD1` y los temporales. Se activó `PE2_TEST_VULKAN=1` y se usaron copias de los mods para `PE2_TEST_SURFACE_GLB`, `PE2_TEST_FLOOR`, `PE2_TEST_PORCH`, `PE2_TEST_STREET` y `PE2_TEST_WEATHER`. No se inició el programa ni se accedió a los discos.
+
+**Fallo previo del diagnóstico.** Con `--show 604` se confirmaron 416 unidades sin includes de `assets/` y dos conflictos de sección en una misma unidad, `src/gameplay/item_panels.c`, líneas 339 y 347. La prueba de control con las opciones reales de compilación dio 604/604. Se conservan ambos resultados de 0.2. La corrección de 0.5 incorpora esas opciones al diagnóstico.
+
+**Referencia para comparar.** Usar `.local-codex/fase0/B-release.exe`, copia verificada de la primera compilación. Los comandos posteriores volvieron a enlazar B. La salida final del worktree tiene SHA-256 `f38e153a26fdc168aee1228672779cef52901ebada632f280ab3cb35063f60a4`. Solo difieren 12 bytes en las fechas de las cabeceras y el identificador CodeView. Ambos árboles seguían limpios después de las pruebas, antes de editar la documentación.
 
 ### Preferencias del usuario
 
@@ -32,13 +65,9 @@ Completadas 0.3 y 0.4 en `0cedfb1`. Quedan 34 tareas. Retomar **0.1 y 0.2** en l
 - Pruebas pocas, acotadas y precisas; no probar textos ni registros.
 - Commits en Conventional Commits, con tipo y ámbito en inglés y descripción en español. Sin créditos a IA ni `Co-Authored-By`, y sin mencionar otros proyectos.
 
-### Respuesta
+### Comparador
 
-Se documentó el [formato](../src/docs/engine/CASES.md), se actualizó el plan y el roadmap y se implementó el comparador. La opción `--replay game.log` revisa una ejecución directamente. Para las pruebas reales queda pendiente generar los registros y la serie temporal.
-
-- `python3 -B -m unittest discover -s src/tools -p test_compare_cases.py -v` pasó siete pruebas con Python 3.9.6. [Resultados](20261231-64bits/tests.txt).
-- `python3 src/tools/compare_cases.py a.jsonl b.jsonl` devolvió 0, 1, 2, 2 y 3 para coincidencia, cambio de campo, truncamiento, final ausente y caso pendiente. [Salida](20261231-64bits/cli.txt).
-- Se corrigió un espacio final en la evidencia y pasó `git diff --cached --check`. Sin compilación, ejecución del programa ni push.
+Se mantienen el [formato](src/docs/engine/CASES.md), la opción `--replay game.log` y los resultados anteriores de [pruebas](sync/20261231-64bits/tests.txt) y [línea de comandos](sync/20261231-64bits/cli.txt).
 
 ## Deck · 29 de diciembre · Fase 6 simplificada
 

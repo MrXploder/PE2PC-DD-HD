@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Por decisión del usuario, las tareas 0.1 y 0.2 se aplazan hasta una sesión en la Steam Deck; al hacerlas, verificar allí el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. Se completaron 0.3 y 0.4 con Python 3.9.6. Traspaso y notas en `sync/sync.md`. Quedan 34 tareas pendientes.
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.5 en la Deck. Seguir con 0.6. Quedan 31 tareas. [Referencias y resultados de la Deck](SYNC.md).
 
 ## Decisiones de arquitectura
 
@@ -73,17 +73,21 @@ Versionar código, scripts, manifiestos y casos sintéticos. Excluir SDK, paquet
 
 ## Orden de trabajo en la Deck
 
-- **0.1 · Aislar las referencias.** Registrar versión, SHA-256, perfil, ajustes y mods del ejecutable instalado A. Compilar B con `./build.sh --no-install` y registrar también revisión, cambios locales y herramientas. Comprobar que A conserva su hash. El comando sin opciones instala por defecto.
+- **0.1 · Completada · Aislar las referencias.** Registrar versión, SHA-256, perfil, ajustes y mods del ejecutable instalado A. Compilar B con `./build.sh --no-install` y registrar también revisión, cambios locales y herramientas. Comprobar que A conserva su hash. El comando sin opciones instala por defecto.
 
-- **0.2 · Medir el estado inicial.** Con el entorno de la Deck y el ejecutor de pruebas activos, correr `./build.sh --check` y `./build.sh --test`. Este último solo cubre `pe2-host`. Como el entorno de `build.sh` termina con el script, cargar `toolchain/env.sh` desde la raíz, incluir `src/tools` en `PATH` y definir `CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=pe2-test-proton` si no hay ejecutor personalizado. Desde `src/`, añadir `cargo test --release -p pe2-lang-import` y `python3 tools/probe_units.py`. Conservar por separado fallos previos, advertencias y casos sin ejecutar.
+- **0.2 · Completada · Medir el estado inicial.** Con el entorno de la Deck y el ejecutor de pruebas activos, correr `./build.sh --check` y `./build.sh --test`. Este último solo cubre `pe2-host`. Como el entorno de `build.sh` termina con el script, cargar `toolchain/env.sh` desde la raíz, incluir `src/tools` en `PATH` y definir `CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=pe2-test-proton` si no hay ejecutor personalizado. Desde `src/`, añadir `cargo test --release -p pe2-lang-import` y `python3 tools/probe_units.py`. Conservar por separado fallos previos, advertencias y casos sin ejecutar.
+
+**Medición del 31 de diciembre.** A intacto (`66489786eb7f`), B aislado (`cd7c1c00aec7`, base `5732c23`). Formato y Clippy correctos. Pasaron 114 pruebas del programa y 4 del importador. El diagnóstico original solo aprobó 187 de 604 unidades pese a devolver 0. Con los includes y la opción de secciones del compilador aprobó las 604. En 0.5 se corrigió la herramienta y se conservó la medición inicial.
 
 - **0.3 · Completada · Definir un resultado comparable.** Registrar por caso la revisión, arquitectura, configuración, semilla, entradas, eventos, estados y resultado final. Usar direcciones originales, valores de campos y orden lógico. Excluir punteros del proceso, bytes de relleno y marcas de tiempo absolutas. Guardar las mediciones temporales en una serie aparte.
 
 - **0.4 · Completada · Probar el comparador.** Repetir un caso idéntico y exigir coincidencia. Alterar a propósito un campo en una actualización conocida, cambiar el orden de dos eventos, truncar un registro y omitir el final. Exigir el primer punto de divergencia y el motivo, incluso si el proceso devuelve cero.
 
-El [formato y los comandos](src/docs/engine/CASES.md) incluyen la revisión directa de una reproducción. Siete pruebas sintéticas pasaron en Python 3.9.6.
+El [formato y los comandos](src/docs/engine/CASES.md) incluyen la revisión directa de una reproducción. Siete pruebas sintéticas pasaron en Python 3.9.6 y 3.14.6.
 
-- **0.5 · Ampliar pruebas de código.** Con el formato de 0.3, preparar los casos sintéticos de abajo. Añadir pruebas de límites, conversiones, cancelación y formatos de archivo junto al código que ejercitan. Verificar que una entrada inválida deja intactos los resultados válidos y produce un diagnóstico. Conectar al build `src/port/tests/gte_test.c`, que existe y hoy no se compila.
+- **0.5 · Completada en la Deck · Ampliar pruebas de código.** Con el formato de 0.3, preparar los casos sintéticos de abajo. Añadir pruebas de límites, conversiones, cancelación y formatos de archivo junto al código que ejercitan. Verificar que una entrada inválida deja intactos los resultados válidos y produce un diagnóstico. Conectar al build `src/port/tests/gte_test.c`, en la biblioteca de pruebas.
+
+**Resultado de 0.5.** Pasaron 120 pruebas bajo Proton y seis casos de cola y audio en Linux i686. Coincidieron los doce [registros sintéticos](src/docs/engine/CASES.md) en dos ejecuciones. Se corrigió una entrega durante la pausa. KUSEG usó la vista canónica al no estar disponible el espejo físico. Repetir la comprobación directa cuando sea posible y reutilizar las entradas en el piloto de 64 bits.
 
 - **0.6 · Comparar A y B.** Ejecutar en ambas las pruebas externas que admitan. Las pruebas internas nuevas corresponden a B instrumentada por separado. Nunca atribuirlas a A. Si divergen, repetir con las mismas entradas y acordar el resultado esperado antes de aprobar el caso. Conservar ambas salidas sin regenerar automáticamente la referencia.
 

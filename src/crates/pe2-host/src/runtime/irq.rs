@@ -292,7 +292,8 @@ pub fn diagnostic_state() -> (u32, bool, bool, bool, bool, bool) {
 }
 
 fn interrupts_enabled() -> bool {
-    GUARD_DEPTH.load(Ordering::SeqCst) == 0
+    !PAUSED.load(Ordering::SeqCst)
+        && GUARD_DEPTH.load(Ordering::SeqCst) == 0
         && !GAME_MASKED.load(Ordering::SeqCst)
         && (!sync_irq() || WAITING.load(Ordering::SeqCst))
 }
@@ -420,5 +421,205 @@ fn deliver(irq: &Irq, handler: Handler) {
     unsafe {
         ResumeThread(game);
         SetEvent(irq.delivered.0);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::runtime::{cdrom, image_cases, vsync};
+    use crate::synthetic::{HARDWARE, case, record, timing};
+    use std::ptr::null_mut;
+
+    struct Sectors;
+
+    impl crate::disc::Disc for Sectors {
+        fn tracks(&self) -> &[crate::disc::Track] {
+            &[]
+        }
+
+        fn total_sectors(&self) -> u32 {
+            2
+        }
+
+        fn read_sector(&mut self, lba: u32, out: &mut crate::disc::RawSector) -> crate::disc::Result<()> {
+            let data = image_cases::bytes(2);
+            let offset = lba as usize * 16;
+            out[24..40].copy_from_slice(&data[offset..offset + 16]);
+            Ok(())
+        }
+    }
+
+    static CALLBACKS: AtomicU32 = AtomicU32::new(0);
+    static READ_TRACE: AtomicU32 = AtomicU32::new(0);
+    static PROTECTED: AtomicBool = AtomicBool::new(false);
+    static ORDER: AtomicU32 = AtomicU32::new(0);
+    static DELAYS: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
+
+    fn check_context() {
+        if !in_handler() || !interrupts_enabled() {
+            PROTECTED.store(true, Ordering::SeqCst);
+        }
+    }
+
+    extern "C" fn ready(status: u32, _: u32, _: u32, _: u32) -> u32 {
+        check_context();
+        let index = CALLBACKS.fetch_add(1, Ordering::SeqCst);
+        let installed = u32::from(image_cases::installed());
+        READ_TRACE
+            .try_update(Ordering::SeqCst, Ordering::SeqCst, |trace| Some((trace << 4) | (installed << 3) | status))
+            .unwrap();
+        if status == 1 && index < 2 {
+            let address = image_cases::LOAD + index * 16;
+            cdrom::pcrt_CdGetSector(address as *mut u8, 4);
+        }
+        0
+    }
+
+    fn wait_for(condition: impl Fn() -> bool) {
+        let deadline = Instant::now() + Duration::from_secs(5);
+        wait_until(|| condition() || Instant::now() >= deadline);
+        assert!(
+            condition(),
+            "IRQ timeout, state {:?}, delivered {}",
+            diagnostic_state(),
+            DELIVERED.load(Ordering::SeqCst)
+        );
+    }
+
+    fn run_child() {
+        let mut child = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "runtime::irq::tests::synthetic_interrupts_and_modules", "--nocapture"])
+            .env("PE2_IRQ_CHILD", "1")
+            .spawn()
+            .unwrap();
+        let deadline = Instant::now() + Duration::from_secs(15);
+        loop {
+            if let Some(status) = child.try_wait().unwrap() {
+                assert!(status.success(), "IRQ child exited with {status}");
+                return;
+            }
+            if Instant::now() >= deadline {
+                child.kill().unwrap();
+                child.wait().unwrap();
+                panic!("IRQ child timed out");
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
+    #[test]
+    fn synthetic_interrupts_and_modules() {
+        if std::env::var_os("PE2_IRQ_CHILD").is_none() {
+            run_child();
+            return;
+        }
+        let _case = case("irq");
+        let _hardware = HARDWARE.lock().unwrap();
+        let modules = image_cases::Modules::start();
+        image_cases::load(1, 32, 0);
+        modules.install_callback(ready);
+        cdrom::start(vec![Box::new(Sectors)]);
+        cdrom::pcrt_CdReadyCallback(image_cases::CALLBACK);
+        let mut saved = [0; 64];
+        let expected = std::array::from_fn::<_, 64, _>(|i| 0x504532u32.wrapping_add(i as u32));
+        unsafe {
+            pcgte_save(saved.as_mut_ptr());
+            pcgte_restore(expected.as_ptr());
+        }
+        let hold = guard();
+        start();
+        vsync::pcrt_EnterCriticalSection();
+        let due = Instant::now();
+        for (index, delay) in DELAYS.iter().enumerate() {
+            schedule(
+                due,
+                Box::new(move || {
+                    check_context();
+                    delay.store(due.elapsed().as_nanos() as u64, Ordering::SeqCst);
+                    ORDER
+                        .try_update(Ordering::SeqCst, Ordering::SeqCst, |order| Some((order << 4) | (index as u32 + 1)))
+                        .unwrap();
+                    unsafe { pcgte_restore([u32::MAX; 64].as_ptr()) };
+                }),
+            );
+        }
+        cdrom::pcrt_CdControlF(6, std::ptr::null());
+        wait_for(|| PENDING.load(Ordering::SeqCst));
+        for _ in 0..8 {
+            assert_eq!(cdrom::pcrt_CdReady(1, null_mut()), 0);
+            assert_eq!(cdrom::pcrt_CdSync(1, null_mut()), 2);
+        }
+        assert_eq!(DELIVERED.load(Ordering::SeqCst), 0);
+        record("masked", &[("pending", 1), ("delivered", 0), ("polls", 8)]);
+        let controller = std::thread::spawn(|| {
+            loop {
+                if !WAITING.load(Ordering::SeqCst) {
+                    std::thread::yield_now();
+                    continue;
+                }
+                set_paused(true);
+                let mut context: CONTEXT = unsafe { std::mem::zeroed() };
+                context.ContextFlags = CONTEXT_CONTROL_X86;
+                unsafe { GetThreadContext(IRQ.get().unwrap().game_thread.0, &mut context) };
+                if !WAITING.load(Ordering::SeqCst) {
+                    set_paused(false);
+                    continue;
+                }
+                set_paused(true);
+                vsync::pcrt_ExitCriticalSection();
+                let paused = PAUSED.load(Ordering::SeqCst);
+                let enabled = interrupts_enabled();
+                let deadline = Instant::now() + Duration::from_millis(100);
+                while DELIVERED.load(Ordering::SeqCst) == 0 && Instant::now() < deadline {
+                    std::thread::yield_now();
+                }
+                let delivered = DELIVERED.load(Ordering::SeqCst);
+                set_paused(false);
+                set_paused(false);
+                return (paused, enabled, delivered);
+            }
+        });
+        wait_for(|| DELIVERED.load(Ordering::SeqCst) >= 7);
+        let paused = controller.join().unwrap();
+        record("paused", &[("paused", paused.0.into()), ("enabled", paused.1.into()), ("delivered", paused.2)]);
+        assert_eq!(paused, (true, false, 0));
+        assert!(!PAUSED.load(Ordering::SeqCst));
+        assert_eq!(DELIVERED.load(Ordering::SeqCst), 7);
+        assert_eq!(ORDER.load(Ordering::SeqCst), 0x123);
+        assert!(!PROTECTED.load(Ordering::SeqCst));
+        for (index, delay) in DELAYS.iter().enumerate() {
+            record("delivery", &[("order", index as u64 + 1)]);
+            timing("irq", delay.load(Ordering::SeqCst));
+        }
+        let mut after = [0; 64];
+        unsafe {
+            pcgte_save(after.as_mut_ptr());
+            pcgte_restore(saved.as_ptr());
+        }
+        assert_eq!(after, expected);
+        for (index, register) in after.iter().enumerate() {
+            record("gte", &[("register", index as u64), ("value", (*register).into())]);
+        }
+        let callbacks = CALLBACKS.load(Ordering::SeqCst);
+        let trace = READ_TRACE.load(Ordering::SeqCst);
+        assert_eq!(callbacks, 3);
+        assert_eq!(trace, 0x91c);
+        for _ in 0..8 {
+            assert_eq!(cdrom::pcrt_CdReady(1, null_mut()), 4);
+            assert_eq!(cdrom::pcrt_CdSync(1, null_mut()), 2);
+        }
+        let result = image_cases::dispatch(2, 0);
+        record(
+            "read",
+            &[
+                ("callbacks", callbacks.into()),
+                ("trace", trace.into()),
+                ("delivered", DELIVERED.load(Ordering::SeqCst)),
+                ("result", result.into()),
+                ("polls", 8),
+            ],
+        );
+        drop(hold);
     }
 }

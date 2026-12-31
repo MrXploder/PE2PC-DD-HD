@@ -148,72 +148,79 @@ static void init_slots(void)
     }
 }
 
+int pc_install_image_thunks(const PcImageThunks* image);
+
+int pc_scan_image_slot(Slot* slot, const PcImageThunks* images, unsigned count)
+{
+    int installed = 0;
+    if (slot->installed >= 0) {
+        const PcImageThunks* cur = &images[slot->installed];
+        if (head_hash(cur) == slot->head) {
+            if (thunks_intact(cur))
+                return 0;
+            /* Reloaded over itself: rewrite the thunks once complete. */
+            if (matches(cur)) {
+                pc_install_image_thunks(cur);
+                installed++;
+                if (pc_trace_images)
+                    fprintf(stderr, "[images] %s reloaded at 0x%08X\n", cur->image, cur->load);
+            }
+            return installed;
+        }
+    }
+    int found = 0;
+    /* An image whole as it is first; then one whose code alone is there
+     * (a translation's), unless another image's own first bytes are:
+     * the title loads over gameplay's rodata and leaves its code, which
+     * must not pass for gameplay, complete or not yet. */
+    int other_head = -1;
+    for (unsigned i = 0; i < count && other_head < 0; i++) {
+        const PcImageThunks* img = &images[i];
+        if (img->load == slot->load && fits_in_ram(img) && prefix_matches(img))
+            other_head = (int)i;
+    }
+    for (unsigned pass = 0; pass < 2 && !found; pass++) {
+        for (unsigned i = 0; i < count; i++) {
+            const PcImageThunks* img = &images[i];
+            if (img->load != slot->load || (int)i == slot->installed || !fits_in_ram(img))
+                continue;
+            if (pass == 0 ? !(prefix_matches(img) && fully_matches(img))
+                          : !(head_matches(img) && (other_head < 0 || other_head == (int)i) &&
+                              ((int)i != slot->gone || head_hash(img) == slot->gone_head) && code_matches(img)))
+                continue;
+            found = 1;
+            pc_clear_thunks(img->load, img->size);
+            pc_install_image_thunks(img);
+            slot->installed = (int)i;
+            slot->head = head_hash(img);
+            slot->gone = -1;
+            installed++;
+            if (pc_trace_images)
+                fprintf(stderr, "[images] %s loaded at 0x%08X (%u functions)\n", img->image, img->load,
+                        img->count);
+            break;
+        }
+    }
+    /* The installed image is gone and nothing known replaced it (yet):
+     * its thunks no longer describe the slot's code. */
+    if (!found && slot->installed >= 0) {
+        const PcImageThunks* cur = &images[slot->installed];
+        pc_clear_thunks(cur->load, cur->size);
+        if (pc_trace_images)
+            fprintf(stderr, "[images] %s left 0x%08X; slot content not recognized yet\n", cur->image, cur->load);
+        slot->gone = slot->installed;
+        slot->gone_head = slot->head;
+        slot->installed = -1;
+    }
+    return installed;
+}
+
 int pc_scan_images(void)
 {
     if (slot_count == 0)
         init_slots();
     int installed = 0;
-    for (unsigned s = 0; s < slot_count; s++) {
-        Slot* slot = &slots[s];
-        if (slot->installed >= 0) {
-            const PcImageThunks* cur = &pc_image_thunks[slot->installed];
-            if (head_hash(cur) == slot->head) {
-                if (thunks_intact(cur))
-                    continue;
-                /* Reloaded over itself: rewrite the thunks once complete. */
-                if (matches(cur)) {
-                    pc_install_thunks(cur->image);
-                    installed++;
-                    if (pc_trace_images)
-                        fprintf(stderr, "[images] %s reloaded at 0x%08X\n", cur->image, cur->load);
-                }
-                continue;
-            }
-        }
-        int found = 0;
-        /* An image whole as it is first; then one whose code alone is there
-         * (a translation's), unless another image's own first bytes are:
-         * the title loads over gameplay's rodata and leaves its code, which
-         * must not pass for gameplay, complete or not yet. */
-        int other_head = -1;
-        for (unsigned i = 0; i < pc_image_thunk_count && other_head < 0; i++) {
-            const PcImageThunks* img = &pc_image_thunks[i];
-            if (img->load == slot->load && fits_in_ram(img) && prefix_matches(img))
-                other_head = (int)i;
-        }
-        for (unsigned pass = 0; pass < 2 && !found; pass++) {
-            for (unsigned i = 0; i < pc_image_thunk_count; i++) {
-                const PcImageThunks* img = &pc_image_thunks[i];
-                if (img->load != slot->load || (int)i == slot->installed || !fits_in_ram(img))
-                    continue;
-                if (pass == 0 ? !(prefix_matches(img) && fully_matches(img))
-                              : !(head_matches(img) && (other_head < 0 || other_head == (int)i) &&
-                                  ((int)i != slot->gone || head_hash(img) == slot->gone_head) && code_matches(img)))
-                    continue;
-                found = 1;
-                pc_clear_thunks(img->load, img->size);
-                pc_install_thunks(img->image);
-                slot->installed = (int)i;
-                slot->head = head_hash(img);
-                slot->gone = -1;
-                installed++;
-                if (pc_trace_images)
-                    fprintf(stderr, "[images] %s loaded at 0x%08X (%u functions)\n", img->image, img->load,
-                            img->count);
-                break;
-            }
-        }
-        /* The installed image is gone and nothing known replaced it (yet):
-         * its thunks no longer describe the slot's code. */
-        if (!found && slot->installed >= 0) {
-            const PcImageThunks* cur = &pc_image_thunks[slot->installed];
-            pc_clear_thunks(cur->load, cur->size);
-            if (pc_trace_images)
-                fprintf(stderr, "[images] %s left 0x%08X; slot content not recognized yet\n", cur->image, cur->load);
-            slot->gone = slot->installed;
-            slot->gone_head = slot->head;
-            slot->installed = -1;
-        }
-    }
+    for (unsigned s = 0; s < slot_count; s++)
+        installed += pc_scan_image_slot(&slots[s], pc_image_thunks, pc_image_thunk_count);
     return installed;
 }

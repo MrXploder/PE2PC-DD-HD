@@ -403,30 +403,35 @@ unsigned pc_shadow_call(unsigned slot, const unsigned* args)
     return got;
 }
 
+int pc_install_image_thunks(const PcImageThunks* t)
+{
+    const char* image = t->image;
+    for (unsigned j = 0; j < t->count; j++) {
+        uint32_t addr = t->thunks[j].psx_addr;
+        void (*entry)(void) = should_interpret(image, addr) ? interp_entry_for(addr) : NULL;
+        int shadowed = entry ? 0 : should_shadow(addr);
+        void (*shadow_entry)(void) = shadowed ? shadow_entry_for(addr, t->thunks[j].native, shadowed == 2) : NULL;
+        if (entry) {
+            install_interpreted(addr, entry);
+            continue;
+        }
+        /* A native thunk (to the function or to the comparison), keeping
+         * the original words so pc_runtime_fn_interpret can still run
+         * the MIPS code. */
+        PatchedCode* slot = patch_slot(addr);
+        slot->addr = addr;
+        memcpy(slot->words, pc_psx_ptr(addr), sizeof(slot->words));
+        install_thunk(addr, shadow_entry ? shadow_entry : t->thunks[j].native);
+    }
+    return (int)t->count;
+}
+
 int pc_install_thunks(const char* image)
 {
     for (unsigned i = 0; i < pc_image_thunk_count; i++) {
         const PcImageThunks* t = &pc_image_thunks[i];
-        if (strcmp(t->image, image) != 0)
-            continue;
-        for (unsigned j = 0; j < t->count; j++) {
-            uint32_t addr = t->thunks[j].psx_addr;
-            void (*entry)(void) = should_interpret(image, addr) ? interp_entry_for(addr) : NULL;
-            int shadowed = entry ? 0 : should_shadow(addr);
-            void (*shadow_entry)(void) = shadowed ? shadow_entry_for(addr, t->thunks[j].native, shadowed == 2) : NULL;
-            if (entry) {
-                install_interpreted(addr, entry);
-                continue;
-            }
-            /* A native thunk (to the function or to the comparison), keeping
-             * the original words so pc_runtime_fn_interpret can still run
-             * the MIPS code. */
-            PatchedCode* slot = patch_slot(addr);
-            slot->addr = addr;
-            memcpy(slot->words, pc_psx_ptr(addr), sizeof(slot->words));
-            install_thunk(addr, shadow_entry ? shadow_entry : t->thunks[j].native);
-        }
-        return (int)t->count;
+        if (strcmp(t->image, image) == 0)
+            return pc_install_image_thunks(t);
     }
     return -1;
 }

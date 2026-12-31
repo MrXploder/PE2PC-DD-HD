@@ -278,6 +278,16 @@ def main() -> None:
         run(["clang", "-c", *RUNTIME_CFLAGS, "-o", obj, src])
         extra.append(obj)
 
+    tests = []
+    for name in ("gte", "memory"):
+        obj = GAME_DIR / f"{name}_test.obj"
+        flags = ["-Dmain=pc_test_gte"] if name == "gte" else [
+            "-D_LANGUAGE_C", "-DPC_PORT", "-Wno-gnu-folding-constant", *(f"-I{p}" for p in INCLUDES)
+        ]
+        run(["clang", "-c", *RUNTIME_CFLAGS, *flags, "-o", obj, ROOT / "port" / "tests" / f"{name}_test.c"])
+        tests.append(obj)
+    run(["llvm-lib", f"/out:{GAME_DIR / 'pe2tests.lib'}", *tests])
+
     print("[5/5] archive")
     lib = GAME_DIR / "pe2game.lib"
     lib.unlink(missing_ok=True)

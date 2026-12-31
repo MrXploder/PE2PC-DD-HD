@@ -24,6 +24,8 @@ Port nativo a PC de un programa de PSX a partir de su decompilación.
 | `data/` | `pe2.toml` (configuración de esta instalación) y `mods/pe2dd/` (`backgrounds/`, `textures/`, `textures-by-camera/`, `movies/`) |
 | `disk/` | CHD originales del usuario. Nunca se leen, copian ni publican |
 | `src/` | Código; estructura en `README.md` |
+| [SYNC.md](SYNC.md) | Traspaso entre equipos, estado verificado y siguiente tarea |
+| [.codex/agents/](.codex/agents/) | Perfiles compartidos por Git. Los registros y binarios de trabajo locales van en `.local-codex/`, fuera de Git |
 | `ROADMAP.md` | Líneas de trabajo, fases y avance; se actualiza al terminar cada paso |
 | `src/docs/` | Notas propias (`MODELS.md` y `WIDESCREEN.md` con el diseño de cada línea del roadmap; `TRANSITIONS.md`), `engine/` (motor) y `decomp/` (decompilación y formatos del disco) |
 

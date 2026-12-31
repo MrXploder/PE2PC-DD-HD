@@ -290,3 +290,68 @@ fn hand_filter_excludes_weapon_and_body() {
     assert!(is_hand(0x928c7b014bc71885) && is_hand(0xada7b0f4c1d64c89));
     assert!(!is_hand(0xb719772e2db0fbd4) && !is_hand(0xbb455a4fa4b6bf73));
 }
+
+#[test]
+fn tmd_source_layout_and_bounds() {
+    unsafe extern "C" {
+        fn pc_test_tmd_source(data: *const u32, fields: *mut u32);
+    }
+
+    let _case = crate::synthetic::case("tmd_source");
+    let _hardware = crate::synthetic::HARDWARE.lock().unwrap();
+    crate::runtime::memory_cases::init_test_memory();
+    const SOURCE: u32 = 0x801E_1000;
+    const COUNTS: u32 = 0x801E_1100;
+    const VERTS: u32 = 0x801E_1200;
+    const SKELETON: u32 = 0x801E_1300;
+    let fields = [1, 0x400, 0x80, 2, COUNTS, VERTS, 0x801E_1400, SKELETON, 0x801E_1500];
+    let counts = [1u32, 2];
+    let vertices = [0x504532u32, 3, 4, 5, 6, 7];
+    let mut bones = [0u32; 18];
+    bones[0] = 0x1000;
+    bones[9] = 0x0800;
+    unsafe {
+        for (address, data) in
+            [(SOURCE, &fields[..]), (COUNTS, &counts[..]), (VERTS, &vertices[..]), (SKELETON, &bones[..])]
+        {
+            std::ptr::copy_nonoverlapping(data.as_ptr(), address as *mut u32, data.len());
+        }
+    }
+    let expected = super::fnv1a([2u32].into_iter().chain(bones).chain(vertices).flat_map(u32::to_le_bytes));
+    for data in [fields.as_ptr(), SOURCE as *const u32] {
+        let mut read = [0; 9];
+        unsafe { pc_test_tmd_source(data, read.as_mut_ptr()) };
+        assert_eq!(read, fields);
+        let rust: [u32; 9] = std::array::from_fn(|i| word(SOURCE + 4 * i as u32));
+        assert_eq!(read, rust);
+        let model = identify(SOURCE).expect("valid TmdSource");
+        assert_eq!((model.parts, model.vertices, model.key), (2, 3, expected));
+        crate::synthetic::record(
+            "tmd_source",
+            &[
+                ("address", SOURCE.into()),
+                ("handlers_resolved", read[0].into()),
+                ("buffer_half_bytes", read[1].into()),
+                ("pre_xform_region_bytes", read[2].into()),
+                ("parts", model.parts.into()),
+                ("counts_address", read[4].into()),
+                ("verts_address", read[5].into()),
+                ("normals_address", read[6].into()),
+                ("skeleton_address", read[7].into()),
+                ("stream_address", read[8].into()),
+                ("vertices", model.vertices.into()),
+                ("key", model.key),
+            ],
+        );
+    }
+    for address in [0, 0x7FFF_FFFC, 0x801F_FFE0, 0x8020_0000, 0xFFFF_FFFC] {
+        assert!(identify(address).is_none(), "invalid TmdSource at {address:#010x}");
+    }
+    for (offset, value) in [(0x0C, 257), (0x10, 0x801F_FFFC), (0x14, 0x801F_FFF0), (0x1C, 0x801F_FFC0)] {
+        let field = (SOURCE + offset) as *mut u32;
+        let original = unsafe { field.replace(value) };
+        assert!(identify(SOURCE).is_none(), "invalid TmdSource + {offset:#x} = {value:#010x}");
+        unsafe { field.write(original) };
+    }
+    assert_eq!(identify(SOURCE).unwrap().key, expected);
+}

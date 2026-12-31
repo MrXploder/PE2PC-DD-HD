@@ -19,3 +19,39 @@ Ejecutar `python3 src/tools/compare_cases.py a.jsonl b.jsonl`. Se omiten revisi�
 - 3 si un caso quedó pendiente.
 
 Para revisar una reproducción individual usar `python3 src/tools/compare_cases.py --replay game.log` con un registro por ejecución. Se exige `done at update` y se informa el primer `out of step`. Las diferencias de intervalos entre actualizaciones se omiten. El código de salida del programa no interviene.
+
+## Casos sintéticos de la Deck
+
+En una copia de trabajo independiente de las referencias, con la toolchain local enlazada, ejecutar desde la raíz. La salida se crea en una carpeta nueva para conservar las anteriores. El banco de audio necesita Linux x86-64 con soporte i686, Clang, LLD y la biblioteca C de 32 bits en `/usr/lib32`. El resto se ejecuta en Windows i686 mediante Proton. No hacen falta discos ni partidas.
+
+```bash
+set -e
+source toolchain/env.sh
+mkdir -p .local-codex
+out=$(mktemp -d "$PWD/.local-codex/casos.XXXXXXXX")
+mkdir -p "$out/home" "$out/tmp"
+export TMPDIR="$out/tmp" PE2_HOME="Z:$out/home" PE2_MEMCARD1="Z:$out/home/test.mcr"
+export PATH="$PATH:$PWD/src/tools"
+export CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=pe2-test-proton
+export PE2_CASE_DIR="Z:$out/uno"
+./build.sh --test
+python3 -B src/port/tests/stream_cases.py "$out/uno"
+export PE2_CASE_DIR="Z:$out/dos"
+(cd src && cargo test --release -p pe2-host)
+python3 -B src/port/tests/stream_cases.py "$out/dos"
+for caso in memory tmd_source modules irq gte memcard cdstream_queue audio_idle audio_immediate audio_fade audio_opening audio_missing_read; do
+    python3 -B src/tools/compare_cases.py "$out/uno/$caso.jsonl" "$out/dos/$caso.jsonl"
+done
+```
+
+Comprobar primero la salida de las pruebas. El comparador acepta dos fallos idénticos. La semilla es `0x504532`. Sin `PE2_CASE_DIR` las pruebas Rust ejecutan las mismas comprobaciones sin escribir registros. El archivo `irq.timing.jsonl` contiene los retrasos en nanosegundos, incluida la espera provocada por la prueba. Los registros de GTE modificados por el manejador se restauran deliberadamente.
+
+| Caso | Comprobación |
+|---|---|
+| `memory`, `tmd_source` | Límites, espejos de RAM, área temporal, nulo opcional, lectura de nueve campos en C y Rust, recuentos y direcciones inválidos. En accesos válidos, `_mapped=0` indica que se usó la vista canónica por no estar disponible el espejo. |
+| `modules`, `irq` | Dos destinos en una dirección, recarga incompleta, lectura por sectores, cancelación de la validez del destino anterior, pausa, orden y entrega única. La prueba de interrupciones se ejecuta en un proceso hijo con límite de 15 segundos. |
+| `gte`, `memcard` | Comprobaciones de `gte_test.c`, 64 registros, escritura entre bloques, reapertura y rechazo de una tarjeta truncada. |
+| `cdstream_queue` | Entradas de 20 bytes, sondeo, finalización, cancelación en dos pasos y campos opcionales. |
+| `audio_*` | Reinicio en reposo, cancelación inmediata, reducción de volumen, apertura pendiente y falta de fin de lectura. En el último caso se espera que el supervisor detecte la espera y termine únicamente el proceso de prueba. |
+
+Para aislar el diagnóstico de C después de generar las unidades, ejecutar desde `src/` el comando `python3 -B tools/probe_units.py --show 5`. Comparte opciones y cabeceras con el compilador. Devuelve 0 si todas las unidades seleccionadas pasan, 1 ante errores de compilación y 2 si la selección está vacía.

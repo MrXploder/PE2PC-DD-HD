@@ -4,11 +4,15 @@
 pub mod cdrom;
 pub mod gpu;
 pub mod hw;
+#[cfg(test)]
+mod image_cases;
 pub mod irq;
 pub mod libpress;
 pub mod lowmem;
 pub mod mdec;
 pub mod memcard;
+#[cfg(test)]
+pub(crate) mod memory_cases;
 pub mod mips;
 pub mod profile;
 pub mod replay;
@@ -60,6 +64,10 @@ unsafe extern "C" {
 
 /// Installs thunks for overlays the game has loaded since the last scan.
 pub fn scan_images() {
+    #[cfg(test)]
+    if image_cases::scan_if_active() {
+        return;
+    }
     // SAFETY: runs on the game thread inside runtime code, or on the IRQ
     // thread while the game thread is suspended; never concurrently.
     unsafe { pc_scan_images() };

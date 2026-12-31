@@ -62,7 +62,7 @@ fn is_ram(addr: u32) -> bool {
 
 /// Host pointer for a PSX address. Most addresses are identity-mapped;
 /// KSEG1 and the unmappable low 64 KiB go to the KSEG0 RAM view.
-fn host(addr: u32) -> Option<*mut u8> {
+pub(super) fn host(addr: u32) -> Option<*mut u8> {
     match addr {
         0..0x1_0000 => Some((RAM_BASE + addr) as *mut u8),
         0xA000_0000..0xA020_0000 => Some((addr - 0x2000_0000) as *mut u8),

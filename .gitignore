@@ -53,3 +53,4 @@ Thumbs.db
 
 # Isolated Proton prefix for Windows tests
 /.test-proton/
+/.local-codex/

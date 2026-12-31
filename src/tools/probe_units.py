@@ -19,38 +19,11 @@ import re
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DECOMP = ROOT / "decomp"
-TARGET = "i686-pc-windows-msvc"
-
-# Port headers come first so they can override the PSX ones: the generated GTE
-# headers (gen_port_headers.py), then the hand-written port headers.
-INCLUDES = [
-    ROOT / "build" / "port_include",
-    ROOT / "port" / "include",
-    DECOMP / "include",
-    DECOMP / "build",
-    DECOMP / "build" / "include",
-    DECOMP / "include" / "psyq",
-    DECOMP / "include" / "decomp",
-]
-
-
-# The game was written for GCC 2.8, which accepted things modern clang rejects
-# by default. On i686 with cdecl these are harmless, so keep them as warnings.
-LENIENT_FLAGS = [
-    "-Wno-error=incompatible-function-pointer-types",
-    "-Wno-error=int-conversion",
-    "-Wno-error=return-type",
-    "-Wno-error=implicit-function-declaration",
-    "-Wno-error=implicit-int",
-    "-Wno-error=incompatible-pointer-types",
-]
+from build_game import DECOMP, GAME_CFLAGS, INCLUDES, ROOT
 
 
 def clang_args(unit: dict) -> list[str]:
-    args = ["clang", f"--target={TARGET}", "-fsyntax-only", "-w", "-ferror-limit=0",
-            "-D_LANGUAGE_C", "-DPC_PORT", *LENIENT_FLAGS]
+    args = ["clang", *GAME_CFLAGS, "-fsyntax-only", "-ferror-limit=0"]
     args += [f"-I{p}" for p in INCLUDES]
     for name, value in unit["defines"].items():
         args.append(f"-D{name}" if value is None else f"-D{name}={value}")
@@ -59,8 +32,10 @@ def clang_args(unit: dict) -> list[str]:
 
 
 def run(unit: dict) -> tuple[dict, list[str]]:
-    proc = subprocess.run(clang_args(unit), cwd=DECOMP, capture_output=True, text=True)
+    proc = subprocess.run(clang_args(unit), cwd=DECOMP, capture_output=True, text=True, errors="replace")
     errors = [line for line in proc.stderr.splitlines() if " error: " in line]
+    if proc.returncode and not errors:
+        errors = [f"clang: error: {proc.stderr.strip() or proc.returncode}"]
     return unit, errors
 
 
@@ -78,6 +53,8 @@ def main() -> None:
     args = parser.parse_args()
 
     units = [u for u in json.loads(args.units.read_text()) if u["object"].startswith(args.filter)]
+    if not units:
+        parser.error("ninguna unidad seleccionada")
     failed = []
     kinds = collections.Counter()
     first_kind = collections.Counter()
@@ -98,6 +75,8 @@ def main() -> None:
     for unit, errors in failed[: args.show]:
         print(f"\n== {unit['object']} ({unit['source']})")
         print("\n".join(errors[:5]))
+    if failed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

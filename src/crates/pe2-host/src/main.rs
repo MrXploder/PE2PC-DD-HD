@@ -20,6 +20,8 @@ mod present;
 mod runtime;
 mod settings;
 mod splash;
+#[cfg(test)]
+mod synthetic;
 mod video;
 mod xinput;
 
