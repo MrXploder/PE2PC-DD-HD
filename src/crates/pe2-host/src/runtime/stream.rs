@@ -7,6 +7,7 @@
 //! `sectors` * 2016 bytes; each frame's 32-byte header (StHEADER) in a slot
 //! of the last `sectors` * 32 bytes.
 
+use super::memory::pc_ptr;
 use std::collections::VecDeque;
 use std::sync::Mutex;
 
@@ -130,10 +131,10 @@ impl Ring {
         }
         // SAFETY: the ring lies in PSX RAM, sized by the game.
         unsafe {
-            let dst = (base + f.data_off + u32::from(index) * PAYLOAD) as *mut u8;
+            let dst = pc_ptr(base + f.data_off + u32::from(index) * PAYLOAD);
             std::ptr::copy_nonoverlapping(user[HEADER as usize..].as_ptr(), dst, PAYLOAD as usize);
             if index == 0 {
-                let h = (header_base + f.header_slot * HEADER) as *mut u8;
+                let h = pc_ptr(header_base + f.header_slot * HEADER);
                 std::ptr::copy_nonoverlapping(user.as_ptr(), h, HEADER as usize);
                 // StHEADER ends with the frame's disc location.
                 std::ptr::copy_nonoverlapping(loc.as_ptr(), h.add(28), 3);
@@ -217,9 +218,9 @@ pub extern "C" fn pcrt_StGetNext(addr: *mut u32, header: *mut u32) -> u32 {
     });
     let Some((number, data, len, place, header)) = taken else { return 1 };
     // SAFETY: the frame's data, in the ring in PSX RAM.
-    let data = unsafe { std::slice::from_raw_parts(data as *const u8, len as usize) };
+    let data = unsafe { std::slice::from_raw_parts(pc_ptr(data), len as usize) };
     // The STR header contains the native dimensions, before MDEC uploads it.
-    let header = unsafe { std::slice::from_raw_parts(header as *const u8, HEADER as usize) };
+    let header = unsafe { std::slice::from_raw_parts(pc_ptr(header), HEADER as usize) };
     let width = u16::from_le_bytes([header[16], header[17]]);
     let height = u16::from_le_bytes([header[18], header[19]]);
     crate::mods::movies::frame(number, data, place, (u32::from(width), u32::from(height)));

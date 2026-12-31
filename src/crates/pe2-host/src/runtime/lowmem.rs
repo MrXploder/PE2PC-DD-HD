@@ -11,6 +11,8 @@ use iced_x86::{Code, Decoder, DecoderOptions, Instruction, MemorySize, OpKind, R
 use windows_sys::Win32::Foundation::{EXCEPTION_ACCESS_VIOLATION, NTSTATUS};
 use windows_sys::Win32::System::Diagnostics::Debug::{AddVectoredExceptionHandler, CONTEXT, EXCEPTION_POINTERS};
 
+use super::memory::pc_ptr;
+
 const LOW_LIMIT: u32 = 0x1_0000;
 const RAM_BASE: u32 = 0x8000_0000;
 const EXCEPTION_CONTINUE_EXECUTION: i32 = -1;
@@ -48,7 +50,7 @@ unsafe extern "system" fn handler(info: *mut EXCEPTION_POINTERS) -> i32 {
 }
 
 fn mirror(addr: u32) -> *mut u8 {
-    (RAM_BASE + addr) as *mut u8
+    pc_ptr(RAM_BASE + addr)
 }
 
 fn read_mem(addr: u32, size: MemorySize) -> Option<u32> {

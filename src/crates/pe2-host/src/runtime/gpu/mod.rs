@@ -52,6 +52,7 @@ use std::sync::Mutex;
 
 use vram::{DrawState, Shading, VRAM_HEIGHT, VRAM_WIDTH, Vertex, Vram};
 
+use super::memory::pc_ptr;
 use super::{irq, trace};
 
 /// What the TV shows: a region of VRAM.
@@ -372,7 +373,7 @@ fn with_gpu<R>(f: impl FnOnce(&mut Gpu) -> R) -> R {
 /// A PSX 24-bit bus address (as stored in ordering-table links) as a host
 /// pointer into KSEG0.
 fn link_ptr(addr24: u32) -> *const u32 {
-    (0x8000_0000 | (addr24 & 0x00FF_FFFF)) as *const u32
+    pc_ptr(0x8000_0000 | (addr24 & 0x00FF_FFFF)).cast::<u32>()
 }
 
 fn sext11(v: u32) -> i32 {
@@ -931,7 +932,7 @@ unsafe extern "C" {
 fn init_genv() {
     // SAFETY: generated constant; GEnv lies in the main image's data in RAM.
     unsafe {
-        let base = pc_sym_GEnv as *mut u8;
+        let base = pc_ptr(pc_sym_GEnv);
         base.write(0); // type 0: 1024x512 VRAM, as on retail consoles
         base.add(1).write(1);
         base.add(4).cast::<u16>().write_unaligned(VRAM_WIDTH as u16);

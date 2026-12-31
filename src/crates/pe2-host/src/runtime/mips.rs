@@ -13,6 +13,8 @@
 //! Interpreted code is interruptible, like game code on the console; hardware
 //! register accesses and logging hold interrupts off while they run.
 
+use super::memory::pc_ptr;
+
 /// eprintln! while holding off interrupts: interpreted code runs
 /// interruptibly, and stderr has a lock an interrupt handler may also take.
 macro_rules! log {
@@ -60,14 +62,13 @@ fn is_ram(addr: u32) -> bool {
     (RAM_BASE..RAM_BASE + RAM_SIZE).contains(&addr)
 }
 
-/// Host pointer for a PSX address. Most addresses are identity-mapped;
-/// KSEG1 and the unmappable low 64 KiB go to the KSEG0 RAM view.
+/// Host pointer for a PSX address. KSEG1 and the low 64 KiB use the KSEG0 RAM view.
 pub(super) fn host(addr: u32) -> Option<*mut u8> {
     match addr {
-        0..0x1_0000 => Some((RAM_BASE + addr) as *mut u8),
-        0xA000_0000..0xA020_0000 => Some((addr - 0x2000_0000) as *mut u8),
+        0..0x1_0000 => Some(pc_ptr(RAM_BASE + addr)),
+        0xA000_0000..0xA020_0000 => Some(pc_ptr(addr - 0x2000_0000)),
         IO_START..IO_END => None,
-        _ => Some(addr as *mut u8),
+        _ => Some(pc_ptr(addr)),
     }
 }
 
@@ -449,7 +450,7 @@ pub unsafe extern "C" fn pc_mips_call(addr: u32, args: *const u32) -> u32 {
     };
     let sp_index = STACK_WORDS - 64;
     stack[sp_index..sp_index + MIPS_CALL_ARGS].copy_from_slice(args);
-    let sp = stack[sp_index..].as_ptr() as u32;
+    let sp = super::memory::pc_addr(stack[sp_index..].as_ptr().cast()).expect("MIPS stack outside active window");
 
     let mut cpu = Cpu {
         r: [0; 32],

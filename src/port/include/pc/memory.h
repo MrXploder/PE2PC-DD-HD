@@ -1,11 +1,4 @@
-/*
- * Identity-mapped PlayStation memory.
- *
- * PSX RAM (2 MiB at 0x80000000, KSEG0) and the 1 KiB scratchpad (0x1F800000)
- * are mapped at their console addresses, so game pointers, hard-coded
- * addresses and pointers stored in disc data are all valid host pointers.
- * The process must be 32-bit and large-address-aware.
- */
+/* i686 uses identity mapping. Native 64-bit data addresses are window offsets. */
 #ifndef PC_MEMORY_H
 #define PC_MEMORY_H
 
@@ -32,7 +25,22 @@ extern unsigned pc_memory_mirrors;
  * address range is unavailable. */
 int pc_memory_init(void);
 
-static inline void* pc_psx_ptr(uint32_t addr) { return (void*)(uintptr_t)addr; }
+#if UINTPTR_MAX > UINT32_MAX
+/* Bind only a fully mapped reservation, with all users stopped. Zero detaches it.
+ * Raw translations preserve the mirror and do not validate a dereference.
+ * Use pc_span for checked RAM/scratchpad accesses. */
+int pc_bind_window(uintptr_t base);
+void* pc_ptr(uint32_t addr);
+void* pc_span(uint32_t addr, size_t length, size_t alignment, int optional);
+int pc_try_addr(const void* ptr, uint32_t* out);
+uint32_t pc_addr_at(const void* ptr, const char* file, int line);
+#define pc_addr(ptr) pc_addr_at((ptr), __FILE__, __LINE__)
+#else
+static inline void* pc_ptr(uint32_t addr) { return (void*)(uintptr_t)addr; }
+static inline uint32_t pc_addr(const void* ptr) { return (uint32_t)(uintptr_t)ptr; }
+#endif
+
+static inline void* pc_psx_ptr(uint32_t addr) { return pc_ptr(addr); }
 
 #ifdef __cplusplus
 }

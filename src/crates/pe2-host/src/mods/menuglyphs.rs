@@ -14,6 +14,8 @@
 
 use std::sync::OnceLock;
 
+use crate::runtime::memory::pc_ptr;
+
 /// The faces that have accented letters: their glyph tables (224 records
 /// of 12 bytes, from ' ') and the V bias each adds; then the small face's
 /// table (91 records), whose cells must be kept clear too.
@@ -204,9 +206,8 @@ static NATIVE: OnceLock<Option<Native>> = OnceLock::new();
 
 /// `len` bytes of PlayStation RAM at `address`.
 fn ram(address: u32, len: usize) -> &'static [u8] {
-    // SAFETY: the game's RAM, mapped at its own addresses; the glyph tables
-    // are in the resident executable's data.
-    unsafe { std::slice::from_raw_parts(address as usize as *const u8, len) }
+    // SAFETY: the glyph tables are in the resident executable's data in RAM.
+    unsafe { std::slice::from_raw_parts(pc_ptr(address), len) }
 }
 
 /// The font's sheet as VRAM holds it: 64 x 256 pixels of four 4-bit
@@ -234,7 +235,7 @@ fn build() -> Option<Native> {
     for a in &added {
         let at = FACES[a.face].0 + u32::from(a.code - 0x20) * 12;
         // SAFETY: the record of `a.code` in its face's table (in RAM).
-        unsafe { std::ptr::copy_nonoverlapping(a.record.as_ptr(), at as usize as *mut u8, 12) };
+        unsafe { std::ptr::copy_nonoverlapping(a.record.as_ptr(), pc_ptr(at), 12) };
     }
     // The letters a translation already draws need no picture.
     let added: Vec<Added> = added.into_iter().filter(|a| !a.reused).collect();

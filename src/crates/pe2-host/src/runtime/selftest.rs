@@ -3,6 +3,7 @@
 //! RAM) on known inputs and comparing with independently computed results.
 //! Runs after the executable is loaded, before the game starts, then exits.
 
+use super::memory::pc_ptr;
 use super::mips::pc_mips_call;
 
 /// Scratch area for arguments, above the main executable's BSS.
@@ -29,19 +30,19 @@ fn call(addr: u32, args: &[u32]) -> u32 {
 
 fn w16(addr: u32, v: i16) {
     // SAFETY: BASE.. is mapped PSX RAM.
-    unsafe { (addr as *mut i16).write_unaligned(v) }
+    unsafe { pc_ptr(addr).cast::<i16>().write_unaligned(v) }
 }
 fn w32(addr: u32, v: i32) {
     // SAFETY: as above.
-    unsafe { (addr as *mut i32).write_unaligned(v) }
+    unsafe { pc_ptr(addr).cast::<i32>().write_unaligned(v) }
 }
 fn r16(addr: u32) -> i16 {
     // SAFETY: as above.
-    unsafe { (addr as *const i16).read_unaligned() }
+    unsafe { pc_ptr(addr).cast::<i16>().read_unaligned() }
 }
 fn r32(addr: u32) -> i32 {
     // SAFETY: as above.
-    unsafe { (addr as *const i32).read_unaligned() }
+    unsafe { pc_ptr(addr).cast::<i32>().read_unaligned() }
 }
 
 /// MATRIX { short m[3][3]; long t[3]; } (m at 0, t at 20).

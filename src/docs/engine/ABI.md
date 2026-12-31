@@ -42,3 +42,16 @@ Clang 22.1.8 sobre 604 unidades y 566 fuentes distintas. Los totales incluyen ca
 En ARM64 hubo 14.541 avisos de puntero a entero, 6.279 reducciones de 64 a 32 bits, 65 firmas de función incompatibles y 5 declaraciones implícitas. Las cuatro unidades que compilaron corresponden a `main/main.c`, `main/gpuext.c`, `main/mem.c` y `debug/nmc_names/nmc_names.c` bajo `decomp/src/`.
 
 Se compararon 1.951 variantes. Coincidieron 1.032 y cambiaron 919, una de ellas con diferencias en campos de bits. El barrido de 2.000 archivos produjo 228.027 candidatos, incluidas 378 líneas con `unsafe`. Estas cifras miden cobertura y repeticiones. No estiman el número de correcciones.
+
+## Ventana de datos · 1.4
+
+El piloto reserva 4 GiB alineados a 4 GiB. En macOS, `tools/window_macos.c` crea RAM de 2 MiB en KSEG0 y comparte sus páginas con KSEG1 y KUSEG desde cero. Las vistas son de lectura y escritura. La página del área temporal es independiente. Solo sus primeros 1.024 bytes son válidos.
+
+Con todos los usuarios detenidos, activar la reserva ya mapeada con `pc_bind_window(base)`. Antes de liberar, descartar punteros y referencias y llamar a `pc_bind_window(0)`. La base permanece fija durante el uso. Una dirección por sí sola no distingue dos reservas sucesivas que reutilicen la misma base.
+
+- `pc_ptr` y `pc_psx_ptr` traducen desplazamientos sin comprobar el acceso. El cero original apunta al inicio de KUSEG. En i686 se conserva la identidad.
+- `pc_span` comprueba tamaño positivo, límites de una sola región y alineación. Si el argumento es opcional, cero devuelve nulo. La comprobación lógica evita depender de la granularidad de página.
+- `pc_addr` conserva los bits del espejo tras comprobar la ventana. El nulo nativo se codifica como cero. C informa archivo y línea y aborta ante un puntero externo. `pc_try_addr` permite rechazarlo sin abortar. Rust usa esta variante y devuelve `None`.
+- El módulo `runtime/memory.rs` comparte la implementación C de 64 bits. La conversión no concede propiedad ni prolonga la vida de un puntero. Para punteros a funciones se requiere la resolución de 1.6.
+
+Repetir `./build.sh --pilot` en release y con `--profile debug`. Cada ejecución compara palabras de dos bases distintas mediante escrituras de C y Rust. Las lecturas cruzadas usan los tres espejos, incluidos el primer y el último bloque de cuatro bytes.

@@ -145,7 +145,7 @@ fn patches() -> &'static [Patch] {
 /// RAM mapping, if it is in RAM.
 fn ram(address: u32) -> Option<*mut u8> {
     let physical = address & 0x1FFF_FFFF;
-    (physical < 0x0020_0000).then_some((0x8000_0000u32 | physical) as usize as *mut u8)
+    (physical < 0x0020_0000).then_some(crate::runtime::memory::pc_ptr(0x8000_0000u32 | physical))
 }
 
 fn read(address: u32, size: u32) -> Option<u32> {

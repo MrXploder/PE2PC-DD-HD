@@ -80,13 +80,16 @@ def main() -> None:
         output.mkdir(parents=True, exist_ok=True)
         if args.pilot:
             directory = ROOT / "build" / native / args.profile
-            window = directory / "window_macos.o"
+            objects = []
             pilot = output / "pilot"
             release = args.profile == "release"
-            step("C window", ["clang", f"--target={native}", "-O2" if release else "-g",
-                              "-Wall", "-Werror", "-c", "tools/window_macos.c", "-o", window])
+            for source in ("tools/window_macos.c", "port/src/address.c", "tools/pilot_memory.c"):
+                obj = directory / Path(source).with_suffix(".o").name
+                step(source, ["clang", f"--target={native}", "-O2" if release else "-g",
+                              "-Iport/include", "-Wall", "-Werror", "-c", source, "-o", obj])
+                objects.extend(["-C", f"link-arg={obj}"])
             step("Rust pilot", ["rustc", "--target", native, "-O" if release else "-g",
-                                "tools/pilot.rs", "-C", f"link-arg={window}",
+                                "--edition=2024", "tools/pilot.rs", *objects,
                                 "-L", f"native={directory}", "-lstatic=toolchain", "-o", pilot])
             step("format", ["file", pilot])
             step("libraries", ["otool", "-L", pilot])

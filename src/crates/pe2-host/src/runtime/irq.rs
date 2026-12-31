@@ -471,7 +471,7 @@ mod tests {
             .unwrap();
         if status == 1 && index < 2 {
             let address = image_cases::LOAD + index * 16;
-            cdrom::pcrt_CdGetSector(address as *mut u8, 4);
+            cdrom::pcrt_CdGetSector(crate::runtime::memory::pc_ptr(address), 4);
         }
         0
     }

@@ -2,9 +2,15 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## M2 · 31 de diciembre de 2026 · 1.3 completa
+## M2 · 31 de diciembre de 2026 · 1.4 completa
 
-Seguir con [1.4](PLAN-64bits.md) en el M2. Reutilizar la reserva de 1.2 para la ventana y los espejos. Probar el contrato común de C y Rust para `pc_ptr` y `pc_addr`, incluidos cero, límites, alineación, alias, vida útil y dos bases distintas. Mantener la reescritura de C y un commit local por etapa. Quedan 25 tareas.
+Seguir con [1.5](PLAN-64bits.md) en el M2. Probar el reescritor con `TmdSource` en C y Rust, comparar con i686 y detener la generación ante un caso ambiguo con archivo y línea. Mantener un commit local por etapa. Quedan 24 tareas.
+
+### 1.4 · Direcciones de datos
+
+- [Contrato y límites](src/docs/engine/ABI.md). Pasaron cinco procesos por perfil con `./build.sh --pilot` y `./build.sh --pilot --profile debug`. Cada proceso reservó dos ventanas independientes de 4 GiB. Coincidieron las palabras originales. Se probaron los tres espejos desde cero, nulo opcional, área temporal, límites, alineación, punteros externos, desactivación y liberación.
+- Pasaron 21 pruebas de Python, el formato de Rust y la comprobación sintáctica de 604 unidades i686. Evidencias en `.local-codex/fase14/`. Falta compilar y ejecutar el host i686 en la Deck tras cambiar los accesos Rust. El piloto ARM64 enlaza el módulo de memoria, no el host completo. Sin instalación ni discos.
+- Antes de usar el intérprete en 64 bits, asignar su pila dentro de la ventana. El vector actual de `pc_mips_call` se rechaza si queda fuera. Las llamadas de código se tratan en 1.6. La integración del arranque y de los punteros persistentes del host queda para 1.10 y el diagnóstico para 1.11.
 
 ### 1.3 · Inventario de 32 bits
 

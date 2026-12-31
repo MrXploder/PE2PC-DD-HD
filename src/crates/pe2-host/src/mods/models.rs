@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::{LazyLock, Mutex, OnceLock};
 
+use crate::runtime::memory::pc_ptr;
 use crate::runtime::trace;
 
 unsafe extern "C" {
@@ -21,7 +22,7 @@ type ScreenLights = HashSet<(Option<u64>, Vec<i32>)>;
 static LIGHTS: LazyLock<Mutex<HashMap<u64, ScreenLights>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
 
 pub(super) fn word(addr: u32) -> u32 {
-    unsafe { (addr as usize as *const u32).read() }
+    unsafe { pc_ptr(addr).cast::<u32>().read() }
 }
 
 pub(super) fn in_ram(addr: u32, len: u32) -> bool {
@@ -29,7 +30,7 @@ pub(super) fn in_ram(addr: u32, len: u32) -> bool {
 }
 
 fn bytes(addr: u32, len: u32) -> &'static [u8] {
-    unsafe { std::slice::from_raw_parts(addr as usize as *const u8, len as usize) }
+    unsafe { std::slice::from_raw_parts(pc_ptr(addr), len as usize) }
 }
 
 fn identify(source: u32) -> Option<Model> {
@@ -314,11 +315,11 @@ fn tmd_source_layout_and_bounds() {
         for (address, data) in
             [(SOURCE, &fields[..]), (COUNTS, &counts[..]), (VERTS, &vertices[..]), (SKELETON, &bones[..])]
         {
-            std::ptr::copy_nonoverlapping(data.as_ptr(), address as *mut u32, data.len());
+            std::ptr::copy_nonoverlapping(data.as_ptr(), pc_ptr(address).cast::<u32>(), data.len());
         }
     }
     let expected = super::fnv1a([2u32].into_iter().chain(bones).chain(vertices).flat_map(u32::to_le_bytes));
-    for data in [fields.as_ptr(), SOURCE as *const u32] {
+    for data in [fields.as_ptr(), pc_ptr(SOURCE).cast::<u32>()] {
         let mut read = [0; 9];
         unsafe { pc_test_tmd_source(data, read.as_mut_ptr()) };
         assert_eq!(read, fields);
@@ -348,7 +349,7 @@ fn tmd_source_layout_and_bounds() {
         assert!(identify(address).is_none(), "invalid TmdSource at {address:#010x}");
     }
     for (offset, value) in [(0x0C, 257), (0x10, 0x801F_FFFC), (0x14, 0x801F_FFF0), (0x1C, 0x801F_FFC0)] {
-        let field = (SOURCE + offset) as *mut u32;
+        let field = pc_ptr(SOURCE + offset).cast::<u32>();
         let original = unsafe { field.replace(value) };
         assert!(identify(SOURCE).is_none(), "invalid TmdSource + {offset:#x} = {value:#010x}");
         unsafe { field.write(original) };

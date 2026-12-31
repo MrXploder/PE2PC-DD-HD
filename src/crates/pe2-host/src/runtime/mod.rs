@@ -11,6 +11,7 @@ pub mod libpress;
 pub mod lowmem;
 pub mod mdec;
 pub mod memcard;
+pub(crate) mod memory;
 #[cfg(test)]
 pub(crate) mod memory_cases;
 pub mod mips;

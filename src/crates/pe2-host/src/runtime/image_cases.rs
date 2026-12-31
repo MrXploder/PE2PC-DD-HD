@@ -136,7 +136,7 @@ pub(super) fn dispatch(id: u8, value: u32) -> u32 {
 
 pub(super) fn load(id: u8, length: usize, value: u32) {
     let data = bytes(id);
-    unsafe { std::ptr::copy_nonoverlapping(data.as_ptr(), LOAD as *mut u8, length) };
+    unsafe { std::ptr::copy_nonoverlapping(data.as_ptr(), super::memory::pc_ptr(LOAD), length) };
     super::scan_images();
     let active = if length == SIZE { id } else { 0 };
     let result = dispatch(active, value);

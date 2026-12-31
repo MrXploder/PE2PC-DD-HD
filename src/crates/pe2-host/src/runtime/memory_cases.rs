@@ -1,5 +1,6 @@
 use std::sync::OnceLock;
 
+use super::memory::pc_ptr;
 use super::mips;
 use crate::synthetic::record;
 
@@ -39,7 +40,7 @@ fn check(address: u32, length: u32, optional: bool, value: u8, expected: Option<
     assert_eq!(status != 0, expected.is_some(), "C: {address:#010x} + {length:#x}, optional={optional}");
     if let Some(start) = resolved {
         for offset in [0, length - 1] {
-            let canonical = (start + offset) as *mut u8;
+            let canonical = pc_ptr(start + offset);
             let alias = mips::host(address + offset).unwrap();
             let pointer = if status == 2 { canonical } else { alias };
             if address + offset < 0x10000 || address >= KSEG1 {
@@ -87,13 +88,13 @@ fn ram_mirrors_scratchpad_and_bounds() {
         check(base + size - 1, 2, false, 0x5A, None);
         check(base + size, 1, false, 0x5A, None);
         check(base, u32::MAX, false, 0x5A, None);
-        assert_eq!(unsafe { (canonical as *const u8).read_volatile() }, 0xA5);
-        assert_eq!(unsafe { ((canonical + size - 1) as *const u8).read_volatile() }, 0xA5);
+        assert_eq!(unsafe { pc_ptr(canonical).read_volatile() }, 0xA5);
+        assert_eq!(unsafe { pc_ptr(canonical + size - 1).read_volatile() }, 0xA5);
     }
     check(0xFFFF, 2, false, 0x13, Some(RAM + 0xFFFF));
     check(0x10000, 1, true, 0x77, Some(RAM + 0x10000));
     check(0, 1, false, 0x42, Some(RAM));
     check(0, 1, true, 0x99, None);
     check(u32::MAX, 2, false, 0x99, None);
-    assert_eq!(unsafe { (RAM as *const u8).read_volatile() }, 0x42);
+    assert_eq!(unsafe { pc_ptr(RAM).read_volatile() }, 0x42);
 }

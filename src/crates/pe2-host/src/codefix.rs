@@ -54,7 +54,7 @@ pub fn apply(exe: &[u8]) {
             let physical = (f.address + k as u32) & 0x1F_FFFF;
             // SAFETY: the PlayStation RAM is mapped at 0x80000000
             // (pc_boot_load), and `physical` is inside its 2 MB.
-            unsafe { ((0x8000_0000u32 | physical) as usize as *mut u8).write_volatile(b) };
+            unsafe { crate::runtime::memory::pc_ptr(0x8000_0000u32 | physical).write_volatile(b) };
         }
         eprintln!("pe2: game data: {}, as the disc's code does", f.what);
     }

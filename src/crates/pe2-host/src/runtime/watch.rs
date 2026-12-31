@@ -17,6 +17,8 @@ use windows_sys::Win32::System::Diagnostics::Debug::{
 };
 use windows_sys::Win32::System::Threading::{ResumeThread, SuspendThread};
 
+use super::memory::pc_ptr;
+
 static WATCHED: OnceLock<Vec<u32>> = OnceLock::new();
 
 fn watched() -> &'static [u32] {
@@ -87,7 +89,7 @@ pub fn start_peek() {
             for &(addr, len) in &regions {
                 // SAFETY: inside PSX RAM, mapped for the process's life; a
                 // racy read of bytes is fine for a look.
-                let bytes = unsafe { std::slice::from_raw_parts(addr as *const u8, len as usize) };
+                let bytes = unsafe { std::slice::from_raw_parts(pc_ptr(addr), len as usize) };
                 let hex: Vec<String> =
                     bytes.chunks(4).map(|w| w.iter().map(|b| format!("{b:02X}")).collect()).collect();
                 eprintln!("[peek {:8.3}] {addr:08X}: {}", super::spu::stamp(), hex.join(" "));
@@ -113,7 +115,7 @@ unsafe extern "system" fn handler(info: *mut EXCEPTION_POINTERS) -> i32 {
     for (i, &a) in watched().iter().enumerate() {
         if hit & (1 << i) != 0 {
             // SAFETY: the watched word is in mapped PSX RAM.
-            let value = unsafe { ((a & !3) as *const u32).read_volatile() };
+            let value = unsafe { pc_ptr(a & !3).cast::<u32>().read_volatile() };
             let mips = super::mips::CUR_PC.load(std::sync::atomic::Ordering::Relaxed);
             eprintln!(
                 "[watch] write to 0x{a:08X} = 0x{value:08X} by eip 0x{:08X} (last MIPS pc 0x{mips:08X})",

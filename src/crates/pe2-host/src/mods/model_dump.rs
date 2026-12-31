@@ -61,7 +61,7 @@ struct Walk<'a> {
 }
 
 fn half(addr: u32) -> u16 {
-    unsafe { (addr as usize as *const u16).read_unaligned() }
+    unsafe { crate::runtime::memory::pc_ptr(addr).cast::<u16>().read_unaligned() }
 }
 
 fn ref_index(r: u32) -> u32 {

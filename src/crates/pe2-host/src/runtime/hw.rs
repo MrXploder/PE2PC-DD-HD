@@ -17,6 +17,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 use super::mdec::Mdec;
+use super::memory::pc_ptr;
 use super::{call_psx, irq, trace};
 
 const MDEC0: u32 = 0x1F80_1820;
@@ -61,7 +62,7 @@ fn report(addr: u32, write: bool) {
 }
 
 fn ram_word(addr: u32) -> *mut u32 {
-    (0x8000_0000 | (addr & 0x00FF_FFFC)) as *mut u32
+    pc_ptr(0x8000_0000 | (addr & 0x00FF_FFFC)).cast::<u32>()
 }
 
 /// The MDEC's loaded tables (luma and chroma quantization, scale), for tests.

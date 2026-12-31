@@ -14,6 +14,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Instant;
 
+use super::memory::pc_ptr;
 use super::trace;
 
 fn note(name: &str) {
@@ -171,7 +172,7 @@ pub fn refresh_pads() {
     // SAFETY: the game registered buffers of at least 34 bytes.
     unsafe {
         if b1 != 0 {
-            let p = b1 as *mut u8;
+            let p = pc_ptr(b1);
             *p = 0x00;
             *p.add(1) = if analog { 0x73 } else { 0x41 };
             *p.add(2) = !(held as u8);
@@ -181,7 +182,7 @@ pub fn refresh_pads() {
             }
         }
         if b2 != 0 {
-            *(b2 as *mut u8) = 0xFF;
+            *pc_ptr(b2) = 0xFF;
         }
     }
     update_rumble(analog);
@@ -203,7 +204,7 @@ fn update_rumble(analog: bool) {
     if analog && a.table != 0 {
         for i in 0..a.len.min(a.align.len()) {
             // SAFETY: PadSetAct registered `len` readable bytes.
-            let v = unsafe { *(a.table as *const u8).add(i) };
+            let v = unsafe { *pc_ptr(a.table).add(i) };
             match a.align[i] {
                 0 if v != 0 => want |= 1,
                 1 => want |= u32::from(v) << 8,
@@ -270,7 +271,7 @@ pub extern "C" fn pcrt_PadSetActAlign(port: i32, align: u32) -> i32 {
     let mut a = ACTUATORS.lock().unwrap();
     for (i, slot) in a.align.iter_mut().enumerate() {
         // SAFETY: the game passes a 6-byte alignment table.
-        *slot = unsafe { *(align as *const u8).add(i) };
+        *slot = unsafe { *pc_ptr(align).add(i) };
     }
     1
 }

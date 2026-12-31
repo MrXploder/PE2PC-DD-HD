@@ -317,9 +317,8 @@ pub extern "C" fn pc_text_translate(text: *const u8) -> *const u8 {
     // Line ends of the disc's text files are CR LF; the game skips the CRs.
     let lines = || bytes.iter().copied().filter(|&b| b != b'\r');
     // This place's own translation first, then the text's.
-    let found = table
-        .by_place
-        .get(&(text as usize as u32))
+    let found = crate::runtime::memory::pc_addr(text)
+        .and_then(|addr| table.by_place.get(&addr))
         .filter(|t| t.0.iter().copied().eq(lines()))
         .or_else(|| table.by_text.get(&super::fnv1a(lines())).filter(|t| t.0.iter().copied().eq(lines())));
     match found {
