@@ -2,13 +2,20 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](../AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Mac · 31 de diciembre de 2026 · Migración a 64 bits, traspaso a Codex
+## Deck · 31 de diciembre de 2026 · Retomar la fase 0
 
-Trabajar solo en la rama local `64bits`, creada desde `master` (`5398643`). Commits del día: `4d177b0`, `4491204`, `dd0f996` y el de este traspaso. Se pueden hacer los commits que hagan falta. Nunca hacer push: lo hace el usuario.
+El usuario publica la rama `64bits` desde el Mac. Antes de cambiar de rama en la Deck, revisar el estado y los cambios locales. Confirmar que la rama recibida contiene `877eff0`, `f70a5c0` y este traspaso. En el Mac, el remoto seguía en `fe609f3` al preparar estas notas.
 
 ### Estado
 
-Completadas 0.3 y 0.4 en `877eff0`. Quedan 34 tareas. Las referencias 0.1 y 0.2 siguen aplazadas hasta la Deck. La siguiente tarea local es 0.5. Mantener la decisión de reescribir el C del programa según el plan.
+Completadas 0.3 y 0.4 en `877eff0`. Quedan 34 tareas. Retomar **0.1 y 0.2** en la Deck antes de 0.5. Mantener la decisión de reescribir el C del programa según el plan. Los cambios desde la base `5398643` afectan documentación, herramientas de comparación y evidencias. La comparación inicial usa dos ejecutables i686.
+
+### Orden en la Deck
+
+1. Verificar el entorno, el espacio disponible y el estado del árbol. Identificar A antes de compilar. Confirmar el commit base y usar un worktree separado para B. Ver las notas de 0.1 abajo.
+2. En el worktree de B, ejecutar `./build.sh --no-install`. Guardar el hash del resultado y comprobar de nuevo A. El comando sin opciones instala por defecto.
+3. En el mismo worktree ejecutar por separado `./build.sh --check` y `./build.sh --test`. Para las pruebas adicionales, desde la raíz de B cargar `source toolchain/env.sh`, añadir `export PATH="$PATH:$PWD/src/tools"` y fijar `export CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER="${CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER:-pe2-test-proton}"`. Desde `src/` ejecutar `cargo test --release -p pe2-lang-import` y `python3 tools/probe_units.py`.
+4. En la rama `64bits` repetir `python3 -B -m unittest discover -s src/tools -p test_compare_cases.py -v`. Guardar resultados, advertencias y omisiones por comando. Dejar los registros completos fuera de Git y actualizar el [plan](../PLAN-64bits.md), el [roadmap](../ROADMAP.md) y este archivo con los resultados verificados.
 
 ### Notas para 0.1, cuando se retome en la Deck
 
