@@ -1,0 +1,8 @@
+clang-libs e80c5f96c57fbe6c3664cefb2521104299c2baea0e82c58ec9d7fed792039b01 https://steamdeck-packages.steamos.cloud/archlinux-mirror/holo-3.9/os/x86_64/clang-libs-22.1.8-1.1-x86_64.pkg.tar.zst
+libisl e72fd1165d674f440ff9882b514c999423098a5852ea41fa692db65f391c98c1 https://steamdeck-packages.steamos.cloud/archlinux-mirror/core-3.9/os/x86_64/libisl-0.28-1-x86_64.pkg.tar.zst
+libmpc 880bdba957ebe5136449c7b61821e92628d7bdd43f370e5a0818d229372d3851 https://steamdeck-packages.steamos.cloud/archlinux-mirror/core-3.9/os/x86_64/libmpc-1.4.1-1-x86_64.pkg.tar.zst
+gcc 346a52cc965b67f362d5b6701ec339eb43df8e68f8167a491a30847d15545a48 https://steamdeck-packages.steamos.cloud/archlinux-mirror/core-3.9/os/x86_64/gcc-16.1.1+r346+g4e03491b401d-4-x86_64.pkg.tar.zst
+compiler-rt e7531589d13fcbacf3fe4a64624b2a62081f2532b690e77bbf88fbe0a5d1b75e https://steamdeck-packages.steamos.cloud/archlinux-mirror/extra-3.9/os/x86_64/compiler-rt-22.1.8-1-x86_64.pkg.tar.zst
+clang 8d9d0a45631d9f11fe296755a1d9f6266f91b41bfb98e89e5af9999b490087d7 https://steamdeck-packages.steamos.cloud/archlinux-mirror/holo-3.9/os/x86_64/clang-22.1.8-1.1-x86_64.pkg.tar.zst
+llvm df30290f4af86681bd06a5a48ffda1e78ce6d9abd911fb62faa053a750759ea5 https://steamdeck-packages.steamos.cloud/archlinux-mirror/extra-3.9/os/x86_64/llvm-22.1.8-2-x86_64.pkg.tar.zst
+lld 3032282365f09110922c8df0ef6afc56be2427b9396044334e22dced1aadc31c https://steamdeck-packages.steamos.cloud/archlinux-mirror/extra-3.9/os/x86_64/lld-22.1.8-1-x86_64.pkg.tar.zst

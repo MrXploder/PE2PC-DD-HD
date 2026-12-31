@@ -1,0 +1,37 @@
+== units
+wrote /home/deck/Repos/PE2PC-DD-HD/src/build/units.json: 604 units, from the snapshot
+   0.1 s
+== game library
+[1/5] port headers
+[2/5] compile
+      0 of 606 units recompiled
+[3/5] pclink
+      objects rewritten: 617
+      absolute PSX symbols: 41412
+      thunks: 12823 in 410 images
+      runtime functions (pcrt_): 200
+      section-relative data references retargeted: 0
+[4/5] runtime
+[5/5] archive
+      /home/deck/Repos/PE2PC-DD-HD/src/build/game/pe2game.lib (635 objects, 36969 KiB)
+   19.7 s
+== host
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 43.13s
+   43.2 s
+== format
+   0.8 s
+== clippy
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+warning: very complex type used. Consider factoring parts into `type` definitions
+  --> crates/pe2-host/src/mods/models.rs:20:16
+   |
+20 | static LIGHTS: LazyLock<Mutex<HashMap<u64, HashSet<(Option<u64>, Vec<i32>)>>>> =
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+   = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: `pe2-host` (bin "pe2" test) generated 1 warning
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.99s
+   7.1 s

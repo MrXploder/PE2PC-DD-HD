@@ -1,0 +1,1684 @@
+[17:15:21.179] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:15:21.179] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[17:15:21.180] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:15:21.180] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:15:21.181] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:15:21.182] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[17:15:21.183] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[17:15:21.183] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:15:21.184] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:15:21.184] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:15:21.185] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:15:21.185] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:15:21.185] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[17:15:21.480] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[17:15:21.481] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[17:15:21.602] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[17:15:21.603] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[17:15:21.603] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[17:16:03.624] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:16:03.625] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:16:03.625] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:16:03.625] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:16:03.626] [models] created 0x800915E8 key 9dfdb95656d65363 parts 19 vertices 362
+[17:16:03.626] [models] created 0x80090E10 key 9dfdb95656d65363 parts 19 vertices 362
+[17:16:03.627] [models] created 0x80090BD8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:16:03.627] [models] created 0x80090B48 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:16:03.627] [models] created 0x80090AB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:16:03.628] [models] created 0x80090A28 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:16:03.628] [models] created 0x80090998 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:16:03.628] [models] created 0x80090908 key b719772e2db0fbd4 parts 1 vertices 32
+[17:16:03.725] [models] created 0x800907C8 key 8654fcf16c1a0305 parts 1 vertices 24
+[17:16:03.725] [models] created 0x800906E8 key 718ba65cb19b6f54 parts 1 vertices 24
+[17:16:03.727] [models] drawn key 8654fcf16c1a0305 parts 1 vertices 24 (0x800907C8)
+[17:16:03.727] [models] drawn key 718ba65cb19b6f54 parts 1 vertices 24 (0x800906E8)
+[17:17:23.448] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:23.449] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:23.449] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:23.449] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:23.449] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:23.450] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:23.501] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092E70)
+[17:17:23.501] [models] drawn key 84efa296e3fa3dd2 parts 1 vertices 74 (0x80090F88)
+[17:17:23.603] [models] drawn key a4ab186b0274ab0e parts 18 vertices 266 (0x80091D60)
+[17:17:23.604] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091148)
+[17:17:23.604] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091068)
+[17:17:30.127] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:30.128] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.128] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.129] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.130] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.130] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.131] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.132] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.132] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.132] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.133] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.133] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.133] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.134] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.136] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.136] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.136] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.137] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.137] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.137] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:30.138] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:30.138] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:30.139] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:36.858] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:36.859] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:36.860] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:36.860] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:36.861] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:36.862] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:43.464] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:43.464] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.464] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.465] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.465] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.465] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.466] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.466] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.466] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.467] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.468] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.468] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.468] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.469] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.470] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.470] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.470] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.471] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.471] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.471] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:43.472] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:43.472] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:43.472] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:50.137] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:50.138] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:50.139] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:17:50.139] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:50.139] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:50.139] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:17:56.745] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:17:56.747] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.747] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.748] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.748] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.749] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.749] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.750] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.750] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.750] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.751] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.751] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.751] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.752] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.752] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.753] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.753] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.753] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.754] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.754] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.755] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.755] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.756] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.756] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.756] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.757] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:17:56.757] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:17:56.757] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:17:56.758] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:03.435] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:03.436] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:03.436] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:03.436] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:03.437] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:03.437] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:10.009] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:10.009] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.010] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.010] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.010] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.011] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.011] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.011] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.012] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.013] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.014] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.014] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.014] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.015] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.016] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.016] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.016] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:10.017] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:10.017] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:10.017] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:16.683] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:16.683] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:16.683] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:16.684] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:16.684] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:16.684] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:23.256] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:23.257] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.257] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.257] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.258] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.258] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.259] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.259] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.259] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.260] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.261] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.261] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.261] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.262] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.262] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.263] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.263] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.264] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.265] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.265] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:23.265] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:23.265] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:23.266] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:29.945] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:29.946] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:29.946] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:29.946] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:29.947] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:29.947] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:36.586] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:36.587] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.587] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.587] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.588] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.589] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.590] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.590] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.590] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.591] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.591] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.591] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.592] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.592] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.592] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.593] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.593] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.593] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.594] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.594] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.594] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.595] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.595] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:36.595] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:36.596] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:36.596] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:43.259] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:43.260] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:43.261] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:43.261] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:43.261] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:43.262] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:49.883] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:49.884] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.884] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.884] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.885] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.885] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.885] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.886] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.886] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.886] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.887] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.888] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.888] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.888] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.889] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.889] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.889] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.890] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.890] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.891] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.891] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.891] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.892] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:18:49.892] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:49.892] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:49.892] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:18:56.557] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:18:56.557] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:56.558] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:18:56.559] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:18:56.560] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:18:56.561] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:03.180] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:03.181] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.181] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.181] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.182] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.182] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.183] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.183] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.184] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.184] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.184] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.185] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.185] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.186] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.186] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.186] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.187] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.187] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.187] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.188] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.189] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.189] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.189] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:03.190] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:03.190] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:03.190] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:09.871] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:09.872] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:09.872] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:09.872] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:09.873] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:09.874] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:16.512] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:16.512] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.513] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.513] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.514] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.514] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.514] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.515] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.516] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.516] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.516] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.517] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.517] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.517] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.518] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.518] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.518] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.519] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.519] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.519] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.520] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.520] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.520] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:16.521] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:16.521] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:16.521] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:23.201] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:23.202] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:23.202] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:23.202] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:23.203] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:23.203] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:29.774] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:29.774] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.775] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.775] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.776] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.776] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.777] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.777] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.777] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.778] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.778] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.778] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.779] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.779] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.779] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.780] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.780] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.780] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.781] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.781] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.782] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.782] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.782] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.783] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.783] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.783] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:29.784] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:29.784] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:29.784] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:36.465] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:36.466] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:36.466] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:36.466] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:36.467] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:36.467] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:43.072] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:43.073] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.073] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.073] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.074] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.074] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.075] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.075] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.075] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.076] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.076] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.076] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.077] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.077] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.078] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.078] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.078] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.079] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.079] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.079] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.080] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.080] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.081] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.081] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.081] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.082] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:43.082] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:43.082] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:43.083] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:49.729] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:49.730] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:49.730] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:19:49.731] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:49.731] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:49.731] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:19:56.352] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:19:56.353] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.353] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.354] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.354] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.354] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.355] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.355] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.355] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.356] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.357] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.357] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.358] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.358] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.359] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.359] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.360] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.361] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.361] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.361] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:19:56.362] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:19:56.362] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:19:56.362] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:03.027] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:03.028] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:03.028] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:03.029] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:03.029] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:03.030] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:09.668] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:09.668] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.669] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.669] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.670] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.670] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.670] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.671] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.671] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.671] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.672] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.672] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.673] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.673] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.673] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.674] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.674] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.675] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.675] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.675] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.676] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.676] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.676] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.677] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.677] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.677] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:09.678] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:09.678] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:09.679] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:16.341] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:16.341] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:16.342] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:16.342] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:16.343] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:16.343] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:22.981] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:22.982] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.982] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.983] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.983] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.983] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.984] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.984] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.985] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.985] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.985] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.986] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.986] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.987] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.987] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.988] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.988] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.988] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.989] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.990] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.990] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.991] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.991] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:22.991] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:22.992] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:22.992] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:29.670] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:29.671] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:29.671] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:29.671] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:29.672] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:29.672] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:36.293] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:36.294] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.294] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.295] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.295] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.295] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.296] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.296] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.296] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.297] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.297] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.297] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.298] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.299] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.299] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.299] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.300] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.301] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.301] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.301] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:36.302] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:36.302] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:36.302] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:42.952] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:42.952] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:42.953] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:42.953] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:42.954] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:42.954] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:49.591] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:49.592] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.593] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.593] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.594] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.594] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.594] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.595] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.595] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.595] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.596] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.596] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.597] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.597] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.598] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.599] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.599] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.599] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.600] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.600] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.600] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.601] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.601] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.601] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.602] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.602] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:20:49.602] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:49.603] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:49.603] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:20:56.284] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:20:56.285] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:56.285] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:20:56.286] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:20:56.286] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:20:56.286] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:21:02.862] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:21:02.862] [models] created 0x80092120 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.862] [models] created 0x80091E48 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.863] [models] created 0x80091B70 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.863] [models] created 0x80091898 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.864] [models] created 0x800915C0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.864] [models] created 0x800912E8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.864] [models] created 0x80091010 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.865] [models] created 0x80090D38 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.865] [models] created 0x80090A60 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.865] [models] created 0x80090788 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.866] [models] created 0x800904B0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.866] [models] created 0x800901D8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.867] [models] created 0x8008FF00 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.867] [models] created 0x8008FC28 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.868] [models] created 0x8008F950 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.869] [models] created 0x8008F678 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.869] [models] created 0x8008F3A0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.869] [models] created 0x8008F0C8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.870] [models] created 0x8008EDF0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.870] [models] created 0x8008EB18 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.871] [models] created 0x8008E840 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.871] [models] created 0x8008E568 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.872] [models] created 0x8008E290 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.873] [models] created 0x8008DFB8 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.874] [models] created 0x8008DCE0 key 9c17cda349493da6 parts 6 vertices 74
+[17:21:02.874] [models] created 0x8008D760 key 928c7b014bc71885 parts 1 vertices 23
+[17:21:02.875] [models] created 0x8008D680 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:21:02.875] [models] created 0x8008D5A0 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:21:09.529] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:21:09.529] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[17:21:09.530] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[17:21:09.530] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[17:21:09.530] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:21:09.531] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[17:21:45.526] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[17:21:45.527] [models] created 0x80091DC0 key e7c6b649cffc167d parts 18 vertices 257
+[17:21:45.527] [models] created 0x80091840 key 928c7b014bc71885 parts 1 vertices 23
+[17:21:45.528] [models] created 0x80091760 key ada7b0f4c1d64c89 parts 1 vertices 23
+[17:21:45.528] [models] created 0x80091680 key 26d709f5fee46ad2 parts 1 vertices 54
+[17:21:45.528] [models] created 0x80090B48 key e95548469d643350 parts 1 vertices 10
+[17:21:45.529] [models] created 0x80090A68 key 799fe3d381e1e572 parts 1 vertices 10
+[17:21:45.530] [models] drawn key e7c6b649cffc167d parts 18 vertices 257 (0x80091DC0)
+[17:21:45.530] [models] drawn key 26d709f5fee46ad2 parts 1 vertices 54 (0x80091680)
+[17:22:48.612] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:22:48.613] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[17:22:48.613] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:22:48.613] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:22:48.614] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:22:48.614] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[17:22:48.614] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[17:22:48.615] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:22:48.615] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:22:48.615] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:22:48.616] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:22:48.616] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:22:48.616] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.233] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:01.233] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[17:24:01.234] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:01.234] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:01.234] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.235] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:01.235] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:01.235] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:01.236] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:01.236] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.236] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:01.237] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:01.237] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:01.505] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[17:24:01.506] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[17:24:01.627] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[17:24:01.627] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[17:24:01.628] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[17:24:43.651] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:43.652] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:43.653] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:43.653] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:43.653] [models] created 0x800915E8 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:43.654] [models] created 0x80090E10 key 9dfdb95656d65363 parts 19 vertices 362
+[17:24:43.654] [models] created 0x80090BD8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:43.654] [models] created 0x80090B48 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:43.654] [models] created 0x80090AB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:43.655] [models] created 0x80090A28 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:24:43.655] [models] created 0x80090998 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:24:43.655] [models] created 0x80090908 key b719772e2db0fbd4 parts 1 vertices 32
+[17:24:43.768] [models] created 0x800907C8 key 8654fcf16c1a0305 parts 1 vertices 24
+[17:24:43.769] [models] created 0x800906E8 key 718ba65cb19b6f54 parts 1 vertices 24
+[17:24:43.770] [models] drawn key 8654fcf16c1a0305 parts 1 vertices 24 (0x800907C8)
+[17:24:43.771] [models] drawn key 718ba65cb19b6f54 parts 1 vertices 24 (0x800906E8)
+[17:25:04.468] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:25:04.469] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:25:04.469] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:25:04.470] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:33:02.687] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[17:33:02.688] [models] created 0x80091E78 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:33:02.688] [models] created 0x80091D98 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:33:02.689] [models] created 0x80091CB8 key b719772e2db0fbd4 parts 1 vertices 32
+[17:33:02.994] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[17:33:02.995] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091CB8)
+[17:33:03.133] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091E78)
+[17:33:03.134] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x80091D98)
+[17:34:44.518] [models] created 0x80092ED0 key 9dfdb95656d65363 parts 19 vertices 362
+[17:34:44.518] [models] created 0x80091CD0 key eee328e92a331fc6 parts 21 vertices 303
+[17:34:44.519] [models] created 0x80091548 key eee328e92a331fc6 parts 21 vertices 303
+[17:34:44.519] [models] created 0x80090FC8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[17:34:44.519] [models] created 0x80090EE8 key fbe2f77c2d97e639 parts 1 vertices 23
+[17:34:44.520] [models] created 0x80090E08 key b719772e2db0fbd4 parts 1 vertices 32
+[17:34:45.018] [models] created 0x8008F518 key 7f36edb6a4bcda38 parts 1 vertices 171
+[17:34:45.019] [models] drawn key 7f36edb6a4bcda38 parts 1 vertices 171 (0x8008F518)
+[17:34:50.457] [models] drawn key eee328e92a331fc6 parts 21 vertices 303 (0x80091CD0)
+[23:42:55.160] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[23:42:55.163] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[23:42:55.279] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[23:42:55.281] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[23:43:38.072] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\6e4bb5521b876846-0301.glb parts 4 faces 36 materials 1
+[23:43:38.074] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e710e62ba7429de6-0402.glb parts 7 faces 121 materials 1
+[23:43:58.465] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\4d06844efcfe7f32.glb parts 1 faces 4 materials 1
+[23:44:07.577] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\beba4f6a12e517ed.glb parts 1 faces 8 materials 1
+[23:44:07.691] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ab29ec2f48eb41b5-0200.glb parts 19 faces 436 materials 2
+[00:00:27.150] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:00:27.260] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:00:27.264] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:00:27.382] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:00:27.383] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:05:35.484] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:05:35.659] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:05:35.662] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:05:35.788] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:05:35.792] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:05:35.793] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[00:23:10.874] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:23:10.984] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:23:10.989] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:23:11.105] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:23:11.106] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:29:04.573] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:29:04.700] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:29:04.702] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:29:04.820] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:29:04.821] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:34:35.157] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[00:34:35.342] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[00:34:35.344] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[00:34:35.466] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[00:34:35.468] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[00:34:35.470] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[00:35:55.850] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\84efa296e3fa3dd2.glb parts 1 faces 71 materials 1
+[00:35:55.853] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[00:35:55.951] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[00:35:55.952] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[00:35:55.954] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\a4ab186b0274ab0e-0200.glb parts 18 faces 402 materials 2
+[00:36:07.200] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\c262ca76439de6a3.glb parts 1 faces 4 materials 1
+[08:50:16.300] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[08:50:16.413] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[08:50:16.417] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[08:50:16.580] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[08:50:16.582] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[08:53:54.129] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[08:53:54.230] [models] recording 9dfdb95656d65363 for 30 s
+[08:53:54.239] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[08:53:54.240] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[08:53:54.361] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[08:53:54.363] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[09:02:16.309] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5138 vertices, 7961 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 3.7%, texture 2048x2048
+[09:02:16.415] [models] recording 9dfdb95656d65363 (object 80092e70) for 30 s
+[09:02:16.425] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[09:02:16.425] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[09:02:16.544] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[09:02:16.546] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[09:02:46.497] [models] recorded 871 frames (30.02 s) of 9dfdb95656d65363: Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-recorded.glb
+[10:32:50.412] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5147 vertices, 7848 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x2048
+[10:32:50.524] [models] recording 9dfdb95656d65363 (object 80092e70) for 30 s
+[10:32:50.534] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[10:32:50.534] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[10:32:50.653] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[10:32:50.654] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[10:33:20.590] [models] recorded 883 frames (30.01 s) of 9dfdb95656d65363: Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-recorded.glb
+[11:40:12.182] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 10181 vertices, 10352 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.6%, texture 2048x2048
+[11:40:12.289] [models] recording 9dfdb95656d65363 (object 80092e70) for 30 s
+[11:40:12.300] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[11:40:12.301] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[11:40:12.420] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[11:40:12.420] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[11:40:42.336] [models] recorded 872 frames (30.02 s) of 9dfdb95656d65363: Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-recorded.glb
+[13:21:42.426] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 10181 vertices, 10352 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.6%, texture 2048x2048
+[13:21:42.542] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[13:21:42.542] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:21:42.682] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[13:21:42.683] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[13:22:42.928] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\7f36edb6a4bcda38.glb parts 1 faces 137 materials 1
+[13:22:48.375] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\eee328e92a331fc6-0200.glb parts 21 faces 439 materials 2
+[13:23:22.680] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bd92d4ab34daa6f2-0200.glb parts 19 faces 468 materials 2
+[13:23:22.683] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\08c33ce392f5df2a-0604.glb parts 20 faces 535 materials 3
+[13:23:22.792] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33d244cf6fd6f20b.glb parts 1 faces 14 materials 2
+[18:44:14.579] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 2072 vertices, 1578 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 256x256
+[18:44:14.785] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[18:44:14.790] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[18:44:14.906] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[18:44:14.908] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[23:45:32.790] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 2145 vertices, 1664 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024
+[23:45:32.942] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[23:45:32.945] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[23:45:33.062] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[23:45:33.063] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[11:04:17.686] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024
+[11:04:17.861] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[11:04:17.864] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[11:04:17.985] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[11:04:17.986] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[11:04:53.104] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\7f36edb6a4bcda38.glb parts 1 faces 137 materials 1
+[11:04:58.481] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\eee328e92a331fc6-0200.glb parts 21 faces 439 materials 2
+[11:05:37.549] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bd92d4ab34daa6f2-0200.glb parts 19 faces 468 materials 2
+[11:05:37.551] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\08c33ce392f5df2a-0604.glb parts 20 faces 535 materials 3
+[11:05:37.660] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33d244cf6fd6f20b.glb parts 1 faces 14 materials 2
+[11:06:02.468] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33073eb46a0b85c5-0402.glb parts 8 faces 108 materials 1
+[11:06:12.932] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e1c60b5c9dafe634.glb parts 1 faces 2 materials 1
+[11:17:07.814] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024
+[11:17:07.961] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[11:17:07.963] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[11:17:08.082] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[11:17:08.083] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[11:17:23.135] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\7f36edb6a4bcda38.glb parts 1 faces 137 materials 1
+[11:17:28.529] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\eee328e92a331fc6-0200.glb parts 21 faces 439 materials 2
+[11:18:03.620] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bd92d4ab34daa6f2-0200.glb parts 19 faces 468 materials 2
+[11:18:03.625] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\08c33ce392f5df2a-0604.glb parts 20 faces 535 materials 3
+[11:18:03.733] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33d244cf6fd6f20b.glb parts 1 faces 14 materials 2
+[11:18:32.160] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33073eb46a0b85c5-0402.glb parts 8 faces 108 materials 1
+[11:18:42.743] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e1c60b5c9dafe634.glb parts 1 faces 2 materials 1
+[11:21:29.393] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e710e62ba7429de6-0402.glb parts 7 faces 121 materials 1
+[11:21:29.395] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\6e4bb5521b876846-0503.glb parts 4 faces 36 materials 1
+[11:21:44.855] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\43c7f62f10c1ced1-0200.glb parts 4 faces 22 materials 1
+[11:29:01.593] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024
+[11:29:01.740] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[11:29:01.742] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[11:29:01.861] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[11:29:01.862] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[11:29:21.029] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\7f36edb6a4bcda38.glb parts 1 faces 137 materials 1
+[11:29:23.370] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\eee328e92a331fc6-0200.glb parts 21 faces 439 materials 2
+[11:29:44.565] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bd92d4ab34daa6f2-0200.glb parts 19 faces 468 materials 2
+[11:29:44.570] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\08c33ce392f5df2a-0604.glb parts 20 faces 535 materials 3
+[11:29:44.678] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33d244cf6fd6f20b.glb parts 1 faces 14 materials 2
+[11:30:05.164] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\33073eb46a0b85c5-0402.glb parts 8 faces 108 materials 1
+[11:30:12.644] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e1c60b5c9dafe634.glb parts 1 faces 2 materials 1
+[11:30:42.673] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e710e62ba7429de6-0402.glb parts 7 faces 121 materials 1
+[11:30:42.676] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\6e4bb5521b876846-0503.glb parts 4 faces 36 materials 1
+[11:31:00.488] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\43c7f62f10c1ced1-0200.glb parts 4 faces 22 materials 1
+[11:31:39.562] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fdf9d43b59f34d4f-0200.glb parts 19 faces 455 materials 2
+[11:32:51.892] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9ebcc1579d334689.glb parts 1 faces 134 materials 2
+[11:33:00.179] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e6b976b443bda3a4.glb parts 11 faces 30 materials 1
+[11:33:38.688] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b39449898b7dfb64-0200.glb parts 1 faces 13 materials 1
+[11:33:38.689] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\8f59e6fa7cf39d04-0200.glb parts 1 faces 17 materials 1
+[11:33:58.895] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\4d06844efcfe7f32.glb parts 1 faces 4 materials 1
+[11:34:03.531] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\361dfda7a7845c34-0200.glb parts 1 faces 15 materials 1
+[11:36:40.789] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ffa2b9e0ebb08468.glb parts 1 faces 15 materials 1
+[11:37:14.189] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\a3ada0e372534b00.glb parts 1 faces 14 materials 1
+[11:37:25.721] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e666da6468d50f15-0200.glb parts 20 faces 471 materials 3
+[11:37:25.722] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\832ab4a52361a5b4-0402.glb parts 3 faces 28 materials 1
+[11:37:25.723] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9c576658d2950ec9-0402.glb parts 1 faces 18 materials 1
+[11:37:25.725] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\873e0ee591fd70bb-0402.glb parts 20 faces 457 materials 2
+[11:37:45.557] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\76f2e6a31a3314d7.glb parts 1 faces 13 materials 1
+[11:39:59.618] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e4559a5c2b36a018.glb parts 1 faces 20 materials 2
+[11:39:59.619] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\76de1a9d31a236b4-0006.glb parts 19 faces 498 materials 2
+[11:39:59.723] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[11:39:59.724] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\59823d1ea1e402dd-0006.glb parts 1 faces 22 materials 1
+[11:39:59.725] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\497b7c943957c1b5-0200.glb parts 1 faces 7 materials 1
+[11:39:59.726] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\86dd9c06d3ce36d4-0200.glb parts 1 faces 1 materials 1
+[11:39:59.726] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\4224f56d16f98b9e-0200.glb parts 20 faces 543 materials 3
+[11:39:59.762] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\50eeaf8d7cdefe92-0402.glb parts 19 faces 486 materials 2
+[11:39:59.789] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\0f891634a517e986.glb parts 1 faces 24 materials 1
+[11:43:07.675] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[11:43:07.775] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[11:50:49.119] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024
+[11:50:49.328] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[11:50:49.330] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[11:50:49.452] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[11:50:49.453] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[11:50:49.454] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[11:51:46.921] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024
+[11:51:46.936] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[11:51:47.053] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[11:51:47.054] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[12:39:26.028] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[12:39:26.031] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[12:39:26.033] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[12:39:26.033] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[12:39:26.035] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[12:39:26.035] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[12:39:26.037] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[12:39:26.094] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true
+[12:39:26.332] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[12:39:26.336] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[12:39:26.337] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[12:39:26.342] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[12:39:26.343] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[12:39:26.453] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[12:39:26.455] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[12:39:26.462] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[12:39:26.464] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[12:39:29.203] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4
+[12:39:29.205] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false
+[12:39:39.049] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[12:41:16.307] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[12:41:16.310] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[12:41:16.311] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[12:41:16.312] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[12:41:16.314] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[12:41:16.314] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[12:41:16.315] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[12:41:16.316] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[12:41:16.318] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[12:41:16.318] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[12:41:16.319] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[12:41:16.319] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[12:41:16.319] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[12:41:16.320] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[12:41:16.320] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[12:41:16.321] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[12:41:16.321] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[12:41:16.372] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true
+[12:41:16.583] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[12:41:16.586] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[12:41:16.587] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[12:41:16.591] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[12:41:16.592] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[12:41:16.707] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[12:41:16.709] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[12:41:16.710] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[12:41:16.713] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[12:41:16.716] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[12:41:16.718] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[12:41:16.736] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[12:41:16.737] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,392), clip [0, 2176, 2560, 1920] at scale 8, depth buffer true
+[12:41:47.075] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[12:41:47.077] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[12:41:47.079] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[12:41:47.080] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[12:41:47.081] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[12:41:47.081] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[12:41:47.136] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true
+[12:41:47.155] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[12:41:47.159] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[12:41:47.163] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[12:41:47.259] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[12:41:47.260] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[12:41:47.264] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[12:41:47.265] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[12:41:50.361] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 6
+[12:41:50.363] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,392), clip [0, 2176, 2560, 1920] at scale 8, depth buffer true
+[12:41:59.719] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:46:46.823] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[13:46:46.826] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[13:46:46.828] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[13:46:46.828] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:46:46.830] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[13:46:46.831] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:46:46.833] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[13:46:46.833] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:46:46.835] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:46:46.836] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[13:46:46.836] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[13:46:46.836] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:46:46.837] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:46:46.837] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:46:46.837] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:46:46.838] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:46:46.838] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[13:46:46.915] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:46:47.132] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[13:46:47.134] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[13:46:47.135] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[13:46:47.140] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:46:47.141] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[13:46:47.255] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[13:46:47.257] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[13:46:47.259] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[13:46:47.262] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[13:46:47.264] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[13:46:47.266] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[13:46:47.284] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[13:46:47.286] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light vertex, normal map false
+[13:47:46.652] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[13:47:46.655] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[13:47:46.656] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[13:47:46.657] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[13:47:46.658] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[13:47:46.659] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:47:46.661] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:47:46.729] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:47:46.980] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[13:47:46.988] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[13:47:46.989] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[13:47:46.991] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[13:47:46.995] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:47:47.087] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[13:47:47.088] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[13:47:47.091] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[13:47:47.093] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[13:47:49.668] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4
+[13:47:49.671] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map false
+[13:47:53.423] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:50:43.803] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[13:50:43.806] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[13:50:43.808] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[13:50:43.808] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[13:50:43.810] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[13:50:43.810] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:50:43.812] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:50:43.875] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:50:44.112] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[13:50:44.118] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[13:50:44.120] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[13:50:44.120] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[13:50:44.123] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:50:44.237] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[13:50:44.239] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[13:50:44.242] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[13:50:44.244] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[13:50:47.917] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4
+[13:50:47.920] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,392), clip [0, 2176, 2560, 1920] at scale 8, depth buffer false, light vertex, normal map false
+[13:50:48.971] [models] created 0x80091A58 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.326] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[13:52:13.329] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[13:52:13.330] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[13:52:13.331] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:52:13.333] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[13:52:13.333] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:52:13.335] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[13:52:13.335] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.337] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:52:13.337] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[13:52:13.338] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[13:52:13.338] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:52:13.338] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:52:13.339] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.339] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:52:13.340] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:52:13.340] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.492] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 10181 vertices, 10352 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.6%, texture 2048x2048, double-sided material: true, normal map 2048x2048, tangents generated
+[13:52:13.599] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[13:52:13.604] [models] 9dfdb95656d65363: mesh drawn: 4891/10352 triangles (5461 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-375,-55)-(-266,419), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[13:52:13.605] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[13:52:13.607] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[13:52:13.609] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:52:13.726] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[13:52:13.728] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[13:52:13.730] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[13:52:13.734] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[13:52:13.735] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[13:52:13.736] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[13:52:13.756] [models] 9dfdb95656d65363: texture 2048x2048 in atlas entry 2, normal map entry 3
+[13:52:13.759] [models] 9dfdb95656d65363: on screen, 4884 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map true
+[13:52:38.976] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[13:52:38.979] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[13:52:38.981] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[13:52:38.981] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[13:52:38.983] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[13:52:38.983] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:39.048] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:52:39.055] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[13:52:39.061] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[13:52:39.065] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[13:52:39.178] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[13:52:39.179] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[13:52:39.182] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[13:52:39.184] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[13:52:48.098] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 7
+[13:52:48.101] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map false
+[13:52:49.421] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:56:31.087] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[13:56:31.090] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[13:56:31.091] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[13:56:31.092] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:56:31.093] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[13:56:31.094] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:56:31.096] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[13:56:31.096] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:56:31.098] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:56:31.098] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[13:56:31.099] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[13:56:31.099] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:56:31.099] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:56:31.100] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:56:31.100] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:56:31.101] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:56:31.101] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[13:56:31.150] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:56:31.369] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[13:56:31.372] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[13:56:31.373] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[13:56:31.377] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:56:31.383] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[13:56:31.493] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[13:56:31.495] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[13:56:31.497] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[13:56:31.500] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[13:56:31.502] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[13:56:31.504] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[13:56:31.521] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[13:56:31.523] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map false
+[13:57:19.637] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[13:57:19.640] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[13:57:19.642] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[13:57:19.642] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[13:57:19.644] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[13:57:19.644] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:57:19.735] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[13:57:19.746] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[13:57:19.837] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[13:57:19.839] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[13:57:19.842] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[13:57:19.844] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[13:57:19.851] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 10181 vertices, 10352 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.6%, texture 2048x2048, double-sided material: true, normal map 2048x2048, tangents generated
+[13:57:23.393] [models] bb455a4fa4b6bf73: mesh drawn: 5252/10352 triangles (5100 facing away, 0 too near, 0 too large), flags 0x0000, otz 1410, depth 5650, screen (12,-16)-(27,54), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[13:57:23.611] [models] bb455a4fa4b6bf73: texture 2048x2048 in atlas entry 9, normal map entry 10
+[13:57:23.614] [models] bb455a4fa4b6bf73: on screen, 5252 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map true
+[13:57:25.212] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:57:28.384] [models] bb455a4fa4b6bf73: texture 2048x2048 in atlas entry 2, normal map entry 3
+[14:02:33.808] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[14:02:33.811] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[14:02:33.813] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[14:02:33.814] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:02:33.816] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[14:02:33.816] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:02:33.818] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[14:02:33.818] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:02:33.820] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:02:33.820] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[14:02:33.821] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[14:02:33.821] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:02:33.822] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:02:33.822] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:02:33.823] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:02:33.823] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:02:33.823] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[14:02:33.874] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[14:02:34.127] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[14:02:34.130] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[14:02:34.132] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[14:02:34.136] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[14:02:34.137] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:02:34.252] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[14:02:34.253] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[14:02:34.255] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[14:02:34.259] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[14:02:34.262] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[14:02:34.263] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[14:02:34.280] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[14:02:34.281] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map false
+[14:03:12.658] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:03:12.661] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[14:03:12.662] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:03:12.663] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:03:12.664] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:03:12.664] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:03:12.735] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[14:03:12.745] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:03:12.785] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[14:03:12.839] [models] bb455a4fa4b6bf73: mesh drawn: 6890/13320 triangles (6430 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5651, screen (13,-10)-(27,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:03:12.841] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[14:03:12.842] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[14:03:12.846] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:03:12.847] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:03:16.483] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 7, normal map entry 8
+[14:03:16.488] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map true
+[14:03:20.191] [models] created 0x80091918 key b719772e2db0fbd4 parts 1 vertices 32
+[14:07:47.081] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:07:47.084] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[14:07:47.085] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:07:47.086] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:07:47.088] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:07:47.088] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:07:47.090] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:07:47.202] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[14:07:47.393] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[14:07:47.398] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:07:47.400] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[14:07:47.401] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:07:47.404] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:07:47.516] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[14:07:47.517] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[14:07:47.520] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:07:47.522] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:08:05.566] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4, normal map entry 5
+[14:08:05.569] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map true
+[14:08:14.713] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:12:43.412] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:12:43.415] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[14:12:43.416] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:12:43.417] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:12:43.418] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:12:43.419] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:12:43.420] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:12:43.525] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[14:12:43.719] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[14:12:43.724] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:12:43.726] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[14:12:43.728] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:12:43.731] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:12:43.842] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[14:12:43.843] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[14:12:43.847] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:12:43.848] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:12:53.232] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4, normal map entry 5
+[14:12:53.235] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,392), clip [0, 2176, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map true
+[14:12:57.181] [models] created 0x80091918 key b719772e2db0fbd4 parts 1 vertices 32
+[14:16:44.071] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[14:16:44.074] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[14:16:44.075] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[14:16:44.076] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:16:44.078] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[14:16:44.079] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:16:44.080] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[14:16:44.080] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:16:44.082] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:16:44.082] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[14:16:44.083] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[14:16:44.083] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:16:44.084] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:16:44.084] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:16:44.084] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:16:44.085] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:16:44.085] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[14:16:44.135] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[14:16:44.348] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[14:16:44.350] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[14:16:44.352] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[14:16:44.357] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:16:44.358] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[14:16:44.472] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[14:16:44.475] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[14:16:44.477] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[14:16:44.485] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[14:16:44.486] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[14:16:44.488] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[14:16:44.501] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[14:16:44.503] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map false
+[14:17:11.002] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:17:11.005] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[14:17:11.007] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:17:11.007] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:17:11.009] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:17:11.009] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:17:11.080] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[14:17:11.089] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:17:11.125] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[14:17:11.185] [models] bb455a4fa4b6bf73: mesh drawn: 6890/13320 triangles (6430 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5651, screen (13,-10)-(27,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:17:11.186] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[14:17:11.187] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[14:17:11.191] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:17:11.192] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:17:29.252] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 6, normal map entry 7
+[14:17:29.256] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map true
+[14:17:39.960] [models] bb455a4fa4b6bf73: mesh drawn, no triangle visible: 0/13320 triangles (0 facing away, 13320 too near, 0 too large), flags 0x0000, otz 0, depth -1781, screen (0,0)-(0,0), H 230, centre (0.0,0.0), colour 0..0, background light (0.00,0.00,0.00)
+[14:17:46.119] [models] bb455a4fa4b6bf73: mesh drawn: 7002/13320 triangles (6318 facing away, 0 too near, 0 too large), flags 0x0000, otz 674, depth 2702, screen (-34,-58)-(56,299), H 541, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:17:51.664] [models] created 0x80091A58 key b719772e2db0fbd4 parts 1 vertices 32
+[14:23:41.461] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[14:23:41.464] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[14:23:41.465] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[14:23:41.466] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:23:41.467] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[14:23:41.468] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:23:41.469] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[14:23:41.470] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:23:41.471] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:23:41.472] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[14:23:41.472] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[14:23:41.473] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:23:41.473] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:23:41.474] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:23:41.474] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:23:41.475] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:23:41.475] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[14:23:41.522] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[14:23:41.737] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[14:23:41.740] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[14:23:41.741] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[14:23:41.745] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:23:41.746] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[14:23:41.861] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[14:23:41.863] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[14:23:41.865] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[14:23:41.869] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[14:23:41.872] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[14:23:41.875] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[14:23:41.890] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[14:23:41.892] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map false
+[14:24:18.092] [models] created 0x80092ED0 key 9dfdb95656d65363 parts 19 vertices 362
+[14:24:18.092] [models] created 0x80091ED8 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:24:18.093] [models] created 0x80091DF8 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:24:18.093] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:24:46.556] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:24:46.558] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[14:24:46.560] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:24:46.561] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:24:46.562] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:24:46.562] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:24:46.598] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[14:24:46.608] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:24:46.686] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[14:24:46.702] [models] bb455a4fa4b6bf73: mesh drawn: 6890/13320 triangles (6430 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5651, screen (13,-10)-(27,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:24:46.704] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[14:24:46.705] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[14:24:46.708] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:24:46.710] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:24:49.387] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 6, normal map entry 7
+[14:24:49.391] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map true
+[14:24:52.981] [models] created 0x80091A08 key b719772e2db0fbd4 parts 1 vertices 32
+[15:07:48.868] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[15:07:48.871] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[15:07:48.872] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[15:07:48.873] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[15:07:48.874] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[15:07:48.875] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[15:07:48.876] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[15:07:48.877] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[15:07:48.878] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[15:07:48.879] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[15:07:48.879] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[15:07:48.880] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[15:07:48.880] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[15:07:48.880] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[15:07:48.881] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[15:07:48.881] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[15:07:48.882] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[15:07:48.932] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[15:07:49.146] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[15:07:49.148] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[15:07:49.150] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[15:07:49.155] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[15:07:49.156] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[15:07:49.269] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[15:07:49.271] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[15:07:49.273] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[15:07:49.276] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[15:07:49.278] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[15:07:49.279] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[15:07:49.298] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[15:07:49.300] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map false
+[15:08:13.947] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[15:08:13.950] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[15:08:13.952] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[15:08:13.952] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[15:08:13.954] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[15:08:13.954] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[15:08:14.022] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[15:08:14.033] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[15:08:14.067] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[15:08:14.127] [models] bb455a4fa4b6bf73: mesh drawn: 6890/13320 triangles (6430 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5651, screen (13,-10)-(27,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[15:08:14.128] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[15:08:14.130] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[15:08:14.133] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[15:08:14.135] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-contraste\..\..\..\..\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[15:08:17.113] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 6, normal map entry 7
+[15:08:17.117] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map true
+[15:08:21.006] [models] created 0x80091950 key b719772e2db0fbd4 parts 1 vertices 32
+[15:13:24.575] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[15:13:24.578] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[15:13:24.579] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[15:13:24.580] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[15:13:24.582] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[15:13:24.582] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[15:13:24.583] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[15:13:24.584] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[15:13:24.585] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[15:13:24.586] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[15:13:24.586] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[15:13:24.587] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[15:13:24.587] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[15:13:24.588] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[15:13:24.588] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[15:13:24.589] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[15:13:24.589] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[15:13:24.635] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[15:13:24.857] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[15:13:24.859] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[15:13:24.861] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[15:13:24.865] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[15:13:24.866] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[15:13:24.982] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[15:13:24.984] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[15:13:24.985] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[15:13:24.988] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[15:13:24.992] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[15:13:24.993] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[15:13:25.009] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[15:13:25.011] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map false
+[15:13:49.021] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[15:13:49.025] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[15:13:49.027] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[15:13:49.027] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[15:13:49.029] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[15:13:49.029] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[15:13:49.099] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[15:13:49.111] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[15:13:49.146] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated
+[15:13:49.204] [models] bb455a4fa4b6bf73: mesh drawn: 6890/13320 triangles (6430 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5651, screen (13,-10)-(27,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[15:13:49.205] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[15:13:49.207] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[15:13:49.210] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[15:13:49.211] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\respaldos\iluminacion\prueba-rostro\..\..\..\..\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[15:13:56.961] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 6, normal map entry 7
+[15:13:56.964] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, light pixel, normal map true
+[15:14:00.654] [models] created 0x80091918 key b719772e2db0fbd4 parts 1 vertices 32
+[14:17:13.986] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[14:17:13.988] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[14:17:13.991] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[14:17:13.991] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:17:13.993] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[14:17:13.993] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:17:13.995] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[14:17:13.995] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:17:13.996] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:17:13.997] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[14:17:13.997] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[14:17:13.998] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:17:13.998] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:17:13.998] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[14:17:13.999] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[14:17:13.999] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[14:17:14.000] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[14:17:14.055] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 5667 vertices, 6656 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[14:17:14.261] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[14:17:14.265] [models] 9dfdb95656d65363: lights on screen aeb9f335fa8a2849, LLM [[0.287, -0.958, 0.037], [-0.141, -0.349, 0.933], [0.000, 0.000, 0.000]], LCM [[0.659, 0.549, 0.000], [0.643, 0.534, 0.000], [0.626, 0.520, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:14.267] [models] 9dfdb95656d65363: mesh drawn: 2968/6656 triangles (3688 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-377,-49)-(-262,422), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[14:17:14.269] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[14:17:14.269] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[14:17:14.272] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:17:14.412] [models] 9dfdb95656d65363: lights on screen e8787ad781e72c1a, LLM [[0.287, -0.957, 0.037], [-0.141, -0.348, 0.933], [0.000, 0.000, 0.000]], LCM [[0.659, 0.549, 0.000], [0.643, 0.534, 0.000], [0.626, 0.520, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:14.417] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[14:17:14.419] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[14:17:14.421] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[14:17:14.425] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[14:17:14.427] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[14:17:14.428] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[14:17:14.441] [models] 9dfdb95656d65363: texture 2048x1024 in atlas entry 2
+[14:17:14.443] [models] 9dfdb95656d65363: on screen, 2956 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, soft edges true, light pixel, normal map false, material map false
+[14:17:15.351] [models] 9dfdb95656d65363: lights on screen 1c3ff687b7332c1a, LLM [[0.289, -0.958, 0.002], [-0.146, -0.340, 0.932], [0.000, 0.000, 0.000]], LCM [[0.670, 0.556, 0.000], [0.654, 0.541, 0.000], [0.637, 0.526, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.214] [models] 9dfdb95656d65363: lights on screen 1c3ff687b7332c1a, LLM [[0.289, -0.958, 0.002], [-0.146, -0.340, 0.932], [0.000, 0.000, 0.000]], LCM [[0.670, 0.556, 0.000], [0.654, 0.541, 0.000], [0.637, 0.526, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.390] [models] 9dfdb95656d65363: lights on screen fecb52c6e4b4f6bd, LLM [[-0.292, -0.958, -0.007], [0.221, -0.358, -0.910], [0.000, 0.000, 0.000]], LCM [[0.670, 0.556, 0.000], [0.653, 0.542, 0.000], [0.636, 0.526, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.430] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.292, -0.958, -0.007], [0.221, -0.358, -0.910], [0.000, 0.000, 0.000]], LCM [[0.670, 0.556, 0.000], [0.653, 0.542, 0.000], [0.636, 0.526, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.462] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.296, -0.957, -0.035], [0.217, -0.357, -0.915], [0.000, 0.000, 0.000]], LCM [[0.668, 0.552, 0.000], [0.651, 0.538, 0.000], [0.635, 0.523, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.495] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.300, -0.952, -0.062], [0.211, -0.354, -0.913], [0.000, 0.000, 0.000]], LCM [[0.665, 0.548, 0.000], [0.649, 0.533, 0.000], [0.632, 0.519, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.529] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.311, -0.949, -0.082], [0.204, -0.353, -0.915], [0.000, 0.000, 0.000]], LCM [[0.662, 0.546, 0.000], [0.646, 0.531, 0.000], [0.629, 0.516, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.565] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.318, -0.946, -0.085], [0.199, -0.356, -0.916], [0.000, 0.000, 0.000]], LCM [[0.659, 0.545, 0.000], [0.643, 0.530, 0.000], [0.626, 0.515, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.598] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.305, -0.952, -0.060], [0.207, -0.359, -0.912], [0.000, 0.000, 0.000]], LCM [[0.661, 0.548, 0.000], [0.644, 0.533, 0.000], [0.628, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.631] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.296, -0.954, -0.066], [0.211, -0.359, -0.915], [0.000, 0.000, 0.000]], LCM [[0.662, 0.547, 0.000], [0.646, 0.532, 0.000], [0.629, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.665] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.287, -0.957, -0.068], [0.216, -0.358, -0.916], [0.000, 0.000, 0.000]], LCM [[0.663, 0.547, 0.000], [0.647, 0.532, 0.000], [0.630, 0.517, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.698] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.276, -0.959, -0.070], [0.219, -0.355, -0.909], [0.000, 0.000, 0.000]], LCM [[0.665, 0.546, 0.000], [0.648, 0.531, 0.000], [0.632, 0.516, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.730] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.963, -0.073], [0.223, -0.355, -0.910], [0.000, 0.000, 0.000]], LCM [[0.666, 0.545, 0.000], [0.649, 0.530, 0.000], [0.632, 0.516, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.765] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.264, -0.963, -0.062], [0.226, -0.358, -0.913], [0.000, 0.000, 0.000]], LCM [[0.666, 0.547, 0.000], [0.649, 0.532, 0.000], [0.632, 0.517, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.797] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.261, -0.964, -0.059], [0.227, -0.359, -0.912], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.649, 0.532, 0.000], [0.632, 0.517, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.831] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.259, -0.966, -0.056], [0.228, -0.360, -0.911], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.931] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.259, -0.966, -0.056], [0.228, -0.360, -0.910], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.964] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.259, -0.967, -0.056], [0.228, -0.360, -0.910], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:29.997] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.258, -0.967, -0.055], [0.228, -0.360, -0.910], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:30.030] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.256, -0.965, -0.053], [0.229, -0.360, -0.909], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.069] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.257, -0.967, -0.054], [0.229, -0.360, -0.910], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.135] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.256, -0.965, -0.054], [0.229, -0.360, -0.910], [0.000, 0.000, 0.000]], LCM [[0.665, 0.547, 0.000], [0.648, 0.532, 0.000], [0.632, 0.518, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.269] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.267, -0.966, -0.020], [0.228, -0.365, -0.909], [0.000, 0.000, 0.000]], LCM [[0.665, 0.552, 0.000], [0.648, 0.538, 0.000], [0.632, 0.523, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.304] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.269, -0.963, -0.003], [0.229, -0.368, -0.909], [0.000, 0.000, 0.000]], LCM [[0.665, 0.555, 0.000], [0.648, 0.540, 0.000], [0.632, 0.525, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.337] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.270, -0.963, 0.015], [0.229, -0.369, -0.903], [0.000, 0.000, 0.000]], LCM [[0.665, 0.558, 0.000], [0.648, 0.542, 0.000], [0.632, 0.527, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.368] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.271, -0.963, 0.033], [0.229, -0.371, -0.901], [0.000, 0.000, 0.000]], LCM [[0.664, 0.560, 0.000], [0.647, 0.545, 0.000], [0.631, 0.530, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.402] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.273, -0.963, 0.050], [0.230, -0.374, -0.900], [0.000, 0.000, 0.000]], LCM [[0.664, 0.562, 0.000], [0.647, 0.547, 0.000], [0.631, 0.532, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.437] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.273, -0.960, 0.068], [0.232, -0.376, -0.898], [0.000, 0.000, 0.000]], LCM [[0.664, 0.565, 0.000], [0.647, 0.550, 0.000], [0.630, 0.534, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.468] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.274, -0.960, 0.082], [0.232, -0.378, -0.897], [0.000, 0.000, 0.000]], LCM [[0.663, 0.567, 0.000], [0.647, 0.552, 0.000], [0.630, 0.536, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.504] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.274, -0.957, 0.096], [0.234, -0.380, -0.896], [0.000, 0.000, 0.000]], LCM [[0.663, 0.569, 0.000], [0.646, 0.554, 0.000], [0.630, 0.538, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.536] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.274, -0.957, 0.113], [0.235, -0.383, -0.895], [0.000, 0.000, 0.000]], LCM [[0.662, 0.571, 0.000], [0.646, 0.556, 0.000], [0.629, 0.540, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.569] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.272, -0.957, 0.111], [0.236, -0.382, -0.896], [0.000, 0.000, 0.000]], LCM [[0.664, 0.571, 0.000], [0.647, 0.556, 0.000], [0.630, 0.540, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.604] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.270, -0.959, 0.110], [0.237, -0.379, -0.895], [0.000, 0.000, 0.000]], LCM [[0.665, 0.571, 0.000], [0.648, 0.555, 0.000], [0.632, 0.540, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.637] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.958, 0.109], [0.239, -0.378, -0.895], [0.000, 0.000, 0.000]], LCM [[0.666, 0.571, 0.000], [0.649, 0.555, 0.000], [0.633, 0.540, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.671] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.959, 0.112], [0.240, -0.378, -0.896], [0.000, 0.000, 0.000]], LCM [[0.667, 0.571, 0.000], [0.650, 0.556, 0.000], [0.633, 0.540, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.702] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.957, 0.114], [0.240, -0.377, -0.895], [0.000, 0.000, 0.000]], LCM [[0.667, 0.572, 0.000], [0.650, 0.556, 0.000], [0.634, 0.541, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.737] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.269, -0.958, 0.116], [0.240, -0.377, -0.896], [0.000, 0.000, 0.000]], LCM [[0.667, 0.572, 0.000], [0.651, 0.557, 0.000], [0.634, 0.541, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.769] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.957, 0.119], [0.240, -0.377, -0.895], [0.000, 0.000, 0.000]], LCM [[0.668, 0.573, 0.000], [0.651, 0.557, 0.000], [0.634, 0.542, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.803] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.956, 0.122], [0.241, -0.377, -0.896], [0.000, 0.000, 0.000]], LCM [[0.668, 0.573, 0.000], [0.651, 0.557, 0.000], [0.635, 0.542, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.869] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.268, -0.956, 0.122], [0.241, -0.377, -0.896], [0.000, 0.000, 0.000]], LCM [[0.668, 0.573, 0.000], [0.651, 0.557, 0.000], [0.635, 0.542, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:34.970] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.263, -0.955, 0.142], [0.244, -0.380, -0.892], [0.000, 0.000, 0.000]], LCM [[0.667, 0.575, 0.000], [0.651, 0.560, 0.000], [0.634, 0.544, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.004] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.260, -0.953, 0.153], [0.246, -0.382, -0.891], [0.000, 0.000, 0.000]], LCM [[0.666, 0.577, 0.000], [0.649, 0.561, 0.000], [0.633, 0.545, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.037] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.261, -0.954, 0.154], [0.245, -0.384, -0.890], [0.000, 0.000, 0.000]], LCM [[0.665, 0.577, 0.000], [0.649, 0.561, 0.000], [0.632, 0.545, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.071] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.262, -0.954, 0.155], [0.245, -0.386, -0.892], [0.000, 0.000, 0.000]], LCM [[0.664, 0.577, 0.000], [0.647, 0.561, 0.000], [0.631, 0.545, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.103] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.262, -0.955, 0.156], [0.245, -0.386, -0.889], [0.000, 0.000, 0.000]], LCM [[0.663, 0.577, 0.000], [0.646, 0.561, 0.000], [0.630, 0.545, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.137] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.257, -0.951, 0.170], [0.247, -0.391, -0.888], [0.000, 0.000, 0.000]], LCM [[0.661, 0.578, 0.000], [0.645, 0.563, 0.000], [0.628, 0.547, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.171] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.252, -0.950, 0.185], [0.250, -0.394, -0.885], [0.000, 0.000, 0.000]], LCM [[0.660, 0.580, 0.000], [0.643, 0.564, 0.000], [0.627, 0.549, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.204] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.246, -0.948, 0.203], [0.254, -0.399, -0.882], [0.000, 0.000, 0.000]], LCM [[0.657, 0.582, 0.000], [0.641, 0.566, 0.000], [0.625, 0.551, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.237] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.239, -0.944, 0.224], [0.259, -0.405, -0.879], [0.000, 0.000, 0.000]], LCM [[0.654, 0.585, 0.000], [0.638, 0.569, 0.000], [0.622, 0.553, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.270] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.233, -0.943, 0.245], [0.262, -0.409, -0.874], [0.000, 0.000, 0.000]], LCM [[0.652, 0.587, 0.000], [0.636, 0.571, 0.000], [0.619, 0.555, 0.000]], BK [0.004, 0.004, 0.004]
+[14:17:35.304] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.226, -0.938, 0.266], [0.268, -0.415, -0.871], [-0.913, -0.128, -0.388]], LCM [[0.649, 0.590, 0.004], [0.633, 0.574, 0.004], [0.616, 0.558, 0.004]], BK [0.004, 0.004, 0.004]
+[14:17:35.339] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.220, -0.935, 0.285], [0.272, -0.418, -0.867], [-0.916, -0.128, -0.385]], LCM [[0.648, 0.592, 0.009], [0.632, 0.576, 0.009], [0.615, 0.560, 0.009]], BK [0.004, 0.004, 0.004]
+[14:17:35.371] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.214, -0.929, 0.302], [0.277, -0.420, -0.865], [-0.917, -0.128, -0.382]], LCM [[0.647, 0.595, 0.013], [0.631, 0.579, 0.013], [0.615, 0.562, 0.012]], BK [0.004, 0.004, 0.004]
+[14:17:35.404] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[-0.208, -0.926, 0.321], [0.282, -0.425, -0.863], [-0.918, -0.129, -0.377]], LCM [[0.645, 0.597, 0.017], [0.628, 0.581, 0.017], [0.612, 0.564, 0.017]], BK [0.004, 0.004, 0.004]
+[14:17:35.437] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.286, -0.427, -0.859], [-0.203, -0.921, 0.339], [-0.919, -0.128, -0.374]], LCM [[0.599, 0.644, 0.021], [0.583, 0.627, 0.021], [0.567, 0.611, 0.021]], BK [0.004, 0.004, 0.004]
+[14:17:35.471] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.294, -0.428, -0.856], [-0.193, -0.915, 0.357], [-0.921, -0.128, -0.370]], LCM [[0.601, 0.643, 0.027], [0.585, 0.627, 0.027], [0.569, 0.611, 0.026]], BK [0.004, 0.004, 0.004]
+[14:17:35.505] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.300, -0.431, -0.852], [-0.184, -0.910, 0.376], [-0.924, -0.129, -0.367]], LCM [[0.604, 0.641, 0.032], [0.587, 0.625, 0.032], [0.571, 0.609, 0.031]], BK [0.004, 0.004, 0.004]
+[14:17:35.538] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.303, -0.435, -0.848], [-0.181, -0.902, 0.393], [-0.925, -0.129, -0.363]], LCM [[0.606, 0.638, 0.035], [0.589, 0.622, 0.035], [0.573, 0.606, 0.034]], BK [0.004, 0.004, 0.004]
+[14:17:35.572] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.307, -0.440, -0.846], [-0.179, -0.895, 0.409], [-0.925, -0.129, -0.358]], LCM [[0.608, 0.635, 0.038], [0.592, 0.619, 0.038], [0.575, 0.603, 0.037]], BK [0.004, 0.004, 0.004]
+[14:17:35.604] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.308, -0.444, -0.843], [-0.180, -0.888, 0.425], [-0.928, -0.130, -0.354]], LCM [[0.611, 0.631, 0.039], [0.594, 0.615, 0.039], [0.578, 0.600, 0.038]], BK [0.004, 0.004, 0.004]
+[14:17:35.637] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.308, -0.449, -0.839], [-0.182, -0.880, 0.439], [-0.929, -0.130, -0.348]], LCM [[0.613, 0.627, 0.041], [0.596, 0.612, 0.041], [0.580, 0.596, 0.039]], BK [0.004, 0.004, 0.004]
+[14:17:35.671] [models] 9dfdb95656d65363: lights on screen f2970e42d50e313e, LLM [[0.306, -0.454, -0.837], [-0.189, -0.873, 0.450], [-0.932, -0.131, -0.344]], LCM [[0.615, 0.623, 0.039], [0.598, 0.608, 0.039], [0.582, 0.592, 0.038]], BK [0.004, 0.004, 0.004]
+[14:17:35.700] [models] 9dfdb95656d65363: lights change too often, no longer logged
+[14:18:36.114] [models] created 0x80092E70 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:18:36.117] [models] created 0x80091D60 key a4ab186b0274ab0e parts 18 vertices 266
+[14:18:36.118] [models] a4ab186b0274ab0e: no models/a4ab186b0274ab0e.glb in the mods
+[14:18:36.119] [models] created 0x800916C8 key a4ab186b0274ab0e parts 18 vertices 266
+[14:18:36.119] [models] created 0x80091148 key 928c7b014bc71885 parts 1 vertices 23
+[14:18:36.121] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:18:36.121] [models] created 0x80091068 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:18:36.123] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:18:36.123] [models] created 0x80090F88 key 84efa296e3fa3dd2 parts 1 vertices 74
+[14:18:36.125] [models] 84efa296e3fa3dd2: no models/84efa296e3fa3dd2.glb in the mods
+[14:18:36.180] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092E70)
+[14:18:36.182] [models] drawn key 84efa296e3fa3dd2 parts 1 vertices 74 (0x80090F88)
+[14:18:36.186] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\84efa296e3fa3dd2.glb parts 1 faces 71 materials 1
+[14:18:36.188] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:18:36.281] [models] drawn key a4ab186b0274ab0e parts 18 vertices 266 (0x80091D60)
+[14:18:36.283] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated, material map 1024x512
+[14:18:36.284] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091148)
+[14:18:36.286] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091068)
+[14:18:36.288] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:18:36.291] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:18:36.291] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\a4ab186b0274ab0e-0200.glb parts 18 faces 402 materials 2
+[14:18:36.320] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.111, 0.636, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.203, 0.081], [0.720, 0.101, 0.066], [0.716, 0.051, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.325] [models] bb455a4fa4b6bf73: mesh drawn: 6788/13320 triangles (6532 facing away, 0 too near, 0 too large), flags 0x0000, otz 871, depth 3489, screen (-8,-59)-(13,38), H 230, centre (0.0,0.0), colour 0..130, background light (0.00,0.00,0.00)
+[14:18:36.537] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 10, normal map entry 11, material map entry 12
+[14:18:36.541] [models] bb455a4fa4b6bf73: on screen, 6788 triangles, draw offset (160,392), clip [0, 2176, 2560, 1920] at scale 8, depth buffer true, soft edges true, light pixel, normal map true, material map true
+[14:18:36.552] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.443, 0.081], [0.720, 0.222, 0.066], [0.716, 0.111, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.597] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.110, 0.634, 0.769], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.365, 0.081], [0.720, 0.182, 0.066], [0.716, 0.091, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.627] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.323, 0.081], [0.720, 0.162, 0.066], [0.716, 0.081, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.664] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.161, 0.081], [0.720, 0.081, 0.066], [0.716, 0.040, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.699] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.110, 0.634, 0.769], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.203, 0.081], [0.720, 0.101, 0.066], [0.716, 0.051, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.731] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.243, 0.081], [0.720, 0.121, 0.066], [0.716, 0.061, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.764] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.403, 0.081], [0.720, 0.201, 0.066], [0.716, 0.101, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.798] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.110, 0.634, 0.769], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.162, 0.081], [0.720, 0.081, 0.066], [0.716, 0.041, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.830] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.283, 0.081], [0.720, 0.141, 0.066], [0.716, 0.071, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.864] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.242, 0.081], [0.720, 0.121, 0.066], [0.716, 0.060, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.898] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.110, 0.634, 0.769], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.324, 0.081], [0.720, 0.162, 0.066], [0.716, 0.081, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.932] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.445, 0.081], [0.720, 0.222, 0.066], [0.716, 0.111, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:36.998] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.110, 0.634, 0.769], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.243, 0.081], [0.720, 0.122, 0.066], [0.716, 0.061, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:37.065] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.323, 0.081], [0.720, 0.161, 0.066], [0.716, 0.081, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:37.368] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.364, 0.081], [0.720, 0.182, 0.066], [0.716, 0.091, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:37.433] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.110, 0.634, 0.769], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.446, 0.081], [0.720, 0.223, 0.066], [0.716, 0.111, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:37.466] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.404, 0.081], [0.720, 0.202, 0.066], [0.716, 0.101, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:37.701] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.363, 0.081], [0.720, 0.181, 0.066], [0.716, 0.091, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:37.965] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.635, 0.766], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.202, 0.081], [0.720, 0.101, 0.066], [0.716, 0.051, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:38.099] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.638, 0.768], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.201, 0.081], [0.720, 0.101, 0.066], [0.716, 0.050, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:38.199] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.125, -0.905], [-0.109, 0.629, 0.772], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.362, 0.081], [0.720, 0.181, 0.066], [0.716, 0.090, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:38.233] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.417, 0.124, -0.905], [-0.109, 0.622, 0.781], [-0.053, 0.334, -0.943]], LCM [[0.939, 0.402, 0.081], [0.720, 0.201, 0.066], [0.716, 0.100, 0.065]], BK [0.004, 0.004, 0.004]
+[14:18:38.267] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.421, 0.124, -0.904], [-0.051, 0.611, 0.793], [-0.050, 0.334, -0.942]], LCM [[0.939, 0.441, 0.083], [0.720, 0.220, 0.068], [0.716, 0.110, 0.066]], BK [0.004, 0.004, 0.004]
+[14:18:38.300] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.427, 0.122, -0.903], [-0.021, 0.595, 0.805], [-0.046, 0.334, -0.945]], LCM [[0.939, 0.444, 0.086], [0.720, 0.222, 0.071], [0.716, 0.111, 0.069]], BK [0.004, 0.004, 0.004]
+[14:18:38.333] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.430, 0.120, -0.895], [-0.281, 0.552, 0.788], [-0.042, 0.333, -0.944]], LCM [[0.939, 0.432, 0.090], [0.720, 0.216, 0.074], [0.716, 0.108, 0.072]], BK [0.004, 0.004, 0.004]
+[14:18:38.367] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.435, 0.117, -0.894], [-0.516, 0.473, 0.720], [-0.038, 0.331, -0.943]], LCM [[0.939, 0.151, 0.092], [0.720, 0.075, 0.076], [0.716, 0.038, 0.074]], BK [0.004, 0.004, 0.004]
+[14:18:38.400] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.441, 0.116, -0.893], [-0.545, 0.447, 0.713], [-0.034, 0.331, -0.945]], LCM [[0.939, 0.327, 0.096], [0.720, 0.163, 0.078], [0.716, 0.082, 0.077]], BK [0.004, 0.004, 0.004]
+[14:18:38.433] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.445, 0.115, -0.892], [-0.604, 0.431, 0.674], [-0.031, 0.331, -0.944]], LCM [[0.939, 0.338, 0.098], [0.720, 0.169, 0.080], [0.716, 0.084, 0.078]], BK [0.004, 0.004, 0.004]
+[14:18:38.466] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.449, 0.115, -0.891], [-0.598, 0.436, 0.674], [-0.028, 0.330, -0.944]], LCM [[0.939, 0.238, 0.099], [0.720, 0.119, 0.081], [0.716, 0.059, 0.079]], BK [0.004, 0.004, 0.004]
+[14:18:38.500] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.453, 0.114, -0.891], [-0.587, 0.446, 0.677], [-0.025, 0.329, -0.943]], LCM [[0.939, 0.169, 0.101], [0.720, 0.085, 0.083], [0.716, 0.042, 0.081]], BK [0.004, 0.004, 0.004]
+[14:18:38.534] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.454, 0.112, -0.884], [-0.575, 0.443, 0.689], [-0.022, 0.330, -0.947]], LCM [[0.939, 0.138, 0.102], [0.720, 0.069, 0.084], [0.716, 0.034, 0.082]], BK [0.004, 0.004, 0.004]
+[14:18:38.566] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.457, 0.112, -0.883], [-0.584, 0.444, 0.682], [-0.020, 0.330, -0.946]], LCM [[0.939, 0.237, 0.104], [0.720, 0.119, 0.085], [0.716, 0.059, 0.083]], BK [0.004, 0.004, 0.004]
+[14:18:38.599] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.461, 0.111, -0.882], [-0.619, 0.419, 0.665], [-0.017, 0.329, -0.945]], LCM [[0.939, 0.269, 0.105], [0.720, 0.135, 0.086], [0.716, 0.067, 0.084]], BK [0.004, 0.004, 0.004]
+[14:18:38.633] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.465, 0.111, -0.882], [-0.596, 0.430, 0.678], [-0.014, 0.329, -0.945]], LCM [[0.939, 0.136, 0.107], [0.720, 0.068, 0.087], [0.716, 0.034, 0.086]], BK [0.004, 0.004, 0.004]
+[14:18:38.668] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.469, 0.111, -0.880], [-0.591, 0.435, 0.679], [-0.012, 0.330, -0.947]], LCM [[0.939, 0.203, 0.108], [0.720, 0.101, 0.089], [0.716, 0.051, 0.087]], BK [0.004, 0.004, 0.004]
+[14:18:38.699] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.472, 0.110, -0.879], [-0.586, 0.445, 0.678], [-0.009, 0.330, -0.947]], LCM [[0.939, 0.305, 0.110], [0.720, 0.152, 0.090], [0.716, 0.076, 0.088]], BK [0.004, 0.004, 0.004]
+[14:18:38.733] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.477, 0.110, -0.879], [-0.583, 0.450, 0.676], [-0.006, 0.330, -0.946]], LCM [[0.939, 0.237, 0.111], [0.720, 0.119, 0.091], [0.716, 0.059, 0.090]], BK [0.004, 0.004, 0.004]
+[14:18:38.767] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.477, 0.108, -0.872], [-0.583, 0.455, 0.677], [-0.003, 0.329, -0.945]], LCM [[0.939, 0.273, 0.113], [0.720, 0.136, 0.093], [0.716, 0.068, 0.091]], BK [0.004, 0.004, 0.004]
+[14:18:38.799] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.481, 0.108, -0.872], [-0.594, 0.455, 0.667], [0.000, 0.329, -0.945]], LCM [[0.939, 0.136, 0.114], [0.720, 0.068, 0.094], [0.716, 0.034, 0.092]], BK [0.004, 0.004, 0.004]
+[14:18:38.833] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.486, 0.107, -0.871], [-0.602, 0.456, 0.656], [0.003, 0.329, -0.948]], LCM [[0.939, 0.170, 0.116], [0.720, 0.085, 0.095], [0.716, 0.042, 0.093]], BK [0.004, 0.004, 0.004]
+[14:18:38.866] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.490, 0.107, -0.869], [-0.605, 0.460, 0.651], [0.007, 0.329, -0.947]], LCM [[0.939, 0.204, 0.118], [0.720, 0.102, 0.097], [0.716, 0.051, 0.095]], BK [0.004, 0.004, 0.004]
+[14:18:38.899] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.494, 0.106, -0.869], [-0.612, 0.465, 0.640], [0.010, 0.328, -0.947]], LCM [[0.939, 0.274, 0.119], [0.720, 0.137, 0.097], [0.716, 0.068, 0.095]], BK [0.004, 0.004, 0.004]
+[14:18:38.934] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.495, 0.104, -0.863], [-0.615, 0.465, 0.643], [0.013, 0.327, -0.946]], LCM [[0.939, 0.170, 0.120], [0.720, 0.085, 0.099], [0.716, 0.042, 0.097]], BK [0.004, 0.004, 0.004]
+[14:18:38.967] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.498, 0.104, -0.862], [-0.618, 0.469, 0.633], [0.015, 0.327, -0.946]], LCM [[0.939, 0.202, 0.121], [0.720, 0.101, 0.100], [0.716, 0.050, 0.098]], BK [0.004, 0.004, 0.004]
+[14:18:39.000] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.502, 0.103, -0.862], [-0.625, 0.470, 0.628], [0.018, 0.326, -0.945]], LCM [[0.939, 0.373, 0.123], [0.720, 0.186, 0.101], [0.716, 0.093, 0.099]], BK [0.004, 0.004, 0.004]
+[14:18:39.034] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.506, 0.102, -0.861], [-0.633, 0.472, 0.620], [0.021, 0.327, -0.948]], LCM [[0.939, 0.333, 0.124], [0.720, 0.167, 0.102], [0.716, 0.083, 0.100]], BK [0.004, 0.004, 0.004]
+[14:18:39.066] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.510, 0.102, -0.860], [-0.644, 0.475, 0.606], [0.024, 0.327, -0.948]], LCM [[0.939, 0.198, 0.125], [0.720, 0.099, 0.103], [0.716, 0.050, 0.101]], BK [0.004, 0.004, 0.004]
+[14:18:39.101] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.513, 0.101, -0.859], [-0.634, 0.470, 0.618], [0.027, 0.326, -0.947]], LCM [[0.939, 0.264, 0.127], [0.720, 0.132, 0.104], [0.716, 0.066, 0.102]], BK [0.004, 0.004, 0.004]
+[14:18:39.139] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.514, 0.100, -0.853], [-0.623, 0.468, 0.631], [0.030, 0.326, -0.946]], LCM [[0.939, 0.366, 0.128], [0.720, 0.183, 0.105], [0.716, 0.091, 0.103]], BK [0.004, 0.004, 0.004]
+[14:18:39.184] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.518, 0.100, -0.852], [-0.636, 0.456, 0.628], [0.033, 0.326, -0.945]], LCM [[0.939, 0.130, 0.129], [0.720, 0.065, 0.106], [0.716, 0.032, 0.104]], BK [0.004, 0.004, 0.004]
+[14:18:39.219] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.521, 0.100, -0.851], [-0.629, 0.454, 0.631], [0.036, 0.326, -0.945]], LCM [[0.939, 0.263, 0.131], [0.720, 0.132, 0.107], [0.716, 0.066, 0.105]], BK [0.004, 0.004, 0.004]
+[14:18:39.251] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.525, 0.099, -0.850], [-0.628, 0.450, 0.640], [0.039, 0.326, -0.948]], LCM [[0.939, 0.336, 0.132], [0.720, 0.168, 0.108], [0.716, 0.084, 0.106]], BK [0.004, 0.004, 0.004]
+[14:18:39.287] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.528, 0.098, -0.849], [-0.627, 0.435, 0.652], [0.041, 0.326, -0.947]], LCM [[0.939, 0.198, 0.134], [0.720, 0.099, 0.110], [0.716, 0.049, 0.108]], BK [0.004, 0.004, 0.004]
+[14:18:39.335] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.531, 0.097, -0.847], [-0.638, 0.470, 0.613], [0.043, 0.325, -0.945]], LCM [[0.939, 0.293, 0.137], [0.720, 0.146, 0.113], [0.716, 0.073, 0.110]], BK [0.004, 0.004, 0.004]
+[14:18:39.367] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.535, 0.095, -0.845], [-0.652, 0.499, 0.575], [0.046, 0.325, -0.947]], LCM [[0.939, 0.325, 0.141], [0.720, 0.162, 0.116], [0.716, 0.081, 0.114]], BK [0.004, 0.004, 0.004]
+[14:18:39.413] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.538, 0.093, -0.842], [-0.668, 0.529, 0.530], [0.048, 0.323, -0.945]], LCM [[0.939, 0.227, 0.146], [0.720, 0.114, 0.119], [0.716, 0.057, 0.117]], BK [0.004, 0.004, 0.004]
+[14:18:39.452] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.540, 0.091, -0.840], [-0.682, 0.562, 0.471], [0.051, 0.323, -0.947]], LCM [[0.939, 0.128, 0.150], [0.720, 0.064, 0.123], [0.716, 0.032, 0.121]], BK [0.004, 0.004, 0.004]
+[14:18:39.492] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.543, 0.089, -0.838], [-0.690, 0.608, 0.402], [0.053, 0.322, -0.945]], LCM [[0.939, 0.191, 0.154], [0.720, 0.095, 0.126], [0.716, 0.048, 0.124]], BK [0.004, 0.004, 0.004]
+[14:18:39.517] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.546, 0.087, -0.836], [-0.682, 0.612, 0.401], [0.055, 0.321, -0.948]], LCM [[0.939, 0.354, 0.157], [0.720, 0.177, 0.129], [0.716, 0.088, 0.126]], BK [0.004, 0.004, 0.004]
+[14:18:39.552] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.549, 0.086, -0.834], [-0.674, 0.614, 0.413], [0.058, 0.320, -0.946]], LCM [[0.939, 0.260, 0.161], [0.720, 0.130, 0.132], [0.716, 0.065, 0.129]], BK [0.004, 0.004, 0.004]
+[14:18:39.585] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.552, 0.084, -0.832], [-0.666, 0.614, 0.427], [0.060, 0.320, -0.948]], LCM [[0.939, 0.163, 0.164], [0.720, 0.082, 0.135], [0.716, 0.041, 0.132]], BK [0.004, 0.004, 0.004]
+[14:18:39.617] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.555, 0.083, -0.830], [-0.670, 0.617, 0.418], [0.062, 0.319, -0.947]], LCM [[0.939, 0.160, 0.168], [0.720, 0.080, 0.138], [0.716, 0.040, 0.135]], BK [0.004, 0.004, 0.004]
+[14:18:39.654] [models] bb455a4fa4b6bf73: lights on screen e7cdd590b656c378, LLM [[0.558, 0.081, -0.828], [-0.704, 0.601, 0.388], [0.065, 0.319, -0.948]], LCM [[0.939, 0.128, 0.171], [0.720, 0.064, 0.140], [0.716, 0.032, 0.138]], BK [0.004, 0.004, 0.004]
+[14:18:39.680] [models] bb455a4fa4b6bf73: lights change too often, no longer logged
+[14:18:48.112] [models] created 0x8008F070 key c262ca76439de6a3 parts 1 vertices 6
+[14:18:48.113] [models] c262ca76439de6a3: no models/c262ca76439de6a3.glb in the mods
+[14:18:48.122] [models] drawn key c262ca76439de6a3 parts 1 vertices 6 (0x8008F070)
+[14:18:48.125] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\c262ca76439de6a3.glb parts 1 faces 4 materials 1
+[14:18:48.246] [models] created 0x8008EC88 key c262ca76439de6a3 parts 1 vertices 6
+[14:18:48.380] [models] created 0x8008EA80 key c262ca76439de6a3 parts 1 vertices 6
+[14:19:00.467] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 2, normal map entry 3, material map entry 4
+[14:19:33.723] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:19:33.724] [models] created 0x80091DC0 key e7c6b649cffc167d parts 18 vertices 257
+[14:19:33.725] [models] e7c6b649cffc167d: no models/e7c6b649cffc167d.glb in the mods
+[14:19:33.726] [models] created 0x80091840 key 928c7b014bc71885 parts 1 vertices 23
+[14:19:33.726] [models] created 0x80091760 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:19:33.727] [models] created 0x80091680 key 26d709f5fee46ad2 parts 1 vertices 54
+[14:19:33.728] [models] 26d709f5fee46ad2: no models/26d709f5fee46ad2.glb in the mods
+[14:19:33.729] [models] created 0x80090B48 key e95548469d643350 parts 1 vertices 10
+[14:19:33.730] [models] e95548469d643350: no models/e95548469d643350.glb in the mods
+[14:19:33.730] [models] created 0x80090A68 key 799fe3d381e1e572 parts 1 vertices 10
+[14:19:33.732] [models] 799fe3d381e1e572: no models/799fe3d381e1e572.glb in the mods
+[14:19:33.739] [models] drawn key e7c6b649cffc167d parts 18 vertices 257 (0x80091DC0)
+[14:19:33.741] [models] drawn key 26d709f5fee46ad2 parts 1 vertices 54 (0x80091680)
+[14:19:33.747] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\e7c6b649cffc167d-0200.glb parts 18 faces 427 materials 1
+[14:19:33.747] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\26d709f5fee46ad2.glb parts 1 faces 55 materials 1
+[14:19:45.369] [models] bb455a4fa4b6bf73: mesh drawn, no triangle visible: 0/13320 triangles (0 facing away, 13320 too near, 0 too large), flags 0x0000, otz 0, depth -808, screen (0,0)-(0,0), H 348, centre (0.0,0.0), colour 0..0, background light (0.07,0.07,0.07)
+[14:19:51.315] [models] bb455a4fa4b6bf73: mesh drawn: 7141/13320 triangles (6179 facing away, 0 too near, 0 too large), flags 0x0000, otz 1059, depth 4244, screen (-24,-25)-(2,66), H 230, centre (0.0,0.0), colour 0..101, background light (0.00,0.00,0.00)
+[14:19:53.356] [models] drawn key 799fe3d381e1e572 parts 1 vertices 10 (0x80090A68)
+[14:19:53.360] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\799fe3d381e1e572-0200.glb parts 1 faces 12 materials 1
+[14:20:02.179] [models] created 0x80090820 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:02.181] [models] 4d06844efcfe7f32: no models/4d06844efcfe7f32.glb in the mods
+[14:20:02.188] [models] drawn key 4d06844efcfe7f32 parts 1 vertices 6 (0x80090820)
+[14:20:02.192] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\4d06844efcfe7f32.glb parts 1 faces 4 materials 1
+[14:20:02.419] [models] created 0x80090060 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:02.657] [models] created 0x8008F9A8 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:02.889] [models] created 0x80090438 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:03.127] [models] created 0x8008FC78 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:03.378] [models] created 0x8008F5C0 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:03.613] [models] created 0x8008F7F0 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:03.842] [models] created 0x8008FDB8 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:04.066] [models] created 0x8008F728 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:04.290] [models] created 0x8008EF90 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:04.517] [models] created 0x8008F9D0 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:04.747] [models] created 0x80091C28 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:04.974] [models] created 0x8008F940 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:05.203] [models] created 0x8008F330 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:16.513] [models] created 0x80090820 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:16.752] [models] created 0x800906F0 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:16.983] [models] created 0x800905D8 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:17.214] [models] created 0x8008FE30 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:17.452] [models] created 0x8008F778 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:17.687] [models] created 0x800903D0 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:17.920] [models] created 0x8008FB38 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:18.160] [models] created 0x8008FD68 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:18.391] [models] created 0x80090978 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:18.617] [models] created 0x8008F400 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:18.839] [models] created 0x80090308 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:19.071] [models] created 0x8008FA70 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:19.306] [models] created 0x8008F050 key 4d06844efcfe7f32 parts 1 vertices 6
+[14:20:21.979] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 2, normal map entry 3, material map entry 4
+[14:39:30.172] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[14:39:30.174] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[14:39:30.176] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[14:39:30.176] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[14:39:30.178] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[14:39:30.178] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[14:39:30.180] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[14:39:30.335] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated, material map 1024x512
+[14:39:30.504] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[14:39:30.508] [models] bb455a4fa4b6bf73: lights on screen d52e769ac269d84c, LLM [[0.531, -0.820, 0.227], [0.067, 0.671, -0.739], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:30.514] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[14:39:30.515] [models] bb455a4fa4b6bf73: mesh drawn: 6901/13320 triangles (6419 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[14:39:30.516] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[14:39:30.520] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[14:39:30.625] [models] bb455a4fa4b6bf73: lights on screen 42c46f1f37bd0b84, LLM [[0.531, -0.820, 0.227], [0.067, 0.671, -0.739], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:30.631] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[14:39:30.632] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[14:39:30.637] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[14:39:30.638] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[14:39:33.346] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4, normal map entry 5, material map entry 6
+[14:39:33.350] [models] bb455a4fa4b6bf73: on screen, 6905 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, soft edges true, light pixel, normal map true, material map true
+[14:39:33.366] [models] bb455a4fa4b6bf73: lights on screen e8787ad781e72c1a, LLM [[0.531, -0.820, 0.227], [0.067, 0.671, -0.739], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:33.610] [models] bb455a4fa4b6bf73: lights on screen 4e6b9d176e610828, LLM [[0.460, -0.777, -0.437], [0.242, 0.966, 0.100], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:33.651] [models] bb455a4fa4b6bf73: lights on screen 1783448166e46fea, LLM [[0.460, -0.777, -0.437], [0.242, 0.966, 0.100], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:37.339] [models] created 0x80091950 key b719772e2db0fbd4 parts 1 vertices 32
+[14:39:40.469] [models] bb455a4fa4b6bf73: lights on screen c72c84df128bc960, LLM [[0.537, -0.844, -0.073], [0.044, 0.879, -0.477], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:40.512] [models] bb455a4fa4b6bf73: lights on screen d8e00db5afac7cfc, LLM [[0.537, -0.844, -0.073], [0.044, 0.879, -0.477], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:45.256] [models] bb455a4fa4b6bf73: lights on screen 68c4db64fb5914d5, LLM [[-0.235, -0.906, -0.362], [-0.552, 0.751, 0.365], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:39:55.850] [models] bb455a4fa4b6bf73: lights on screen 71d86d769965986a, LLM [[0.111, -0.861, -0.502], [-0.740, 0.673, 0.043], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:42:39.915] [models] bb455a4fa4b6bf73: lights on screen 86050ccef4dbdafd, LLM [[0.111, -0.861, -0.502], [-0.740, 0.673, 0.043], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:42:41.850] [models] bb455a4fa4b6bf73: lights on screen 95b391f2855f8324, LLM [[0.111, -0.861, -0.502], [-0.740, 0.673, 0.043], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[14:42:43.518] [models] bb455a4fa4b6bf73: lights on screen c333074d22f7b648, LLM [[0.111, -0.861, -0.502], [-0.740, 0.673, 0.043], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]

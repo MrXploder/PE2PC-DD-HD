@@ -1,0 +1,223 @@
+El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los datos de 32 bits y la paridad funcional. La primera versión funcional será la de macOS en Apple Silicon. El trabajo empieza con las pruebas de referencia en la Steam Deck.
+
+| Fase | Equipo y destino | Qué demuestra el cierre |
+| - | - | - |
+| 0 · Pruebas | Deck · dos versiones de Windows i686 bajo Proton | El comparador descubre fallos conocidos y hay referencias reproducibles antes de migrar. |
+| 1 · macOS | Mac M2 · `aarch64-apple-darwin` | Programa y utilidades ARM64 sin Rosetta, con paridad completa y rendimiento medido. |
+| 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
+| 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
+
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. La implementación queda en pausa antes de la tarea 0.1. Al retomar, verificar en la Steam Deck el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. Las 36 tareas siguen pendientes.
+
+## Decisiones de arquitectura
+
+- **Memoria.** C y Rust se ejecutarán en 64 bits. Los campos de dirección originales ocuparán cuatro bytes en memoria y en los archivos. Los punteros nativos, tamaños del proceso y recursos del sistema permanecerán fuera de esas estructuras.
+
+- **Adaptación híbrida.** Generar durante la compilación las conversiones de C que se puedan verificar. Resolver los casos ambiguos bajo `#ifdef PC_PORT`, conservar el destino PSX y evitar cambios manuales en archivos generados.
+
+- **Funciones.** Compartir una tabla de funciones nativas. La imagen activa y la dirección original determinan el destino de cada llamada indirecta. Mantener la ejecución ordinaria nativa y el intérprete para diagnóstico.
+
+- **Interrupciones.** Una cola cooperativa entregará los eventos en puntos seguros del hilo del programa. Conservar el orden, las secciones críticas, la pausa y los tiempos observables.
+
+- **Doble referencia.** Conservar la versión instalada y una compilación limpia del código de partida para Windows de 32 bits. El comportamiento original orienta la resolución de discrepancias. Documentar aparte las mejoras opcionales de la versión actual.
+
+# Criterios de aceptación comunes
+
+La paridad comprende el programa completo, el lanzador, el importador, las herramientas de mods y diagnóstico, los scripts de compilación y las pruebas. Cada plataforma debe superar las mismas comprobaciones funcionales. El arranque, el menú y los recorridos cortos son hitos intermedios.
+
+- **Recorrido completo.** Poder comenzar y terminar una partida, cambiar de zona y de disco, ver las secuencias y mantener la estabilidad durante sesiones prolongadas.
+
+- **Partidas.** Cargar partidas existentes, guardar el progreso y recuperarlo después de cerrar y volver a abrir el programa. Usar copias para las comprobaciones.
+
+- **Interfaz y controles.** Conservar el lanzador, los menús, la configuración persistente, el teclado, el mando y las opciones disponibles en la versión de referencia.
+
+- **Imagen y sonido.** Mantener la reproducción de vídeo y audio, los filtros, la interpolación, la iluminación y las demás mejoras actuales, con sus opciones de activación y desactivación.
+
+- **Mods.** Verificar los modelos HD y sus animaciones, los fondos, las máscaras, las texturas, las películas y los demás reemplazos admitidos. Comprobar también el comportamiento con los mods desactivados.
+
+- **Rendimiento en M2 y Steam Deck.** Alcanzar 60 FPS estables a escala interna 8× (2560 × 1920) con todas las mejoras HD activas. Conservar los tramos intencionales de 30 FPS. Reducir la escala o desactivar efectos sirve solo para diagnosticar.
+
+## Límites y protección de la instalación
+
+Trabajar en salidas por destino, con `PE2_HOME`, `PE2_MEMCARD1` y directorios temporales propios de cada prueba. Verificar adónde apuntan las rutas efectivas de escritura antes de ejecutar una prueba. No tocar los modelos instalados, los originales de partidas ni `pe2.exe`. Las comprobaciones del agente y las pruebas sintéticas se harán sin leer ni copiar `disk/`. El usuario ejecutará los recorridos con sus recursos locales y realizará la aprobación visual.
+
+Versionar código, scripts, manifiestos y casos sintéticos. Excluir SDK, paquetes, binarios, cachés, grabaciones, capturas, partidas, datos extraídos e informes que los contengan. La revisión inspeccionada es `e7f825d67`. Los nuevos destinos de 64 bits todavía requieren adaptación.
+
+# Fase 0 · Pruebas automatizadas y comparación entre versiones
+
+**Objetivo.** Construir una infraestructura de pruebas antes de cambiar la arquitectura. La comparación inicial se hace entre dos referencias de 32 bits. La comparación ARM64 empieza cuando exista el piloto de la fase 1.
+
+## Orden de trabajo en la Deck
+
+- **0.1 · Aislar las referencias.** Registrar versión, SHA-256, perfil, ajustes y mods del ejecutable instalado A. Compilar B con `./build.sh --no-install` y registrar también revisión, cambios locales y herramientas. Comprobar que A conserva su hash. El comando sin opciones instala por defecto.
+
+- **0.2 · Medir el estado inicial.** Con el entorno de la Deck y el ejecutor de pruebas activos, correr `./build.sh --check` y `./build.sh --test`. Este último solo cubre `pe2-host`. Como el entorno de `build.sh` termina con el script, cargar `toolchain/env.sh` desde la raíz, incluir `src/tools` en `PATH` y definir `CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUNNER=pe2-test-proton` si no hay ejecutor personalizado. Desde `src/`, añadir `cargo test --release -p pe2-lang-import` y `python3 tools/probe_units.py`. Conservar por separado fallos previos, advertencias y casos sin ejecutar.
+
+- **0.3 · Definir un resultado comparable.** Registrar por caso la revisión, arquitectura, configuración, semilla, entradas, eventos, estados y resultado final. Usar direcciones originales, valores de campos y orden lógico. Excluir punteros del proceso, bytes de relleno y marcas de tiempo absolutas. Guardar las mediciones temporales en una serie aparte.
+
+- **0.4 · Probar el comparador.** Repetir un caso idéntico y exigir coincidencia. Alterar a propósito un campo en una actualización conocida, cambiar el orden de dos eventos, truncar un registro y omitir el final. Exigir el primer punto de divergencia y el motivo, incluso si el proceso devuelve cero.
+
+- **0.5 · Ampliar pruebas de código.** Con el formato de 0.3, preparar los casos sintéticos de abajo. Añadir pruebas de límites, conversiones, cancelación y formatos de archivo junto al código que ejercitan. Verificar que una entrada inválida deja intactos los resultados válidos y produce un diagnóstico.
+
+- **0.6 · Comparar A y B.** Ejecutar en ambas las pruebas externas que admitan. Las pruebas internas nuevas corresponden a B instrumentada por separado. Nunca atribuirlas a A. Si divergen, repetir con las mismas entradas y acordar el resultado esperado antes de aprobar el caso. Conservar ambas salidas sin regenerar automáticamente la referencia.
+
+- **0.7 · Cubrir sesiones reales.** Medir además en la Deck la presentación a 8× con el mismo perfil de energía en A y B. Con registros locales aportados por el usuario, comparar arranque, carga, movimiento, cambios de cámara, pausa, reinicio, guardado, lectura y cambio de disco. Repetir con mods activos e inactivos. Contrastar estado lógico, presentación y audio por separado.
+
+- **0.8 · Automatizar y documentar.** Integrar la ejecución rápida sin discos y otra ampliada con requisitos explícitos en el flujo de `src/tools/build.py`. Documentar desde qué equipo se ejecuta cada grupo y qué comando reproduce un fallo. Una ejecución sin recursos debe identificar exactamente lo que faltó probar.
+
+## Pruebas rápidas sin discos
+
+En la fase 0, comprobar que C y Rust interpretan igual los datos sintéticos. Cubrir los 2 MiB de RAM y sus espejos, el área temporal de 1 KiB, los límites y los accesos fuera de rango. Distinguir una dirección baja original que accede a la RAM de un puntero opcional nulo. `runtime/lowmem.rs` (líneas 1–51) resuelve hoy accesos a los primeros 64 KiB mediante excepciones de Windows e instrucciones x86. En 64 bits, probar la resolución explícita de esas direcciones y repetir los casos con memoria del proceso por encima de 4 GiB para detectar truncamientos.
+
+- **Lectura de un modelo.** `TmdSource` mide 36 bytes y contiene cinco punteros de cuatro bytes (`src/decomp/include/main/tmd_types.h`, líneas 48–59). Rust lee la dirección de los vértices en el desplazamiento `0x14` y la del esqueleto en `0x1C` (`src/crates/pe2-host/src/mods/models.rs`, líneas 35–42). Comprobar que C y Rust leen los mismos valores aunque la memoria del proceso esté en otra dirección.
+
+- **Cambio de módulo.** Cargar dos módulos sintéticos que usen la misma dirección para funciones con resultados distintos. Comprobar carga, descarga, sustitución, recarga y una carga incompleta. Detectar cualquier llamada al destino anterior tras invalidarlo y cualquier uso inesperado del intérprete.
+
+- **Funciones guardadas en datos.** Reproducir la cola de `src/decomp/src/main/cdstream.c` (líneas 530–542, 1345–1349 y 1380–1414) con entradas sintéticas de 20 bytes. Verificar las tres firmas de `pollFn`, `doneFn` y `cancelFn`, el orden de llamadas, el resultado del sondeo, la cancelación y los campos opcionales nulos.
+
+- **Reinicio con audio activo.** Simular el estado inactivo, una cancelación inmediata y otra que precise varios intervalos de refresco. Inyectar eventos de VBlank y fin de lectura en un orden conocido. Comprobar que el audio llega a `CD_AUDIO_STOP_STEP_DONE` antes de `ResetCallback`. Si se suprime un evento imprescindible, el banco de pruebas debe detectar la falta de avance e indicar el último evento, sin forzar la salida del bucle en el programa.
+
+- **Orden y exclusión de interrupciones.** Probar eventos con igual vencimiento, secciones críticas, pausa y reanudación, sondeos repetidos y un módulo completado durante una lectura. Verificar el orden de entrega, que cada evento se atiende una sola vez, la conservación de los registros GTE y que ningún manejador se ejecuta durante una sección protegida. Medir el retraso de entrega por separado del resultado lógico.
+
+- **Archivos y partidas.** Crear una tarjeta sintética, guardar, cerrar, volver a abrir y comparar los datos. Comprobar con archivos temporales que una entrada truncada se rechaza sin dañar una partida válida.
+
+- **Casos generados.** Ejecutar en la referencia de 32 bits y en el Mac las mismas entradas con una semilla fija. Variar valores extremos y secuencias de carga y descarga. Convertir cada fallo reproducible en una prueba de regresión y reutilizar los casos en Linux y Windows x86-64.
+
+## Comparación automática y límites
+
+**Sesiones.** Grabar en un perfil de prueba con `record_input = true` en `[debug]` y usar `PE2_REPLAY` con copias de las tarjetas iniciales. Verificar inicio, hitos y final. `runtime/replay.rs` (líneas 289–395) puede registrar diferencias de posición u orientación y cerrar con código cero mediante `PE2_REPLAY_EXIT`. El comparador debe leer también esas diferencias. Añadir en la compilación instrumentada el módulo activo, los cambios de disco y los campos de estado necesarios para localizar la primera discrepancia.
+
+**Pruebas internas.** Reutilizar `PE2_SELFTEST` y `PE2_LIBTEST` en sesiones locales que dispongan de los datos necesarios. `main.rs` (líneas 862–896) ejecuta ambos después de cargar el programa. Para funciones compatibles, contrastar el resultado nativo con MIPS mediante `PE2_SHADOW` en una compilación independiente con `--route-calls`. Esta comparación excluye la GPU y los búferes externos y modifica la entrega de interrupciones.
+
+**Comprobaciones independientes.** Ejecutar `--pe-effects-check` y `--screen-effects-check` en el entorno gráfico que corresponda. Conservar las pruebas de C con `python3 tools/build_game.py --sanitize` en una salida aislada y revisar los avisos `[ubsan]` de desplazamientos e índices aunque el proceso continúe. En 64 bits, validar también que se detecta un fallo sintético de memoria antes de confiar en el diagnóstico.
+
+## Evidencia de cobertura
+
+El código contiene 114 declaraciones `#[test]` en `pe2-host` y 4 en `pe2-lang-import`. El informe histórico de 112 pruebas del programa principal no incluye `only_restored_street_has_weather` ni `entry_fill_preserves_shadow_and_original_sun`. Además, `scene_on_vulkan` y `local_surface_pose` pueden retornar sin hacer la comprobación si faltan variables o recursos (`present_test.rs`, líneas 4–8 y `mods/model_surface.rs`, líneas 137–140).
+
+Distinguir pruebas aprobadas, fallidas y no ejecutadas, con su motivo. Registrar qué módulos, funciones y escenarios se ejercitaron. Un caso obligatorio omitido o una reproducción incompleta deja la validación pendiente.
+
+**Bloqueos y retrasos.** `camera_trace.rs` (líneas 73–93) registra el estado de las interrupciones y marca una pausa de presentación a partir de 1,5 s, salvo antes del primer fotograma o en pausa. Para pruebas sin ventana o de arranque, se propone un supervisor externo que compruebe el avance de cada caso y conserve el último evento emitido, el último que se atendió y el punto de espera. En pruebas con reloj simulado, exigir el orden y el estado esperados. En tiempo real, informar por separado de retrasos recuperados, pausas voluntarias y pruebas que superaron el plazo sin completarse. El límite de presentación actual no basta para diagnosticar un bloqueo.
+
+**Cierre de la fase 0.** Cada requisito tiene una prueba repetible o una revisión manual identificada. Los casos deterministas coinciden al repetirlos, las diferencias provocadas se detectan y no quedan discrepancias lógicas sin explicar en los casos exigidos. La falta de un recurso se registra como pendiente y nunca como éxito.
+
+**Evidencia previa.** El último arranque del registro local corresponde a `fff4c4e53` y las fuentes inspeccionadas a `e7f825d67`. La comparación real empieza comprobando los hashes en la Deck. Esos identificadores por sí solos no establecen qué versión está instalada allí ni si cambió su comportamiento.
+
+# Fase 1 · Ejecución nativa en macOS ARM64
+
+**Entrada.** Cerrar la fase 0. Compilar en el Mac y comparar cada nuevo componente con los resultados de la Deck. En el Mac inspeccionado hay Xcode, SDK, Apple Clang y Python 3.12. El `python3` predeterminado es 3.9.6 y el proyecto requiere al menos 3.10. Rust y Cargo no aparecen en el `PATH` de la sesión.
+
+## Preparación y piloto sin ventana
+
+- **1.1 · Separar los destinos.** Adaptar `build.sh`, `src/.cargo/config.toml`, `src/tools/build.py` y `build_game.py` para seleccionar equipo, destino, perfil, biblioteca y salida. Registrar versiones y hashes, usar Python 3.12 disponible y preparar Rust local para ARM64 sin instalaciones globales ni actualizaciones implícitas. Comprobar que la referencia i686 sigue compilando en la Deck y que las salidas no se mezclan.
+
+- **1.2 · Enlazar una prueba mínima.** `src/crates/pe2-host/build.rs` exige `pe2game.lib` y opciones del enlazador de Windows. Separar el enlace del piloto C y Rust del programa completo. Confirmar con `file` y `otool -L` que es Mach-O ARM64 y que puede ejecutarse sin Rosetta, biblioteca i686, pantalla ni discos. Reutilizar los componentes probados al integrar el programa.
+
+- **1.3 · Inventariar los supuestos de 32 bits.** A partir de `src/snapshot/units.json`, revisar las 604 unidades y sus 566 fuentes C distintas, los encabezados, `src/port/` y los accesos inseguros de Rust. Clasificar punteros a datos y funciones, números de tamaño variable, alineación, operaciones con signo, datos empaquetados, ensamblador y llamadas C/Rust. Cada hallazgo queda vinculado a una regla, una revisión manual o una prueba.
+
+- **1.4 · Resolver direcciones de datos.** Sustituir la conversión directa de `pc_psx_ptr` de `src/port/include/pc/memory.h` y las conversiones equivalentes en Rust por un contrato común de acceso. Probar traducción en ambos sentidos cuando corresponda, longitud, alineación, alias y vida útil. Verificar que dos ubicaciones nativas distintas producen los mismos datos originales y que una dirección del proceso nunca se trunca a 32 bits.
+
+- **1.5 · Probar la conversión híbrida.** Aplicar reglas verificables durante la generación y compilación de unidades. Usar `TmdSource` en `src/decomp/src/main/tmd.c` y `mods/models.rs` para comparar tamaño, desplazamientos, pose inicial y lecturas posteriores. Exigir que un caso deliberadamente ambiguo detenga la generación con archivo y línea. Probar la corrección manual con `PC_PORT` sin alterar la rama PSX.
+
+- **1.6 · Resolver llamadas nativas.** Reutilizar la información por imagen de `src/tools/pclink.py`. Sustituir los saltos de `src/port/src/dispatch.s`, las escrituras de código de `boot.c` y la conversión de direcciones a funciones en `runtime/mod.rs` por la tabla compartida. Validar firmas, parámetros y retornos con los tres tipos de llamada de la cola de CD. Conservar llamadas directas donde el destino sea inequívoco.
+
+- **1.7 · Entregar interrupciones.** Adaptar `runtime/irq.rs`, `vsync.rs` y `cdrom.rs`. Ordenar por vencimiento y secuencia de inserción. Revisar las esperas explícitas, los bucles activos y las operaciones largas. Atender los eventos sin reentradas ni suspensión del hilo por el sistema operativo. Repetir el reinicio con audio, medir latencia y verificar que pausa, secciones críticas y registros GTE se respetan.
+
+- **1.8 · Validar el piloto.** Integrar 1.4 a 1.7 en un mismo caso. Simular una lectura que completa un módulo, actualizar la tabla antes de devolver el control y ejecutar la función esperada. Exigir el mismo orden de eventos, los mismos resultados y la misma memoria lógica que en las pruebas de 32 bits. Repetir con entradas erróneas para verificar el diagnóstico.
+
+### Dos casos que condicionan el diseño
+
+**Cambio de módulo.** `src/snapshot/images.tsv` registra 410 imágenes en 13 direcciones de carga. En 32 imágenes hay una función en `0x8017D5D0`. La dirección guardada se mantiene aunque cambie la imagen. Mantener las huellas de `src/snapshot/` y sus verificaciones en `pclink.py`. Revisar en `src/port/src/images.c` la detección de recarga, que hoy busca el salto x86 escrito en memoria.
+
+| Estado de la prueba | Dirección | Comportamiento esperado |
+| - | - | - |
+| A cargado | `0x8017D5D0` | Ejecutar la función de A. |
+| A descargado y B incompleto | `0x8017D5D0` | Invalidar A y detectar un intento de llamada prematura. |
+| B completo al terminar la lectura | `0x8017D5D0` | Ejecutar la función de B desde la primera llamada. |
+
+**Reinicio.** `gamemain.c` (líneas 175–180) llama a `cdAudioCancelAndWait` antes de `ResetCallback`. El bucle de `src/decomp/src/main/boot.c` (líneas 383–389) solo consulta una variable. El apagado puede necesitar varios avisos de refresco, atendidos en `gamemain.c` (líneas 265–295). Añadir un punto de entrega dentro de la espera y probar también el caso en que el audio ya se detuvo.
+
+## Integración del programa y las herramientas
+
+- **1.9 · Generalizar el enlace.** Tras validar el piloto, adaptar `gen_units.py`, `gen_port_headers.py`, `build_game.py`, `probe_units.py` y `pclink.py`. Separar símbolos, firmas y huellas de imagen del formato COFF i386. Compilar por grupos, empezando por el código residente y sus dependencias, luego los módulos cargables. Verificar cada grupo con la fase 0, incluidas funciones estáticas alcanzadas por tabla. Comprobar el inventario completo y emitir un informe de símbolos sin resolver. Para cada conversión, contrastar el tamaño y la posición de los campos con el original. Mantener las aserciones de tamaño y verificar que el código ajeno a `PC_PORT` conserva sus símbolos y unidades.
+
+- **1.10 · Integrar el núcleo.** Adaptar arranque, memoria y bibliotecas de `src/port/src/`, GTE, PGXP, dispositivos, CD, tarjetas y parches de traducción. Comprobar al volver de cada lectura la vigencia de datos y funciones, incluidos los ocho bytes de resultado de `runtime/cdrom.rs` (líneas 188–204). Verificar que una ejecución ordinaria no depende de funciones vacías ni de entrar en el intérprete.
+
+- **1.11 · Portar diagnóstico.** Adaptar `runtime/mips.rs`, `selftest.rs`, `profile.rs`, `watch.rs`, `lowmem.rs`, `crash.c` y `ubsan.c`. Verificar los modos de comparación, traza, vigilancia y recuperación de errores con casos conocidos. En `symbolize.py`, `profile_report.py` y `bisect_native.py`, probar una dirección nativa superior a 4 GiB, una dirección original y un destino no encontrado.
+
+- **1.12 · Validar gráficos.** Probar Metal mediante el `wgpu` existente. `gfx.rs` selecciona hoy Vulkan u OpenGL y `present_test.rs` fuerza Vulkan. Confirmar API y dispositivo reales, compilar los shaders, comparar una escena sin ventana y luego verificar `runtime/gpu/`, `present.rs` y `video.rs` en pantalla. Revisar transparencia, profundidad, filtros, interpolación y escalado. La viabilidad y el rendimiento de Metal quedan por demostrar.
+
+- **1.13 · Integrar audio y vídeo.** Probar SPU, XA, MDEC, reproducción de películas y reemplazos con las dependencias compiladas para ARM64. Comparar muestras sintéticas, orden y duración de fotogramas, sincronía, pausa y reanudación. Comprobar al oído si hay cortes o desfases en las sesiones locales.
+
+- **1.14 · Completar la aplicación.** Aislar usos de Win32 en `main.rs`, `logfile.rs`, `launcher.rs`, `gamepad.rs`, `xinput.rs` y `runtime/replay.rs`. Probar arranque directo, salida y retorno al lanzador, teclado, mando, pantalla completa y mensajes de error. Conservar el orden de búsqueda de `paths.rs` y probar la prioridad de `PE2_HOME`, el modo portátil y la ruta existente `~/Library/Application Support/PE2PC`.
+
+- **1.15 · Verificar mods y persistencia.** Repetir los recorridos de 0.7 con y sin fondos, máscaras, modelos, iluminación, texturas, películas y traducciones. Comparar imágenes equivalentes y revisar manualmente las diferencias entre GPU. Cargar copias de partidas previas, guardar en un entorno aislado, reabrir y verificar lectura cruzada con la referencia.
+
+- **1.16 · Completar todas las utilidades.** Aplicar la matriz de herramientas del final a ambos paquetes de Rust, sus interfaces, los scripts y las comprobaciones de entrega. Verificar que el importador se abre desde el lanzador y que cada utilidad invoca el ejecutable del mismo destino.
+
+- **1.17 · Aceptar macOS.** Repetir el conjunto completo de la fase 0, el recorrido de inicio a fin, el cambio de disco y las sesiones prolongadas. El usuario valida imagen, controles y sonido. Cerrar la fase con evidencia de paridad y las mediciones de rendimiento siguientes.
+
+## Rendimiento en el Mac
+
+La configuración local y el último arranque registrado confirman escala 8× e interpolación activa (`data/pe2.toml`, línea 5 y `game.log`, líneas 6206–6208). El objetivo de 60 FPS sostenidos en el M2 queda por medir. Mantener la temporización original de 59,94 Hz, unos 16,68 ms por intervalo (`runtime/vsync.rs`, líneas 11–12).
+
+**Escenas con fondos en movimiento.** Conservar la regla que evita vibraciones entre los modelos y el fondo. Cuando la referencia suspende la interpolación, se esperan unas 30 imágenes distintas por segundo, una cada dos intervalos de refresco (`runtime/gpu/mod.rs`, líneas 333–361 y `runtime/gpu/interp.rs`, líneas 112–120). Comprobar los mismos tramos en las dos versiones. Una caída a 30 FPS fuera de los tramos previstos se investigará como posible regresión.
+
+**Medición propuesta.** Separar los avisos de refresco (`video.rs`, líneas 233–248), las imágenes preparadas, incluidas las interpoladas (`runtime/gpu/mod.rs`, líneas 1799–1816), y los envíos a la pantalla (`present.rs`, líneas 508–512 y `camera_trace.rs`, líneas 22–25). Contrastar esos datos con la presentación efectiva en macOS. El contador del título por sí solo no demuestra fluidez.
+
+Repetir recorridos a 8× con las mejoras HD activas, incluidos cambios de cámara, fondos animados y vídeo. Medir la distribución de los tiempos por fotograma, los intervalos perdidos, la pausa máxima, el consumo de memoria y los tiempos de carga. Revisar por separado las sesiones prolongadas y los cambios de zona descritos en `src/docs/TRANSITIONS.md`. Usar escalas inferiores solo para diagnosticar problemas.
+
+**Criterio de rendimiento propuesto.** Registrar por recorrido y por tramo los tiempos mediano, p95, p99 y máximo, las imágenes distintas presentadas y los intervalos perdidos. Contrastar sesiones en frío y en caliente. Un descenso sostenido o repetible fuera de las excepciones previstas deja el objetivo pendiente. Documentar cualquier pausa aislada y su causa. Una media de 60 FPS por sí sola resulta insuficiente.
+
+# Fase 2 · Linux x86-64 nativo en Steam Deck
+
+**Entrada.** Reutilizar el núcleo validado en macOS. Las dos referencias i686 de la Deck seguirán disponibles por separado. El arranque nativo de Linux debe funcionar sin instalación de Proton ni SDK de Windows.
+
+- **2.1 · Aislar la compilación Linux.** Separar en `toolchain/setup.sh`, `setup-linux.sh`, `env.sh` y `build.sh` los componentes nativos de las herramientas de compilación cruzada. Comprobar la instalación local en una ubicación de prueba con `PE2_TOOLCHAIN_DIR`. Validar el destino `x86_64-unknown-linux-gnu` sin variables de enlace de Windows.
+
+- **2.2 · Enlazar y comprobar la arquitectura.** Generar objetos ELF y una biblioteca nativa, compilar los dos paquetes y revisar con `file` y `readelf` arquitectura, dependencias y símbolos. Ejecutar las pruebas de memoria, tabla, interrupciones y diagnósticos directamente en SteamOS y comparar con 0 y 1.
+
+- **2.3 · Arrancar sin Proton.** Adaptar `play.sh` y verificar `PE2DD.desktop` para iniciar `pe2` sin pasar por `play.cmd`, rutas `Z:` ni prefijos de compatibilidad. Conservar opciones de mods, configuración y registro. Probar directorios con espacios, diferencias de mayúsculas, errores de entrada y las rutas de datos de `paths.rs`, incluidas `PE2_HOME` y `XDG_DATA_HOME`.
+
+- **2.4 · Integrar la Deck.** Verificar la ventana del lanzador, los modos escritorio y portátil, el mando integrado, reconexión, audio, pantalla completa, pausa y suspensión del equipo. Probar Vulkan y las demás opciones compatibles con el dispositivo. Registrar la API real y confirmar que la reanudación mantiene estado, controles y sonido.
+
+- **2.5 · Repetir paridad y utilidades.** Ejecutar las pruebas de la fase 0 y la matriz de herramientas en Linux. Comparar una partida de prueba en ambos sentidos con macOS y la referencia de 32 bits. Verificar el recorrido completo y solicitar la revisión visual y de sonido en la Deck.
+
+- **2.6 · Medir en el dispositivo.** Repetir el protocolo de la fase 1 con la misma Deck, perfil energético, refresco y mods de la medición inicial. Separar la mejora respecto de Proton del requisito absoluto. El modo Deck de `launcher.rs` ajusta la interfaz y la pantalla completa. Comprobar en ejecución que la escala interna y los efectos siguen activos.
+
+**Cierre de la fase 2.** Binarios Linux x86-64, ejecución directa, paridad completa y 60 FPS estables a 8× con todas las mejoras HD, salvo los tramos intencionales de 30 FPS. El perfil de 3–4× mencionado en `ROADMAP.md` no sustituye este requisito.
+
+# Fase 3 · Windows x86-64 desde la Steam Deck
+
+**Entrada.** Reutilizar el núcleo común y la separación de destinos. La preparación del entorno x64 puede revisarse antes, manteniendo la prioridad de macOS y Linux.
+
+- **3.1 · Preparar el destino cruzado.** El instalador de `toolchain/setup-linux.sh` y las rutas de `toolchain/env.sh` preparan actualmente i686 y bibliotecas x86. Añadir el destino Rust x64, las bibliotecas x64 de SDK y CRT y su entorno de Clang y LLD. Mantener las versiones fijadas, las licencias y los manifiestos. Verificar por separado que i686 y Linux aún compilan.
+
+- **3.2 · Adaptar el enlace Windows.** Generar objetos COFF AMD64 y vincular el programa, el importador, los recursos y los símbolos de depuración. Limitar las opciones de base fija y supuestos de punteros de cuatro bytes a la referencia i686. Revisar la convención de llamada, las conversiones entre identificadores del sistema y direcciones originales, y el ancho de `long` en el límite C/Rust.
+
+- **3.3 · Comprobar los artefactos.** Inspeccionar con `file` y las herramientas LLVM disponibles que ambos ejecutables son PE32+ AMD64. Revisar dependencias, símbolos, recursos e informes de datos incluidos. Construir también los binarios de prueba para Windows en la Deck y dejar evidencia separada de compilación y ejecución.
+
+- **3.4 · Hacer pruebas preliminares.** Si el ejecutor lo admite, probar los binarios x64 bajo Proton en un prefijo aislado de las referencias. Comprobar `play.cmd`, el lanzador, el importador y las pruebas rápidas. Un fallo del ejecutor y un fallo del programa se registran por separado. La validación de Windows seguirá pendiente.
+
+- **3.5 · Validar en Windows nativo.** Cuando haya un equipo, ejecutar los binarios de prueba y el programa directamente. Revisar `build.cmd` cuando se disponga del entorno de compilación correspondiente, `play.cmd`, consola, rutas portátiles y `%APPDATA%\PE2PC`, mando y XInput, audio, gráficos, guardado y cierre. Repetir los recorridos completos, la matriz de herramientas y la aprobación visual del usuario.
+
+**Cierre de la fase 3.** Registrar dos resultados independientes. La compilación cruzada queda acreditada con los artefactos x64 comprobados. La paridad de Windows requiere la ejecución nativa. Mientras solo haya Mac y Deck, el estado máximo será «compilado, pendiente de validación nativa».
+
+# Matriz de comprobaciones para cada destino
+
+| Área | Trabajo y evidencia esperada |
+| - | - |
+| Código y compilación | Ejecutar formato, Clippy, pruebas de ambos paquetes y revisión de unidades C por destino. Comparar compilación limpia e incremental. Un cambio de destino o de opciones de compilación debe reconstruir los objetos afectados. |
+| Herramientas del programa | Verificar las opciones de `src/crates/pe2-host/src/main.rs`, incluidas `--indexed-check`, `--mod-check`, `--upscale-prepare`, `--build-rgba-cache`, `--dynamic-masks-check` y `--backdrop-seek-check`. Comprobar resultados y códigos de salida con entradas válidas e inválidas. Separar los casos que requieren recursos locales. |
+| Importador | Compilar `pe2-lang-import` junto al programa. Probar interfaz, `run` e `import` en entornos temporales. Revisar en `pe2pc.rs` y `pipeline.rs` que se invocan el ejecutable correcto y `--extract`. La validación con recursos reales requiere una sesión local del usuario y comprobar que se carga el mod resultante. |
+| Generadores y traducciones | Revisar `gen_asset_names.py`, `gen_glyph_tables.py`, `hd_fonts.py`, `import_dialogue.py` e `import_strings.py`. Comparar formatos y resultados reproducibles con entradas de prueba. Inventariar también los scripts auxiliares de `src/decomp/` y conservar su destino original. |
+| Diagnóstico | Ejercitar grabación, reproducción, trazas de interrupción, instrumentación de C, comparación de rutinas, simbolización, perfilado y vigilancia de memoria. Verificar que el error provocado identifica la función, la arquitectura y la dirección esperadas. |
+| Entrega | Adaptar `src/tools/third_party.py` al destino y comprobar las licencias de ambos ejecutables. Revisar los binarios con `check_exe_game_data.py` cuando estén disponibles sus entradas locales de verificación. Si faltan, anotar la revisión pendiente antes de distribuir. |
+
+## Seguimiento, recuperación y aprobación
+
+En cada tarea registrar revisión, destino, entorno, comando, resultado, primer fallo, casos omitidos y ubicación de la evidencia local. Revisar la cobertura por módulo y por requisito. Repetir primero el caso afectado y después el conjunto común. Ante una regresión, conservar el caso mínimo, aislar el cambio y volver al último artefacto válido sin alterar las referencias.
+
+Al completar cada paso verificable, actualizar `ROADMAP.md` y la documentación aplicable en `src/docs/engine/`. Actualizar `AGENTS.md` al incorporar la compilación en Mac y los nuevos destinos de la Deck. Las rutas de prueba deben seguir separadas de la instalación. Una futura sustitución de `pe2.exe` requiere respaldo verificado por SHA-256, reemplazo atómico y posibilidad de recuperar la copia anterior.
+
+**Primer avance comprobable.** Conservar los hashes de A y B, ejecutar las pruebas existentes y demostrar que el comparador localiza una diferencia conocida y rechaza un registro incompleto. Hasta ahora solo se inspeccionó el repositorio y se preparó el plan.

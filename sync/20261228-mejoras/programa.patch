@@ -1,0 +1,213 @@
+diff --git a/src/crates/pe2-host/src/runtime/gpu/hw.rs b/src/crates/pe2-host/src/runtime/gpu/hw.rs
+index ac7d732..35da1a9 100644
+--- a/src/crates/pe2-host/src/runtime/gpu/hw.rs
++++ b/src/crates/pe2-host/src/runtime/gpu/hw.rs
+@@ -355,7 +355,39 @@ fn mesh_light(o: Out, albedo: vec3<f32>) -> vec3<f32> {
+     // to keep the colour of bright skin and hair instead of clipping to white.
+     let light = max(c, vec3<f32>(0.0));
+     let neutral = dot(light, vec3<f32>(0.2126, 0.7152, 0.0722));
+-    let rgb = albedo * mix(light, vec3<f32>(neutral), 0.12) * vec3<f32>(0.98, 1.0, 1.035);
++    var rgb = albedo * mix(light, vec3<f32>(neutral), 0.12) * vec3<f32>(0.98, 1.0, 1.035);
++    // Mesh bit zero selects the 2048x1024 layout with separate hair and face islands.
++    if ((o.mode & 1u) != 0u) {
++        let uv = fract(o.uv) * vec2<f32>(2048.0, 1024.0);
++        let hair = smoothstep(285.0, 317.0, uv.x) * (1.0 - smoothstep(1010.0, 1030.0, uv.x))
++            * (1.0 - smoothstep(236.0, 252.0, uv.y));
++        let upper = (1.0 - smoothstep(282.0, 305.0, uv.x)) * (1.0 - smoothstep(247.0, 260.0, uv.y));
++        let below = smoothstep(258.0, 262.0, uv.y);
++        let off_hand = mix(smoothstep(80.0, 90.0, uv.x), smoothstep(126.0, 134.0, uv.x), below);
++        let chin = off_hand * (1.0 - smoothstep(200.0, 212.0, uv.x)) * (1.0 - smoothstep(268.0, 274.0, uv.y));
++        let face = max(upper, chin);
++        let neck = smoothstep(876.0, 888.0, uv.x) * (1.0 - smoothstep(997.0, 1009.0, uv.x))
++            * smoothstep(905.0, 917.0, uv.y);
++        let skin = max(face, neck) * smoothstep(0.015, 0.12, albedo.r - albedo.b);
++        let view = vec3<f32>(0.0, 0.0, -1.0);
++        let facing = clamp(dot(n, view), 0.0, 1.0);
++        let energy = min(neutral, 1.0);
++        // Let dark surfaces catch reflected light without lifting a black fade.
++        let shadow = 1.0 - smoothstep(0.25, 0.95, neutral);
++        let bounce = 0.42 * shadow * (1.0 - exp(-3.0 * energy));
++        let shape = 0.87 + 0.13 * facing;
++        rgb = mix(rgb, rgb * shape + albedo * bounce, skin);
++        let weights = vec3<f32>(0.2126, 0.7152, 0.0722);
++        let key = l0 * dot(vec3<f32>(param(p, 9u), param(p, 12u), param(p, 15u)), weights)
++                + l1 * dot(vec3<f32>(param(p, 10u), param(p, 13u), param(p, 16u)), weights)
++                + l2 * dot(vec3<f32>(param(p, 11u), param(p, 14u), param(p, 17u)), weights);
++        let key_len = length(key);
++        let h = view + key / max(key_len, 0.0001);
++        let halfway = h / max(length(h), 0.0001);
++        let spec = clamp(dot(n, halfway), 0.0, 1.0);
++        let glint = hair * 0.28 * pow(spec, 18.0) + skin * 0.045 * pow(spec, 12.0);
++        rgb += vec3<f32>(1.0, 0.97, 0.92) * glint * min(energy, key_len) * smoothstep(0.0, 0.3, facing);
++    }
+     let peak = max(rgb.r, max(rgb.g, rgb.b));
+     let knee = 0.68;
+     let excess = max(peak - knee, 0.0);
+@@ -363,6 +395,22 @@ fn mesh_light(o: Out, albedo: vec3<f32>) -> vec3<f32> {
+     return rgb * (mapped / max(peak, knee));
+ }
+ 
++fn mesh_rgb(o: Out, albedo: vec3<f32>) -> vec3<f32> {
++    if (((o.mode >> 28u) & 1u) != 0u) {
++        return mesh_light(o, albedo);
++    }
++    return min(floor(albedo * 255.0) * floor(o.color) / 128.0, vec3<f32>(255.0)) / 255.0;
++}
++
++@fragment
++fn fs_edge(o: Out) -> @location(0) vec4<f32> {
++    let s = atlas_bilinear(o.repl & 0xFFFFu, o.uv);
++    if (s.a >= 0.5 || s.a < 0.004) {
++        discard;
++    }
++    return vec4<f32>(mesh_rgb(o, s.rgb), 2.0 * s.a);
++}
++
+ // mode: bits 0-9 texture page x, 10-18 page y, 19 a 15-bit texture read
+ // from the scratch texture (the card's own pixels), 20-21 depth, 22
+ // textured, 23 raw texture, 24-25 pass (0 all texels, 1 those without bit
+@@ -410,10 +458,7 @@ fn fs(o: Out) -> @location(0) vec4<f32> {
+         if (s.a < 0.5) {
+             discard;
+         }
+-        if (((o.mode >> 28u) & 1u) != 0u) {
+-            return vec4<f32>(mesh_light(o, s.rgb), 0.0);
+-        }
+-        return vec4<f32>(min(floor(s.rgb * 255.0) * floor(o.color) / 128.0, vec3<f32>(255.0)) / 255.0, 0.0);
++        return vec4<f32>(mesh_rgb(o, s.rgb), 0.0);
+     }
+     if (kind == 2u) {
+         let c = textureLoad(scratch, vec2<u32>(floor(o.uv)), 0);
+@@ -745,6 +790,10 @@ fn mesh_depth() -> bool {
+     std::env::var("PE2_MODEL_DEPTH").is_ok_and(|v| v.trim() == "1")
+ }
+ 
++fn soft_edges() -> bool {
++    !std::env::var("PE2_MODEL_EDGES").is_ok_and(|v| v.trim() == "hard")
++}
++
+ /// Smaller transfers stay in blocks: bits of interface, not pictures.
+ const SMOOTH_UPLOAD_MIN: i32 = 64;
+ 
+@@ -1040,6 +1089,7 @@ pub struct Hw {
+     layout: wgpu::BindGroupLayout,
+     pipelines: Vec<wgpu::RenderPipeline>,
+     mesh_pipeline: Option<wgpu::RenderPipeline>,
++    mesh_edges: Option<wgpu::RenderPipeline>,
+     mesh_depth: Option<wgpu::Texture>,
+     mesh_light: bool,
+     vertices: Vec<GpuVertex>,
+@@ -1178,7 +1228,7 @@ impl Hw {
+             ..Default::default()
+         });
+         let attributes = wgpu::vertex_attr_array![0 => Float32x2, 1 => Uint32, 2 => Float32x2, 3 => Uint32, 4 => Uint32, 5 => Uint32, 6 => Float32, 7 => Uint32, 8 => Uint32];
+-        let pipeline = |vs: &str, blend: Option<wgpu::BlendState>, depth_stencil: Option<wgpu::DepthStencilState>| {
++        let pipeline = |vs: &str, fs: &str, blend: Option<wgpu::BlendState>, depth: Option<wgpu::DepthStencilState>| {
+             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                 label: Some("hw"),
+                 layout: Some(&pipeline_layout),
+@@ -1194,7 +1244,7 @@ impl Hw {
+                 },
+                 fragment: Some(wgpu::FragmentState {
+                     module: &module,
+-                    entry_point: Some("fs"),
++                    entry_point: Some(fs),
+                     targets: &[Some(wgpu::ColorTargetState {
+                         format: wgpu::TextureFormat::Rgba8Unorm,
+                         blend,
+@@ -1203,7 +1253,7 @@ impl Hw {
+                     compilation_options: Default::default(),
+                 }),
+                 primitive: wgpu::PrimitiveState::default(),
+-                depth_stencil,
++                depth_stencil: depth,
+                 multisample: wgpu::MultisampleState::default(),
+                 multiview_mask: None,
+                 cache: None,
+@@ -1211,7 +1261,7 @@ impl Hw {
+         };
+         let pipelines = [Blend::None, Blend::Average, Blend::Add, Blend::Subtract, Blend::AddQuarter]
+             .iter()
+-            .map(|b| pipeline("vs", b.state(), None))
++            .map(|b| pipeline("vs", "fs", b.state(), None))
+             .collect();
+         let mesh_pipeline = mesh_depth().then(|| {
+             let depth = wgpu::DepthStencilState {
+@@ -1221,7 +1271,22 @@ impl Hw {
+                 stencil: Default::default(),
+                 bias: Default::default(),
+             };
+-            pipeline("vs_depth", None, Some(depth))
++            pipeline("vs_depth", "fs", None, Some(depth))
++        });
++        let mesh_edges = (mesh_depth() && soft_edges()).then(|| {
++            use wgpu::{BlendComponent, BlendFactor as F, BlendOperation as Op};
++            let depth = wgpu::DepthStencilState {
++                format: wgpu::TextureFormat::Depth32Float,
++                depth_write_enabled: Some(false),
++                depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
++                stencil: Default::default(),
++                bias: Default::default(),
++            };
++            let blend = wgpu::BlendState {
++                color: BlendComponent { src_factor: F::SrcAlpha, dst_factor: F::OneMinusSrcAlpha, operation: Op::Add },
++                alpha: BlendComponent { src_factor: F::Zero, dst_factor: F::OneMinusSrcAlpha, operation: Op::Add },
++            };
++            pipeline("vs_depth", "fs_edge", Some(blend), Some(depth))
+         });
+         let bind = Self::make_bind(device, &layout, &uniforms, &vram, &upload_buffer, &scratch);
+         let down = Self::make_down(device, &uniforms, &target);
+@@ -1240,6 +1305,7 @@ impl Hw {
+             layout,
+             pipelines,
+             mesh_pipeline,
++            mesh_edges,
+             mesh_depth: None,
+             mesh_light: pixel_light(),
+             vertices: Vec::new(),
+@@ -1441,6 +1507,7 @@ impl Hw {
+         }
+         let s = self.scale as f32;
+         let lit = self.mesh_light;
++        let portrait = u32::from(key == 0xbb45_5a4f_a4b6_bf73 && (w, h) == (2048, 1024));
+         let mut params = 0u32;
+         if lit {
+             if self.uploads.len() % 2 == 1 {
+@@ -1476,7 +1543,7 @@ impl Hw {
+                     return base;
+                 }
+                 GpuVertex {
+-                    mode: KIND_MESH | MESH_LIT,
++                    mode: KIND_MESH | MESH_LIT | portrait,
+                     clut: params,
+                     window: pack_unit(v.normal, false),
+                     limits: pack_unit([v.tangent[0], v.tangent[1], v.tangent[2]], v.tangent[3] < 0.0),
+@@ -1487,13 +1554,14 @@ impl Hw {
+             .collect();
+         let scissor = self.scissor(st);
+         let depth = self.mesh_pipeline.is_some();
++        let edges = self.mesh_edges.is_some();
+         if crate::runtime::trace("models") {
+             static RENDERED: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
+             let mut rendered = RENDERED.lock().unwrap();
+             if !rendered.contains(&key) {
+                 rendered.push(key);
+                 eprintln!(
+-                    "[models] {key:016x}: on screen, {} triangles, draw offset ({},{}), clip {scissor:?} at scale {s}, depth buffer {depth}, light {}, normal map {}",
++                    "[models] {key:016x}: on screen, {} triangles, draw offset ({},{}), clip {scissor:?} at scale {s}, depth buffer {depth}, soft edges {edges}, light {}, normal map {}",
+                     verts.len() / 3,
+                     offset.0,
+                     offset.1,
+@@ -2753,6 +2821,12 @@ impl Hw {
+                 PASSES.fetch_add(1, Ordering::Relaxed);
+                 DRAWS.fetch_add(1, Ordering::Relaxed);
+                 VERTICES.fetch_add(u64::from(count), Ordering::Relaxed);
++                if let Some(edges) = &self.mesh_edges {
++                    pass.set_pipeline(edges);
++                    pass.draw(first..first + count, 0..1);
++                    DRAWS.fetch_add(1, Ordering::Relaxed);
++                    VERTICES.fetch_add(u64::from(count), Ordering::Relaxed);
++                }
+                 continue;
+             }
+             if let Op::ToScratch { x, y, w, h } = ops[i] {

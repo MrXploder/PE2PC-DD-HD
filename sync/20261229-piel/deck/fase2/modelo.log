@@ -1,0 +1,14 @@
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 27.03s
+     Running unittests src/main.rs (target/i686-pc-windows-msvc/release/build/pe2-host/bc8e2663b8dcb303/out/pe2-bc8e2663b8dcb303.exe)
+fsync: up and running.
+fsync: up and running.
+
+running 2 tests
+test mods::model_mesh::model_surface::tests::nearby_surfaces_occlude_only_the_front_hemisphere ... ok
+phase2 9156 vertices, z=2500, contacts [[6.0901856, -0.232782, 7.6788745, 3.1739347], [-6.0927963, -0.23278207, 7.678875, 3.173935]]
+phase2 9156 vertices, z=5000, contacts [[3.0720913, -0.11979118, 3.839719, 1.5870839], [-3.0734081, -0.11979118, 3.839719, 1.5870839]]
+test mods::model_mesh::model_surface::tests::local_surface_pose ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.28s
+

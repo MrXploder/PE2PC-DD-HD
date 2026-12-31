@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on build directory
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+warning: very complex type used. Consider factoring parts into `type` definitions
+  --> crates/pe2-host/src/mods/models.rs:20:16
+   |
+20 | static LIGHTS: LazyLock<Mutex<HashMap<u64, HashSet<(Option<u64>, Vec<i32>)>>>> =
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+   = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: using `chunks_exact_mut` with a constant chunk size
+  --> crates/pe2-host/src/present_test.rs:56:24
+   |
+56 |     for (i, p) in data.chunks_exact_mut(4).enumerate() {
+   |                        ^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks_mut` instead: `as_chunks_mut::<4>().0.iter_mut()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#chunks_exact_to_as_chunks
+   = note: `#[warn(clippy::chunks_exact_to_as_chunks)]` on by default
+
+warning: `pe2-host` (bin "pe2" test) generated 2 warnings (run `cargo clippy --fix --bin "pe2" -p pe2-host --tests -- ` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 31.88s

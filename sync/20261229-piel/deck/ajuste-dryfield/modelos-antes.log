@@ -1,0 +1,29 @@
+[15:24:35.023] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[15:24:35.026] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[15:24:35.027] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[15:24:35.028] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[15:24:35.030] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[15:24:35.030] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[15:24:35.032] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[15:24:35.290] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, normal map 2048x1024, tangents generated, material map 1024x512
+[15:24:35.349] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[15:24:35.355] [models] bb455a4fa4b6bf73: lights on screen d52e769ac269d84c, LLM [[0.531, -0.820, 0.227], [0.067, 0.671, -0.739], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:35.359] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[15:24:35.361] [models] bb455a4fa4b6bf73: mesh drawn: 7141/13368 triangles (6227 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[15:24:35.362] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[15:24:35.367] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[15:24:35.468] [models] bb455a4fa4b6bf73: lights on screen 42c46f1f37bd0b84, LLM [[0.531, -0.820, 0.227], [0.067, 0.671, -0.739], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:35.474] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[15:24:35.476] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[15:24:35.479] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[15:24:35.481] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[15:24:38.689] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4, normal map entry 5, material map entry 6
+[15:24:38.694] [models] bb455a4fa4b6bf73: on screen, 7145 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer true, soft edges true, light pixel, normal map true, material map true, phase2 true, contacts 2
+[15:24:38.718] [models] bb455a4fa4b6bf73: lights on screen e8787ad781e72c1a, LLM [[0.531, -0.820, 0.227], [0.067, 0.671, -0.739], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:38.953] [models] bb455a4fa4b6bf73: lights on screen 4e6b9d176e610828, LLM [[0.460, -0.777, -0.437], [0.242, 0.966, 0.100], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:38.996] [models] bb455a4fa4b6bf73: lights on screen 1783448166e46fea, LLM [[0.460, -0.777, -0.437], [0.242, 0.966, 0.100], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:42.547] [models] created 0x80091918 key b719772e2db0fbd4 parts 1 vertices 32
+[15:24:42.658] [models] bb455a4fa4b6bf73: lights on screen c72c84df128bc960, LLM [[0.537, -0.844, -0.073], [0.044, 0.879, -0.477], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:42.701] [models] bb455a4fa4b6bf73: lights on screen d8e00db5afac7cfc, LLM [[0.537, -0.844, -0.073], [0.044, 0.879, -0.477], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:47.930] [models] bb455a4fa4b6bf73: lights on screen 68c4db64fb5914d5, LLM [[-0.235, -0.906, -0.362], [-0.552, 0.751, 0.365], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]
+[15:24:49.747] [models] bb455a4fa4b6bf73: lights on screen 71d86d769965986a, LLM [[0.111, -0.861, -0.502], [-0.740, 0.673, 0.043], [0.000, 0.000, 0.000]], LCM [[2.521, 0.600, 0.000], [1.994, 0.480, 0.000], [1.852, 0.500, 0.000]], BK [0.004, 0.004, 0.004]

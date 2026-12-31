@@ -1,0 +1,743 @@
+{
+  "fecha": "2026-12-28 16:14:08",
+  "blender": "5.3.1",
+  "sistema": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "glb": {
+    "ruta": "data/mods/pe2dd/models/bb455a4fa4b6bf73.glb",
+    "sha256_esperado": "a00473de4632e011f6e4e303cb4a00372fd17c14a43ddd45673179c9baf3d6e5",
+    "sha256_antes": "a00473de4632e011f6e4e303cb4a00372fd17c14a43ddd45673179c9baf3d6e5",
+    "sha256_despues": "a00473de4632e011f6e4e303cb4a00372fd17c14a43ddd45673179c9baf3d6e5"
+  },
+  "blend": {
+    "ruta": "sync/20261228-escena/escena.blend",
+    "sha256": "f78831a5c2e7f5bf7517faa3e65319e2303b4346d790fdd4b6430e68d74fdf2e"
+  },
+  "render": {
+    "motor": "BLENDER_EEVEE",
+    "muestras": 32,
+    "resolucion": [
+      2560,
+      1920
+    ],
+    "fondo_compuesto": [
+      0.235,
+      0.235,
+      0.25
+    ],
+    "gestion_color": {
+      "pantalla": "sRGB",
+      "vista": "Standard",
+      "look": "None",
+      "exposicion": 0.0,
+      "gamma": 1.0
+    }
+  },
+  "luces": {
+    "luz_principal": {
+      "tipo": "SUN",
+      "posicion": [
+        -1.231,
+        -1.4671,
+        2.607
+      ],
+      "rotacion_grados": [
+        50.0,
+        -0.0,
+        -40.0
+      ],
+      "hacia_la_luz": [
+        -0.4924,
+        -0.5868,
+        0.6428
+      ],
+      "color": [
+        1.0,
+        0.93,
+        0.85
+      ],
+      "intensidad": 1.7999999523162842,
+      "sombra": false
+    },
+    "luz_relleno": {
+      "tipo": "SUN",
+      "posicion": [
+        2.0168,
+        -1.4122,
+        1.4341
+      ],
+      "rotacion_grados": [
+        80.0,
+        0.0,
+        55.0
+      ],
+      "hacia_la_luz": [
+        0.8067,
+        -0.5649,
+        0.1736
+      ],
+      "color": [
+        0.85,
+        0.9,
+        1.0
+      ],
+      "intensidad": 0.5,
+      "sombra": false
+    },
+    "luz_contorno": {
+      "tipo": "SUN",
+      "posicion": [
+        1.1746,
+        1.6775,
+        2.4339
+      ],
+      "rotacion_grados": [
+        55.0,
+        0.0,
+        145.0
+      ],
+      "hacia_la_luz": [
+        0.4698,
+        0.671,
+        0.5736
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensidad": 0.699999988079071,
+      "sombra": false
+    }
+  },
+  "camaras": {
+    "frontal_rostro": {
+      "posicion": [
+        0.0,
+        -0.3937,
+        1.4213
+      ],
+      "rotacion_grados": [
+        102.0,
+        -0.0,
+        0.0
+      ],
+      "lente_mm": 25.875,
+      "sensor_mm": 36.0
+    },
+    "tres_cuartos_rostro": {
+      "posicion": [
+        0.2531,
+        -0.3016,
+        1.4213
+      ],
+      "rotacion_grados": [
+        102.0,
+        0.0,
+        40.0
+      ],
+      "lente_mm": 25.875,
+      "sensor_mm": 36.0
+    },
+    "perfil_rostro": {
+      "posicion": [
+        0.3937,
+        -0.0,
+        1.4213
+      ],
+      "rotacion_grados": [
+        102.0,
+        -0.0,
+        90.0
+      ],
+      "lente_mm": 25.875,
+      "sensor_mm": 36.0
+    },
+    "frontal_cuerpo": {
+      "posicion": [
+        0.0,
+        -1.8208,
+        0.85
+      ],
+      "rotacion_grados": [
+        90.0,
+        -0.0,
+        0.0
+      ],
+      "lente_mm": 25.875,
+      "sensor_mm": 36.0
+    },
+    "tres_cuartos_cuerpo": {
+      "posicion": [
+        1.1704,
+        -1.3948,
+        0.85
+      ],
+      "rotacion_grados": [
+        90.0,
+        0.0,
+        40.0
+      ],
+      "lente_mm": 25.875,
+      "sensor_mm": 36.0
+    },
+    "perfil_cuerpo": {
+      "posicion": [
+        1.8208,
+        -0.0,
+        0.85
+      ],
+      "rotacion_grados": [
+        90.0,
+        -0.0,
+        90.0
+      ],
+      "lente_mm": 25.875,
+      "sensor_mm": 36.0
+    }
+  },
+  "modelo": {
+    "color_espacio": "sRGB",
+    "normal_espacio": "Non-Color",
+    "normal_map_espacio": "TANGENT",
+    "normal_map_uv": "UVMap",
+    "normal_map_fuerza": 1.0,
+    "texturas": [
+      [
+        "Image_0",
+        [
+          2048,
+          1024
+        ],
+        "Linear",
+        "EXTEND"
+      ],
+      [
+        "Image_1",
+        [
+          2048,
+          1024
+        ],
+        "Linear",
+        "EXTEND"
+      ]
+    ],
+    "transparencia": {
+      "metodo": "DITHERED",
+      "recorte_por_nodos": true,
+      "doble_cara": true
+    },
+    "ok": true,
+    "vertices": 9156,
+    "triangulos": 13320,
+    "articulaciones": 19,
+    "grupos": 19,
+    "normales_propias": true,
+    "modificadores": [
+      [
+        "ARMATURE",
+        true
+      ]
+    ],
+    "pose": "POSE",
+    "animaciones": 0
+  },
+  "renders": [
+    {
+      "camara": "frontal_rostro",
+      "modo": "estudio",
+      "archivo": "data/escena/renders/frontal_rostro__estudio.png",
+      "segundos": 0.8
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "color",
+      "archivo": "data/escena/renders/frontal_rostro__color.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "gris",
+      "archivo": "data/escena/renders/frontal_rostro__gris.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "motor_A",
+      "archivo": "data/escena/renders/frontal_rostro__motor_A.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "motor_A_sin_relieve",
+      "archivo": "data/escena/renders/frontal_rostro__motor_A_sin_relieve.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "motor_B",
+      "archivo": "data/escena/renders/frontal_rostro__motor_B.png",
+      "segundos": 1.4
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "zonas_B",
+      "archivo": "data/escena/renders/frontal_rostro__zonas_B.png",
+      "segundos": 0.9
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "motor_B_cuello",
+      "archivo": "data/escena/renders/frontal_rostro__motor_B_cuello.png",
+      "segundos": 1.0
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "zonas_B_cuello",
+      "archivo": "data/escena/renders/frontal_rostro__zonas_B_cuello.png",
+      "segundos": 0.9
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "estudio",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__estudio.png",
+      "segundos": 0.8
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "color",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__color.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "gris",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__gris.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "motor_A",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__motor_A.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "motor_A_sin_relieve",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__motor_A_sin_relieve.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "motor_B",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__motor_B.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "zonas_B",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__zonas_B.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "motor_B_cuello",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__motor_B_cuello.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "zonas_B_cuello",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__zonas_B_cuello.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "estudio",
+      "archivo": "data/escena/renders/perfil_rostro__estudio.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "color",
+      "archivo": "data/escena/renders/perfil_rostro__color.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "gris",
+      "archivo": "data/escena/renders/perfil_rostro__gris.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "motor_A",
+      "archivo": "data/escena/renders/perfil_rostro__motor_A.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "motor_A_sin_relieve",
+      "archivo": "data/escena/renders/perfil_rostro__motor_A_sin_relieve.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "motor_B",
+      "archivo": "data/escena/renders/perfil_rostro__motor_B.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "zonas_B",
+      "archivo": "data/escena/renders/perfil_rostro__zonas_B.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "motor_B_cuello",
+      "archivo": "data/escena/renders/perfil_rostro__motor_B_cuello.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "zonas_B_cuello",
+      "archivo": "data/escena/renders/perfil_rostro__zonas_B_cuello.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "estudio",
+      "archivo": "data/escena/renders/frontal_cuerpo__estudio.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "color",
+      "archivo": "data/escena/renders/frontal_cuerpo__color.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "gris",
+      "archivo": "data/escena/renders/frontal_cuerpo__gris.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "motor_A",
+      "archivo": "data/escena/renders/frontal_cuerpo__motor_A.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "motor_A_sin_relieve",
+      "archivo": "data/escena/renders/frontal_cuerpo__motor_A_sin_relieve.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "motor_B",
+      "archivo": "data/escena/renders/frontal_cuerpo__motor_B.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "zonas_B",
+      "archivo": "data/escena/renders/frontal_cuerpo__zonas_B.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "motor_B_cuello",
+      "archivo": "data/escena/renders/frontal_cuerpo__motor_B_cuello.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "zonas_B_cuello",
+      "archivo": "data/escena/renders/frontal_cuerpo__zonas_B_cuello.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "estudio",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__estudio.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "color",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__color.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "gris",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__gris.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "motor_A",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__motor_A.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "motor_A_sin_relieve",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__motor_A_sin_relieve.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "motor_B",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__motor_B.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "zonas_B",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__zonas_B.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "motor_B_cuello",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__motor_B_cuello.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "zonas_B_cuello",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__zonas_B_cuello.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "estudio",
+      "archivo": "data/escena/renders/perfil_cuerpo__estudio.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "color",
+      "archivo": "data/escena/renders/perfil_cuerpo__color.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "gris",
+      "archivo": "data/escena/renders/perfil_cuerpo__gris.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "motor_A",
+      "archivo": "data/escena/renders/perfil_cuerpo__motor_A.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "motor_A_sin_relieve",
+      "archivo": "data/escena/renders/perfil_cuerpo__motor_A_sin_relieve.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "motor_B",
+      "archivo": "data/escena/renders/perfil_cuerpo__motor_B.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "zonas_B",
+      "archivo": "data/escena/renders/perfil_cuerpo__zonas_B.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "motor_B_cuello",
+      "archivo": "data/escena/renders/perfil_cuerpo__motor_B_cuello.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "zonas_B_cuello",
+      "archivo": "data/escena/renders/perfil_cuerpo__zonas_B_cuello.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "normales",
+      "archivo": "data/escena/renders/frontal_rostro__normales.png",
+      "segundos": 0.9
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "normales",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__normales.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "normales",
+      "archivo": "data/escena/renders/perfil_rostro__normales.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "normales",
+      "archivo": "data/escena/renders/frontal_cuerpo__normales.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "normales",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__normales.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "normales",
+      "archivo": "data/escena/renders/perfil_cuerpo__normales.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "motor_A_bordes",
+      "archivo": "data/escena/renders/frontal_rostro__motor_A_bordes.png",
+      "segundos": 0.9
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "final",
+      "archivo": "data/escena/renders/frontal_rostro__final.png",
+      "segundos": 1.0
+    },
+    {
+      "camara": "frontal_rostro",
+      "modo": "zonas_final",
+      "archivo": "data/escena/renders/frontal_rostro__zonas_final.png",
+      "segundos": 0.9
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "motor_A_bordes",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__motor_A_bordes.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "final",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__final.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "tres_cuartos_rostro",
+      "modo": "zonas_final",
+      "archivo": "data/escena/renders/tres_cuartos_rostro__zonas_final.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "motor_A_bordes",
+      "archivo": "data/escena/renders/perfil_rostro__motor_A_bordes.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "final",
+      "archivo": "data/escena/renders/perfil_rostro__final.png",
+      "segundos": 0.7
+    },
+    {
+      "camara": "perfil_rostro",
+      "modo": "zonas_final",
+      "archivo": "data/escena/renders/perfil_rostro__zonas_final.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "motor_A_bordes",
+      "archivo": "data/escena/renders/frontal_cuerpo__motor_A_bordes.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "final",
+      "archivo": "data/escena/renders/frontal_cuerpo__final.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "frontal_cuerpo",
+      "modo": "zonas_final",
+      "archivo": "data/escena/renders/frontal_cuerpo__zonas_final.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "motor_A_bordes",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__motor_A_bordes.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "final",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__final.png",
+      "segundos": 0.6
+    },
+    {
+      "camara": "tres_cuartos_cuerpo",
+      "modo": "zonas_final",
+      "archivo": "data/escena/renders/tres_cuartos_cuerpo__zonas_final.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "motor_A_bordes",
+      "archivo": "data/escena/renders/perfil_cuerpo__motor_A_bordes.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "final",
+      "archivo": "data/escena/renders/perfil_cuerpo__final.png",
+      "segundos": 0.5
+    },
+    {
+      "camara": "perfil_cuerpo",
+      "modo": "zonas_final",
+      "archivo": "data/escena/renders/perfil_cuerpo__zonas_final.png",
+      "segundos": 0.5
+    }
+  ],
+  "comparaciones": [
+    "sync/20261228-escena/comparaciones/A_vs_B__frontal_cuerpo.png",
+    "sync/20261228-escena/comparaciones/A_vs_B__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/A_vs_B__perfil_cuerpo.png",
+    "sync/20261228-escena/comparaciones/A_vs_B__perfil_rostro.png",
+    "sync/20261228-escena/comparaciones/A_vs_B__tres_cuartos_cuerpo.png",
+    "sync/20261228-escena/comparaciones/A_vs_B__tres_cuartos_rostro.png",
+    "sync/20261228-escena/comparaciones/A_vs_B_cuello__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/A_vs_B_cuello__tres_cuartos_rostro.png",
+    "sync/20261228-escena/comparaciones/B_vs_B_cuello__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/B_vs_B_cuello__perfil_rostro.png",
+    "sync/20261228-escena/comparaciones/B_vs_B_cuello__tres_cuartos_rostro.png",
+    "sync/20261228-escena/comparaciones/diagnostico__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/diagnostico__perfil_rostro.png",
+    "sync/20261228-escena/comparaciones/diagnostico__tres_cuartos_rostro.png",
+    "sync/20261228-escena/comparaciones/estudio_vs_A__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/estudio_vs_A__tres_cuartos_cuerpo.png",
+    "sync/20261228-escena/comparaciones/normales__perfil_cuerpo.png",
+    "sync/20261228-escena/comparaciones/normales__perfil_rostro.png",
+    "sync/20261228-escena/comparaciones/normales__tres_cuartos_cuerpo.png",
+    "sync/20261228-escena/comparaciones/normales__tres_cuartos_rostro.png",
+    "sync/20261228-escena/comparaciones/relieve__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/relieve__tres_cuartos_rostro.png",
+    "sync/20261228-escena/comparaciones/zonas__frontal_cuerpo.png",
+    "sync/20261228-escena/comparaciones/zonas__frontal_rostro.png",
+    "sync/20261228-escena/comparaciones/zonas__perfil_rostro.png",
+    "sync/20261228-escena/comparaciones/zonas_cuello__frontal_cuerpo.png",
+    "sync/20261228-escena/comparaciones/zonas_cuello__frontal_rostro.png"
+  ]
+}

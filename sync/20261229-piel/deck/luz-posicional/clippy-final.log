@@ -1,0 +1,3 @@
+    Blocking waiting for file lock on build directory
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 22.95s

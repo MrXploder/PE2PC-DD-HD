@@ -1,0 +1,93 @@
+=== ./build.sh --check
+== units
+wrote /home/deck/Repos/PE2PC-DD-HD/src/build/units.json: 604 units, from the snapshot
+   0.1 s
+== game library
+[1/5] port headers
+[2/5] compile
+      0 of 606 units recompiled
+[3/5] pclink
+      objects rewritten: 617
+      absolute PSX symbols: 41412
+      thunks: 12823 in 410 images
+      runtime functions (pcrt_): 200
+      section-relative data references retargeted: 0
+[4/5] runtime
+[5/5] archive
+      /home/deck/Repos/PE2PC-DD-HD/src/build/game/pe2game.lib (635 objects, 36969 KiB)
+   19.4 s
+== host
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 41.87s
+   41.9 s
+== format
+   0.7 s
+== clippy
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.90s
+   7.0 s
+=== ./build.sh --test
+test mods::sheets::tests::pieces_pad ... ok
+test mods::strings::tests::encodes_for_the_font ... ok
+test mods::sheets::tests::ui_font_uses_resident_four_bit_palette ... ok
+test mods::strings::tests::scan_finds_texts ... ok
+test mods::strings::tests::own_screens_in_other_languages ... ok
+test mods::strings::tests::small_face_plain ... ok
+test mods::strings::tests::translates_fields ... ok
+test mods::tests::libraries_keep_to_their_budget ... ok
+test mods::tests::resize_keeps_colours ... ok
+test mods::tests::screen_hash_is_stable ... ok
+test mods::texture_size_tests::rejects_wrong_depth_export_and_accepts_scaled_sheet ... ok
+test mods::translate::tests::encodes_tokens ... ok
+test mods::translate::tests::glyphs_stay_inside_byte_coordinates ... ok
+test mods::translate::tests::marks ... ok
+test pause_menu::tests::asks_fall_back_when_unanswered ... ok
+test present::tests::fills_at_four_thirds ... ok
+test present::tests::integer_multiples ... ok
+test runtime::gpu::atlas::camera_cache_tests::camera_switch_uses_separate_cached_entries_and_reuses_return ... ok
+test present::tests::shader_is_valid ... ok
+test runtime::gpu::hw::tests::exact_areas_never_claim_more ... ok
+test runtime::gpu::hw::tests::new_vertices_go_back_with_their_polygons ... ok
+test runtime::gpu::tests::screen_negative_matches_the_games ... ok
+test runtime::gpu::textures::tests::a_palette_in_a_sheet_keeps_its_pieces ... ok
+test runtime::gpu::textures::tests::camera_match_checks_only_the_sampled_words ... ok
+test mods::install::tests::zips_install_and_update ... ok
+test mods::tests::files_are_found_in_folders ... ok
+test runtime::lowmem::tests::alu_flags_match_x86 ... ok
+test runtime::memcard::tests::create_write_read_list ... ok
+test runtime::replay::tests::replay_follows_the_updates ... ok
+test runtime::gpu::hw::tests::shaders_are_valid ... ok
+test runtime::spu::core::tests::end_without_repeat_stops ... ok
+test runtime::spu::core::tests::voice_plays_and_loops ... ok
+test runtime::spu::xa::tests::silent_sector_resamples ... ok
+test settings::tests::definitions_hold_together ... ok
+test runtime::gpu::vram::tests::rect_transfers_match_pixels ... ok
+test video::tests::window_sizes_parse ... ok
+
+test result: ok. 95 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   30.2 s
+=== ./build.sh --install
+== units
+wrote /home/deck/Repos/PE2PC-DD-HD/src/build/units.json: 604 units, from the snapshot
+   0.1 s
+== game library
+[1/5] port headers
+[2/5] compile
+      0 of 606 units recompiled
+[3/5] pclink
+      objects rewritten: 617
+      absolute PSX symbols: 41412
+      thunks: 12823 in 410 images
+      runtime functions (pcrt_): 200
+      section-relative data references retargeted: 0
+[4/5] runtime
+[5/5] archive
+      /home/deck/Repos/PE2PC-DD-HD/src/build/game/pe2game.lib (635 objects, 36969 KiB)
+   18.1 s
+== host
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 39.96s
+   40.0 s
+== backup pe2-37d80858a29a.exe.bak sha256 37d80858a29a48e0f0125321f0795980cbc6d6a98845c1259b706c0a840e372c
+== installed /home/deck/Repos/PE2PC-DD-HD/pe2.exe sha256 a8052ab041916d57ea4dd6f7ddb74f5fb24f6c923c6d4184dd23cccfe1100aaf

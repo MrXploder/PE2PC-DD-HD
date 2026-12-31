@@ -1,0 +1,75 @@
+[13:51:39.894] pe2: PE2PC 0.9.3 (b32f7dbe1)
+[13:51:39.894] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[13:51:39.910] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[13:51:39.911] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[13:51:39.913] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[13:51:39.993] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[13:51:39.993] pe2: game code: native, starting the game
+[13:51:41.379] pe2: mods: 1759 backgrounds by place found on the discs in 1.4 s
+[13:51:41.887] pe2: mod: PE2DD 0.1.0
+[13:51:42.046] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[13:51:42.051] pe2: mods: 46 movies
+[13:51:42.076] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[13:51:42.178] pe2: video: internal resolution 8x (2560x1920)
+[13:51:42.621] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[13:51:42.799] pe2: video: frame interpolation on (60 fps motion)
+[13:51:45.222] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.0 s
+[13:51:48.701] pe2: mods: characters of 160 dialogue files in 6.5 s
+[13:51:48.702] pe2: mods: 2094 texture sheets from 2 discs in 6.5 s
+[13:51:48.966] pe2: mods: 194 textures by place found
+[13:52:01.485] ##########DEMO START
+[13:52:01.584] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[13:52:01.585] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[13:52:13.326] [models] created 0x80092E70 key 9dfdb95656d65363 parts 19 vertices 362
+[13:52:13.329] [models] created 0x80091D10 key 21de8e7b0478b820 parts 19 vertices 306
+[13:52:13.330] [models] 21de8e7b0478b820: no models/21de8e7b0478b820.glb in the mods
+[13:52:13.331] [models] created 0x80091790 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:52:13.333] [models] 55c7443e9f7c30a7: no models/55c7443e9f7c30a7.glb in the mods
+[13:52:13.333] [models] created 0x800916B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:52:13.335] [models] fbe2f77c2d97e639: no models/fbe2f77c2d97e639.glb in the mods
+[13:52:13.335] [models] created 0x800915D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.337] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:52:13.337] [models] created 0x80090F00 key 9dfdb95656d65363 parts 19 vertices 362
+[13:52:13.338] [models] created 0x80090728 key 9dfdb95656d65363 parts 19 vertices 362
+[13:52:13.338] [models] created 0x800904F0 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:52:13.338] [models] created 0x80090460 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:52:13.339] [models] created 0x800903D0 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.339] [models] created 0x80090340 key 55c7443e9f7c30a7 parts 1 vertices 23
+[13:52:13.340] [models] created 0x800902B0 key fbe2f77c2d97e639 parts 1 vertices 23
+[13:52:13.340] [models] created 0x80090220 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:13.492] [models] loaded 9dfdb95656d65363 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\9dfdb95656d65363.glb: 10181 vertices, 10352 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.6%, texture 2048x2048, double-sided material: true, normal map 2048x2048, tangents generated
+[13:52:13.599] [models] drawn key 9dfdb95656d65363 parts 19 vertices 362 (0x80092E70)
+[13:52:13.604] [models] 9dfdb95656d65363: mesh drawn: 4891/10352 triangles (5461 facing away, 0 too near, 0 too large), flags 0x0000, otz 400, depth 1605, screen (-375,-55)-(-266,419), H 418, centre (0.0,0.0), colour 0..127, background light (0.00,0.00,0.00)
+[13:52:13.605] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x800915D0)
+[13:52:13.607] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\9dfdb95656d65363-0006.glb parts 19 faces 490 materials 2
+[13:52:13.609] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:52:13.726] [models] drawn key 21de8e7b0478b820 parts 19 vertices 306 (0x80091D10)
+[13:52:13.728] [models] drawn key 55c7443e9f7c30a7 parts 1 vertices 23 (0x80091790)
+[13:52:13.730] [models] drawn key fbe2f77c2d97e639 parts 1 vertices 23 (0x800916B0)
+[13:52:13.734] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\55c7443e9f7c30a7-0006.glb parts 1 faces 23 materials 1
+[13:52:13.735] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\fbe2f77c2d97e639-0006.glb parts 1 faces 23 materials 1
+[13:52:13.736] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\21de8e7b0478b820-02ff.glb parts 19 faces 454 materials 2
+[13:52:13.756] [models] 9dfdb95656d65363: texture 2048x2048 in atlas entry 2, normal map entry 3
+[13:52:13.759] [models] 9dfdb95656d65363: on screen, 4884 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map true
+[13:52:28.222] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
+[13:52:38.976] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[13:52:38.979] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[13:52:38.981] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[13:52:38.981] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[13:52:38.983] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[13:52:38.983] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:52:39.048] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:52:39.055] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[13:52:39.061] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[13:52:39.065] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[13:52:39.178] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[13:52:39.179] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[13:52:39.182] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[13:52:39.184] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[13:52:39.390] pe2: mods: movie 39d9715252254830 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\39d9715252254830-255.mp4
+[13:52:48.098] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 7
+[13:52:48.101] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map false
+[13:52:49.421] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:53:02.400] pe2: screenshot Z:\home\deck\Repos\PE2PC-DD-HD\data\screenshots\pe2_2026-12-28_13-53-02.png
+[13:53:02.838] pe2: screenshot Z:\home\deck\Repos\PE2PC-DD-HD\data\screenshots\pe2_2026-12-28_13-53-02_2.png
+[13:53:03.297] pe2: screenshot Z:\home\deck\Repos\PE2PC-DD-HD\data\screenshots\pe2_2026-12-28_13-53-03.png

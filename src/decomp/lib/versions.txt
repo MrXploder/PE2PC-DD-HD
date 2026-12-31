@@ -1,0 +1,24 @@
+SLUS_010.42:    libapi (0):     4.5.0.0
+SLUS_010.42:    libgte (9):     4.5.0.0
+SLUS_010.42:    libetc (6):     4.5.0.0
+SLUS_010.42:    libcd (4):      4.5.0.0
+SLUS_010.42:    libgpu (7):     4.5.0.0
+SLUS_010.42:    libpress (14):  4.5.0.0
+SLUS_010.42:    libc2 (2):      4.5.0.0
+SLUS_010.42:    libpad (12):    4.5.0.0
+SLUS_010.42:    libmcrd (24):   4.5.0.0
+SLUS_010.42:    libcard (3):    4.5.0.0
+SLUS_010.42:    libmath (11):   4.5.0.0
+SLUS_010.42:    libspu (17):    4.5.0.0
+
+Some object needed editing:
+- libcd/cdrom.o: reordered weak .bss variables
+- libpad/waitrc2.o: reordered weak .bss variables
+- libapi/free3.o: reordered weak .bss variables
+
+In the original archives these variables are linker-placed (XBSS) records,
+and the conversion to ELF laid them out in record order. PSYLINK orders them
+by its symbol-table hash instead, (length + sum of the name's bytes) mod 512,
+ascending, a later-seen name first on a tie: linking the original CDROM.obj,
+WAITRC2.obj and FREE3.obj with PSYLINK 4.4, 4.5 and 4.6 gives exactly the
+edited order. tools/patches/README.md has the details.

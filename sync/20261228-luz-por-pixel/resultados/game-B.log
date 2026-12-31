@@ -1,0 +1,47 @@
+[13:46:58.238] pe2: PE2PC 0.9.3 (b32f7dbe1)
+[13:46:58.238] pe2: data folder: Z:\home\deck\Repos\PE2PC-DD-HD\data
+[13:46:58.250] pe2: disc 1: 1.chd (1 track, 250416 sectors)
+[13:46:58.250] pe2: disc 2: 2.chd (1 track, 258391 sectors)
+[13:46:58.252] pe2: settings from Z:\home\deck\Repos\PE2PC-DD-HD\data\pe2.toml
+[13:46:58.306] pe2: game data: SLUS_010.42 from disc 1 (358 KB), loaded into PlayStation memory
+[13:46:58.306] pe2: game code: native, starting the game
+[13:46:59.628] pe2: mods: 1759 backgrounds by place found on the discs in 1.3 s
+[13:47:00.197] pe2: mod: PE2DD 0.1.0
+[13:47:00.423] pe2: mods: 1 on, 1760 backgrounds (1759 by place), 0 textures, 0 indexed textures
+[13:47:00.428] pe2: mods: 46 movies
+[13:47:00.454] pe2: video: dialogue drawn in the built-in font (DejaVu Sans Bold)
+[13:47:00.621] pe2: video: internal resolution 8x (2560x1920)
+[13:47:01.209] pe2: video: graphics card AMD Custom GPU 0405 (RADV VANGOGH) (Vulkan)
+[13:47:01.479] pe2: video: frame interpolation on (60 fps motion)
+[13:47:03.939] pe2: video: menus' font, loading captions and disc change redrawn (5 sheets) in 3.3 s
+[13:47:07.900] pe2: mods: characters of 160 dialogue files in 7.3 s
+[13:47:07.901] pe2: mods: 2094 texture sheets from 2 discs in 7.3 s
+[13:47:08.138] pe2: mods: 194 textures by place found
+[13:47:20.474] ##########DEMO START
+[13:47:20.575] ####DEMO_CARD_RESTORE STAGE 1, SCENE 20
+[13:47:20.576] ####DEMO_CARD_RESTORE STAGE 1, SCENE 1
+[13:47:35.902] pe2: images: gameplay recognized by its code (its texts differ from the USA disc's)
+[13:47:46.652] [models] created 0x80092ED0 key bb455a4fa4b6bf73 parts 19 vertices 352
+[13:47:46.655] [models] created 0x80091ED8 key 928c7b014bc71885 parts 1 vertices 23
+[13:47:46.656] [models] 928c7b014bc71885: no models/928c7b014bc71885.glb in the mods
+[13:47:46.657] [models] created 0x80091DF8 key ada7b0f4c1d64c89 parts 1 vertices 23
+[13:47:46.658] [models] ada7b0f4c1d64c89: no models/ada7b0f4c1d64c89.glb in the mods
+[13:47:46.659] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:47:46.661] [models] b719772e2db0fbd4: no models/b719772e2db0fbd4.glb in the mods
+[13:47:46.729] [models] loaded bb455a4fa4b6bf73 Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\models\bb455a4fa4b6bf73.glb: 9156 vertices, 13320 triangles, 19 parts, joints by position, axes (-1,-1,1), scale 1000.000, bone error 0.000, dropped weight 0.0%, texture 2048x1024, double-sided material: true, no normal map
+[13:47:46.980] [models] drawn key bb455a4fa4b6bf73 parts 19 vertices 352 (0x80092ED0)
+[13:47:46.988] [models] bb455a4fa4b6bf73: mesh drawn: 6886/13320 triangles (6434 facing away, 0 too near, 0 too large), flags 0x0000, otz 1411, depth 5652, screen (13,-10)-(26,59), H 230, centre (0.0,0.0), colour 0..255, background light (0.00,0.00,0.00)
+[13:47:46.989] [models] drawn key b719772e2db0fbd4 parts 1 vertices 32 (0x80091D18)
+[13:47:46.991] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\bb455a4fa4b6bf73-0006.glb parts 19 faces 468 materials 2
+[13:47:46.995] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\b719772e2db0fbd4.glb parts 1 faces 32 materials 1
+[13:47:47.087] [models] drawn key 928c7b014bc71885 parts 1 vertices 23 (0x80091ED8)
+[13:47:47.088] [models] drawn key ada7b0f4c1d64c89 parts 1 vertices 23 (0x80091DF8)
+[13:47:47.091] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\928c7b014bc71885-0006.glb parts 1 faces 22 materials 1
+[13:47:47.093] [models] dumped Z:\home\deck\Repos\PE2PC-DD-HD\data\dumps\models\ada7b0f4c1d64c89-0006.glb parts 1 faces 22 materials 1
+[13:47:47.299] pe2: mods: movie 39d9715252254830 from Z:\home\deck\Repos\PE2PC-DD-HD\data\mods\pe2dd\movies\39d9715252254830-255.mp4
+[13:47:49.668] [models] bb455a4fa4b6bf73: texture 2048x1024 in atlas entry 4
+[13:47:49.671] [models] bb455a4fa4b6bf73: on screen, 6891 triangles, draw offset (160,120), clip [0, 0, 2560, 1920] at scale 8, depth buffer false, light pixel, normal map false
+[13:47:53.423] [models] created 0x80091D18 key b719772e2db0fbd4 parts 1 vertices 32
+[13:48:28.972] pe2: screenshot Z:\home\deck\Repos\PE2PC-DD-HD\data\screenshots\pe2_2026-12-28_13-48-28.png
+[13:48:29.930] pe2: screenshot Z:\home\deck\Repos\PE2PC-DD-HD\data\screenshots\pe2_2026-12-28_13-48-29.png
+[13:48:30.921] pe2: screenshot Z:\home\deck\Repos\PE2PC-DD-HD\data\screenshots\pe2_2026-12-28_13-48-30.png

@@ -1,0 +1,17 @@
+PE2DD visual report
+Stage: 1
+Area: 1
+Room state: 1
+Logical view: 15
+Entrance: 7
+Variant: 1
+Capture: 2560x1920 (internal resolution, before presentation filters)
+Scale: 8x
+FXAA setting: true
+Renderer: Vulkan
+Last screen upload: ad23c2f4f81a0da4
+Background candidate: stage0_file2_0.png
+
+Recognized sheets and replacements drawn during the report interval (500 ms after capture):
+sheet caee0c46028f89fc palette 6a440fe87e862a60 8-bit title/stage0_file2_0_0
+sheet dd89ffe511647fc6 palette 6a440fe87e862a60 8-bit title/stage0_file2_0_1

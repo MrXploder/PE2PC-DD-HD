@@ -1,0 +1,152 @@
+== units
+wrote /home/deck/Repos/PE2PC-DD-HD/src/build/units.json: 604 units, from the snapshot
+   0.1 s
+== game library
+[1/5] port headers
+[2/5] compile
+      0 of 606 units recompiled
+[3/5] pclink
+      objects rewritten: 617
+      absolute PSX symbols: 41412
+      thunks: 12823 in 410 images
+      runtime functions (pcrt_): 200
+      section-relative data references retargeted: 0
+[4/5] runtime
+[5/5] archive
+      /home/deck/Repos/PE2PC-DD-HD/src/build/game/pe2game.lib (635 objects, 36969 KiB)
+   19.7 s
+== host
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 41.93s
+   42.0 s
+== format
+   0.8 s
+== clippy
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 7.19s
+   7.3 s
+== tests
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 28.25s
+     Running unittests src/main.rs (target/i686-pc-windows-msvc/release/build/pe2-host/bc8e2663b8dcb303/out/pe2-bc8e2663b8dcb303.exe)
+fsync: up and running.
+fsync: up and running.
+
+running 113 tests
+test codefix::tests::fixes_follow_the_code ... ok
+test disc::tests::msf_round_trip ... ok
+test discord::tests::presence_lines ... ok
+test controls::tests::defaults_are_known ... ok
+test gamepad::tests::full_diagonals_run ... ok
+test launcher::tests::egui_keys_become_mapping_names ... ok
+test launcher::tests::settings_round_trip_through_the_game_parser ... ok
+test mods::backgrounds::day_overlays_do_not_leak ... ok
+test mods::backgrounds::tests::background_names ... ok
+test mods::backgrounds::tests::repeated_screen_hash_disables_camera_attribution ... ok
+test mods::camera_texture_name_tests::camera_variant_keeps_sheet_palette_and_place_identity ... ok
+test mods::capfont::tests::coverage_takes_the_games_indices ... ok
+test mods::capfont::tests::weight_grows_and_shrinks_the_ink ... ok
+test mods::dialogue::cap::tests::invalid_glyph_index_cannot_wrap_into_another_cell ... ok
+test mods::dialogue::picture::tests::lzss_strip ... ok
+test mods::dialogue::tests::capital_i ... ok
+test mods::files::tests::extract_parts ... ok
+test mods::files::tests::pack_strides_payload ... ok
+test mods::fontsheets::tests::distances_are_euclidean ... ok
+test mods::fontsheets::tests::fonts_draw_letters ... ok
+test mods::fontsheets::tests::icons_are_outlines ... ok
+test launcher::tests::translations_are_the_launchers_texts ... ok
+test mods::fontsheets::tests::resizing_keeps_flat_areas ... ok
+test mods::fontsheets::tests::serifs_span_the_width ... ok
+test mods::glyphs::dialogue::tests::shapes_ignore_blank_sides ... ok
+test mods::glyphs::tests::pictures_hash_their_texels ... ok
+test mods::glyphs::tests::tables_name_each_picture_once ... ok
+test mods::glyphmaps::tests::maps_are_written_as_toml ... ok
+test mods::indexed::tests::a_gradient_comes_back_without_specks ... ok
+test mods::indexed::tests::a_repeated_colour_keeps_each_texels_own_index ... ok
+test mods::indexed::tests::a_smoothed_ramp_gives_clean_indices_back ... ok
+test mods::indexed::tests::an_upscale_by_repeating_gives_the_indices_back ... ok
+test mods::indexed::tests::colour_pngs_are_refused ... ok
+test mods::indexed::tests::indices_follow_the_gpus_texel_order ... ok
+test mods::indexed::tests::indices_take_the_clut_the_game_set ... ok
+test mods::indexed::tests::invalid_replacements_are_refused ... ok
+test mods::indexed::tests::mismatched_pictures_are_refused ... ok
+test mods::indexed::tests::packed_png_values_are_unpacked_unchanged ... ok
+test mods::indexed::tests::replacements_named_by_place ... ok
+test mods::indexed::tests::smoothed_edges_take_the_nearest_index_around ... ok
+test mods::indexed::tests::upscaled_texels_map_back_to_their_sheet_texel ... ok
+test mods::install::tests::a_shared_folder_is_left_out ... ok
+test mods::install::tests::folder_names_are_cleaned ... ok
+test mods::kit::tests::clear_pixels_take_their_neighbours_colour ... ok
+test mods::kit::tests::checks_show_both_at_one_size ... ok
+test mods::kit::tests::texels_are_cut_from_the_background ... ok
+test mods::kit::tests::transparency_comes_back_from_the_original ... ok
+test mods::labels::tests::coverage_skips_the_outline_index ... ok
+test mods::menuglyphs::tests::layout_avoids_cells ... ok
+test mods::menuglyphs::tests::layout_takes_a_translations_letter ... ok
+test mods::labels::tests::labels_are_boxes_with_white_letters ... ok
+test mods::menuglyphs::tests::tilde_replaces_circumflex ... ok
+test mods::model_dump::tests::container_is_aligned ... ok
+test mods::model_dump::tests::texel_4bit_uses_clut ... ok
+test mods::model_mesh::model_surface::tests::nearby_surfaces_occlude_only_the_front_hemisphere ... ok
+test mods::models::hand_filter_excludes_weapon_and_body ... ok
+test mods::names::tests::chunks_are_filed_by_the_decompilation_names ... ok
+test mods::patches::tests::codes_run ... ok
+test mods::indexed::tests::export_and_import_keep_every_index ... ok
+test mods::patches::tests::gameshark_codes ... ok
+test mods::sheets::tests::merge_disc_catalogs_keeps_indices_and_piece_lookup ... ok
+test mods::sheet_name_tests::sheet_names ... ok
+test mods::sheets::tests::pieces_pad ... ok
+test mods::sheets::tests::ui_font_uses_resident_four_bit_palette ... ok
+test mods::strings::tests::encodes_for_the_font ... ok
+test mods::strings::tests::own_screens_in_other_languages ... ok
+test mods::strings::tests::scan_finds_texts ... ok
+test mods::strings::tests::small_face_plain ... ok
+test mods::strings::tests::translates_fields ... ok
+test mods::tests::libraries_keep_to_their_budget ... ok
+test mods::tests::resize_keeps_colours ... ok
+test mods::tests::screen_hash_is_stable ... ok
+test mods::texture_size_tests::rejects_wrong_depth_export_and_accepts_scaled_sheet ... ok
+test mods::translate::tests::encodes_tokens ... ok
+test mods::translate::tests::glyphs_stay_inside_byte_coordinates ... ok
+test mods::translate::tests::marks ... ok
+test pause_menu::tests::asks_fall_back_when_unanswered ... ok
+test present::tests::scene_filter_preserves_movies_integer_scaling_and_fallback ... ok
+test present::tests::fills_at_four_thirds ... ok
+test present::tests::integer_multiples ... ok
+test mods::install::tests::zips_install_and_update ... ok
+test mods::tests::files_are_found_in_folders ... ok
+test runtime::gpu::atlas::camera_cache_tests::camera_switch_uses_separate_cached_entries_and_reuses_return ... ok
+test present::tests::shader_is_valid ... ok
+test runtime::gpu::daylight::doorway_shadows ... ok
+test runtime::gpu::daylight::tests::scoped_exposure ... ok
+test runtime::gpu::ground::tests::entry_fill_preserves_shadow_and_original_sun ... ok
+test runtime::gpu::ground::tests::exposure_follows_motion_and_resets_on_cut ... ok
+test runtime::gpu::ground::tests::car_shadow_and_sun ... ok
+test runtime::gpu::ground::tests::floor_matches_display_and_preserves_night ... ok
+test runtime::gpu::ground::tests::silhouette_union_is_idempotent ... ok
+test runtime::gpu::hw::tests::ambient_comparison_levels ... ok
+test runtime::gpu::hw::tests::contacts_preserve_mask_and_use_local_uv ... ok
+test runtime::gpu::hw::tests::new_vertices_go_back_with_their_polygons ... ok
+test runtime::gpu::hw::tests::exact_areas_never_claim_more ... ok
+test runtime::gpu::tests::screen_negative_matches_the_games ... ok
+test runtime::gpu::textures::tests::a_palette_in_a_sheet_keeps_its_pieces ... ok
+test runtime::gpu::textures::tests::camera_match_checks_only_the_sampled_words ... ok
+test runtime::lowmem::tests::alu_flags_match_x86 ... ok
+test runtime::memcard::tests::create_write_read_list ... ok
+test runtime::gpu::vram::tests::rect_transfers_match_pixels ... ok
+test runtime::gpu::hw::tests::shaders_are_valid ... ok
+test runtime::replay::tests::replay_follows_the_updates ... ok
+test runtime::spu::core::tests::voice_plays_and_loops ... ok
+test runtime::spu::core::tests::end_without_repeat_stops ... ok
+test runtime::spu::xa::tests::silent_sector_resamples ... ok
+test settings::tests::definitions_hold_together ... ok
+test video::tests::window_sizes_parse ... ok
+test present::offscreen::scene_on_vulkan ... ok
+test runtime::gpu::ground::tests::porch_rejects_bright_tiles ... ok
+test runtime::gpu::ground::tests::measured_car_positions ... ok
+test mods::backgrounds::restored_street_plate ... ok
+test mods::model_mesh::model_surface::tests::local_surface_pose ... ok
+
+test result: ok. 113 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+   31.9 s

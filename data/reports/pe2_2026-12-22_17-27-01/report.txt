@@ -1,0 +1,32 @@
+PE2DD visual report
+Stage: 1
+Area: 10
+Room state: 1
+Logical view: 4
+Entrance: 4
+Variant: 1
+Capture: 2560x1920 (internal resolution, before presentation filters)
+Scale: 8x
+FXAA setting: true
+Renderer: Vulkan
+Last screen upload: 0baeb312e8ecb88f
+
+Recognized sheets and replacements drawn during the report interval (500 ms after capture):
+replacement generated camera 83b7d3a77327a422 sheet 0ebc8458c77053bd palette 1a1d326f782ccf45 disc 0
+replacement generated camera 83b7d3a77327a422 sheet 0ebc8458c77053bd palette 1f72a51716a4f3ae disc 0
+replacement generated camera 83b7d3a77327a422 sheet 0ebc8458c77053bd palette a0bfa0d92ec6c19e disc 0
+replacement generated camera 83b7d3a77327a422 sheet 0ebc8458c77053bd palette aa370a64e25d02b7 disc 0
+replacement generated camera 83b7d3a77327a422 sheet 147c5ef85fd44b3c palette 1a1d326f782ccf45 disc 0
+replacement generated camera 83b7d3a77327a422 sheet 147c5ef85fd44b3c palette a0bfa0d92ec6c19e disc 0
+sheet 0ebc8458c77053bd palette 1a1d326f782ccf45 8-bit rooms/akropolis/observatory/stage1_1001_file4_0_1
+sheet 0ebc8458c77053bd palette 1f72a51716a4f3ae 8-bit rooms/akropolis/observatory/stage1_1001_file4_0_1
+sheet 0ebc8458c77053bd palette a0bfa0d92ec6c19e 8-bit rooms/akropolis/observatory/stage1_1001_file4_0_1
+sheet 0ebc8458c77053bd palette aa370a64e25d02b7 8-bit rooms/akropolis/observatory/stage1_1001_file4_0_1
+sheet 147c5ef85fd44b3c palette 1a1d326f782ccf45 8-bit rooms/akropolis/observatory/stage1_1001_file4_0_0
+sheet 147c5ef85fd44b3c palette a0bfa0d92ec6c19e 8-bit rooms/akropolis/observatory/stage1_1001_file4_0_0
+sheet 27024458b4a1da82 palette 7c2ad06f04162458 4-bit rooms/akropolis/west_elevator_hall/stage0_file900000_2_0
+sheet c228626d35140eee palette 91f565878e457d89 8-bit characters/aya/10400/stage0_file10400_0_0
+sheet d73cd07fbcc93d16 palette 64d56df65c2c5fcb 4-bit rooms/akropolis/observatory/stage1_1001_file0_1_0
+sheet d73cd07fbcc93d16 palette f73230ff1e74b730 4-bit rooms/akropolis/observatory/stage1_1001_file0_1_0
+sheet e1d2bf03b8cdfeab palette b69743e3a082e2a3 8-bit characters/aya/10400/stage0_file10400_0_1
+sheet e9dfc4912d0c0b09 palette d279e2fd0d15ccc6 4-bit weapons/m93r/stage0_file10302_0_0

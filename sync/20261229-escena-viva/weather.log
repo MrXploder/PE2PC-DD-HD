@@ -1,0 +1,22 @@
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 28.35s
+     Running unittests src/main.rs (target/i686-pc-windows-msvc/release/build/pe2-host/bc8e2663b8dcb303/out/pe2-bc8e2663b8dcb303.exe)
+fsync: up and running.
+fsync: up and running.
+
+running 6 tests
+test present::tests::fills_at_four_thirds ... ok
+test present::tests::integer_multiples ... ok
+test present::tests::only_restored_street_has_weather ... ok
+test present::tests::scene_filter_preserves_movies_integer_scaling_and_fallback ... ok
+test present::tests::shader_is_valid ... ok
+offscreen: AMD Custom GPU 0405 (RADV VANGOGH)
+black, edge, white, grey: [0, 0, 255, 128] -> [0, 12, 255, 129]
+weather sky: 13221 / 13300
+weather grass: 1649 / 1680
+weather heat: 2958 / 3040
+weather sand: 49591 / 56000
+test present::offscreen::scene_on_vulkan ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 108 filtered out; finished in 1.20s
+

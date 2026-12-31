@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Generated from the decomp's PSX build: shapes and addresses, no game data.
+snapshot/** linguist-generated=true

@@ -1,0 +1,22 @@
+/* rooms/akropolis/east_elevator_hall/package: written from its room instance by tools/buildsteps/gen_room_inc.py. */
+
+#include "types.h"
+#include "gameplay/direction.h"
+#include "gameplay/room.h"
+#include "gameplay/view.h"
+
+WorldCollisionRoomResources gAkropolisEastElevatorHallRoomCollisionResources[1] = {
+    { .grid = &_gAkropolisEastElevatorHallCollisionGrid, .viewBoundaryTriggers = _gAkropolisEastElevatorHallViewBoundaryTriggers, .actionTriggers = _gAkropolisEastElevatorHallActionTriggers, .occluders = NULL },
+};
+u8* gAkropolisEastElevatorHallViewMaps[1] = {
+    (void*)&gViewIdentityMap,
+};
+ViewCount gAkropolisEastElevatorHallViewCounts[1] = {
+    0,
+};
+WorldCoordRoomLighting gAkropolisEastElevatorHallRoomLightingTable[1] = {
+    { .lights = &_gAkropolisEastElevatorHallRoomLights, .ambientTable = NULL },
+};
+DirectionWarpEntry gAkropolisEastElevatorHallWarpEntries[1] = {
+    { .player = { .yaw = { .word = 0 }, .x = -0, .y = -0, .z = 0 }, .unknown_10 = { 0, 0, 0, 0 }, .companion = { .yaw = { .word = 0 }, .x = -0, .y = -0, .z = 0 }, .unknown_24 = { 0, 0, 0, 0 }, .arrivalSound = 0, .departureSound = 0, .blockedSound = 0, .initialView = 0, .flags = 0, .mapFlagId = 0 },
+};

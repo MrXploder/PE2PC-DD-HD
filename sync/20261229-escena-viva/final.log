@@ -1,0 +1,333 @@
+== units
+wrote /home/deck/Repos/PE2PC-DD-HD/src/build/units.json: 604 units, from the snapshot
+   0.1 s
+== game library
+[1/5] port headers
+[2/5] compile
+      0 of 606 units recompiled
+[3/5] pclink
+      objects rewritten: 617
+      absolute PSX symbols: 41412
+      thunks: 12823 in 410 images
+      runtime functions (pcrt_): 200
+      section-relative data references retargeted: 0
+[4/5] runtime
+[5/5] archive
+      /home/deck/Repos/PE2PC-DD-HD/src/build/game/pe2game.lib (635 objects, 36969 KiB)
+   19.5 s
+== host
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 40.23s
+   40.3 s
+== format
+Diff in /home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host/src/present_test.rs:36:
+         multiview_mask: None,
+         cache: None,
+     });
+-    for real in [false,true]{
+-    let (width,height)=if real {(960u32,720u32)}else{(64,64)};
+-    let size = Extent3d { width, height, depth_or_array_layers: 1 };
+-    let texture = |usage| {
+-        device.create_texture(&TextureDescriptor {
+-            label: None,
+-            size,
+-            mip_level_count: 1,
+-            sample_count: 1,
+-            dimension: TextureDimension::D2,
+-            format,
+-            usage,
+-            view_formats: &[],
+-        })
+-    };
+-    let src = texture(TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST);
+-    let dst = texture(TextureUsages::RENDER_ATTACHMENT | TextureUsages::COPY_SRC);
+-    let layout = TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(4*width), rows_per_image: Some(height) };
+-    let mut data = vec![0u8; 64 * 64 * 4];
+-    for (i, p) in data.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+-        let v = match i % 64 {
+-            0..=19 => 0,
+-            20..=36 => 255,
+-            _ => 128,
++    for real in [false, true] {
++        let (width, height) = if real { (960u32, 720u32) } else { (64, 64) };
++        let size = Extent3d { width, height, depth_or_array_layers: 1 };
++        let texture = |usage| {
++            device.create_texture(&TextureDescriptor {
++                label: None,
++                size,
++                mip_level_count: 1,
++                sample_count: 1,
++                dimension: TextureDimension::D2,
++                format,
++                usage,
++                view_formats: &[],
++            })
+         };
+-        p.copy_from_slice(&[v, v, v, 255]);
+-    }
+-    if real{
+-        let Ok(path)=std::env::var("PE2_TEST_WEATHER") else {continue};
+-        let pic=crate::mods::read_png(std::path::Path::new(&path),false).unwrap();
+-        data=crate::mods::resize(&pic,width,height);
+-    }
+-    let clean=texture(TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST);
+-    queue.write_texture(clean.as_image_copy(),&data,layout,size);
+-    if real{
+-        for y in 220..265 {for x in 380..415 {
+-            let i=(y*960+x)*4;
+-            data[i..i+4].copy_from_slice(&[252,4,83,255]);
+-        }}
+-    }
+-    queue.write_texture(src.as_image_copy(), &data, layout, size);
+-    let sampler = device.create_sampler(&SamplerDescriptor {
+-        mag_filter: FilterMode::Linear,
+-        min_filter: FilterMode::Linear,
+-        ..Default::default()
+-    });
+-    let uniform = device.create_buffer(&BufferDescriptor {
+-        label: None,
+-        size: 32,
+-        usage: BufferUsages::UNIFORM | BufferUsages::COPY_DST,
+-        mapped_at_creation: false,
+-    });
+-    let bind = device.create_bind_group(&BindGroupDescriptor {
+-        label: None,
+-        layout: &pipeline.get_bind_group_layout(0),
+-        entries: &[
+-            BindGroupEntry {
+-                binding: 0,
+-                resource: BindingResource::TextureView(&src.create_view(&Default::default())),
+-            },
+-            BindGroupEntry { binding: 1, resource: BindingResource::Sampler(&sampler) },
+-            BindGroupEntry { binding: 2, resource: uniform.as_entire_binding() },
+-            BindGroupEntry {
+-                binding: 3,
+-                resource: BindingResource::TextureView(&clean.create_view(&Default::default())),
+-            },
+-        ],
+-    });
+-    let view = dst.create_view(&Default::default());
+-    let run = |mode: f32, time: f32, live: f32| {
+-        queue.write_buffer(&uniform, 0, &[240., mode, width as f32, height as f32, time, live, 0., 0.].map(f32::to_le_bytes).concat());
+-        let out = device.create_buffer(&BufferDescriptor {
++        let src = texture(TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST);
++        let dst = texture(TextureUsages::RENDER_ATTACHMENT | TextureUsages::COPY_SRC);
++        let layout = TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(4 * width), rows_per_image: Some(height) };
++        let mut data = vec![0u8; 64 * 64 * 4];
++        for (i, p) in data.as_chunks_mut::<4>().0.iter_mut().enumerate() {
++            let v = match i % 64 {
++                0..=19 => 0,
++                20..=36 => 255,
++                _ => 128,
++            };
++            p.copy_from_slice(&[v, v, v, 255]);
++        }
++        if real {
++            let Ok(path) = std::env::var("PE2_TEST_WEATHER") else { continue };
++            let pic = crate::mods::read_png(std::path::Path::new(&path), false).unwrap();
++            data = crate::mods::resize(&pic, width, height);
++        }
++        let clean = texture(TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST);
++        queue.write_texture(clean.as_image_copy(), &data, layout, size);
++        if real {
++            for y in 220..265 {
++                for x in 380..415 {
++                    let i = (y * 960 + x) * 4;
++                    data[i..i + 4].copy_from_slice(&[252, 4, 83, 255]);
++                }
++            }
++        }
++        queue.write_texture(src.as_image_copy(), &data, layout, size);
++        let sampler = device.create_sampler(&SamplerDescriptor {
++            mag_filter: FilterMode::Linear,
++            min_filter: FilterMode::Linear,
++            ..Default::default()
++        });
++        let uniform = device.create_buffer(&BufferDescriptor {
+             label: None,
+-            size: u64::from(width*height*4),
+-            usage: BufferUsages::COPY_DST | BufferUsages::MAP_READ,
++            size: 32,
++            usage: BufferUsages::UNIFORM | BufferUsages::COPY_DST,
+             mapped_at_creation: false,
+         });
+-        let mut encoder = device.create_command_encoder(&Default::default());
+-        {
+-            let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
+-                color_attachments: &[Some(RenderPassColorAttachment {
+-                    view: &view,
+-                    depth_slice: None,
+-                    resolve_target: None,
+-                    ops: Operations { load: LoadOp::Clear(Color::BLACK), store: StoreOp::Store },
+-                })],
+-                ..Default::default()
++        let bind = device.create_bind_group(&BindGroupDescriptor {
++            label: None,
++            layout: &pipeline.get_bind_group_layout(0),
++            entries: &[
++                BindGroupEntry {
++                    binding: 0,
++                    resource: BindingResource::TextureView(&src.create_view(&Default::default())),
++                },
++                BindGroupEntry { binding: 1, resource: BindingResource::Sampler(&sampler) },
++                BindGroupEntry { binding: 2, resource: uniform.as_entire_binding() },
++                BindGroupEntry {
++                    binding: 3,
++                    resource: BindingResource::TextureView(&clean.create_view(&Default::default())),
++                },
++            ],
++        });
++        let view = dst.create_view(&Default::default());
++        let run = |mode: f32, time: f32, live: f32| {
++            queue.write_buffer(
++                &uniform,
++                0,
++                &[240., mode, width as f32, height as f32, time, live, 0., 0.].map(f32::to_le_bytes).concat(),
++            );
++            let out = device.create_buffer(&BufferDescriptor {
++                label: None,
++                size: u64::from(width * height * 4),
++                usage: BufferUsages::COPY_DST | BufferUsages::MAP_READ,
++                mapped_at_creation: false,
+             });
+-            pass.set_pipeline(&pipeline);
+-            pass.set_bind_group(0, &bind, &[]);
+-            pass.draw(0..3, 0..1);
+-        }
+-        encoder.copy_texture_to_buffer(dst.as_image_copy(), TexelCopyBufferInfo { buffer: &out, layout }, size);
+-        queue.submit([encoder.finish()]);
+-        out.map_async(MapMode::Read, .., |result| result.unwrap());
+-        device
+-            .poll(PollType::Wait { submission_index: None, timeout: Some(std::time::Duration::from_secs(15)) })
+-            .unwrap();
+-        let mapped = out.get_mapped_range(..).unwrap();
+-        mapped.to_vec()
+-    };
+-    if real{
+-        let a=run(0.,0.,1.);
+-        let b=run(0.,4.,1.);
+-        let changed=|x:usize,y:usize,w:usize,h:usize|{
+-            (y..y+h).map(|j|(x..x+w).filter(|i|{
+-                let k=(j*960+i)*4;
+-                a[k..k+3]!=b[k..k+3]
+-            }).count()).sum::<usize>()
++            let mut encoder = device.create_command_encoder(&Default::default());
++            {
++                let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
++                    color_attachments: &[Some(RenderPassColorAttachment {
++                        view: &view,
++                        depth_slice: None,
++                        resolve_target: None,
++                        ops: Operations { load: LoadOp::Clear(Color::BLACK), store: StoreOp::Store },
++                    })],
++                    ..Default::default()
++                });
++                pass.set_pipeline(&pipeline);
++                pass.set_bind_group(0, &bind, &[]);
++                pass.draw(0..3, 0..1);
++            }
++            encoder.copy_texture_to_buffer(dst.as_image_copy(), TexelCopyBufferInfo { buffer: &out, layout }, size);
++            queue.submit([encoder.finish()]);
++            out.map_async(MapMode::Read, .., |result| result.unwrap());
++            device
++                .poll(PollType::Wait { submission_index: None, timeout: Some(std::time::Duration::from_secs(15)) })
++                .unwrap();
++            let mapped = out.get_mapped_range(..).unwrap();
++            mapped.to_vec()
+         };
+-        for (name,x,y,w,h) in [("sky",310,130,190,70),("grass",803,488,60,28),("heat",390,370,76,40),("sand",240,490,350,160)]{
+-            let count=changed(x,y,w,h);
+-            println!("weather {name}: {count} / {}",w*h);
+-            assert!(count>5);
++        if real {
++            let a = run(0., 0., 1.);
++            let b = run(0., 4., 1.);
++            let changed = |x: usize, y: usize, w: usize, h: usize| {
++                (y..y + h)
++                    .map(|j| {
++                        (x..x + w)
++                            .filter(|i| {
++                                let k = (j * 960 + i) * 4;
++                                a[k..k + 3] != b[k..k + 3]
++                            })
++                            .count()
++                    })
++                    .sum::<usize>()
++            };
++            for (name, x, y, w, h) in [
++                ("sky", 310, 130, 190, 70),
++                ("grass", 803, 488, 60, 28),
++                ("heat", 390, 370, 76, 40),
++                ("sand", 240, 490, 350, 160),
++            ] {
++                let count = changed(x, y, w, h);
++                println!("weather {name}: {count} / {}", w * h);
++                assert!(count > 5);
++            }
++            assert_eq!(changed(385, 225, 25, 30), 0);
++            assert_eq!(changed(720, 110, 180, 240), 0);
++            assert_eq!(changed(61, 63, 220, 50), 0);
++            if let Ok(path) = std::env::var("PE2_WEATHER_PREVIEW") {
++                use std::io::Write;
++                let mut file = std::fs::File::create(path).unwrap();
++                queue.write_texture(
++                    src.as_image_copy(),
++                    &crate::mods::resize(
++                        &crate::mods::read_png(
++                            std::path::Path::new(&std::env::var("PE2_TEST_WEATHER").unwrap()),
++                            false,
++                        )
++                        .unwrap(),
++                        width,
++                        height,
++                    ),
++                    layout,
++                    size,
++                );
++                for frame in 0..144 {
++                    file.write_all(&run(0., frame as f32 / 24., 1.)).unwrap();
++                }
++            }
++            continue;
+         }
+-        assert_eq!(changed(385,225,25,30),0);
+-        assert_eq!(changed(720,110,180,240),0);
+-        assert_eq!(changed(61,63,220,50),0);
+-        if let Ok(path)=std::env::var("PE2_WEATHER_PREVIEW"){
+-            use std::io::Write;
+-            let mut file=std::fs::File::create(path).unwrap();
+-            queue.write_texture(src.as_image_copy(),&crate::mods::resize(&crate::mods::read_png(std::path::Path::new(&std::env::var("PE2_TEST_WEATHER").unwrap()),false).unwrap(),width,height),layout,size);
+-            for frame in 0..144 {file.write_all(&run(0.,frame as f32/24.,1.)).unwrap();}
+-        }
+-        continue;
++        let samples = |frame: Vec<u8>| [5, 19, 28, 50].map(|x: usize| frame[32 * 256 + 4 * x]);
++        let before = samples(run(2., 0., 0.));
++        let after = samples(run(6., 0., 0.));
++        assert_eq!(run(2., 0., 0.), run(2., 12., 0.));
++        let first = run(2., 0., 1.);
++        let later = run(2., 7., 1.);
++        assert_ne!(&first[48 * 256..], &later[48 * 256..]);
++        assert_eq!(&first[..256], &later[..256]);
++        println!("black, edge, white, grey: {before:?} -> {after:?}");
++        assert_eq!(after[0], 0);
++        assert_eq!(after[2], 255);
++        assert!(after[1] > before[1]);
++        assert!((128..=132).contains(&after[3]));
+     }
+-    let samples = |frame: Vec<u8>| [5, 19, 28, 50].map(|x: usize| frame[32 * 256 + 4 * x]);
+-    let before = samples(run(2., 0., 0.));
+-    let after = samples(run(6., 0., 0.));
+-    assert_eq!(run(2., 0., 0.), run(2., 12., 0.));
+-    let first = run(2., 0., 1.);
+-    let later = run(2., 7., 1.);
+-    assert_ne!(&first[48 * 256..], &later[48 * 256..]);
+-    assert_eq!(&first[..256], &later[..256]);
+-    println!("black, edge, white, grey: {before:?} -> {after:?}");
+-    assert_eq!(after[0], 0);
+-    assert_eq!(after[2], 255);
+-    assert!(after[1] > before[1]);
+-    assert!((128..=132).contains(&after[3]));
+-}
+ }
+ 
+failed: format

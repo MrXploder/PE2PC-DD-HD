@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+steam="${STEAM_COMPAT_CLIENT_INSTALL_PATH:-$HOME/.local/share/Steam}"
+if [[ ! -d "$steam" && -d "$HOME/.steam/steam" ]]; then
+    steam="$HOME/.steam/steam"
+fi
+if [[ ! -d "$steam" ]]; then
+    steam="$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam"
+fi
+proton="${PROTON_PATH:-$steam/steamapps/common/Proton 10.0/proton}"
+if [[ ! -x "$proton" && -z "${PROTON_PATH:-}" ]]; then
+    proton="$steam/steamapps/common/Proton - Experimental/proton"
+fi
+if [[ ! -x "$proton" ]]; then
+    echo "No se encontró Proton. Define PROTON_PATH con la ruta al ejecutable de Proton." >&2
+    exit 1
+fi
+
+# Keep the test prefix separate from the installed program and its saves.
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam"
+export STEAM_COMPAT_DATA_PATH="$(cd "$(dirname "$0")/../.." && pwd)/.test-proton"
+mkdir -p "$STEAM_COMPAT_DATA_PATH"
+export SteamAppId=0 SteamGameId=0
+# Initialize the prefix, then bypass the Steam launcher to preserve stdout and stderr.
+"$proton" getcompatpath "$1" >/dev/null
+exec "$proton" runinprefix "$@"

@@ -1,0 +1,23 @@
+== units
+wrote /home/deck/Repos/PE2PC-DD-HD/src/build/units.json: 604 units, from the snapshot
+   0.1 s
+== game library
+[1/5] port headers
+[2/5] compile
+      0 of 606 units recompiled
+[3/5] pclink
+      objects rewritten: 617
+      absolute PSX symbols: 41412
+      thunks: 12823 in 410 images
+      runtime functions (pcrt_): 200
+      section-relative data references retargeted: 0
+[4/5] runtime
+[5/5] archive
+      /home/deck/Repos/PE2PC-DD-HD/src/build/game/pe2game.lib (635 objects, 36969 KiB)
+   18.2 s
+== host
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 41.40s
+   41.5 s
+== backup pe2-a8052ab04191.exe.bak sha256 a8052ab041916d57ea4dd6f7ddb74f5fb24f6c923c6d4184dd23cccfe1100aaf
+== installed /home/deck/Repos/PE2PC-DD-HD/pe2.exe sha256 aa1325ab64abf4cfc9d1fb38ed870117b928bfd8654e6196a757e1d41852bf90

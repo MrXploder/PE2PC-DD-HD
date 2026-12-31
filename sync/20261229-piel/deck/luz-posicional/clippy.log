@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on build directory
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> crates/pe2-host/src/runtime/gpu/ground.rs:175:13
+    |
+175 |     assert!(c.mask.iter().any(|&v| v == 0xffff));
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `c.mask.contains(&0xffff)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_contains
+    = note: `#[warn(clippy::manual_contains)]` on by default
+
+warning: `pe2-host` (bin "pe2" test) generated 1 warning (run `cargo clippy --fix --bin "pe2" -p pe2-host --tests -- ` to apply 1 suggestion)
+    Finished `release` profile [optimized + debuginfo] target(s) in 29.56s

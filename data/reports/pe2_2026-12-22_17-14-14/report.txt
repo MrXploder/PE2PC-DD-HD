@@ -1,0 +1,14 @@
+PE2DD visual report
+Stage: 0
+Area: 0
+Room state: 0
+Logical view: 0
+Entrance: 0
+Variant: 0
+Capture: 2560x1920 (internal resolution, before presentation filters)
+Scale: 8x
+FXAA setting: true
+Renderer: Vulkan
+
+Recognized sheets and replacements drawn during the report interval (500 ms after capture):
+None observed (paused, movie, or no catalogued textures).

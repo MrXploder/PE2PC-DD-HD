@@ -1,0 +1,13 @@
+   Compiling pe2-host v0.9.3 (/home/deck/Repos/PE2PC-DD-HD/src/crates/pe2-host)
+    Finished `release` profile [optimized + debuginfo] target(s) in 27.85s
+     Running unittests src/main.rs (target/i686-pc-windows-msvc/release/build/pe2-host/bc8e2663b8dcb303/out/pe2-bc8e2663b8dcb303.exe)
+fsync: up and running.
+fsync: up and running.
+
+running 1 test
+porch (197,192) luma=118.9 sun=0.736->0.044 gain=[0.51745355, 0.58289975, 0.6394738]
+porch (120,172) luma=190.6 sun=1.000->1.000 gain=[1.0971999, 1.04, 0.96199995]
+test runtime::gpu::ground::tests::porch_rejects_bright_tiles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 111 filtered out; finished in 0.13s
+
