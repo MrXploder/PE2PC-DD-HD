@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. La implementación queda en pausa antes de la tarea 0.1. Al retomar, verificar en la Steam Deck el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. Las 36 tareas siguen pendientes.
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. La implementación queda en pausa antes de la tarea 0.1. Al retomar, verificar en la Steam Deck el ejecutable instalado y preparar la segunda referencia sin sustituir el primero. Las 36 tareas siguen pendientes.
 
 ## Decisiones de arquitectura
 
@@ -20,6 +20,30 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 - **Interrupciones.** Una cola cooperativa entregará los eventos en puntos seguros del hilo del programa. Conservar el orden, las secciones críticas, la pausa y los tiempos observables.
 
 - **Doble referencia.** Conservar la versión instalada y una compilación limpia del código de partida para Windows de 32 bits. El comportamiento original orienta la resolución de discrepancias. Documentar aparte las mejoras opcionales de la versión actual.
+
+## Restricciones de plataforma verificadas
+
+- **Los primeros 4 GiB no existen en macOS ARM64.** Los ejecutables llevan un `__PAGEZERO` de 4 GiB (`otool -l /bin/ls`) y el núcleo lo exige en arm64; comprobarlo en 1.2. La RAM no puede estar en `0x80000000` y la memoria original vive en una ventana `base + dirección`. Linux y Windows x64 sí permitirían mapearla en su sitio, pero usan el mismo contrato para que el código sea uno solo y los truncamientos aparezcan en todos los destinos.
+
+- **Ventana alineada.** Reservar 4 GiB alineados a 4 GiB y mapear la misma RAM en los desplazamientos de KUSEG, KSEG0 y KSEG1 (`memfd` en Linux, `mach_vm_remap` o `shm_open` en macOS, `MapViewOfFile3` en Windows). Los 32 bits bajos de una dirección nativa de la ventana son la dirección original. Los accesos bajo 64 KiB caen en el espejo sin manejador de fallos, así que `lowmem.rs` deja de hacer falta, y la diferencia entre la dirección original 0 y el puntero nativo nulo queda explícita.
+
+- **Páginas de 16 KiB.** Apple Silicon usa páginas de 16 KiB (`hw.pagesize`). El scratchpad de 1 KiB ocupa una página entera. Revisar los supuestos de páginas de 4 KiB y de la granularidad de 64 KiB de Windows.
+
+- **Sin escritura de código.** macOS no admite memoria escribible y ejecutable sin `MAP_JIT`. La tabla de funciones elimina los `jmp` escritos en RAM (`src/port/src/boot.c`, líneas 34–46), los bloques ejecutables de `boot.c` (líneas 212 y 291) y la vista ejecutable de la RAM (`src/port/src/memory.c`, líneas 17–21). La RAM queda de lectura y escritura y sin bytes de thunk, de modo que el hash de cada imagen ya no necesita enmascararlos.
+
+- **Direcciones del host que el programa guarda.** `pc_cap_translate` devuelve una copia en el heap de Rust que se guarda en el global `gCapFile` (`src/decomp/src/gameplay/captions.c`, línea 1355, y `src/decomp/src/shared/room/cap_captions_resource.inc.c`, línea 41), y la reubicación del archivo escribe direcciones del host dentro de él (`mods/translate.rs`, líneas 577–600). `pc_text_translate`, `pc_text_for_face` y `pc_options_*` devuelven punteros de Rust que el C usa en variables locales (`textdraw.c`, línea 744, y `main/pc/menu.c`, línea 238). Todo lo que el programa pueda guardar en su memoria debe estar dentro de la ventana: un asignador de Rust en la ventana y, allí también, las pilas del hilo del programa y del manejador de interrupciones. Inventariar cada `extern "C"` que recibe o devuelve punteros.
+
+- **SSE en x86-64.** `-mno-sse -mno-mmx` evita movimientos alineados sobre globales que solo tienen la alineación de la PSX (`src/tools/build_game.py`, líneas 72–75). En x86-64 SSE2 forma parte del ABI y el C usa `float` en unas 146 líneas fuera de `main/pc`. Declarar los globales reubicados con su alineación PSX o desactivar la vectorización, y probarlo con un global desalineado. ARM64 admite accesos desalineados en memoria normal.
+
+- **Avisos silenciados.** `build_game.py` compila el programa con `-w` y rebaja a aviso `int-conversion`, `implicit-function-declaration`, `incompatible-function-pointer-types` e `implicit-int` (líneas 76–86), inocuos en cdecl i686. En 64 bits truncan punteros, por ejemplo en un retorno implícito `int`, o rompen el ABI: en Apple ARM64 los argumentos variádicos van en la pila.
+
+- **Aritmética distinta entre arquitecturas.** En i686 con `-mno-sse` los `float` se calculan con x87. ARM64 fusiona multiplicación y suma por defecto: fijar `-ffp-contract=off`, exigir estado lógico idéntico y comparar el dibujo con tolerancia. La división entera por cero detiene el proceso en x86 y devuelve 0 en ARM64: localizarla con `-fsanitize=integer-divide-by-zero`.
+
+- **Tabla de ordenación.** `setaddr`, `getaddr`, `addPrim` y `nextPrim` empaquetan 24 bits de dirección con `(u_long)` y `| 0x80000000` (`src/port/include/psyq/libgpu.h`, líneas 23–31, y `src/decomp/include/psyq/libgpu.h`, líneas 237–251). Deben producir y consumir direcciones originales.
+
+- **Ancho de `long`.** `s32` y `u32` son `int` (`src/decomp/include/decomp/types.h`, líneas 15–22), pero los encabezados Psy-Q usan `long` y `u_long` como enteros de 32 bits (`src/port/include/psyq/sys/types.h`, línea 10, y `limits.h`, línea 1), en unas 1.500 líneas de encabezados. En macOS y Linux, que son LP64, pasarían a 8 bytes. Windows x64 es LLP64 y los conserva en 4.
+
+- **Dependencias de Rust.** `windows-sys` está en `[dependencies]` de `pe2-host` sin condición de destino (`Cargo.toml`, línea 35) y diez archivos lo usan sin `cfg`: `launcher.rs`, `logfile.rs`, `main.rs`, `video.rs`, `xinput.rs` y, en `runtime/`, `irq.rs`, `lowmem.rs`, `profile.rs`, `replay.rs` y `watch.rs`. `iced-x86` solo sirve a `lowmem.rs`; `openh264` compila C para el destino. `call_psx` convierte una dirección en función con `transmute` (`runtime/mod.rs`, líneas 29–37). A favor: las `pcrt_*` de Rust ya reciben direcciones como `u32` (`runtime/stubs.rs`), no hay ensamblador en línea, `setjmp` ni hilos de libapi, y el único ensamblador nativo es `src/port/src/dispatch.s`.
 
 # Criterios de aceptación comunes
 
@@ -57,7 +81,7 @@ Versionar código, scripts, manifiestos y casos sintéticos. Excluir SDK, paquet
 
 - **0.4 · Probar el comparador.** Repetir un caso idéntico y exigir coincidencia. Alterar a propósito un campo en una actualización conocida, cambiar el orden de dos eventos, truncar un registro y omitir el final. Exigir el primer punto de divergencia y el motivo, incluso si el proceso devuelve cero.
 
-- **0.5 · Ampliar pruebas de código.** Con el formato de 0.3, preparar los casos sintéticos de abajo. Añadir pruebas de límites, conversiones, cancelación y formatos de archivo junto al código que ejercitan. Verificar que una entrada inválida deja intactos los resultados válidos y produce un diagnóstico.
+- **0.5 · Ampliar pruebas de código.** Con el formato de 0.3, preparar los casos sintéticos de abajo. Añadir pruebas de límites, conversiones, cancelación y formatos de archivo junto al código que ejercitan. Verificar que una entrada inválida deja intactos los resultados válidos y produce un diagnóstico. Conectar al build `src/port/tests/gte_test.c`, que existe y hoy no se compila.
 
 - **0.6 · Comparar A y B.** Ejecutar en ambas las pruebas externas que admitan. Las pruebas internas nuevas corresponden a B instrumentada por separado. Nunca atribuirlas a A. Si divergen, repetir con las mismas entradas y acordar el resultado esperado antes de aprobar el caso. Conservar ambas salidas sin regenerar automáticamente la referencia.
 
@@ -89,11 +113,11 @@ En la fase 0, comprobar que C y Rust interpretan igual los datos sintéticos. Cu
 
 **Pruebas internas.** Reutilizar `PE2_SELFTEST` y `PE2_LIBTEST` en sesiones locales que dispongan de los datos necesarios. `main.rs` (líneas 862–896) ejecuta ambos después de cargar el programa. Para funciones compatibles, contrastar el resultado nativo con MIPS mediante `PE2_SHADOW` en una compilación independiente con `--route-calls`. Esta comparación excluye la GPU y los búferes externos y modifica la entrega de interrupciones.
 
-**Comprobaciones independientes.** Ejecutar `--pe-effects-check` y `--screen-effects-check` en el entorno gráfico que corresponda. Conservar las pruebas de C con `python3 tools/build_game.py --sanitize` en una salida aislada y revisar los avisos `[ubsan]` de desplazamientos e índices aunque el proceso continúe. En 64 bits, validar también que se detecta un fallo sintético de memoria antes de confiar en el diagnóstico.
+**Comprobaciones independientes.** Ejecutar `--pe-effects-check` y `--screen-effects-check` en el entorno gráfico que corresponda. Conservar las pruebas de C con `python3 tools/build_game.py --sanitize` en una salida aislada y revisar los avisos `[ubsan]` de desplazamientos e índices aunque el proceso continúe. Esa opción solo activa `shift-exponent,array-bounds` (`build_game.py`, línea 90) y no detecta fallos de memoria. En 64 bits, añadir AddressSanitizer en macOS y Linux y validar que detecta un fallo sintético de memoria antes de confiar en el diagnóstico.
 
 ## Evidencia de cobertura
 
-El código contiene 114 declaraciones `#[test]` en `pe2-host` y 4 en `pe2-lang-import`. El informe histórico de 112 pruebas del programa principal no incluye `only_restored_street_has_weather` ni `entry_fill_preserves_shadow_and_original_sun`. Además, `scene_on_vulkan` y `local_surface_pose` pueden retornar sin hacer la comprobación si faltan variables o recursos (`present_test.rs`, líneas 4–8 y `mods/model_surface.rs`, líneas 137–140).
+El código contiene 114 declaraciones `#[test]` en `pe2-host` y 4 en `pe2-lang-import`. El informe histórico de 112 pruebas del programa principal no incluye `only_restored_street_has_weather` ni `entry_fill_preserves_shadow_and_original_sun`. Además, `scene_on_vulkan` retorna sin comprobar nada si falta `PE2_TEST_VULKAN` (`present_test.rs`, líneas 4–8), y `local_surface_pose` hace lo mismo si falta `PE2_TEST_SURFACE_GLB`, pero termina en pánico si la variable apunta a un archivo inexistente (`mods/model_surface.rs`, líneas 137–140).
 
 Distinguir pruebas aprobadas, fallidas y no ejecutadas, con su motivo. Registrar qué módulos, funciones y escenarios se ejercitaron. Un caso obligatorio omitido o una reproducción incompleta deja la validación pendiente.
 
@@ -105,15 +129,15 @@ Distinguir pruebas aprobadas, fallidas y no ejecutadas, con su motivo. Registrar
 
 # Fase 1 · Ejecución nativa en macOS ARM64
 
-**Entrada.** Cerrar la fase 0. Compilar en el Mac y comparar cada nuevo componente con los resultados de la Deck. En el Mac inspeccionado hay Xcode, SDK, Apple Clang y Python 3.12. El `python3` predeterminado es 3.9.6 y el proyecto requiere al menos 3.10. Rust y Cargo no aparecen en el `PATH` de la sesión.
+**Entrada.** Cerrar la fase 0. Compilar en el Mac y comparar cada nuevo componente con los resultados de la Deck. En el Mac inspeccionado hay Xcode, SDK, Apple Clang y Python 3.12. El `python3` predeterminado es 3.9.6 y el proyecto requiere al menos 3.10. Rust y Cargo no aparecen en el `PATH` de la sesión. El Mac del trabajo, revisado el mismo día, es un Apple M5 con SDK 26.5, Apple Clang 21.0.0 y solo Python 3.9.6, sin Rust ni LLVM propio. Registrar de qué equipo sale cada dato; el M2 sigue siendo la referencia de rendimiento.
 
 ## Preparación y piloto sin ventana
 
-- **1.1 · Separar los destinos.** Adaptar `build.sh`, `src/.cargo/config.toml`, `src/tools/build.py` y `build_game.py` para seleccionar equipo, destino, perfil, biblioteca y salida. Registrar versiones y hashes, usar Python 3.12 disponible y preparar Rust local para ARM64 sin instalaciones globales ni actualizaciones implícitas. Comprobar que la referencia i686 sigue compilando en la Deck y que las salidas no se mezclan.
+- **1.1 · Separar los destinos.** Adaptar `build.sh`, `src/.cargo/config.toml`, `src/tools/build.py` y `build_game.py` para seleccionar equipo, destino, perfil, biblioteca y salida. Registrar versiones y hashes, usar Python 3.12 disponible y preparar Rust local para ARM64 sin instalaciones globales ni actualizaciones implícitas. Instalar también en `toolchain/` el LLVM 22.1.8 de la Deck, con sus encabezados y bibliotecas: el Clang de Apple es otra versión y el C debe generarse igual en todos los destinos. Comprobar que la referencia i686 sigue compilando en la Deck y que las salidas no se mezclan.
 
-- **1.2 · Enlazar una prueba mínima.** `src/crates/pe2-host/build.rs` exige `pe2game.lib` y opciones del enlazador de Windows. Separar el enlace del piloto C y Rust del programa completo. Confirmar con `file` y `otool -L` que es Mach-O ARM64 y que puede ejecutarse sin Rosetta, biblioteca i686, pantalla ni discos. Reutilizar los componentes probados al integrar el programa.
+- **1.2 · Enlazar una prueba mínima.** `src/crates/pe2-host/build.rs` exige `pe2game.lib` (líneas 12–14), lo enlaza con `+whole-archive` y pasa `/LARGEADDRESSAWARE /FIXED /DYNAMICBASE:NO /BASE:0x00400000 /SAFESEH:NO /MAP` (línea 28). Comprobar aquí que un proceso arm64 no puede reservar memoria bajo 4 GiB y que la ventana alineada se obtiene en las ejecuciones repetidas. Separar el enlace del piloto C y Rust del programa completo. Confirmar con `file` y `otool -L` que es Mach-O ARM64 y que puede ejecutarse sin Rosetta, biblioteca i686, pantalla ni discos. Reutilizar los componentes probados al integrar el programa.
 
-- **1.3 · Inventariar los supuestos de 32 bits.** A partir de `src/snapshot/units.json`, revisar las 604 unidades y sus 566 fuentes C distintas, los encabezados, `src/port/` y los accesos inseguros de Rust. Clasificar punteros a datos y funciones, números de tamaño variable, alineación, operaciones con signo, datos empaquetados, ensamblador y llamadas C/Rust. Cada hallazgo queda vinculado a una regla, una revisión manual o una prueba.
+- **1.3 · Inventariar los supuestos de 32 bits.** A partir de `src/snapshot/units.json`, revisar las 604 unidades y sus 566 fuentes C distintas, los encabezados, `src/port/` y los accesos inseguros de Rust. Clasificar punteros a datos y funciones, números de tamaño variable, alineación, operaciones con signo, datos empaquetados, ensamblador y llamadas C/Rust. Cada hallazgo queda vinculado a una regla, una revisión manual o una prueba. Método: compilar todas las unidades para el destino de 64 bits sin `-w`, con `-Wint-conversion -Wpointer-to-int-cast -Wint-to-pointer-cast -Wshorten-64-to-32 -Wimplicit-function-declaration -Wincompatible-function-pointer-types`, y contar los avisos por unidad. Volcar con `-Xclang -fdump-record-layouts` la disposición de cada struct en i686 y en 64 bits y compararlas, incluido el orden de los campos de bits: hoy rige la disposición de MSVC y en macOS y Linux regirá la de GCC.
 
 - **1.4 · Resolver direcciones de datos.** Sustituir la conversión directa de `pc_psx_ptr` de `src/port/include/pc/memory.h` y las conversiones equivalentes en Rust por un contrato común de acceso. Probar traducción en ambos sentidos cuando corresponda, longitud, alineación, alias y vida útil. Verificar que dos ubicaciones nativas distintas producen los mismos datos originales y que una dirección del proceso nunca se trunca a 32 bits.
 
@@ -121,13 +145,13 @@ Distinguir pruebas aprobadas, fallidas y no ejecutadas, con su motivo. Registrar
 
 - **1.6 · Resolver llamadas nativas.** Reutilizar la información por imagen de `src/tools/pclink.py`. Sustituir los saltos de `src/port/src/dispatch.s`, las escrituras de código de `boot.c` y la conversión de direcciones a funciones en `runtime/mod.rs` por la tabla compartida. Validar firmas, parámetros y retornos con los tres tipos de llamada de la cola de CD. Conservar llamadas directas donde el destino sea inequívoco.
 
-- **1.7 · Entregar interrupciones.** Adaptar `runtime/irq.rs`, `vsync.rs` y `cdrom.rs`. Ordenar por vencimiento y secuencia de inserción. Revisar las esperas explícitas, los bucles activos y las operaciones largas. Atender los eventos sin reentradas ni suspensión del hilo por el sistema operativo. Repetir el reinicio con audio, medir latencia y verificar que pausa, secciones críticas y registros GTE se respetan.
+- **1.7 · Entregar interrupciones.** Adaptar `runtime/irq.rs`, `vsync.rs` y `cdrom.rs`. Ordenar por vencimiento y secuencia de inserción. Revisar las esperas explícitas, los bucles activos y las operaciones largas. Atender los eventos sin reentradas ni suspensión del hilo por el sistema operativo. Repetir el reinicio con audio, medir latencia y verificar que pausa, secciones críticas y registros GTE se respetan. Los puntos seguros se insertan de forma automática y completa: en cada salto hacia atrás y en cada entrada de función del C del programa, como llamada opaca que obliga a releer la memoria. Las esperas conocidas no bastan, porque el código descompilado tiene bucles con `goto` y esperas sin cuerpo. Hoy el manejador corre en el hilo IRQ con el programa suspendido (`irq.rs`, líneas 380–422, con `SuspendThread` y `CONTEXT_CONTROL_X86`) y pasará a correr en el hilo del programa. Si la entrega cooperativa no alcanza la paridad, la suspensión existe en macOS (`thread_suspend`) y se puede reproducir en Linux con señales.
 
 - **1.8 · Validar el piloto.** Integrar 1.4 a 1.7 en un mismo caso. Simular una lectura que completa un módulo, actualizar la tabla antes de devolver el control y ejecutar la función esperada. Exigir el mismo orden de eventos, los mismos resultados y la misma memoria lógica que en las pruebas de 32 bits. Repetir con entradas erróneas para verificar el diagnóstico.
 
 ### Dos casos que condicionan el diseño
 
-**Cambio de módulo.** `src/snapshot/images.tsv` registra 410 imágenes en 13 direcciones de carga. En 32 imágenes hay una función en `0x8017D5D0`. La dirección guardada se mantiene aunque cambie la imagen. Mantener las huellas de `src/snapshot/` y sus verificaciones en `pclink.py`. Revisar en `src/port/src/images.c` la detección de recarga, que hoy busca el salto x86 escrito en memoria.
+**Cambio de módulo.** `src/snapshot/images.tsv` registra 410 imágenes en 13 direcciones de carga; 168 cargan en `0x8017D5C0`. Según `src/snapshot/symbols/*.tsv`, 32 de ellas tienen una función en `0x8017D5D0`. La dirección guardada se mantiene aunque cambie la imagen. Mantener las huellas de `src/snapshot/` y sus verificaciones en `pclink.py`. `src/port/src/images.c` identifica cada imagen por un FNV enmascarado (líneas 43–88) y detecta una recarga con `thunks_intact` (líneas 119–122), que comprueba el `0xE9` escrito en cada sitio de thunk. Sin thunks en RAM, la recarga de la misma imagen no exige reinstalar nada y la de otra se detecta solo por su huella.
 
 | Estado de la prueba | Dirección | Comportamiento esperado |
 | - | - | - |
@@ -135,17 +159,17 @@ Distinguir pruebas aprobadas, fallidas y no ejecutadas, con su motivo. Registrar
 | A descargado y B incompleto | `0x8017D5D0` | Invalidar A y detectar un intento de llamada prematura. |
 | B completo al terminar la lectura | `0x8017D5D0` | Ejecutar la función de B desde la primera llamada. |
 
-**Reinicio.** `gamemain.c` (líneas 175–180) llama a `cdAudioCancelAndWait` antes de `ResetCallback`. El bucle de `src/decomp/src/main/boot.c` (líneas 383–389) solo consulta una variable. El apagado puede necesitar varios avisos de refresco, atendidos en `gamemain.c` (líneas 265–295). Añadir un punto de entrega dentro de la espera y probar también el caso en que el audio ya se detuvo.
+**Reinicio.** `gamemain.c` (líneas 177–178) llama a `cdAudioCancelAndWait` antes de `ResetCallback`. El bucle de `src/decomp/src/main/boot.c` (líneas 383–389) solo consulta `stopStep`. El apagado puede necesitar varios avisos de refresco: lo hace avanzar `cdAudioPollDriver`, llamado desde `_displayVSyncCallback` (`gamemain.c`, líneas 265–295). Añadir un punto de entrega dentro de la espera y probar también el caso en que el audio ya se detuvo.
 
 ## Integración del programa y las herramientas
 
-- **1.9 · Generalizar el enlace.** Tras validar el piloto, adaptar `gen_units.py`, `gen_port_headers.py`, `build_game.py`, `probe_units.py` y `pclink.py`. Separar símbolos, firmas y huellas de imagen del formato COFF i386. Compilar por grupos, empezando por el código residente y sus dependencias, luego los módulos cargables. Verificar cada grupo con la fase 0, incluidas funciones estáticas alcanzadas por tabla. Comprobar el inventario completo y emitir un informe de símbolos sin resolver. Para cada conversión, contrastar el tamaño y la posición de los campos con el original. Mantener las aserciones de tamaño y verificar que el código ajeno a `PC_PORT` conserva sus símbolos y unidades.
+- **1.9 · Generalizar el enlace.** Tras validar el piloto, adaptar `gen_units.py`, `gen_port_headers.py`, `build_game.py`, `probe_units.py` y `pclink.py`. Separar símbolos, firmas y huellas de imagen del formato COFF i386: `pclink.py` solo acepta `machine == 0x14C` (línea 251), nombra con el guion bajo de i386 (`_psx_`, `_pcjmp_`, `_pcfn_`, líneas 354–365) y resuelve los stubs con `/alternatename` (línea 797). Mach-O lleva guion bajo; ELF y COFF x64 no. Compilar por grupos, empezando por el código residente y sus dependencias, luego los módulos cargables. Verificar cada grupo con la fase 0, incluidas funciones estáticas alcanzadas por tabla. Comprobar el inventario completo y emitir un informe de símbolos sin resolver. Para cada conversión, contrastar el tamaño y la posición de los campos con el original. Mantener las aserciones de tamaño y verificar que el código ajeno a `PC_PORT` conserva sus símbolos y unidades.
 
 - **1.10 · Integrar el núcleo.** Adaptar arranque, memoria y bibliotecas de `src/port/src/`, GTE, PGXP, dispositivos, CD, tarjetas y parches de traducción. Comprobar al volver de cada lectura la vigencia de datos y funciones, incluidos los ocho bytes de resultado de `runtime/cdrom.rs` (líneas 188–204). Verificar que una ejecución ordinaria no depende de funciones vacías ni de entrar en el intérprete.
 
-- **1.11 · Portar diagnóstico.** Adaptar `runtime/mips.rs`, `selftest.rs`, `profile.rs`, `watch.rs`, `lowmem.rs`, `crash.c` y `ubsan.c`. Verificar los modos de comparación, traza, vigilancia y recuperación de errores con casos conocidos. En `symbolize.py`, `profile_report.py` y `bisect_native.py`, probar una dirección nativa superior a 4 GiB, una dirección original y un destino no encontrado.
+- **1.11 · Portar diagnóstico.** Adaptar `runtime/mips.rs`, `selftest.rs`, `profile.rs`, `watch.rs`, `lowmem.rs`, `crash.c` y `ubsan.c`. Verificar los modos de comparación, traza, vigilancia y recuperación de errores con casos conocidos. Incluir AddressSanitizer en la compilación de diagnóstico de macOS. En `symbolize.py`, `profile_report.py` y `bisect_native.py`, probar una dirección nativa superior a 4 GiB, una dirección original y un destino no encontrado.
 
-- **1.12 · Validar gráficos.** Probar Metal mediante el `wgpu` existente. `gfx.rs` selecciona hoy Vulkan u OpenGL y `present_test.rs` fuerza Vulkan. Confirmar API y dispositivo reales, compilar los shaders, comparar una escena sin ventana y luego verificar `runtime/gpu/`, `present.rs` y `video.rs` en pantalla. Revisar transparencia, profundidad, filtros, interpolación y escalado. La viabilidad y el rendimiento de Metal quedan por demostrar.
+- **1.12 · Validar gráficos.** Probar Metal mediante el `wgpu` existente. `gfx.rs` selecciona hoy Vulkan u OpenGL, sin rama para Metal (líneas 26–30), y `present_test.rs` fuerza Vulkan cuando existe `PE2_TEST_VULKAN`. Confirmar API y dispositivo reales, compilar los shaders, comparar una escena sin ventana y luego verificar `runtime/gpu/`, `present.rs` y `video.rs` en pantalla. Revisar transparencia, profundidad, filtros, interpolación y escalado. La viabilidad y el rendimiento de Metal quedan por demostrar.
 
 - **1.13 · Integrar audio y vídeo.** Probar SPU, XA, MDEC, reproducción de películas y reemplazos con las dependencias compiladas para ARM64. Comparar muestras sintéticas, orden y duración de fotogramas, sincronía, pausa y reanudación. Comprobar al oído si hay cortes o desfases en las sesiones locales.
 
@@ -185,7 +209,7 @@ Repetir recorridos a 8× con las mejoras HD activas, incluidos cambios de cámar
 
 - **2.6 · Medir en el dispositivo.** Repetir el protocolo de la fase 1 con la misma Deck, perfil energético, refresco y mods de la medición inicial. Separar la mejora respecto de Proton del requisito absoluto. El modo Deck de `launcher.rs` ajusta la interfaz y la pantalla completa. Comprobar en ejecución que la escala interna y los efectos siguen activos.
 
-**Cierre de la fase 2.** Binarios Linux x86-64, ejecución directa, paridad completa y 60 FPS estables a 8× con todas las mejoras HD, salvo los tramos intencionales de 30 FPS. El perfil de 3–4× mencionado en `ROADMAP.md` no sustituye este requisito.
+**Cierre de la fase 2.** Binarios Linux x86-64, ejecución directa, paridad completa y 60 FPS estables a 8× con todas las mejoras HD, salvo los tramos intencionales de 30 FPS. El perfil de 3–4× mencionado en `ROADMAP.md` no sustituye este requisito. Riesgo: bajo Proton, la medición del 28 de diciembre da 55–60 imágenes por segundo (`ROADMAP.md`, tabla de `PE2_MODEL_DEPTH`). Alcanzar el objetivo depende también del trabajo en la GPU, no solo de la migración.
 
 # Fase 3 · Windows x86-64 desde la Steam Deck
 
@@ -193,7 +217,7 @@ Repetir recorridos a 8× con las mejoras HD activas, incluidos cambios de cámar
 
 - **3.1 · Preparar el destino cruzado.** El instalador de `toolchain/setup-linux.sh` y las rutas de `toolchain/env.sh` preparan actualmente i686 y bibliotecas x86. Añadir el destino Rust x64, las bibliotecas x64 de SDK y CRT y su entorno de Clang y LLD. Mantener las versiones fijadas, las licencias y los manifiestos. Verificar por separado que i686 y Linux aún compilan.
 
-- **3.2 · Adaptar el enlace Windows.** Generar objetos COFF AMD64 y vincular el programa, el importador, los recursos y los símbolos de depuración. Limitar las opciones de base fija y supuestos de punteros de cuatro bytes a la referencia i686. Revisar la convención de llamada, las conversiones entre identificadores del sistema y direcciones originales, y el ancho de `long` en el límite C/Rust.
+- **3.2 · Adaptar el enlace Windows.** Generar objetos COFF AMD64 y vincular el programa, el importador, los recursos y los símbolos de depuración. Limitar las opciones de base fija y supuestos de punteros de cuatro bytes a la referencia i686. Revisar la convención de llamada y las conversiones entre identificadores del sistema y direcciones originales. Windows x64 es LLP64: `long` sigue en 32 bits, pero `HANDLE` y los tamaños del sistema ocupan 8 bytes en el límite C/Rust.
 
 - **3.3 · Comprobar los artefactos.** Inspeccionar con `file` y las herramientas LLVM disponibles que ambos ejecutables son PE32+ AMD64. Revisar dependencias, símbolos, recursos e informes de datos incluidos. Construir también los binarios de prueba para Windows en la Deck y dejar evidencia separada de compilación y ejecución.
 
