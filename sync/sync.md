@@ -4,11 +4,11 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](../AGENTS.m
 
 ## Deck · 31 de diciembre de 2026 · Retomar la fase 0
 
-El usuario publica la rama `64bits` desde el Mac. Antes de cambiar de rama en la Deck, revisar el estado y los cambios locales. Confirmar que la rama recibida contiene `877eff0`, `f70a5c0` y este traspaso. En el Mac, el remoto seguía en `fe609f3` al preparar estas notas.
+El historial se reescribió en el Mac. Antes de actualizar la Deck, revisar el estado y los cambios locales, conservar una copia de las referencias anteriores y comprobar que el remoto contiene la nueva base y este traspaso. Evitar fusionar ambos historiales.
 
 ### Estado
 
-Completadas 0.3 y 0.4 en `877eff0`. Quedan 34 tareas. Retomar **0.1 y 0.2** en la Deck antes de 0.5. Mantener la decisión de reescribir el C del programa según el plan. Los cambios desde la base `5398643` afectan documentación, herramientas de comparación y evidencias. La comparación inicial usa dos ejecutables i686.
+Completadas 0.3 y 0.4 en `0cedfb1`. Quedan 34 tareas. Retomar **0.1 y 0.2** en la Deck antes de 0.5. Mantener la decisión de reescribir el C del programa según el plan. Los cambios desde la base `5732c23` afectan documentación, herramientas de comparación y evidencias. La comparación inicial usa dos ejecutables i686.
 
 ### Orden en la Deck
 
