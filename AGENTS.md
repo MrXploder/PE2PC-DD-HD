@@ -231,7 +231,7 @@ Excepción: la migración a 64 bits (`PLAN-64bits.md`) incorpora la
 compilación nativa en macOS ARM64 a partir de su tarea 1.1. Hasta
 entonces rige lo anterior.
 
-### macOS ARM64 · etapa 1.1
+### macOS ARM64 · etapas 1.1 y 1.2
 
 Con Xcode y Python 3.12 disponibles, ejecutar `./toolchain/setup.sh` desde la raíz.
 La instalación verifica los archivos de `toolchain/manifests/macos-arm64.sha256`
@@ -241,7 +241,9 @@ y extrae Rust y LLVM en `toolchain/mac/`. Para otra ubicación mantener
 Usar `./build.sh --toolchain-check` con `--profile release` (predeterminado)
 o `--profile debug`. El destino del M2 es `aarch64-apple-darwin`. Los objetos
 de prueba se separan en `src/build/<destino>/<perfil>/` para C y
-`src/target/<destino>/<perfil>/` para Rust. El enlace queda para 1.2.
+`src/target/<destino>/<perfil>/` para Rust. Usar `./build.sh --pilot` para enlazar la prueba aislada de C y Rust y ejecutar
+cinco comprobaciones de la ventana de memoria. Admite `--profile debug`.
+El programa completo sigue sin enlazarse en ARM64.
 En la Deck usar `./build.sh --no-install` para recompilar sin instalar.
 
 ### Independencia del entorno de compilación

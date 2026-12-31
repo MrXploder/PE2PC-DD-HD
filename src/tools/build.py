@@ -48,6 +48,7 @@ def main() -> None:
     parser.add_argument("--target", choices=(ARM64, I686), default=native)
     parser.add_argument("--profile", choices=("debug", "release"), default="release")
     parser.add_argument("--toolchain-check", action="store_true", help="compile isolated C and Rust objects")
+    parser.add_argument("--pilot", action="store_true", help="link and run the isolated macOS ARM64 pilot")
     parser.add_argument("--check", action="store_true", help="also run cargo fmt --check and clippy")
     parser.add_argument("--test", action="store_true", help="also run the pe2-host tests")
     parser.add_argument("--install", action="store_true", help="replace ../pe2.exe, keeping a backup by its sha256")
@@ -69,12 +70,29 @@ def main() -> None:
     os.environ["CARGO_TARGET_DIR"] = str(ROOT / "target")
     output = ROOT / "target" / native / args.profile
     print(f"{platform.system()} {platform.machine()} -> {native} ({args.profile}) {output}", flush=True)
-    if args.toolchain_check:
+    if args.pilot and (native != ARM64 or args.toolchain_check):
+        parser.error("--pilot requires macOS ARM64 and must run separately")
+    if args.toolchain_check or args.pilot:
         if any((args.install, args.quick, args.extended, args.check, args.test, args.a, args.b)):
-            parser.error("--toolchain-check must run separately")
+            parser.error("--toolchain-check or --pilot must run separately")
         step("C archive", [sys.executable, "tools/build_game.py", "--target", native,
                            "--profile", args.profile, "--toolchain-check"])
         output.mkdir(parents=True, exist_ok=True)
+        if args.pilot:
+            directory = ROOT / "build" / native / args.profile
+            window = directory / "window_macos.o"
+            pilot = output / "pilot"
+            release = args.profile == "release"
+            step("C window", ["clang", f"--target={native}", "-O2" if release else "-g",
+                              "-Wall", "-Werror", "-c", "tools/window_macos.c", "-o", window])
+            step("Rust pilot", ["rustc", "--target", native, "-O" if release else "-g",
+                                "tools/pilot.rs", "-C", f"link-arg={window}",
+                                "-L", f"native={directory}", "-lstatic=toolchain", "-o", pilot])
+            step("format", ["file", pilot])
+            step("libraries", ["otool", "-L", pilot])
+            for attempt in range(1, 6):
+                step(f"pilot {attempt}", [pilot])
+            return
         obj = output / "toolchain.o"
         subprocess.run(["rustc", "--target", native, "--crate-type=lib", "--emit=obj",
                         "-O" if args.profile == "release" else "-g", "-", "-o", obj],

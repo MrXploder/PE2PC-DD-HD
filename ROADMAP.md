@@ -11,7 +11,7 @@ Actualizado el 31 de diciembre de 2026.
 | 5 | Pipeline de assets del mod pe2dd | Pendiente | Esta página |
 | 6 | Deuda técnica y documentación | Continuo | Esta página |
 | 7 | Distribución en Linux y Steam Deck | Pendiente | Esta página |
-| 8 | Migración a 64 bits | Fase 0 completa sin discos. 1.1 completa. Sigue 1.2 en el M2 | [PLAN-64bits.md](PLAN-64bits.md) |
+| 8 | Migración a 64 bits | Fase 0 completa sin discos. 1.2 completa con el piloto ARM64. Sigue 1.3 en el M2 | [PLAN-64bits.md](PLAN-64bits.md) |
 
 Las líneas 3 a 7 salen de una revisión estática del código del 22 de diciembre de 2026 (runtime, mods y host). La línea 3 son cambios cortos que evitan perder configuración o mostrar recursos viejos; conviene hacerla antes del prototipo panorámico.
 

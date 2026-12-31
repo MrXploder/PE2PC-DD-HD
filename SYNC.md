@@ -2,9 +2,15 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Deck · 31 de diciembre de 2026 · 1.1 completa
+## M2 · 31 de diciembre de 2026 · 1.2 completa
 
-Seguir con [1.2 en el M2](PLAN-64bits.md). Enlazar la prueba mínima de C y Rust por separado del programa. Verificar con `file` y `otool -L` que sea Mach-O ARM64 y ejecutarla de forma nativa sin biblioteca i686, pantalla ni discos. Comprobar el rechazo de reservas por debajo de 4 GiB y repetir la reserva de la ventana alineada. Mantener la reescritura de C y un commit local por etapa. Quedan 27 tareas.
+Seguir con [1.3 en el M2](PLAN-64bits.md). Inventariar los supuestos de 32 bits, contar avisos por unidad y comparar las disposiciones de estructuras i686 y ARM64, incluidos los campos de bits. Mantener la reescritura de C y un commit local por etapa. Quedan 26 tareas.
+
+### 1.2 · Piloto nativo
+
+- Pasaron `./build.sh --pilot` y `./build.sh --pilot --profile debug` con cinco procesos por perfil. `file` indicó Mach-O ARM64 y `otool -L` solo libSystem. Sin Rosetta, biblioteca i686, pantalla, discos ni instalación.
+- En ambos perfiles `otool -l` mostró __PAGEZERO de 4 GiB desde cero. Las reservas fijas sin sobrescritura en 0, 0x10000, 0x80000000 y 0xffffc000 devolvieron KERN_INVALID_ADDRESS. La reserva alineada de 4 GiB sin permisos rechazó otras reservas al inicio, al centro y en la última página. La primera página volvió a estar disponible tras liberar la ventana.
+- Pasaron 15 pruebas con Python 3.12. Registros en `.local-codex/fase12/`. La reserva está en `src/tools/window_macos.c`. Los espejos y las conversiones de direcciones quedan para 1.4.
 
 ### 1.1 · Separación de destinos
 
