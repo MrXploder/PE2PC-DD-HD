@@ -220,6 +220,85 @@ def compile_unit(unit: dict, keep: list[str], cflags: list[str], stamp: Path) ->
     return True
 
 
+ADDR32_SOURCES = ROOT / "tools" / "addr32"
+ADDR32_TARGET = "aarch64-apple-darwin"
+ADDR32_BIN = BUILD / ADDR32_TARGET / "tools" / "addr32"
+ADDR32_OUT = BUILD / "addr32" / ADDR32_TARGET
+CLANG_LIBS = ["clangTooling", "clangFrontend", "clangParse", "clangSema", "clangAnalysis",
+              "clangAnalysisLifetimeSafety", "clangEdit", "clangASTMatchers", "clangAST", "clangLex", "clangDriver",
+              "clangSerialization", "clangRewrite", "clangToolingCore", "clangToolingInclusions",
+              "clangToolingInclusionsStdlib", "clangSupport", "clangOptions", "clangAPINotes", "clangBasic"]
+
+
+def tool_env() -> dict:
+    env = dict(os.environ)
+    if shutil.which("llvm-config") is None:
+        base = Path(os.environ.get("PE2_TOOLCHAIN_DIR") or ROOT.parent / "toolchain" / "mac")
+        env["PATH"] = os.pathsep.join([str(base / "llvm" / "bin"), env.get("PATH", "")])
+    if "SDKROOT" not in env:
+        env["SDKROOT"] = subprocess.run(["xcrun", "--sdk", "macosx", "--show-sdk-path"], capture_output=True,
+                                        text=True, check=True).stdout.strip()
+    return env
+
+
+def llvm_config(env: dict, *flags: str) -> list[str]:
+    return subprocess.run(["llvm-config", *flags], capture_output=True, text=True, check=True, env=env).stdout.split()
+
+
+def build_addr32() -> Path:
+    sources = sorted(ADDR32_SOURCES.glob("*.cpp"))
+    if not outdated(ADDR32_BIN, [*sources, Path(__file__)]):
+        return ADDR32_BIN
+    env = tool_env()
+    ADDR32_BIN.parent.mkdir(parents=True, exist_ok=True)
+    libdir = llvm_config(env, "--libdir")[0]
+    cmd = ["clang++", "-O2", "-nostdlib++", *llvm_config(env, "--cxxflags"), *sources, "-o", ADDR32_BIN,
+           *llvm_config(env, "--ldflags"), *(f"-l{n}" for n in CLANG_LIBS),
+           *llvm_config(env, "--libs"), *llvm_config(env, "--system-libs"),
+           f"{libdir}/libc++.a", f"{libdir}/libc++abi.a", f"{libdir}/libunwind.a"]
+    run(cmd, env=env)
+    return ADDR32_BIN
+
+
+def addr32_args(unit: dict, resource_dir: str) -> list[str]:
+    args = [*GAME_CFLAGS, f"-resource-dir={resource_dir}"]
+    args += [f"-I{p}" for p in INCLUDES]
+    for name, value in unit["defines"].items():
+        args.append(f"-D{name}" if value is None else f"-D{name}={value}")
+    args.append(unit["source"])
+    return args
+
+
+def run_addr32(binary: Path, unit: dict, image: str, resource_dir: str) -> tuple[str, str, str]:
+    out = ADDR32_OUT / image / unit["object"]
+    symbols = [ROOT / "snapshot" / "symbols" / f"{n}.tsv" for n in dict.fromkeys([image, "main"])]
+    cmd = [binary, "--root", ROOT, "--out", out, "--image", image,
+           *(a for s in symbols for a in ("--symbols", s)), "--", *addr32_args(unit, resource_dir)]
+    proc = subprocess.run([str(c) for c in cmd], cwd=DECOMP, capture_output=True, text=True, errors="replace")
+    return image, unit["object"], proc.stderr if proc.returncode else ""
+
+
+def addr32_mode(filter_prefix: str) -> None:
+    run([sys.executable, ROOT / "tools" / "gen_port_headers.py"])
+    binary = build_addr32()
+    units = json.loads((BUILD / "units.json").read_text())
+    units, _ = add_port_units(units, {})
+    units = [u for u in units if u["object"].startswith(filter_prefix)]
+    env = tool_env()
+    resource_dir = subprocess.run(["clang", "-print-resource-dir"], capture_output=True, text=True, check=True,
+                                  env=env).stdout.strip()
+    pairs = [(u, image) for u in units for image in u["overlays"]]
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
+        results = list(pool.map(lambda p: run_addr32(binary, p[0], p[1], resource_dir), pairs))
+    failed = [r for r in results if r[2]]
+    print(f"{len(results) - len(failed)} of {len(results)} pairs generated")
+    for image, obj, message in failed:
+        print(f"[{image}] {obj}")
+        sys.stderr.write(message)
+    if failed:
+        raise SystemExit(1)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     default = "aarch64-apple-darwin" if sys.platform == "darwin" else TARGET
@@ -233,7 +312,19 @@ def main() -> None:
     parser.add_argument("--sanitize", action="store_true",
                         help="debug build: report shifts by 32 or more and out-of-bounds array "
                              "indexing at run time ([ubsan] lines on stderr)")
+    parser.add_argument("--addr32", action="store_true",
+                        help="rewrite each unit's sources with the addr32 tool (aarch64-apple-darwin)")
+    parser.add_argument("--filter", default="", help="with --addr32: only objects starting with this prefix")
     args = parser.parse_args()
+    if args.addr32:
+        if args.target != ADDR32_TARGET:
+            parser.error("--addr32 requires --target aarch64-apple-darwin")
+        if args.toolchain_check or args.clean or args.route_calls or args.sanitize:
+            parser.error("--addr32 must run separately")
+        addr32_mode(args.filter)
+        return
+    if args.filter:
+        parser.error("--filter requires --addr32")
     if args.toolchain_check:
         if args.clean or args.route_calls or args.sanitize:
             parser.error("--toolchain-check must run separately")
