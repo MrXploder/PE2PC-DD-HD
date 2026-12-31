@@ -2,6 +2,10 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](../AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
+## Deck · 30 de diciembre · Capturas del fotograma final
+
+Instalado `66489786eb7f`, respaldo verificado `pe2-7f763671a9f1.exe.bak`. F9, informes y capturas automáticas incluyen efectos y bandas a tamaño de ventana. 115 pruebas correctas. La prueba de Vulkan sin ventana comparó el PNG con el destino renderizado con ambiente. Huellas y registro en `sync/20261230-capturas/`. Pendiente comprobar F9 en pantalla. El programa sigue cerrado.
+
 ## Deck · 29 de diciembre · Fase 6 simplificada
 
 Instalada la variante con cielo animado y polvo ligero solamente. Respaldo `pe2-133ea4ab41e3.exe.bak`. En `sync/20261229-cielo-polvo/` constan las huellas y las 114 pruebas correctas, incluida Vulkan sin ventana. Queda pendiente comprobar en pantalla. El programa sigue cerrado.

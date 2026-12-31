@@ -45,8 +45,14 @@ Un cambio pequeño, medible y reversible a la vez. Conservar el `pe2.exe` de ref
 
 La fase 6 se habilita solo para el fondo `stage2/201/file2_1` (identificador `32197109caabb05f`) en la presentación por GPU, fuera de películas. Para desactivarla arrancar con `PE2_WEATHER=0`. El modelo y los archivos del fondo no cambian.
 
-La textura limpia se comparte con el presentador mediante una vista de GPU. Esta referencia puede retener una textura de 18,75 MiB a escala 8 incluso si sale de la caché. El reloj del presentador mantiene el movimiento al estar el modelo inmóvil. En `street.wgsl` se comparan los colores del fotograma y del fondo antes de aplicar los efectos. Una diferencia suficiente protege elementos superpuestos. Es una aproximación y puede fallar en píxeles de color similar. Las máscaras se calibraron en coordenadas de 960 × 720 para el encuadre restaurado. El movimiento afecta a la presentación y puede quedar fuera de las capturas internas tomadas antes de este paso.
+La textura limpia se comparte con el presentador mediante una vista de GPU. Esta referencia puede retener una textura de 18,75 MiB a escala 8 incluso si sale de la caché. El reloj del presentador mantiene el movimiento al estar el modelo inmóvil. En `street.wgsl` se comparan los colores del fotograma y del fondo antes de aplicar los efectos. Una diferencia suficiente protege elementos superpuestos. Es una aproximación y puede fallar en píxeles de color similar. Las máscaras se calibraron en coordenadas de 960 × 720 para el encuadre restaurado. El movimiento se incluye en la captura del fotograma final.
 
 La versión simplificada conserva el movimiento del cielo y partículas sueltas de polvo. Se retiraron las sombras de nubes, el movimiento de arbustos, la reverberación del asfalto y las bandas de polvo. La prueba comprueba que la carretera, el arbusto junto al porche y la fachada permanezcan fijos y que menos del 2 % de la muestra de arena cambie entre dos instantes.
 
 La prueba de Vulkan sin ventana admite `PE2_TEST_WEATHER` con la ruta del PNG restaurado y, de forma opcional, `PE2_WEATHER_PREVIEW` como salida RGBA de 144 fotogramas de 960 × 720 a 24 fps. La vista previa usa el fondo limpio y omite el modelo y el tratamiento de pantalla.
+
+## Captura final · 30 de diciembre
+
+F9, informes visuales y capturas automáticas solicitan el siguiente fotograma presentado. El PNG contiene el área de dibujo de la ventana, incluidas las bandas, el escalado, la interfaz, los filtros y el ambiente. No incluye elementos externos del compositor. La lectura usa la superficie final si admite `COPY_SRC`. Si no, se repite el mismo pase con los mismos parámetros, reloj y formato en una textura auxiliar solo cuando haya una solicitud. La espera y la codificación se realizan fuera del hilo de la ventana.
+
+La prueba sin ventana compara el PNG decodificado con la lectura independiente del destino renderizado en Vulkan. También se prueban canales BGRA y RGBA y relleno de filas.

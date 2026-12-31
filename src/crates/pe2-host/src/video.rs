@@ -362,7 +362,7 @@ impl App {
 }
 
 /// Writes 0RGB pixels as a PNG.
-fn write_png(path: &std::path::Path, w: usize, h: usize, frame: &[u32]) -> std::io::Result<()> {
+pub(crate) fn write_png(path: &std::path::Path, w: usize, h: usize, frame: &[u32]) -> std::io::Result<()> {
     let rgb: Vec<u8> = frame.iter().flat_map(|p| [(p >> 16) as u8, (p >> 8) as u8, *p as u8]).collect();
     let file = std::fs::File::create(path)?;
     let mut enc = png::Encoder::new(std::io::BufWriter::new(file), w as u32, h as u32);
@@ -372,14 +372,14 @@ fn write_png(path: &std::path::Path, w: usize, h: usize, frame: &[u32]) -> std::
     writer.write_image_data(&rgb).map_err(std::io::Error::other)
 }
 
-/// F9: saves the picture, at the internal resolution, as
+/// F9: saves the picture, at the displayed resolution, as
 /// screenshots/pe2_YYYY-MM-DD_HH-MM-SS.png in the folder of the player's
 /// files (paths.rs; on a thread:
 /// reading it back from the graphics card waits for it).
 fn save_screenshot() {
     std::thread::spawn(|| {
         let mut frame = Vec::new();
-        let Some((w, h)) = gpu::snapshot(&mut frame) else { return };
+        let Some((w, h)) = crate::present::capture::snapshot(&mut frame) else { return };
         let dir = crate::paths::user_file("screenshots");
         let _ = std::fs::create_dir_all(&dir);
         // SAFETY: fills a plain struct.
@@ -392,6 +392,8 @@ fn save_screenshot() {
             "pe2_{:04}-{:02}-{:02}_{:02}-{:02}-{:02}",
             t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond
         );
+        static PNG_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _guard = PNG_LOCK.lock().unwrap();
         let mut path = dir.join(format!("{stem}.png"));
         for n in 2.. {
             if !path.exists() {
@@ -428,7 +430,8 @@ fn write_visual_report() -> std::io::Result<std::path::PathBuf> {
         fn pc_report_location(out: *mut u8);
     }
     let mut frame = Vec::new();
-    let (w, h) = gpu::snapshot(&mut frame).ok_or_else(|| std::io::Error::other("no displayed picture"))?;
+    let (w, h) =
+        crate::present::capture::snapshot(&mut frame).ok_or_else(|| std::io::Error::other("no displayed picture"))?;
     let mut location = [0u8; 6];
     unsafe {
         pc_report_location(location.as_mut_ptr());
@@ -461,7 +464,7 @@ fn write_visual_report() -> std::io::Result<std::path::PathBuf> {
     let textures = gpu::end_report_textures();
     write_png(&dir.join("capture.png"), w, h, &frame)?;
     let mut text = format!(
-        "PE2DD visual report\nStage: {stage}\nArea: {area}\nRoom state: {room}\nLogical view: {view}\nEntrance: {warp}\nVariant: {variant}\nCapture: {w}x{h} (internal resolution, before presentation filters)\nScale: {}x\nFXAA setting: {}\n",
+        "PE2DD visual report\nStage: {stage}\nArea: {area}\nRoom state: {room}\nLogical view: {view}\nEntrance: {warp}\nVariant: {variant}\nCapture: {w}x{h} (displayed frame, after presentation filters)\nScale: {}x\nFXAA setting: {}\n",
         gpu::scale(),
         crate::present::fxaa_enabled()
     );
@@ -514,7 +517,7 @@ fn start_screenshots() {
         std::thread::sleep(after);
         for n in 0..u32::MAX {
             std::thread::sleep(every);
-            let Some((w, h)) = gpu::snapshot(&mut frame) else { continue };
+            let Some((w, h)) = crate::present::capture::snapshot(&mut frame) else { continue };
             // When it was taken, on the time base of the sound trace.
             eprintln!("[shot {:8.3}] frame_{n:03}", crate::runtime::spu::stamp());
             let rgb: Vec<u8> = frame.iter().flat_map(|p| [(p >> 16) as u8, (p >> 8) as u8, *p as u8]).collect();

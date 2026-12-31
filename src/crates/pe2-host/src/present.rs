@@ -9,6 +9,8 @@ use std::sync::Arc;
 use winit::window::Window;
 
 use crate::gfx::Gfx;
+#[path = "capture.rs"]
+pub(crate) mod capture;
 
 pub(crate) const STREET: u64 = 0x3219_7109_caab_b05f;
 static STREET_VIEW: std::sync::Mutex<Option<wgpu::TextureView>> = std::sync::Mutex::new(None);
@@ -199,9 +201,22 @@ impl Presenter {
         let caps = surface.get_capabilities(&gfx.adapter);
         // The picture's values are already gamma-encoded: an sRGB target
         // would encode them again.
-        let format = caps.formats.iter().copied().find(|f| !f.is_srgb()).or(caps.formats.first().copied())?;
+        let format = caps
+            .formats
+            .iter()
+            .copied()
+            .filter(|f| {
+                matches!(
+                    f,
+                    wgpu::TextureFormat::Bgra8Unorm
+                        | wgpu::TextureFormat::Rgba8Unorm
+                        | wgpu::TextureFormat::Bgra8UnormSrgb
+                        | wgpu::TextureFormat::Rgba8UnormSrgb
+                )
+            })
+            .min_by_key(|f| f.is_srgb())?;
         let config = wgpu::SurfaceConfiguration {
-            usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT | (caps.usages & wgpu::TextureUsages::COPY_SRC),
             format,
             width: size.width.max(1),
             height: size.height.max(1),
@@ -484,11 +499,12 @@ impl Presenter {
         };
         let view = target.texture.create_view(&Default::default());
         let mut encoder = gfx.device.create_command_encoder(&Default::default());
-        {
+        let look = usize::from(crt());
+        let render = |encoder: &mut wgpu::CommandEncoder, view: &wgpu::TextureView| {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("present"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &view,
+                    view,
                     depth_slice: None,
                     resolve_target: None,
                     ops: wgpu::Operations {
@@ -499,15 +515,47 @@ impl Presenter {
                 ..Default::default()
             });
             pass.set_viewport(x as f32, y as f32, pw as f32, ph as f32, 0.0, 1.0);
-            let look = usize::from(crt());
+
             pass.set_pipeline(if card { &self.card_pipeline[look] } else { &self.pipeline[look] });
             pass.set_bind_group(0, bind, &[]);
             pass.draw(0..3, 0..1);
-        }
+        };
+        render(&mut encoder, &view);
+        let requests = capture::pending();
+        // Surfaces without COPY_SRC repeat the identical pass with the same
+        // bindings, time, viewport and colour format only on capture frames.
+        let mirror = if !requests.is_empty() && !self.config.usage.contains(wgpu::TextureUsages::COPY_SRC) {
+            let texture = gfx.device.create_texture(&wgpu::TextureDescriptor {
+                label: Some("screenshot mirror"),
+                size: target.texture.size(),
+                mip_level_count: 1,
+                sample_count: 1,
+                dimension: wgpu::TextureDimension::D2,
+                format: self.config.format,
+                usage: wgpu::TextureUsages::COPY_SRC | wgpu::TextureUsages::RENDER_ATTACHMENT,
+                view_formats: &[],
+            });
+            render(&mut encoder, &texture.create_view(&Default::default()));
+            Some(texture)
+        } else {
+            None
+        };
+        let copies: Vec<_> = requests
+            .into_iter()
+            .map(|ticket| {
+                (
+                    ticket,
+                    capture::Readback::encode(&gfx.device, &mut encoder, mirror.as_ref().unwrap_or(&target.texture)),
+                )
+            })
+            .collect();
         crate::camera_trace::stage(3);
         gfx.queue.submit([encoder.finish()]);
         crate::camera_trace::stage(4);
         gfx.queue.present(target);
+        for (ticket, copy) in copies {
+            let _ = ticket.send(copy);
+        }
         crate::camera_trace::presented();
         crate::camera_trace::event(format_args!("present"));
         static SHOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);

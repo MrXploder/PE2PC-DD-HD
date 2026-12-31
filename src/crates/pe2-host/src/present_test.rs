@@ -135,6 +135,7 @@ fn scene_on_vulkan() {
                 pass.set_bind_group(0, &bind, &[]);
                 pass.draw(0..3, 0..1);
             }
+            let copy = super::capture::Readback::encode(&device, &mut encoder, &dst);
             encoder.copy_texture_to_buffer(dst.as_image_copy(), TexelCopyBufferInfo { buffer: &out, layout }, size);
             queue.submit([encoder.finish()]);
             out.map_async(MapMode::Read, .., |result| result.unwrap());
@@ -142,6 +143,17 @@ fn scene_on_vulkan() {
                 .poll(PollType::Wait { submission_index: None, timeout: Some(std::time::Duration::from_secs(15)) })
                 .unwrap();
             let mapped = out.get_mapped_range(..).unwrap();
+            let mut rgb = Vec::new();
+            assert_eq!(copy.read(&device, &mut rgb), Some((width as usize, height as usize)));
+            assert!(mapped.as_chunks::<4>().0.iter().zip(&rgb).all(|(p, v)| p[..3] == v.to_be_bytes()[1..]));
+            if real && live == 1. && time == 4. {
+                let path = std::env::temp_dir().join(format!("final-frame-{}.png", std::process::id()));
+                crate::video::write_png(&path, width as usize, height as usize, &rgb).unwrap();
+                let png = crate::mods::read_png(&path, false).unwrap();
+                assert_eq!((png.width, png.height), (width, height));
+                assert_eq!(png.rgba.as_slice(), &mapped[..]);
+                std::fs::remove_file(path).unwrap();
+            }
             mapped.to_vec()
         };
         if real {

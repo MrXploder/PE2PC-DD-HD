@@ -11,7 +11,7 @@
 | Esc | Menú de pausa |
 | R | Reporte visual en `reports/` |
 | F8 | Texturas en pantalla (`textures-on-screen.txt`) |
-| F9 | Captura en `screenshots/` |
+| F9 | PNG del fotograma final a tamaño de ventana en `screenshots/`, con filtros y efectos |
 | F10 | Cambio manual de disco |
 
 ## Compilar
