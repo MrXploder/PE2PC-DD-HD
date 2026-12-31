@@ -32,11 +32,87 @@ struct Options {
     std::string root;
     std::string out;
     std::string image;
+    std::string object;
     std::vector<std::string> symbols;
     bool keepOutput = false;
 };
 
 Options options;
+
+struct Sym {
+    uint32_t addr;
+    bool local, abs;
+    std::string stem;
+};
+
+std::vector<std::map<std::string, std::vector<Sym>>> tables;
+std::string unitStem;
+std::map<std::string, std::string> callPrototypes;
+
+std::optional<uint32_t> lookupIn(const std::map<std::string, std::vector<Sym>> &table, const std::string &name) {
+    auto it = table.find(name);
+    if (it == table.end())
+        return std::nullopt;
+    std::vector<const Sym *> pool;
+    bool anyDefined = false;
+    for (const Sym &s : it->second)
+        anyDefined |= !s.abs;
+    for (const Sym &s : it->second)
+        if ((!anyDefined || !s.abs) && !(s.local && !s.stem.empty() && s.stem != unitStem))
+            pool.push_back(&s);
+    if (pool.empty())
+        return std::nullopt;
+    if (pool.size() == 1)
+        return pool[0]->addr;
+    std::vector<const Sym *> mine, globals;
+    for (const Sym *s : pool) {
+        if (s->stem == unitStem)
+            mine.push_back(s);
+        if (!s->local)
+            globals.push_back(s);
+    }
+    if (mine.size() == 1)
+        return mine[0]->addr;
+    if (globals.size() == 1)
+        return globals[0]->addr;
+    return std::nullopt;
+}
+
+std::optional<uint32_t> lookupSymbol(const std::string &name) {
+    for (const auto &table : tables)
+        if (auto a = lookupIn(table, name))
+            return a;
+    return std::nullopt;
+}
+
+bool loadSymbols(const std::string &path) {
+    auto buf = llvm::MemoryBuffer::getFile(path);
+    if (!buf)
+        return false;
+    std::map<std::string, std::vector<Sym>> table;
+    llvm::SmallVector<llvm::StringRef, 0> lines;
+    (*buf)->getBuffer().split(lines, '\n', -1, false);
+    for (llvm::StringRef line : lines) {
+        llvm::SmallVector<llvm::StringRef, 4> f;
+        line.split(f, '\t');
+        if (f.size() < 4)
+            continue;
+        uint32_t addr = 0;
+        if (f[1].getAsInteger(16, addr))
+            continue;
+        table[f[0].str()].push_back({addr, f[2].contains('l'), f[2].contains('a'),
+                                     f[3].empty() ? "" : llvm::sys::path::stem(f[3]).str()});
+    }
+    tables.push_back(std::move(table));
+    return true;
+}
+
+std::string hex(uint32_t addr) {
+    char text[16];
+    snprintf(text, sizeof text, "0x%08Xu", addr);
+    return text;
+}
+
 std::string rootReal;
 std::map<std::string, std::string> outputs;
 std::set<std::tuple<std::string, unsigned, unsigned, std::string>> stops;
@@ -362,6 +438,9 @@ private:
 
 enum Want { Raw, Low, Int };
 
+bool isFnPtr(QualType t) { return t->isPointerType() && t->getPointeeType()->isFunctionType(); }
+bool isDataPtr(QualType t) { return t->isPointerType() && !t->getPointeeType()->isFunctionType(); }
+
 class AddrVisitor : public RecursiveASTVisitor<AddrVisitor> {
 public:
     std::set<const VarDecl *> taken;
@@ -401,6 +480,16 @@ public:
 
     bool shouldVisitImplicitCode() const { return false; }
 
+    std::set<const Stmt *> dropped;
+
+    bool TraverseStmt(Stmt *s, DataRecursionQueue *queue = nullptr) {
+        if (s && dropped.count(s))
+            return true;
+        return RecursiveASTVisitor::TraverseStmt(s, queue);
+    }
+
+    bool dataTraverseStmtPre(Stmt *s) { return !dropped.count(s); }
+
     QualType mapT(QualType q, bool mem, bool longs) {
         if (const ArrayType *at = ctx.getAsArrayType(q)) {
             QualType el = mapT(at->getElementType(), true, longs);
@@ -415,11 +504,9 @@ public:
         }
         if (q->isPointerType()) {
             Qualifiers quals = q.getLocalQualifiers();
-            if (mem)
-                return ctx.getQualifiedType(u32, quals);
             QualType pt = q->getPointeeType();
-            if (pt->isFunctionType())
-                return q;
+            if (mem || pt->isFunctionType())
+                return ctx.getQualifiedType(u32, quals);
             QualType np = mapT(pt, true, longs);
             if (ctx.hasSameType(np, pt))
                 return q;
@@ -463,8 +550,93 @@ public:
         return false;
     }
 
+    std::optional<uint32_t> psxVar(const VarDecl *v) {
+        if (isa<ParmVarDecl>(v) || !v->hasGlobalStorage())
+            return std::nullopt;
+        return lookupSymbol(v->getName().str());
+    }
+
+    bool dropsInit(const VarDecl *v) { return v->hasInit() && psxVar(v); }
+
+    bool rewritesDefinition(const VarDecl *v) {
+        return psxVar(v) && (v->hasInit() || v->getStorageClass() == SC_None);
+    }
+
+    const VarDecl *baseVar(const Expr *e) {
+        while (true) {
+            e = e->IgnoreParenImpCasts();
+            if (auto *m = dyn_cast<MemberExpr>(e)) {
+                if (m->isArrow())
+                    return nullptr;
+                e = m->getBase();
+            } else if (auto *a = dyn_cast<ArraySubscriptExpr>(e)) {
+                if (!a->getBase()->IgnoreParenImpCasts()->getType()->isArrayType())
+                    return nullptr;
+                e = a->getBase();
+            } else if (auto *d = dyn_cast<DeclRefExpr>(e))
+                return dyn_cast<VarDecl>(d->getDecl());
+            else
+                return nullptr;
+        }
+    }
+
+    std::set<const DeclRefExpr *> constants;
+
+    std::optional<uint32_t> constantAddress(const Expr *root) {
+        const Expr *x = root->IgnoreParens();
+        if (auto *u = dyn_cast<UnaryOperator>(x)) {
+            if (u->getOpcode() != UO_AddrOf)
+                return std::nullopt;
+            x = u->getSubExpr()->IgnoreParens();
+        } else if (!x->getType()->isArrayType())
+            return std::nullopt;
+        if (auto *d = dyn_cast<DeclRefExpr>(x))
+            if (auto *v = dyn_cast<VarDecl>(d->getDecl()))
+                if (auto addr = psxVar(v)) {
+                    constants.insert(d);
+                    return addr;
+                }
+        return std::nullopt;
+    }
+
+    void nativeStored(const Expr *root) {
+        const Expr *x = root;
+        while (true) {
+            x = x->IgnoreParenImpCasts();
+            auto *c = dyn_cast<CStyleCastExpr>(x);
+            if (c && (c->getCastKind() == CK_BitCast || c->getCastKind() == CK_NoOp))
+                x = c->getSubExpr();
+            else
+                break;
+        }
+        if (isa<StringLiteral>(x)) {
+            stopAt(sm, x->getBeginLoc(), "address of a string literal stored in program memory");
+            return;
+        }
+        if (auto *call = dyn_cast<CallExpr>(x)) {
+            const FunctionDecl *fn = call->getDirectCallee();
+            std::string name = fn ? fn->getNameAsString() : "";
+            if (name == "pc_cap_translate" || name == "pc_text_translate" || name == "pc_text_for_face" ||
+                llvm::StringRef(name).starts_with("pc_options_"))
+                stopAt(sm, x->getBeginLoc(), "native address from '" + name + "' stored in program memory");
+            return;
+        }
+        const Expr *base = nullptr;
+        if (auto *u = dyn_cast<UnaryOperator>(x)) {
+            if (u->getOpcode() == UO_AddrOf)
+                base = u->getSubExpr();
+        } else if (x->getType()->isArrayType())
+            base = x;
+        if (!base)
+            return;
+        const VarDecl *v = baseVar(base);
+        if (v && v->hasGlobalStorage() && !isa<ParmVarDecl>(v) && !psxVar(v))
+            stopAt(sm, x->getBeginLoc(),
+                   "address of variable '" + v->getName().str() + "' without a PSX symbol stored in program memory");
+    }
+
     bool rawProducer(const Expr *e) {
-        if (!e->getType()->isPointerType())
+        if (!isDataPtr(e->getType()))
             return false;
         if (auto *c = dyn_cast<ImplicitCastExpr>(e))
             return c->getCastKind() == CK_LValueToRValue && stored(c->getSubExpr());
@@ -565,8 +737,17 @@ public:
             }
             break;
         }
+        if (isFnPtr(e->getType()))
+            return;
         if (e->isNullPointerConstant(ctx, Expr::NPC_ValueDependentIsNull))
             return;
+        if (auto addr = constantAddress(root)) {
+            const Expr *top = e->IgnoreImplicit();
+            replace(top->getBeginLoc(), top->getEndLoc(), hex(*addr));
+            return;
+        }
+        if (w == Raw)
+            nativeStored(root);
         if (rawProducer(root))
             return;
         if (auto *c = dyn_cast<ImplicitCastExpr>(root))
@@ -614,6 +795,12 @@ public:
     bool VisitUnaryOperator(UnaryOperator *u) {
         if (u->getOpcode() == UO_LNot)
             condition(u->getSubExpr());
+        if (u->getOpcode() == UO_Deref && isFnPtr(u->getSubExpr()->getType()))
+            replace(u->getOperatorLoc(), u->getOperatorLoc(), "");
+        if (u->getOpcode() == UO_AddrOf)
+            if (auto *d = dyn_cast<DeclRefExpr>(u->getSubExpr()->IgnoreParens()))
+                if (auto *fn = dyn_cast<FunctionDecl>(d->getDecl()))
+                    functionConstant(u->getBeginLoc(), u->getEndLoc(), fn);
         if (u->isIncrementDecrementOp() && u->getType()->isPointerType()) {
             if (stored(u->getSubExpr())) {
                 std::string size = sizeOf(ctx, u->getType()->getPointeeType());
@@ -653,7 +840,7 @@ public:
                 if (size != "1")
                     wrapExpr(b->getRHS(), 1, "(", ") * " + size);
             }
-            if (st && used(b) && !handled.count(b))
+            if (st && used(b) && !handled.count(b) && isDataPtr(b->getLHS()->getType()))
                 wrapNative(b);
         } else if (k == BO_LAnd || k == BO_LOr) {
             condition(b->getLHS());
@@ -677,7 +864,13 @@ public:
                 useAs(c->getSubExpr(), Int);
             break;
         }
+        case CK_BitCast:
+            if (isFnPtr(c->getType()) != isFnPtr(c->getSubExpr()->getType()))
+                stopAt(sm, c->getBeginLoc(), "conversion between a function pointer and a data pointer");
+            break;
         case CK_IntegralToPointer: {
+            if (isFnPtr(c->getType()))
+                break;
             const Expr *sub = c->getSubExpr();
             if (isa<ImplicitCastExpr>(c) && handled.count(c))
                 break;
@@ -694,6 +887,165 @@ public:
             break;
         }
         return true;
+    }
+
+    void functionConstant(SourceLocation b, SourceLocation e, const FunctionDecl *fn) {
+        auto addr = lookupSymbol(fn->getNameAsString());
+        if (!addr) {
+            stopAt(sm, b, "function '" + fn->getNameAsString() + "' used as a value has no PSX symbol");
+            return;
+        }
+        replace(b, e, hex(*addr));
+    }
+
+    bool directCallee(const DeclRefExpr *d) {
+        const Stmt *n = d;
+        while (true) {
+            const Stmt *parent = nullptr;
+            for (auto p : ctx.getParents(*n))
+                if (const Stmt *st = p.get<Stmt>()) {
+                    parent = st;
+                    break;
+                }
+            if (!parent)
+                return false;
+            if (isa<ParenExpr>(parent) || isa<ImplicitCastExpr>(parent)) {
+                n = parent;
+                continue;
+            }
+            auto *call = dyn_cast<CallExpr>(parent);
+            return call && call->getCallee() == n;
+        }
+    }
+
+    bool addressOfParent(const Stmt *n) {
+        while (true) {
+            const Stmt *parent = nullptr;
+            for (auto p : ctx.getParents(*n))
+                if (const Stmt *st = p.get<Stmt>()) {
+                    parent = st;
+                    break;
+                }
+            if (!parent)
+                return false;
+            if (isa<ParenExpr>(parent)) {
+                n = parent;
+                continue;
+            }
+            auto *u = dyn_cast<UnaryOperator>(parent);
+            return u && u->getOpcode() == UO_AddrOf;
+        }
+    }
+
+    bool VisitDeclRefExpr(DeclRefExpr *d) {
+        if (auto *fn = dyn_cast<FunctionDecl>(d->getDecl())) {
+            if (!directCallee(d) && !addressOfParent(d))
+                functionConstant(d->getBeginLoc(), d->getEndLoc(), fn);
+            return true;
+        }
+        auto *v = dyn_cast<VarDecl>(d->getDecl());
+        if (!v)
+            return true;
+        if (!psxVar(v) || constants.count(d))
+            return true;
+        std::string name = v->getName().str();
+        replace(d->getBeginLoc(), d->getEndLoc(), "(*(__typeof__(" + name + ")*)pc_ptr(" + hex(*psxVar(v)) + "))");
+        return true;
+    }
+
+    static std::string callCode(ASTContext &ctx, QualType t, std::string &ctype) {
+        if (t->isVoidType()) {
+            ctype = "void";
+            return "v";
+        }
+        if (isFnPtr(t)) {
+            ctype = "uint32_t";
+            return "u32";
+        }
+        if (t->isPointerType()) {
+            ctype = "void*";
+            return "p";
+        }
+        if (t->isRealFloatingType()) {
+            ctype = ctx.getTypeSize(t) == 32 ? "float" : "double";
+            return ctx.getTypeSize(t) == 32 ? "f" : "d";
+        }
+        if (t->isIntegralOrEnumerationType()) {
+            unsigned bits = ctx.getTypeSize(t);
+            bool sign = t->isSignedIntegerOrEnumerationType();
+            if (bits == 64) {
+                ctype = "int64_t";
+                return "i64";
+            }
+            if (bits == 8 || bits == 16 || bits == 32) {
+                ctype = std::string(sign ? "int" : "uint") + std::to_string(bits) + "_t";
+                return std::string(sign ? "i" : "u") + std::to_string(bits);
+            }
+        }
+        return "";
+    }
+
+    bool VisitCallExpr(CallExpr *call) {
+        const Expr *callee = call->getCallee();
+        if (auto *d = dyn_cast<DeclRefExpr>(callee->IgnoreParenImpCasts()))
+            if (isa<FunctionDecl>(d->getDecl()))
+                return true;
+        QualType ct = callee->getType();
+        if (!isFnPtr(ct))
+            return true;
+        SourceLocation at = call->getBeginLoc();
+        const FunctionType *ft = ct->getPointeeType()->getAs<FunctionType>();
+        auto *proto = dyn_cast<FunctionProtoType>(ft);
+        if (!proto) {
+            stopAt(sm, at, "indirect call without a prototype");
+            return true;
+        }
+        if (proto->isVariadic()) {
+            stopAt(sm, at, "indirect call to a variadic function");
+            return true;
+        }
+        if (proto->getNumParams() != call->getNumArgs()) {
+            stopAt(sm, at, "indirect call whose arguments do not match the prototype");
+            return true;
+        }
+        std::string ctype, retType;
+        std::string name = "pc_call_" + callCode(ctx, proto->getReturnType(), retType);
+        if (name == "pc_call_") {
+            stopAt(sm, at, "indirect call returning an unsupported type");
+            return true;
+        }
+        std::string params = "uint32_t fn";
+        for (unsigned i = 0; i < proto->getNumParams(); ++i) {
+            std::string code = callCode(ctx, proto->getParamType(i), ctype);
+            if (code.empty()) {
+                stopAt(sm, at, "indirect call with an unsupported argument type");
+                return true;
+            }
+            name += "_" + code;
+            params += ", " + ctype + " a" + std::to_string(i + 1);
+        }
+        SourceLocation paren = parenAfter(callee);
+        if (paren.isInvalid()) {
+            stopAt(sm, at, "indirect call whose parenthesis cannot be located");
+            return true;
+        }
+        callPrototypes[name] = retType + " " + name + "(" + params + ");\n";
+        wrapExpr(callee, 0, name + "(", "");
+        replace(paren, paren, call->getNumArgs() ? ", " : "");
+        return true;
+    }
+
+    SourceLocation parenAfter(const Expr *callee) {
+        Plumbing::Res r = pl.resolve(callee->getEndLoc());
+        if (!r.body) {
+            auto next = Lexer::findNextToken(r.loc, sm, pl.lo);
+            return next && next->is(tok::l_paren) ? next->getLocation() : SourceLocation();
+        }
+        SourceLocation next = r.loc.getLocWithOffset(1);
+        if (sm.getFileID(next) != sm.getFileID(r.loc))
+            return SourceLocation();
+        SourceLocation sp = sm.getSpellingLoc(next);
+        return sp.isFileID() && *sm.getCharacterData(sp) == '(' ? next : SourceLocation();
     }
 
     bool VisitCStyleCastExpr(CStyleCastExpr *c) {
@@ -827,6 +1179,10 @@ public:
     bool VisitVarDecl(VarDecl *v) {
         if (!isa<ParmVarDecl>(v))
             decls.push_back(v);
+        if (dropsInit(v)) {
+            dropped.insert(v->getInit());
+            return true;
+        }
         if (v->hasInit() && v->getType()->isPointerType() && !isa<InitListExpr>(v->getInit()) && storedVar(v) &&
             !isa<ParmVarDecl>(v))
             useAs(v->getInit(), Raw);
@@ -882,6 +1238,10 @@ public:
         QualType n = mapT(ret, false, false);
         if (ctx.hasSameType(n, ret))
             return true;
+        if (isFnPtr(ret) && !isa<TypedefType>(ret.getTypePtr())) {
+            stopAt(sm, fd->getLocation(), "function returning a function pointer");
+            return true;
+        }
         SourceRange r = fd->getReturnTypeSourceRange();
         if (r.isInvalid()) {
             stopAt(sm, fd->getLocation(), "return type without a source range");
@@ -933,7 +1293,7 @@ public:
         return true;
     }
 
-    bool declaratorEnd(SourceLocation from, SourceLocation name, SourceLocation &endTok) {
+    bool declaratorEnd(SourceLocation from, SourceLocation name, SourceLocation &endTok, std::string *tail = nullptr) {
         if (from.isMacroID() || name.isMacroID()) {
             stopAt(sm, name, "declaration inside a macro");
             return false;
@@ -992,6 +1352,29 @@ public:
                     break;
             } else if (depth == 0 && t.isOneOf(tok::comma, tok::semi, tok::equal, tok::colon, tok::l_brace)) {
                 break;
+            } else if (depth == 0 && tail && t.is(tok::raw_identifier) && (t.getRawIdentifier() == "SECTION" || t.getRawIdentifier() == "__attribute__")) {
+                auto open = Lexer::findNextToken(t.getLocation(), sm, pl.lo);
+                if (!open || !open->is(tok::l_paren)) {
+                    stopAt(sm, name, "unexpected token in declarator");
+                    return false;
+                }
+                SourceLocation cur = open->getLocation();
+                int parens = 1;
+                while (parens) {
+                    auto next = Lexer::findNextToken(cur, sm, pl.lo);
+                    if (!next) {
+                        stopAt(sm, name, "cannot read declarator");
+                        return false;
+                    }
+                    parens += next->is(tok::l_paren) - next->is(tok::r_paren);
+                    cur = next->getLocation();
+                }
+                unsigned len = Lexer::MeasureTokenLength(cur, sm, pl.lo);
+                *tail += " " + std::string(sm.getBufferData(sm.getFileID(t.getLocation()))
+                                               .substr(sm.getFileOffset(t.getLocation()),
+                                                       sm.getFileOffset(cur) + len - sm.getFileOffset(t.getLocation())));
+                lastTok = cur;
+                continue;
             } else if (depth == 0) {
                 stopAt(sm, name, "unexpected token in declarator");
                 return false;
@@ -1026,6 +1409,9 @@ public:
                 news.push_back(declType(d, true));
                 if (!ctx.hasSameType(n, t))
                     any = true;
+                if (const auto *v = dyn_cast<VarDecl>(d))
+                    if (rewritesDefinition(v))
+                        any = true;
             }
             if (!any)
                 continue;
@@ -1058,6 +1444,8 @@ public:
             case SC_Register: storage = "register "; break;
             default: break;
             }
+            if (rewritesDefinition(v) && v->getStorageClass() == SC_None)
+                storage = "extern ";
         }
         SourceLocation prevEnd;
         for (size_t i = 0; i < list.size(); ++i) {
@@ -1070,8 +1458,18 @@ public:
             }
             SourceLocation endTok;
             SourceLocation from = i == 0 ? start : prevEnd;
-            if (!declaratorEnd(from, d->getLocation(), endTok))
+            std::string tail;
+            if (!declaratorEnd(from, d->getLocation(), endTok, &tail))
                 return;
+            text += tail;
+            SourceLocation after = endTok;
+            const auto *dv = dyn_cast<VarDecl>(d);
+            if (dv && dv->hasInit()) {
+                SourceRange er = sm.getExpansionRange(dv->getInit()->getEndLoc()).getAsRange();
+                after = er.getEnd();
+            }
+            if (dv && dropsInit(dv))
+                endTok = after;
             Mapped m;
             if (i == 0) {
                 if (!ready(start, endTok, m))
@@ -1086,12 +1484,6 @@ public:
                     return;
                 pl.add(m, {0, 0, 0, 1, 0, "; " + storage + text, ""}, prevEnd);
             }
-            SourceLocation after = endTok;
-            if (const auto *v = dyn_cast<VarDecl>(d))
-                if (v->hasInit()) {
-                    SourceRange er = sm.getExpansionRange(v->getInit()->getEndLoc()).getAsRange();
-                    after = er.getEnd();
-                }
             if (i + 1 < list.size()) {
                 SourceLocation cur = after;
                 while (true) {
@@ -1214,6 +1606,8 @@ int main(int argc, char **argv) {
             options.out = value();
         else if (a == "--image")
             options.image = value();
+        else if (a == "--object")
+            options.object = value();
         else if (a == "--keep-output")
             options.keepOutput = true;
         else if (a == "--symbols")
@@ -1226,9 +1620,15 @@ int main(int argc, char **argv) {
     for (++i; i < argc; ++i)
         args.push_back(argv[i]);
     if (options.root.empty() || options.out.empty() || options.image.empty() || args.empty()) {
-        llvm::errs() << "usage: addr32 --root DIR --out DIR --image NAME [--keep-output] [--symbols TSV]... -- CLANG-ARGS SOURCE\n";
+        llvm::errs() << "usage: addr32 --root DIR --out DIR --image NAME [--object NAME] [--keep-output] [--symbols TSV]... -- CLANG-ARGS SOURCE\n";
         return 2;
     }
+    unitStem = llvm::sys::path::stem(options.object).str();
+    for (const std::string &path : options.symbols)
+        if (!loadSymbols(path)) {
+            llvm::errs() << "addr32: cannot read " << path << "\n";
+            return 2;
+        }
     llvm::SmallString<256> real;
     if (llvm::sys::fs::real_path(options.root, real)) {
         llvm::errs() << "addr32: cannot resolve --root\n";
@@ -1250,6 +1650,11 @@ int main(int argc, char **argv) {
     if (!stops.empty() && !options.keepOutput)
         return 1;
 
+    std::string header = "#ifndef PC_CALLS_H\n#define PC_CALLS_H\n\n#include <stdint.h>\n\n";
+    for (const auto &[name, text] : callPrototypes)
+        header += text;
+    header += "\n#endif\n";
+    outputs["pc_calls.h"] = header;
     for (const auto &[rel, content] : outputs) {
         llvm::SmallString<256> path(options.out);
         llvm::sys::path::append(path, rel);

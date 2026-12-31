@@ -92,6 +92,88 @@ int main(void)
 }
 """
 
+CALLS_UNIT = """typedef struct Node {
+    int (*cb)(int);
+    char *name;
+    struct Node *next;
+} Node;
+
+typedef int (*Fn)(int);
+
+static int twice(int x) { return x * 2; }
+int plus(int x) { return x + 1; }
+
+Fn gTable[2] = { twice, plus };
+int (*gHook)(int) = plus;
+Node *gHead;
+static int counter = 7;
+
+int run(Node *n)
+{
+    static int calls;
+    Fn local = twice;
+    n->cb = plus;
+    n->next = gHead;
+    gHead = n;
+    calls++;
+    counter += local(3);
+    counter += n->cb(10);
+    counter += gTable[1](1);
+    counter += (*gHook)(0);
+    return counter + calls;
+}
+"""
+
+CALLS_SYMBOLS = (
+    "twice\t80010000\tfl\tbuild/USA/src/unit.i\n"
+    "plus\t80010010\tf\t\n"
+    "gTable\t80002020\t\t\n"
+    "gHook\t80002028\t\t\n"
+    "gHead\t80002004\t\t\n"
+    "counter\t80002000\tl\tbuild/USA/src/unit.i\n"
+    "calls\t80002010\tl\tbuild/USA/src/unit.i\n"
+)
+
+CALLS_MAIN = """#include <mach/mach.h>
+#include <mach/mach_vm.h>
+#include <pc/memory.h>
+
+kern_return_t reserve_window(mach_vm_address_t *base);
+kern_return_t map_window(mach_vm_address_t base);
+int run(void *n);
+
+int32_t pc_call_i32_i32(uint32_t fn, int32_t a1)
+{
+    if (fn == 0x80010000u)
+        return a1 * 2;
+    if (fn == 0x80010010u)
+        return a1 + 1;
+    return -1000;
+}
+
+static void put(uint32_t address, uint32_t value) { *(uint32_t *)pc_ptr(address) = value; }
+
+static int word(uint32_t address, uint32_t expected)
+{
+    return *(uint32_t *)pc_ptr(address) == expected ? 0 : 1;
+}
+
+int main(void)
+{
+    mach_vm_address_t base = 0;
+    if (reserve_window(&base) || map_window(base) || !pc_bind_window(base))
+        return 100;
+    put(0x80002000, 7);
+    put(0x80002020, 0x80010000u);
+    put(0x80002024, 0x80010010u);
+    put(0x80002028, 0x80010010u);
+    int bad = run(pc_ptr(0x80001000)) != 28;
+    bad += word(0x80002000, 27) + word(0x80002004, 0x80001000) + word(0x80002010, 1);
+    bad += word(0x80001000, 0x80010010u) + word(0x80001008, 0);
+    return bad;
+}
+"""
+
 ARM = "aarch64-apple-darwin"
 
 
@@ -112,11 +194,13 @@ class Addr32(unittest.TestCase):
 
     def compile_args(self, generated: Path):
         return ["clang", f"--target={ARM}", "-ffp-contract=off", "-funsigned-char", "-fwrapv", "-w",
-                f"-I{generated}", f"-I{build_game.ROOT / 'port' / 'include'}", "-include", "pc/memory.h"]
+                f"-I{generated}", f"-I{build_game.ROOT / 'port' / 'include'}", "-include", "pc/memory.h",
+                "-include", str(generated / "pc_calls.h")]
 
-    def run_tool(self, root: Path, out: Path, source: str):
+    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None):
         return subprocess.run(
-            [self.binary, "--root", root, "--out", out, "--image", "main", "--", "--target=i686-pc-windows-msvc",
+            [self.binary, "--root", root, "--out", out, "--image", "main", "--object", Path(source).stem,
+             *(["--symbols", symbols] if symbols else []), "--", "--target=i686-pc-windows-msvc",
              f"-resource-dir={self.resource_dir}", "-w", "-Wno-error=implicit-function-declaration", source],
             cwd=root, capture_output=True, text=True)
 
@@ -130,8 +214,9 @@ class Addr32(unittest.TestCase):
             for out in outs:
                 self.assertEqual(self.run_tool(root, out, "unit.c").returncode, 0)
             self.assertEqual(tree(outs[0]), tree(outs[1]))
-            self.assertEqual(tree(outs[0]), {"unit.c": (root / "unit.c").read_bytes(),
-                                             "unit.h": (root / "unit.h").read_bytes()})
+            self.assertEqual(set(tree(outs[0])), {"unit.c", "unit.h", "pc_calls.h"})
+            self.assertEqual(tree(outs[0])["unit.c"], (root / "unit.c").read_bytes())
+            self.assertEqual(tree(outs[0])["unit.h"], (root / "unit.h").read_bytes())
 
     def test_implicit_declaration_stops(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -170,6 +255,57 @@ class Addr32(unittest.TestCase):
             subprocess.run([*self.compile_args(generated), "-O1", *sources, "-o", exe], env=self.env, check=True,
                            capture_output=True, text=True)
             self.assertEqual(subprocess.run([exe]).returncode, 0)
+
+    @unittest.skipUnless(platform.system() == "Darwin" and platform.machine() == "arm64", "needs macOS ARM64")
+    def test_functions_and_statics_use_psx_addresses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            (root / "unit.c").write_text(CALLS_UNIT)
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            outs = [Path(tmp) / "a", Path(tmp) / "b"]
+            for out in outs:
+                proc = self.run_tool(root, out, "unit.c", symbols)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(tree(outs[0]), tree(outs[1]))
+            generated = outs[0]
+            self.assertIn("int32_t pc_call_i32_i32(uint32_t fn, int32_t a1);", (generated / "pc_calls.h").read_text())
+            dump = ["-c", "-o", "/dev/null", "-Xclang", "-fdump-record-layouts"]
+            original = subprocess.run(["clang", "--target=i686-pc-windows-msvc", "-w", *dump, root / "unit.c"],
+                                      capture_output=True, text=True, env=self.env, check=True)
+            rewritten = subprocess.run([*self.compile_args(generated), *dump, generated / "unit.c"],
+                                       capture_output=True, text=True, env=self.env)
+            self.assertEqual(rewritten.returncode, 0, rewritten.stderr)
+            self.assertEqual(layout_differences(original.stdout, rewritten.stdout), [])
+            (Path(tmp) / "main.c").write_text(CALLS_MAIN)
+            exe = Path(tmp) / "check"
+            sources = [Path(tmp) / "main.c", generated / "unit.c", build_game.ROOT / "tools" / "window_macos.c",
+                       build_game.ROOT / "port" / "src" / "address.c"]
+            subprocess.run([*self.compile_args(generated), "-O1", *sources, "-o", exe], env=self.env, check=True,
+                           capture_output=True, text=True)
+            self.assertEqual(subprocess.run([exe]).returncode, 0)
+
+    def test_unsafe_function_and_native_addresses_stop(self):
+        cases = {
+            "int g(int (*f)())\n{\n    return f(1);\n}\n": "bad.c:3:12: addr32: indirect call without a prototype",
+            "struct S { int (*cb)(int); };\nint h(int x) { return x; }\n"
+            "void g(struct S *s)\n{\n    s->cb = h;\n}\n": "bad.c:5:13: addr32: function 'h'",
+            "struct S { char *p; };\nvoid g(struct S *s)\n{\n    s->p = \"x\";\n}\n":
+                "bad.c:4:12: addr32: address of a string literal",
+        }
+        for source, message in cases.items():
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "src"
+                root.mkdir()
+                (root / "bad.c").write_text(source)
+                symbols = Path(tmp) / "main.tsv"
+                symbols.write_text("")
+                out = Path(tmp) / "out"
+                proc = self.run_tool(root, out, "bad.c", symbols)
+                self.assertEqual(proc.returncode, 1)
+                self.assertIn(message, proc.stderr)
+                self.assertFalse(out.exists() and any(out.rglob("*")))
 
     def test_macro_with_conflicting_expansions_stops(self):
         with tempfile.TemporaryDirectory() as tmp:

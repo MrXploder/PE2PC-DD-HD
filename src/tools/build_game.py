@@ -276,7 +276,8 @@ def addr32_args(unit: dict, resource_dir: str) -> list[str]:
 def run_addr32(binary: Path, unit: dict, image: str, resource_dir: str, measure: bool) -> tuple[str, str, str]:
     out = ADDR32_OUT / image / unit["object"]
     symbols = [ROOT / "snapshot" / "symbols" / f"{n}.tsv" for n in dict.fromkeys([image, "main"])]
-    cmd = [binary, "--root", ROOT, "--out", out, "--image", image, *(["--keep-output"] if measure else []),
+    cmd = [binary, "--root", ROOT, "--out", out, "--image", image, "--object", unit["object"],
+           *(["--keep-output"] if measure else []),
            *(a for s in symbols for a in ("--symbols", s)), "--", *addr32_args(unit, resource_dir)]
     proc = subprocess.run([str(c) for c in cmd], cwd=DECOMP, capture_output=True, text=True, errors="replace")
     return image, unit["object"], proc.stderr if proc.returncode else ""
@@ -290,7 +291,8 @@ def addr32_compile_args(generated: Path, unit: dict, profile: str) -> list:
     mapped = [generated / p.resolve().relative_to(root) if p.resolve().is_relative_to(root) else p
               for p in INCLUDES]
     args = [*flags, "--target=aarch64-apple-darwin", "-ffp-contract=off", "-ferror-limit=0",
-            *(f"-I{p}" for p in mapped), f"-I{ROOT / 'port' / 'include'}", "-include", "pc/memory.h"]
+            *(f"-I{p}" for p in mapped), f"-I{ROOT / 'port' / 'include'}", "-include", "pc/memory.h",
+            "-include", generated / "pc_calls.h"]
     for name, value in unit["defines"].items():
         args.append(f"-D{name}" if value is None else f"-D{name}={value}")
     return args
