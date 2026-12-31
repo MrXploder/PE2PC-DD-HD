@@ -2,6 +2,10 @@
 
 Guía para agentes de código que trabajan en este proyecto.
 
+## Git
+
+Trabajar en la copia principal del repositorio. Crear un worktree solo cuando sea estrictamente necesario. Al terminar, conservar los resultados útiles en `.local-codex/` de la copia principal y retirar el worktree temporal tras comprobar que no quedan cambios pendientes.
+
 ## Delegación
 
 Cuando haya trabajo independiente que convenga ejecutar en paralelo, el agente principal delega sin esperar una petición adicional del usuario.

@@ -10,7 +10,7 @@ Fase 0 completa en la Deck con el alcance acordado sin discos. Quedan 28 tareas 
 
 - [Comandos y requisitos](src/docs/engine/CASES.md). Usar `./build.sh --quick` para una pasada y `./build.sh --extended` para repetir, comparar y probar los recursos disponibles. Revisar `omisiones.log` en cada lote. Con las cinco entradas y Vulkan, las dos pasadas ampliadas dieron 120 pruebas correctas cada una. Pasaron las 604 unidades de C, 12 pruebas de Python y 4 del importador. Coincidieron los 12 casos sintéticos repetidos y los 16 externos de A y B.
 - Controles negativos separados. Se rechazaron registros ausentes, truncados, alterados y omitidos, así como cuatro combinaciones incompatibles de opciones. Sin recursos ni referencias se identificaron siete omisiones. Los recorridos, la revisión visual, el audio real y la lectura cruzada quedan pendientes.
-- Se usó el worktree de pruebas `pe2-pruebas/PE2PC-DD-HD`, base `43ebc15` con las fuentes locales sincronizadas. Registros de la rápida en `.local-codex/validacion.o_bczxbv/` y de la ampliada en `.local-codex/validacion.c5s56d5e/` de esa copia. A y B conservaron sus huellas. No se instaló ningún ejecutable.
+- Se usó el worktree de pruebas `pe2-pruebas/PE2PC-DD-HD`, base `43ebc15` con las fuentes locales sincronizadas. Se retiraron los dos worktrees temporales de la fase 0. Los registros se conservaron en la copia principal, en `.local-codex/fase08/validacion.o_bczxbv/` para la rápida y `.local-codex/fase08/validacion.c5s56d5e/` para la ampliada. A y B conservaron sus huellas. No se instaló ningún ejecutable.
 
 ### 0.7 · Recorridos breves
 
@@ -41,7 +41,7 @@ Al empezar, `64bits` en `43ebc159d29055de1278160cae014234469de27c`, árbol limpi
 ### 0.1 · Dos ejecutables i686
 
 - **A**, instalado, versión 0.9.3, revisión incrustada `e7f825d67`. 27 395 072 bytes, 30 de diciembre a las 14:09:17 −03. CodeView solo indica `pe2.pdb`. El perfil se confirmó por coincidencia con `src/target/i686-pc-windows-msvc/release/pe2.exe`. Sin binario debug ni coincidencias entre los 15 respaldos. SHA-256 antes y después de las pruebas, `66489786eb7faf964650d7ef98b1f8820981edffcf0a36f7d3b62d595459b8a8`.
-- **B**, base de `64bits` y `master` en `5732c234017d93a1e199d870a5cb588c76c7851c`. Copia de trabajo independiente `pe2-fase0/PE2PC-DD-HD`, sin rama ni cambios locales. Versión 0.9.3, 27 390 464 bytes. Salida inicial en `src/target/i686-pc-windows-msvc/release/pe2.exe` de esa copia. SHA-256 `cd7c1c00aec7832b7c6d143098978e71c53aa4c9e7b59a076e24cf2a52309163`.
+- **B**, base de `64bits` y `master` en `5732c234017d93a1e199d870a5cb588c76c7851c`. Se compiló en la copia temporal `pe2-fase0/PE2PC-DD-HD`, ya retirada. Versión 0.9.3, 27 390 464 bytes. Salida inicial en `src/target/i686-pc-windows-msvc/release/pe2.exe` de esa copia. SHA-256 `cd7c1c00aec7832b7c6d143098978e71c53aa4c9e7b59a076e24cf2a52309163`.
 - La revisión incrustada de A no basta para reconstruirlo. Su huella coincide con la instalación de capturas finales registrada en `master` (`72f9b31:sync/20261230-capturas/verified.sha256`). El árbol `src` de la revisión antigua es idéntico al de la base de B. Los cambios de captura de `72f9b31` quedan fuera de B. Tenerlo en cuenta al comparar imágenes.
 
 ### Configuración de A
@@ -75,7 +75,7 @@ Para repetir las pruebas adicionales, desde la raíz de B cargar `source toolcha
 
 **Fallo previo del diagnóstico.** Con `--show 604` se confirmaron 416 unidades sin includes de `assets/` y dos conflictos de sección en una misma unidad, `src/gameplay/item_panels.c`, líneas 339 y 347. La prueba de control con las opciones reales de compilación dio 604/604. Se conservan ambos resultados de 0.2. La corrección de 0.5 incorpora esas opciones al diagnóstico.
 
-**Referencia para comparar.** Usar `.local-codex/fase0/B-release.exe`, copia verificada de la primera compilación. Los comandos posteriores volvieron a enlazar B. La salida final del worktree tiene SHA-256 `f38e153a26fdc168aee1228672779cef52901ebada632f280ab3cb35063f60a4`. Solo difieren 12 bytes en las fechas de las cabeceras y el identificador CodeView. Ambos árboles seguían limpios después de las pruebas, antes de editar la documentación.
+**Referencia para comparar.** Usar `.local-codex/fase0/B-release.exe`, copia verificada de la primera compilación. Los comandos posteriores volvieron a enlazar B. La salida final del worktree tenía SHA-256 `f38e153a26fdc168aee1228672779cef52901ebada632f280ab3cb35063f60a4`. Solo difieren 12 bytes en las fechas de las cabeceras y el identificador CodeView. Ambos árboles seguían limpios después de las pruebas, antes de editar la documentación.
 
 ### Preferencias del usuario
 
