@@ -74,3 +74,17 @@ El ejecutor genera una sola vez las entradas sintéticas, comprueba sus huellas 
 | `prepare`, `finish`, `mod`, `cache` | Preparación y acabado de una textura, comparación con un fondo y una textura sintéticos, dimensiones y contenido de las cachés RGBA. |
 
 Se comparan los campos lógicos y las huellas de las salidas, con tiempos y mensajes de entorno separados. Los casos negativos deben devolver 1. Se comprueba también el estado final de cada caso, ya que dos fallos idénticos pueden coincidir. Las pruebas internas instrumentadas se ejecutan aparte. Las cámaras, máscaras y recorridos que dependen de discos necesitan una sesión local con los recursos del usuario.
+
+## Recorridos breves en la Deck
+
+El usuario ejecuta estos comandos desde la raíz con Proton y la instalación local. Cada grabación necesita una carpeta nueva. Al terminar el tramo, cerrar el programa normalmente. La reproducción se cierra sola. Para repetir con otra referencia, indicar su ruta mediante `--exe`.
+
+```bash
+python3 src/tools/replay_session.py record .local-codex/tramo-01
+python3 src/tools/replay_session.py replay .local-codex/tramo-01
+python3 src/tools/replay_session.py replay .local-codex/tramo-01 --exe .local-codex/fase0/B-release.exe
+```
+
+Sin opciones se parte de una tarjeta vacía, sin mods, a 8×. Al grabar, `--card ruta.mcd` copia una tarjeta de 128 KiB y `--mods` copia los mods locales. Reservar espacio para una copia de los mods en la carpeta de referencia y otra por ejecución. El perfil inicial, los controles y la tarjeta se comprueban por SHA-256. Cada ejecución tiene su propio ejecutable, prefijo, configuración, tarjeta de trabajo y `session.log`. Conservar la carpeta completa fuera de Git.
+
+El código 1 indica una diferencia de posición, orientación o temporización. El 2 indica un error de ejecución o una reproducción sin confirmar, incluido el límite de 600 segundos, ajustable con `--timeout`. El 0 al reproducir confirma el inicio y el final esperados sin diferencias notificadas. El número de posiciones indica cuántas se grabaron. El programa no confirma cada comparación individual. Con cero posiciones solo se comprueba el recorrido de los controles y su temporización. La presentación, el audio y el guardado requieren comprobaciones aparte.

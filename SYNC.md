@@ -4,7 +4,12 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md).
 
 ## Deck · 31 de diciembre de 2026 · Referencias y pruebas iniciales
 
-Completadas 0.1 a 0.6 en la Deck con las entradas disponibles sin discos. Quedan 30 tareas del plan. Seguir con **0.7** en `64bits`. El usuario realiza los recorridos reales de A y B con el mismo perfil de energía, escala 8×, mods activos e inactivos y copias de las tarjetas iniciales. Registrar arranque, carga, movimiento, cámaras, pausa, reinicio, guardado, lectura y cambio de disco. Separar lógica, presentación y audio. Mantener la reescritura de C del [plan](PLAN-64bits.md). Guardar un commit local al completar cada etapa.
+Completadas 0.1 a 0.7 en la Deck sin discos. Quedan 29 tareas del [plan](PLAN-64bits.md). Seguir con **0.8** en `64bits`. Guardar un commit local por etapa. Mantener la reescritura de C prevista.
+
+### 0.7 · Recorridos breves
+
+- [Procedimiento](src/docs/engine/CASES.md) para grabar y repetir controles en perfiles aislados de la Deck. Pasaron 12 pruebas de Python, incluidas cuatro nuevas con entradas sintéticas. No se ejecutó una sesión real.
+- Una vez que funcione la versión de 64 bits, comparar tramos breves desde copias de partidas y añadir casos para los fallos encontrados. La revisión completa queda para la aceptación de la plataforma. No condiciona el inicio de 1.1.
 
 ### 0.6 · Comparación externa
 

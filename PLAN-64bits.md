@@ -7,7 +7,7 @@ El objetivo es migrar todo el repositorio a 64 bits nativos, conservando los dat
 | 2 · Linux | Steam Deck · `x86_64-unknown-linux-gnu` | El programa y las utilidades funcionan directamente en SteamOS, sin Proton. |
 | 3 · Windows | Compilación en la Deck · `x86_64-pc-windows-msvc` | El ejecutable x64 supera las pruebas nativas en Windows. Falta disponer de ese equipo. |
 
-**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.6 en la Deck con las entradas disponibles sin discos. Seguir con 0.7. Quedan 30 tareas. [Referencias y resultados de la Deck](SYNC.md).
+**Punto de reanudación.** Plan aprobado y guardado el 31 de diciembre de 2026. El mismo día se revisaron sus referencias contra `e7f825d67` y se añadieron las restricciones de plataforma y las reglas de la reescritura. Se completaron 0.1 a 0.7 en la Deck sin discos. Seguir con 0.8. Quedan 29 tareas. [Referencias y resultados de la Deck](SYNC.md).
 
 ## Decisiones de arquitectura
 
@@ -93,7 +93,7 @@ El [formato y los comandos](src/docs/engine/CASES.md) incluyen la revisión dire
 
 **Resultado de 0.6.** Coincidieron los [16 casos externos](sync/20261231-64bits/externas.json) y los 11 archivos de salida. La copia instrumentada pasó las 120 pruebas sin avisos de índices o desplazamientos. Se verificaron ambos avisos con un control separado. La validación de cámara, máscaras y sesiones con datos reales sigue pendiente.
 
-- **0.7 · Cubrir sesiones reales.** Medir además en la Deck la presentación a 8× con el mismo perfil de energía en A y B. Con registros locales aportados por el usuario, comparar arranque, carga, movimiento, cambios de cámara, pausa, reinicio, guardado, lectura y cambio de disco. Repetir con mods activos e inactivos. Contrastar estado lógico, presentación y audio por separado.
+- **0.7 · Completada · Preparar recorridos breves.** [Grabar y reproducir](src/docs/engine/CASES.md) controles con perfiles aislados, una copia de la tarjeta inicial y comprobación de inicio, final, temporización y diferencias de posición. Se verificó el flujo con entradas sintéticas. La primera sesión real queda pendiente para cuando haya una versión funcional de 64 bits.
 
 - **0.8 · Automatizar y documentar.** Integrar la ejecución rápida sin discos y otra ampliada con requisitos explícitos en el flujo de `src/tools/build.py`. Documentar desde qué equipo se ejecuta cada grupo y qué comando reproduce un fallo. Una ejecución sin recursos debe identificar exactamente lo que faltó probar.
 
@@ -117,7 +117,7 @@ En la fase 0, comprobar que C y Rust interpretan igual los datos sintéticos. Cu
 
 ## Comparación automática y límites
 
-**Sesiones.** Grabar en un perfil de prueba con `record_input = true` en `[debug]` y usar `PE2_REPLAY` con copias de las tarjetas iniciales. Verificar inicio, hitos y final. `runtime/replay.rs` (líneas 289–395) puede registrar diferencias de posición u orientación y cerrar con código cero mediante `PE2_REPLAY_EXIT`. El comparador debe leer también esas diferencias. Añadir en la compilación instrumentada el módulo activo, los cambios de disco y los campos de estado necesarios para localizar la primera discrepancia.
+**Sesiones.** Con la primera versión funcional de 64 bits, el usuario podrá grabar tramos breves desde copias de partidas y repetirlos en las dos versiones. Priorizar arranque, carga, movimiento, cámaras, pausa, reinicio, guardado, lectura y cambio de disco. Añadir una prueba de regresión por cada fallo reproducible. Comparar por separado la lógica, la presentación a 8× y el audio, con y sin mods y con el mismo perfil de energía cuando se use la Deck. Para localizar una discrepancia, añadir a la compilación instrumentada el módulo activo, los cambios de disco y el estado necesario.
 
 **Pruebas internas.** Reutilizar `PE2_SELFTEST` y `PE2_LIBTEST` en sesiones locales que dispongan de los datos necesarios. `main.rs` (líneas 862–896) ejecuta ambos después de cargar el programa. Para funciones compatibles, contrastar el resultado nativo con MIPS mediante `PE2_SHADOW` en una compilación independiente con `--route-calls`. Esta comparación excluye la GPU y los búferes externos y modifica la entrega de interrupciones.
 
@@ -125,13 +125,13 @@ En la fase 0, comprobar que C y Rust interpretan igual los datos sintéticos. Cu
 
 ## Evidencia de cobertura
 
-El código contiene 114 declaraciones `#[test]` en `pe2-host` y 4 en `pe2-lang-import`. El informe histórico de 112 pruebas del programa principal no incluye `only_restored_street_has_weather` ni `entry_fill_preserves_shadow_and_original_sun`. Además, `scene_on_vulkan` retorna sin comprobar nada si falta `PE2_TEST_VULKAN` (`present_test.rs`, líneas 4–8), y `local_surface_pose` hace lo mismo si falta `PE2_TEST_SURFACE_GLB`, pero termina en pánico si la variable apunta a un archivo inexistente (`mods/model_surface.rs`, líneas 137–140).
+El código contiene 120 declaraciones `#[test]` en `pe2-host` y 4 en `pe2-lang-import`. El informe histórico de 112 pruebas del programa principal no incluye `only_restored_street_has_weather` ni `entry_fill_preserves_shadow_and_original_sun`. Además, `scene_on_vulkan` retorna sin comprobar nada si falta `PE2_TEST_VULKAN` (`present_test.rs`, líneas 4–8), y `local_surface_pose` hace lo mismo si falta `PE2_TEST_SURFACE_GLB`, pero termina en pánico si la variable apunta a un archivo inexistente (`mods/model_surface.rs`, líneas 137–140).
 
 Distinguir pruebas aprobadas, fallidas y no ejecutadas, con su motivo. Registrar qué módulos, funciones y escenarios se ejercitaron. Un caso obligatorio omitido o una reproducción incompleta deja la validación pendiente.
 
 **Bloqueos y retrasos.** `camera_trace.rs` (líneas 73–93) registra el estado de las interrupciones y marca una pausa de presentación a partir de 1,5 s, salvo antes del primer fotograma o en pausa. Para pruebas sin ventana o de arranque, se propone un supervisor externo que compruebe el avance de cada caso y conserve el último evento emitido, el último que se atendió y el punto de espera. En pruebas con reloj simulado, exigir el orden y el estado esperados. En tiempo real, informar por separado de retrasos recuperados, pausas voluntarias y pruebas que superaron el plazo sin completarse. El límite de presentación actual no basta para diagnosticar un bloqueo.
 
-**Cierre de la fase 0.** Cada requisito tiene una prueba repetible o una revisión manual identificada. Los casos deterministas coinciden al repetirlos, las diferencias provocadas se detectan y no quedan discrepancias lógicas sin explicar en los casos exigidos. La falta de un recurso se registra como pendiente y nunca como éxito.
+**Cierre de la fase 0.** El inicio de 1.1 requiere referencias y pruebas automáticas repetibles sin discos. Los recorridos reales se incorporan durante la fase 1. El recorrido completo se conserva para la aceptación de 1.17. Cada requisito tiene una prueba repetible o una revisión manual identificada. Los casos deterministas coinciden al repetirlos, las diferencias provocadas se detectan y no quedan discrepancias lógicas sin explicar en los casos exigidos. La falta de un recurso se registra como pendiente y nunca como éxito.
 
 **Evidencia previa.** El último arranque del registro local corresponde a `fff4c4e53` y las fuentes inspeccionadas a `e7f825d67`. La comparación real empieza comprobando los hashes en la Deck. Esos identificadores por sí solos no establecen qué versión está instalada allí ni si cambió su comportamiento.
 

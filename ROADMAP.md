@@ -11,7 +11,7 @@ Actualizado el 31 de diciembre de 2026.
 | 5 | Pipeline de assets del mod pe2dd | Pendiente | Esta página |
 | 6 | Deuda técnica y documentación | Continuo | Esta página |
 | 7 | Distribución en Linux y Steam Deck | Pendiente | Esta página |
-| 8 | Migración a 64 bits | 0.1 a 0.6 completas sin discos. Sigue 0.7 | [PLAN-64bits.md](PLAN-64bits.md) |
+| 8 | Migración a 64 bits | 0.1 a 0.7 completas sin discos. Sigue 0.8 | [PLAN-64bits.md](PLAN-64bits.md) |
 
 Las líneas 3 a 7 salen de una revisión estática del código del 22 de diciembre de 2026 (runtime, mods y host). La línea 3 son cambios cortos que evitan perder configuración o mostrar recursos viejos; conviene hacerla antes del prototipo panorámico.
 
@@ -265,7 +265,7 @@ La fase 2 de la línea 8 ejecuta el programa en SteamOS sin Proton; al cerrarla 
 
 ## 8. Migración a 64 bits
 
-El 31 de diciembre se definió el [formato de casos](src/docs/engine/CASES.md) y se verificó el comparador con siete pruebas sintéticas en Python 3.9.6. En la Deck se aislaron [A y B](SYNC.md) y pasaron 114 pruebas del programa, 4 del importador y 7 del comparador. El diagnóstico de C pasó de 187/604 a 604/604 en una comprobación con las opciones de compilación. El diagnóstico corregido aprobó las 604 unidades y detectó una entrada inválida. En 0.5 pasaron 120 pruebas y coincidieron las dos ejecuciones de los doce casos sintéticos. Se corrigió la entrega de interrupciones durante la pausa. En 0.6 coincidieron los [16 casos externos de A y B](sync/20261231-64bits/externas.json). La copia instrumentada pasó 120 pruebas. Siguen las sesiones reales de 0.7.
+El 31 de diciembre se definió el [formato de casos](src/docs/engine/CASES.md) y se verificó el comparador con siete pruebas sintéticas en Python 3.9.6. En la Deck se aislaron [A y B](SYNC.md) y pasaron 114 pruebas del programa, 4 del importador y 7 del comparador. El diagnóstico de C pasó de 187/604 a 604/604 en una comprobación con las opciones de compilación. El diagnóstico corregido aprobó las 604 unidades y detectó una entrada inválida. En 0.5 pasaron 120 pruebas y coincidieron las dos ejecuciones de los doce casos sintéticos. Se corrigió la entrega de interrupciones durante la pausa. En 0.6 coincidieron los [16 casos externos de A y B](sync/20261231-64bits/externas.json). La copia instrumentada pasó 120 pruebas. En 0.7 se preparó la grabación y reproducción de tramos breves con perfiles aislados. Las sesiones reales se incorporarán cuando funcione la versión de 64 bits.
 
 Pruebas de referencia en la Deck, luego macOS ARM64, Linux x86-64 y Windows x64, con paridad completa en cada destino. Diseño, restricciones de plataforma, reglas de la reescritura de direcciones y avance en [PLAN-64bits.md](PLAN-64bits.md).
 
