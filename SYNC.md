@@ -2,18 +2,17 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
+## Deck · 31 de diciembre de 2026 · Comprobación i686 de 1.5
+
+Siguiente paso en un Mac, [1.6 · Resolver llamadas nativas](PLAN-64bits.md). Mantener un commit local por etapa. Quedan 23 tareas.
+
+- Rama `64bits`, revisión `8e5c4384e9bdae7394efb9c2186d3218b11d13c1`. Registros en `.local-codex/fase15-deck/`.
+- `./build.sh --no-install` generó un PE32 i386 en release. Pasaron formato, Clippy y 120 pruebas del programa con `./build.sh --check --test`. En el primer intento el entorno de solo lectura impidió abrir `dist.lock` antes de ejecutar las pruebas. La repetición con acceso a ese archivo terminó sin fallos.
+- `./build.sh --quick` pasó las 604 unidades de C, 120 pruebas del programa, 4 del importador y 21 de Python (12 en 0.8). Los doce registros sintéticos coincidieron con la pasada rápida de 0.8 mediante `compare_cases.py`, excluidos los tiempos. Mismas omisiones en `omisiones.log`, incluidos Vulkan, recursos opcionales, repetición y casos externos. Sin fallos nuevos.
+- El SHA-256 de `pe2.exe` antes y después fue `66489786eb7faf964650d7ef98b1f8820981edffcf0a36f7d3b62d595459b8a8`. Sin instalación ni acceso a discos.
+- Clang 22.1.8. En `toolchain/sysroot` está `usr/include/clang/Tooling/Tooling.h` y falta `libclangTooling.a`. La preparación de `test_addr32.Addr32` omitió sus siete pruebas porque busca `xcrun` en la Deck.
+
 ## M5 · 31 de diciembre de 2026 · 1.5 completa
-
-Siguiente: en la Deck, comprobar i686 con los cambios de 1.5 (abajo). Después, [1.6](PLAN-64bits.md) en un Mac. Mantener un commit local por etapa. Quedan 23 tareas.
-
-### Tarea para la Deck
-
-Rama `64bits` con los commits de 1.5 (del `6a5fb649` al último). 1.5 cambió código que también usa la referencia i686: `port/include/pc/memory.h` (sin `<stddef.h>`, con `pc_low` y `pc_post_add`), la rama `PC_PORT` de `decomp/include/main/scratch.h` y de `tmdCreateModel` en `decomp/src/main/tmd.c`, y `mods/models.rs`, que ahora lee `TmdSource` con `mods/tmd_source.rs`. En el Mac solo se pudo comprobar la sintaxis i686 de las 604 unidades.
-
-1. Registrar la revisión y el SHA-256 de `pe2.exe` instalado (A, `66489786eb7f…`) antes y después. No instalar nada.
-2. `./build.sh --no-install`, `./build.sh --check --test` y `./build.sh --quick`. Comparar con 0.8 (120 pruebas del programa, 604 unidades, 4 del importador). Separar fallos nuevos de los previos.
-3. Solo informar, sin instalar nada: si `toolchain/sysroot` trae `libclangTooling.a` y `clang/Tooling/Tooling.h` del LLVM 22.1.8, necesarios para compilar `tools/addr32` en la Deck.
-4. Reescribir esta sección con los resultados, y dejar los registros en `.local-codex/fase15-deck/`.
 
 ### 1.5 · Conversión híbrida
 
@@ -29,7 +28,7 @@ Rama `64bits` con los commits de 1.5 (del `6a5fb649` al último). 1.5 cambió c�
 ### 1.4 · Direcciones de datos
 
 - [Contrato y límites](src/docs/engine/ABI.md). Pasaron cinco procesos por perfil con `./build.sh --pilot` y `./build.sh --pilot --profile debug`. Cada proceso reservó dos ventanas independientes de 4 GiB. Coincidieron las palabras originales. Se probaron los tres espejos desde cero, nulo opcional, área temporal, límites, alineación, punteros externos, desactivación y liberación.
-- Pasaron 21 pruebas de Python, el formato de Rust y la comprobación sintáctica de 604 unidades i686. Evidencias en `.local-codex/fase14/`. Falta compilar y ejecutar el host i686 en la Deck tras cambiar los accesos Rust. El piloto ARM64 enlaza el módulo de memoria, no el host completo. Sin instalación ni discos.
+- Pasaron 21 pruebas de Python, el formato de Rust y la comprobación sintáctica de 604 unidades i686. Evidencias en `.local-codex/fase14/`. La comprobación i686 de 1.5 incluye estos cambios de Rust. El piloto ARM64 enlaza el módulo de memoria, no el host completo. Sin instalación ni discos.
 - Antes de usar el intérprete en 64 bits, asignar su pila dentro de la ventana. El vector actual de `pc_mips_call` se rechaza si queda fuera. Las llamadas de código se tratan en 1.6. La integración del arranque y de los punteros persistentes del host queda para 1.10 y el diagnóstico para 1.11.
 
 ### 1.3 · Inventario de 32 bits
