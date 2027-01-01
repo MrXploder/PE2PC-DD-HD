@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Rewrite the game's native objects for the identity-mapped PSX memory model.
+"""Build PSX image tables and rewrite i386 objects for the identity-mapped port.
+
+Native 64-bit builds supply C names and call signatures from the source
+converter. They use the same image metadata without rewriting objects.
 
 The port runs the decompiled C natively but keeps the PlayStation's memory map:
 PSX RAM is mapped at its original address (0x80000000), and every global the
@@ -34,6 +37,7 @@ import argparse
 import collections
 import concurrent.futures
 import functools
+import io
 import json
 import os
 import re
@@ -48,6 +52,14 @@ OBJ_DIR = ROOT / "build" / "obj"
 LINK_DIR = ROOT / "build" / "link"
 MAIN = "main"
 MAIN_IMAGE = "SLUS_010.42"
+
+I686 = "i686-pc-windows-msvc"
+C_PREFIX = {
+    I686: "_",
+    "aarch64-apple-darwin": "_",
+    "x86_64-unknown-linux-gnu": "",
+    "x86_64-pc-windows-msvc": "",
+}
 
 # i386 COFF relocation types.
 REL_I386_DIR32 = 0x06
@@ -332,12 +344,15 @@ class CoffWriter:
 
 
 # --------------------------------------------------------------------------
-# Rewriting
+# C names and their spelling in each target's object files
 
 
-def c_name(sym: str) -> str:
-    """i386 C symbols carry a leading underscore."""
-    return sym[1:] if sym.startswith("_") else sym
+def object_symbol(name: str, target: str) -> str:
+    return C_PREFIX[target] + name
+
+
+def c_name(sym: str, target: str = I686) -> str:
+    return sym.removeprefix(C_PREFIX[target])
 
 
 def native_runtime_names() -> set[str]:
@@ -352,21 +367,21 @@ def native_runtime_names() -> set[str]:
 
 
 def psx_sym(addr: int) -> str:
-    return f"_psx_{addr:08X}"
+    return f"psx_{addr:08X}"
 
 
 def pcjmp_sym(addr: int) -> str:
     """Trampoline that jumps to a PSX address. Calls (REL32) must not target
     an absolute symbol directly: MSVC's linker adds the image base to it."""
-    return f"_pcjmp_{addr:08X}"
+    return f"pcjmp_{addr:08X}"
 
 
 def native_fn(image: str, addr: int, name: str) -> str:
-    return f"_pcfn_{image}_{addr:08X}_{name}"
+    return f"pcfn_{image}_{addr:08X}_{name}"
 
 
 def runtime_fn(name: str) -> str:
-    return f"_pcrt_{name}"
+    return f"pcrt_{name}"
 
 
 def skip_symbol(s: CoffSym) -> bool:
@@ -387,23 +402,13 @@ class Result:
     section_relative: int = 0
 
 
-class Linker:
-    def __init__(self, units: list[dict], route_calls: bool = False):
-        self.units = units
-        self.route_calls = route_calls
+class ImageCatalog:
+    """PSX symbol tables, independent of the native compiler and object format."""
+
+    def __init__(self, units: list[dict]):
         images = sorted({img for u in units for img in u["overlays"]})
         with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
             self.elf = dict(zip(images, pool.map(lambda i: ImageSymbols(elf_symbols(i)), images)))
-        # Which images define each global natively (from the objects themselves).
-        self.native: dict[str, set[str]] = collections.defaultdict(set)
-        self.objects: dict[str, Coff] = {}
-        with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
-            for u, coff in zip(units, pool.map(lambda u: read_coff(OBJ_DIR / f"{u['object']}.o"), units)):
-                self.objects[u["object"]] = coff
-                for s in coff.syms:
-                    if not skip_symbol(s) and s.storage == CLASS_EXTERNAL and s.section > 0:
-                        for img in u["overlays"]:
-                            self.native[c_name(s.name)].add(img)
 
     def fallback_address(self, name: str, image: str) -> int | None:
         """Address of a global the PSX image has no symbol of its own for.
@@ -431,6 +436,31 @@ class Linker:
             for m in re.finditer(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", path.read_text(encoding="utf-8"), re.M):
                 out[m.group(1)] = int(m.group(2), 16)
         return out
+
+    @functools.cached_property
+    def main_end(self) -> int:
+        end = self.elf[MAIN].address("main_VRAM_END")
+        if end is None:
+            raise SystemExit("main image lacks main_VRAM_END")
+        return end
+
+
+class Linker(ImageCatalog):
+    """i686 COFF rewriting. Only this path needs native object relocations."""
+
+    def __init__(self, units: list[dict], route_calls: bool = False):
+        super().__init__(units)
+        self.units = units
+        self.route_calls = route_calls
+        self.native: dict[str, set[str]] = collections.defaultdict(set)
+        self.objects: dict[str, Coff] = {}
+        with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
+            for u, coff in zip(units, pool.map(lambda u: read_coff(OBJ_DIR / f"{u['object']}.o"), units)):
+                self.objects[u["object"]] = coff
+                for s in coff.syms:
+                    if not skip_symbol(s) and s.storage == CLASS_EXTERNAL and s.section > 0:
+                        for img in u["overlays"]:
+                            self.native[c_name(s.name, I686)].add(img)
 
     def library_functions(self) -> list[str]:
         """Routines in the main image with no C body: Psy-Q library code and
@@ -474,13 +504,6 @@ class Linker:
         addr = self.elf[image].address(name) or self.elf[MAIN].address(name)
         return addr is not None and addr >= self.main_end
 
-    @functools.cached_property
-    def main_end(self) -> int:
-        end = self.elf[MAIN].address("main_VRAM_END")
-        if end is None:
-            raise SystemExit("main image lacks main_VRAM_END")
-        return end
-
     def address_anywhere(self, name: str, image: str) -> int | None:
         """Address of a global as seen from `image` (its own ELF first)."""
         addr = self.elf[image].address(name)
@@ -517,7 +540,7 @@ class Linker:
         for s in coff.syms:
             if skip_symbol(s):
                 continue
-            name = c_name(s.name)
+            name = c_name(s.name, I686)
             defined = s.section > 0 or (s.section == 0 and s.value > 0)  # value>0: COMMON
             if defined:
                 is_code = s.section > 0 and bool(coff.section_chars[s.section - 1] & SCN_CNT_CODE)
@@ -533,10 +556,10 @@ class Linker:
                 res.absolutes.add(addr)
                 if is_code:
                     fn = native_fn(image, addr, name)
-                    w.set_symbol(s.index, fn, s.value, s.section, CLASS_EXTERNAL)
+                    w.set_symbol(s.index, object_symbol(fn, I686), s.value, s.section, CLASS_EXTERNAL)
                     res.thunks.append((addr, fn))
                     if dir32.get(s.index):
-                        psx = w.add_undefined(psx_sym(addr))
+                        psx = w.add_undefined(object_symbol(psx_sym(addr), I686))
                         for off in dir32[s.index]:
                             w.retarget(off, psx)
                 else:
@@ -544,10 +567,11 @@ class Linker:
                     # COMDAT section must keep its defining symbol; the linker
                     # drops it as unreferenced) and send every reference to
                     # the PSX address instead.
-                    psx = w.add_undefined(psx_sym(addr))
+                    psx = w.add_undefined(object_symbol(psx_sym(addr), I686))
                     if s.section > 0:
                         remapped_data[s.section].append((s.value, psx))
-                    w.set_symbol(s.index, f"_pcdead_{image}_{addr:08X}_{name}", s.value, s.section,
+                    dead = object_symbol(f"pcdead_{image}_{addr:08X}_{name}", I686)
+                    w.set_symbol(s.index, dead, s.value, s.section,
                                  CLASS_EXTERNAL if s.section > 0 else s.storage)
                     for off in all_refs.get(s.index, []):
                         w.retarget(off, psx)
@@ -580,17 +604,17 @@ class Linker:
                 else:
                     target = None  # port runtime symbol (e.g. pcgte_*) or CRT
                 if target is not None:
-                    w.set_symbol(s.index, target, 0, 0, CLASS_EXTERNAL)
+                    w.set_symbol(s.index, object_symbol(target, I686), 0, 0, CLASS_EXTERNAL)
                     if dir32.get(s.index):
                         if addr is None:
                             res.unresolved.add(name)
                         else:
-                            psx = w.add_undefined(psx_sym(addr))
+                            psx = w.add_undefined(object_symbol(psx_sym(addr), I686))
                             res.absolutes.add(addr)
                             for off in dir32[s.index]:
                                 w.retarget(off, psx)
             elif addr is not None:
-                w.set_symbol(s.index, psx_sym(addr), 0, 0, CLASS_EXTERNAL)
+                w.set_symbol(s.index, object_symbol(psx_sym(addr), I686), 0, 0, CLASS_EXTERNAL)
                 res.absolutes.add(addr)
             elif self.elf[MAIN].lookup(name) is None and not owners:
                 pass  # port runtime / CRT symbol: leave as is
@@ -642,7 +666,7 @@ def masked_fnv(data: bytes, start: int, end: int, masked: list[tuple[int, int]])
     return h
 
 
-def image_fingerprint(linker: "Linker", image: str, thunk_addrs: list[int]) -> tuple[int, int, int, int, int]:
+def image_fingerprint(linker: ImageCatalog, image: str, thunk_addrs: list[int]) -> tuple[int, int, int, int, int]:
     """Load address, size, the size of its constant part and the two hashes
     the runtime uses to recognize `image` in PSX RAM (only hashes reach the
     binary, never image bytes). From the snapshot, if `image` still has the same thunks."""
@@ -673,7 +697,7 @@ def image_fingerprint(linker: "Linker", image: str, thunk_addrs: list[int]) -> t
     return load, size, code_size, masked_fnv(raw, 0, min(PREFIX_BYTES, size), masked), full
 
 
-def image_text_fingerprint(linker: "Linker", image: str, thunk_addrs: list[int]) -> tuple[int, int, int]:
+def image_text_fingerprint(linker: ImageCatalog, image: str, thunk_addrs: list[int]) -> tuple[int, int, int]:
     """Where `image`'s code starts, a hash of its code alone and one of its
     code's first PREFIX_BYTES, for images whose rodata a translation
     rewrote (their texts) while the code stayed the same: where the texts
@@ -703,39 +727,61 @@ def image_text_fingerprint(linker: "Linker", image: str, thunk_addrs: list[int])
     return rodata, masked_fnv(raw, rodata, end, masked), head
 
 
-def write_outputs(results: list[Result], linker: "Linker") -> None:
-    absolutes = sorted({a for r in results for a in r.absolutes})
-    with open(LINK_DIR / "psx_abs.s", "w", newline="\n") as f:
-        f.write("# GENERATED by tools/pclink.py: PSX addresses as absolute symbols.\n")
-        for a in absolutes:
-            f.write(f".globl {psx_sym(a)}\n.set {psx_sym(a)}, 0x{a:08X}\n")
-        # Trampolines for native calls into other images (see pcjmp_sym),
-        # through port/src/dispatch.s. eax is free at a cdecl call.
-        f.write("\n.text\n")
-        for a in sorted({a for r in results for a in r.jumps}):
-            f.write(f".globl {pcjmp_sym(a)}\n{pcjmp_sym(a)}:\n    movl $0x{a:08X}, %eax\n    jmp _pc_psx_dispatch\n")
-
-    by_image: dict[str, list[tuple[int, str]]] = collections.defaultdict(list)
+def image_thunks(results: list[Result]) -> dict[str, list[tuple[int, str]]]:
+    """Sort C names by address, keeping each image's address space separate."""
+    by_image: dict[str, set[tuple[int, str]]] = collections.defaultdict(set)
     for r in results:
-        by_image[r.image].extend(r.thunks)
-    with open(LINK_DIR / "thunks.c", "w", newline="\n") as f:
+        by_image[r.image].update(r.thunks)
+    return {image: sorted(thunks) for image, thunks in sorted(by_image.items())}
+
+
+def fingerprint_inventory(results: list[Result]) -> dict[str, dict]:
+    """Report partial builds without treating incomplete masks as valid hashes."""
+    snapshot = snapshot_fingerprints()
+    out = {}
+    for image, thunks in image_thunks(results).items():
+        addrs = sorted({addr for addr, _ in thunks})
+        out[image] = {"count": len(addrs), "digest": thunks_digest(addrs),
+                      "expected": snapshot[image][5] if image in snapshot else None}
+    return out
+
+
+def write_image_tables(results: list[Result], linker: ImageCatalog, output_dir: Path,
+                       *, signatures: dict[tuple[str, int], str] | None) -> None:
+    """Generate C tables from image metadata. Only i686 omits call signatures."""
+    by_image = image_thunks(results)
+    f = io.StringIO()
+    if signatures is not None:
+        for image, thunks in by_image.items():
+            seen = set()
+            for addr, fn in thunks:
+                if addr in seen:
+                    raise ValueError(f"{image}: multiple bodies at 0x{addr:08X}")
+                seen.add(addr)
+                signature = signatures.get((image, addr))
+                if not signature or not re.fullmatch(r"[a-z0-9_]+", signature):
+                    raise ValueError(f"{image}: missing or invalid signature for {fn} at 0x{addr:08X}")
+    if MAIN not in linker.elf:
+        raise ValueError("image tables require the main image")
+    with f:
         f.write("/* GENERATED by tools/pclink.py: native bodies of each image's functions. */\n")
         f.write('#include "pc/thunks.h"\n\n')
-        for image, thunks in sorted(by_image.items()):
-            for _, fn in sorted(set(thunks)):
-                f.write(f"extern void {fn[1:]}(void);\n")
-        for image, thunks in sorted(by_image.items()):
+        for thunks in by_image.values():
+            for _, fn in thunks:
+                f.write(f"extern void {fn}(void);\n")
+        for image, thunks in by_image.items():
             f.write(f"\nstatic const PcThunk thunks_{image}[] = {{\n")
-            for addr, fn in sorted(set(thunks)):
-                f.write(f"    {{0x{addr:08X}u, {fn[1:]}}},\n")
+            for addr, fn in thunks:
+                signature = "" if signatures is None else f', "{signatures[image, addr]}"'
+                f.write(f"    {{0x{addr:08X}u, {fn}{signature}}},\n")
             f.write("};\n")
         f.write("\nconst PcImageThunks pc_image_thunks[] = {\n")
         fingerprints = []
-        for image, thunks in sorted(by_image.items()):
+        for image, thunks in by_image.items():
             addrs = sorted({a for a, _ in thunks})
             load, size, code_size, prefix_hash, full_hash = image_fingerprint(linker, image, addrs)
             text_start, text_hash, text_prefix_hash = image_text_fingerprint(linker, image, addrs)
-            f.write(f'    {{"{image}", thunks_{image}, {len(set(thunks))}, 0x{load:08X}u, 0x{size:X}u, '
+            f.write(f'    {{"{image}", thunks_{image}, {len(thunks)}, 0x{load:08X}u, 0x{size:X}u, '
                     f'0x{code_size:X}u, 0x{prefix_hash:016X}ull, 0x{full_hash:016X}ull, '
                     f'0x{text_start:X}u, 0x{text_hash:016X}ull, 0x{text_prefix_hash:016X}ull}},\n')
             fingerprints.append(f"{image}\t{load:08X}\t{size:X}\t{code_size:X}\t{prefix_hash:016X}\t"
@@ -760,13 +806,37 @@ def write_outputs(results: list[Result], linker: "Linker") -> None:
         bss_end = main_syms.address("main_BSS_END")
         if None in (entry, bss_start, bss_end):
             raise SystemExit("main image lacks main / main_BSS_START / main_BSS_END")
+        entry_fn = native_fn(MAIN, entry, "main")
+        if signatures is not None and (entry, entry_fn) not in by_image.get(MAIN, []):
+            raise ValueError(f"main: missing entry point {entry_fn}")
         f.write(f"\nconst PcMainImage pc_main_image = {{\n"
-                f"    (int (*)(void)){native_fn(MAIN, entry, 'main')[1:]},\n"
+                f"    (int (*)(void)){entry_fn},\n"
                 f"    0x{bss_start:08X}u,\n"
                 f"    0x{bss_end:08X}u,\n"
                 f"}};\n")
 
-    (LINK_DIR / FINGERPRINTS).write_text("".join(fingerprints), encoding="utf-8", newline="\n")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / "thunks.c").write_text(f.getvalue(), encoding="utf-8", newline="\n")
+        (output_dir / FINGERPRINTS).write_text("".join(fingerprints), encoding="utf-8", newline="\n")
+
+
+def write_outputs(results: list[Result], linker: Linker) -> None:
+    absolutes = sorted({a for r in results for a in r.absolutes})
+    with open(LINK_DIR / "psx_abs.s", "w", newline="\n") as f:
+        f.write("# GENERATED by tools/pclink.py: PSX addresses as absolute symbols.\n")
+        for a in absolutes:
+            symbol = object_symbol(psx_sym(a), I686)
+            f.write(f".globl {symbol}\n.set {symbol}, 0x{a:08X}\n")
+        # Trampolines for native calls into other images (see pcjmp_sym),
+        # through port/src/dispatch.s. eax is free at a cdecl call.
+        f.write("\n.text\n")
+        for a in sorted({a for r in results for a in r.jumps}):
+            symbol = object_symbol(pcjmp_sym(a), I686)
+            dispatch = object_symbol("pc_psx_dispatch", I686)
+            f.write(f".globl {symbol}\n{symbol}:\n    movl $0x{a:08X}, %eax\n    jmp {dispatch}\n")
+
+    write_image_tables(results, linker, LINK_DIR, signatures=None)
+    by_image = image_thunks(results)
 
     # Runtime functions: those the C code calls, plus every other library
     # routine in the main image, so that a native implementation of any of
@@ -794,7 +864,9 @@ def write_outputs(results: list[Result], linker: "Linker") -> None:
                     f"    const unsigned args[10] = {{a0, a1, a2, a3, a4, a5, a6, a7, a8, a9}};\n"
                     f"    return pc_mips_call(0x{addr:08X}u, args);\n"
                     f"}}\n")
-            f.write(f'#pragma comment(linker, "/alternatename:_pcrt_{n}=_pcrt_stub_{n}")\n')
+            impl = object_symbol(runtime_fn(n), I686)
+            stub = object_symbol(f"pcrt_stub_{n}", I686)
+            f.write(f'#pragma comment(linker, "/alternatename:{impl}={stub}")\n')
         f.write("\nconst PcRuntimeFn pc_runtime_fns[] = {\n")
         for n in runtime:
             addr = linker.elf[MAIN].address(n)
@@ -807,7 +879,7 @@ def write_outputs(results: list[Result], linker: "Linker") -> None:
     with open(LINK_DIR / "report.txt", "w", newline="\n") as f:
         f.write(f"objects rewritten: {len(results)}\n")
         f.write(f"absolute PSX symbols: {len(absolutes)}\n")
-        f.write(f"thunks: {sum(len(set(t)) for t in by_image.values())} in {len(by_image)} images\n")
+        f.write(f"thunks: {sum(len(t) for t in by_image.values())} in {len(by_image)} images\n")
         f.write(f"runtime functions (pcrt_): {len(runtime)}\n")
         f.write(f"section-relative data references retargeted: {sum(r.section_relative for r in results)}\n")
         f.write(f"\nunmapped global definitions (no PSX address): {len(unmapped)}\n")
