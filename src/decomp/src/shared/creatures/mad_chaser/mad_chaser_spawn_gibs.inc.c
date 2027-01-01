@@ -40,17 +40,32 @@ static void _madChaserSpawnGibs(Task* task)
     EffectWork* headEffect;
     EffectWork* secondaryEffect;
 
+#ifdef PC_PORT
+    TmdSource* source = &MAD_CHASER_BURST_HEAD_SOURCE;
+    gTaskBank2Descs[TASK_BANK2_BURST_MODEL_PART_SLOT].data.model = source;
+#else
     gTaskBank2Descs[TASK_BANK2_BURST_MODEL_PART_SLOT].data.model = &MAD_CHASER_BURST_HEAD_SOURCE;
+#endif
     headEffect                                                   = effectSpawn(EFFECT_BODY_CHUNK, &task->extra.tmd->coords[MAD_CHASER_BURST_HEAD_BODY_PART], MAD_CHASER_GIB_PARTICLE_SIZE, NULL);
     if (headEffect != NULL) {
         _madChaserBindGibTexture(task, headEffect);
     }
     RANDOM_LCG_ADVANCE();
     if (RANDOM_LCG_DRAW() & 1) {
+#ifdef PC_PORT
+        TmdSource* source = &MAD_CHASER_BURST_ARM_SOURCE;
+        gTaskBank2Descs[TASK_BANK2_BURST_MODEL_PART_SLOT].data.model = source;
+#else
         gTaskBank2Descs[TASK_BANK2_BURST_MODEL_PART_SLOT].data.model = &MAD_CHASER_BURST_ARM_SOURCE;
+#endif
         secondaryEffect                                              = effectSpawn(EFFECT_BODY_CHUNK, &task->extra.tmd->coords[MAD_CHASER_BURST_ARM_BODY_PART], MAD_CHASER_GIB_PARTICLE_SIZE, NULL);
     } else {
+#ifdef PC_PORT
+        TmdSource* source = &MAD_CHASER_BURST_TAIL_SOURCE;
+        gTaskBank2Descs[TASK_BANK2_BURST_MODEL_PART_SLOT].data.model = source;
+#else
         gTaskBank2Descs[TASK_BANK2_BURST_MODEL_PART_SLOT].data.model = &MAD_CHASER_BURST_TAIL_SOURCE;
+#endif
         secondaryEffect                                              = effectSpawn(EFFECT_BODY_CHUNK, &task->extra.tmd->coords[MAD_CHASER_BURST_TAIL_BODY_PART], MAD_CHASER_GIB_PARTICLE_SIZE, NULL);
     }
     if (secondaryEffect != NULL) {

@@ -45,7 +45,7 @@ static void _madChaserDropDeathStart(Task* task)
     };
     MadChaserWork* work;
     Enemy*         enemy;
-#ifdef MAD_CHASER_SHRINK_DEATH_START_HANDLER
+#if defined(MAD_CHASER_SHRINK_DEATH_START_HANDLER) && !defined(PC_PORT)
     Enemy* alertEnemy;
 #endif
 
@@ -53,7 +53,7 @@ static void _madChaserDropDeathStart(Task* task)
     work  = task->work;
     sndEvtRequestScriptStop(((enemy->placeKey >> ENEMY_PLACE_INDEX_SHIFT) << MAD_CHASER_COMMAND_DEATH_SOUND_INSTANCE_SHIFT) | SOUND_MAD_CHASER_ALERT_CRY,
                             MAD_CHASER_COMMAND_DEATH_FADE_UPDATES);
-#ifdef MAD_CHASER_SHRINK_DEATH_START_HANDLER
+#if defined(MAD_CHASER_SHRINK_DEATH_START_HANDLER) && !defined(PC_PORT)
     alertEnemy = task->spawnArg2.pointer;
     if ((gSceneCombatState.madChaserAlertOwner & SCENE_COMBAT_MAD_CHASER_OWNER_MASK) == (alertEnemy->placeKey >> ENEMY_PLACE_INDEX_SHIFT)) {
         gSceneCombatState.madChaserAlertOwner = 0;

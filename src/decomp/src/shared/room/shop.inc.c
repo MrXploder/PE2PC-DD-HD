@@ -1020,6 +1020,13 @@ static void _shopNoticeTask(Task* task)
     }
 }
 
+#ifdef PC_PORT
+static inline const EquipmentWeaponSupply** pc_refill_supply_slot(void)
+{
+    return &SHOP_REFILL_SUPPLY;
+}
+#endif
+
 /// Fully refills each carried weapon's built-in supply and animates its charge.
 ///
 /// `spawnArg2.pointer` borrows the UI object. The service requires at least
@@ -1060,10 +1067,18 @@ static void _shopRefillWeaponSupplyTask(Task* task)
             object->result = USER_INTERFACE_RESULT_CONFIRM;
         } else {
             supply             = equipmentGetWeaponSupply(supplyIndex);
+#ifdef PC_PORT
+            (*pc_refill_supply_slot()) = supply;
+#else
             SHOP_REFILL_SUPPLY = supply;
+#endif
             refillWeaponItemId = supply->weaponItemId;
             weaponLoad         = equipmentGetWeaponLoad(refillWeaponItemId);
+#ifdef PC_PORT
+            if ((*pc_refill_supply_slot())->supplyLoad == EQUIPMENT_WEAPON_SUPPLY_PRIMARY) {
+#else
             if (SHOP_REFILL_SUPPLY->supplyLoad == EQUIPMENT_WEAPON_SUPPLY_PRIMARY) {
+#endif
                 SHOP_REFILL_DISPLAY_QUANTITY = weaponLoad->primaryQty;
                 weaponLoad->primaryQty       = equipmentGetWeaponLoadCapacity(refillWeaponItemId, EQUIPMENT_WEAPON_SUPPLY_PRIMARY);
             } else {
@@ -1077,9 +1092,15 @@ static void _shopRefillWeaponSupplyTask(Task* task)
     }
 
     // Keep drawing the last selected supply during completion and closure.
+#ifdef PC_PORT
+    weaponItemId = (*pc_refill_supply_slot())->weaponItemId;
+    supplyItemId = (*pc_refill_supply_slot())->supplyItemId;
+    if ((*pc_refill_supply_slot())->supplyLoad == EQUIPMENT_WEAPON_SUPPLY_PRIMARY) {
+#else
     weaponItemId = SHOP_REFILL_SUPPLY->weaponItemId;
     supplyItemId = SHOP_REFILL_SUPPLY->supplyItemId;
     if (SHOP_REFILL_SUPPLY->supplyLoad == EQUIPMENT_WEAPON_SUPPLY_PRIMARY) {
+#endif
         capacityFixed = equipmentGetWeaponLoadCapacity(weaponItemId, EQUIPMENT_WEAPON_SUPPLY_PRIMARY);
     } else {
         capacityFixed = equipmentGetWeaponLoadCapacity(weaponItemId, EQUIPMENT_WEAPON_SUPPLY_SECONDARY);

@@ -18,7 +18,12 @@ static inline void _madChaserBindSpawnResources(Task* task, TmdObject* model, Ma
     task->msgTable             = _gMadChaserMsgTable;
     model->lightMtx            = &work->lightMtx;
     model->colorMtx            = &work->colorMtx;
+#ifdef PC_PORT
+    EnemyParams* binding = &MAD_CHASER_ENEMY_PARAMS;
+    enemy->param               = binding;
+#else
     enemy->param               = &MAD_CHASER_ENEMY_PARAMS;
+#endif
     enemy->recs                = work->contacts;
     work->effectArg.coord      = &task->extra.tmd->coords[1];
     work->effectArg.spawnArgLo = MAD_CHASER_SPAWN_HIT_EFFECT_LOW_ARG;
@@ -117,7 +122,12 @@ static inline void _madChaserBindHiddenResources(Task* task, TmdObject* model, M
     task->msgTable             = _gMadChaserMsgTable;
     model->lightMtx            = &work->lightMtx;
     model->colorMtx            = &work->colorMtx;
+#ifdef PC_PORT
+    EnemyParams* binding = &MAD_CHASER_ENEMY_PARAMS;
+    enemy->param               = binding;
+#else
     enemy->param               = &MAD_CHASER_ENEMY_PARAMS;
+#endif
     enemy->recs                = work->contacts;
     work->effectArg.coord      = &task->extra.tmd->coords[1];
     work->effectArg.spawnArgLo = MAD_CHASER_HIDDEN_HIT_EFFECT_SPAN;

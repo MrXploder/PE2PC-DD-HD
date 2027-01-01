@@ -114,7 +114,12 @@ void ratSpawn(Enemy* enemy, Task* actor)
     enemy->bodyPos.vx             = 0;
     enemy->bodyPos.vy             = 0;
     enemy->bodyPos.vz             = 0;
+#ifdef PC_PORT
+    EnemyParams* binding = &RAT_ENEMY_PARAMS;
+    enemy->param                  = binding;
+#else
     enemy->param                  = &RAT_ENEMY_PARAMS;
+#endif
     enemy->recs                   = work->hitContacts;
     enemy->hp                     = RAT_ENEMY_PARAMS.hpMax;
     work->hitEffectArg.spawnArgLo = 0x100;

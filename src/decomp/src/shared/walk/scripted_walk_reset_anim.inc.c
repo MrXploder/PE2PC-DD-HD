@@ -20,7 +20,11 @@ static void SCRIPTED_WALK_RESET_ANIM(void)
     };
     s32 slotIndex;
 
+#ifdef PC_PORT
+    for (slotIndex = SCRIPTED_WALK_FIRST_RESET_SLOT; slotIndex < ARRAY_SIZE(((SCRIPTED_WALK_WORK_T*)0)->rig.slots); slotIndex++) {
+#else
     for (slotIndex = SCRIPTED_WALK_FIRST_RESET_SLOT; slotIndex < ARRAY_SIZE(SCRIPTED_WALK_WORK->rig.slots); slotIndex++) {
+#endif
         // The reset replaces this preliminary sixteenth-frame rate with normal speed.
         SCRIPTED_WALK_WORK->rig.slots[slotIndex].rate = SCRIPTED_WALK_PRE_RESET_RATE;
         animationResetSlot(&SCRIPTED_WALK_WORK->rig.anim, slotIndex, SCRIPTED_WALK_WORK->st.animId);

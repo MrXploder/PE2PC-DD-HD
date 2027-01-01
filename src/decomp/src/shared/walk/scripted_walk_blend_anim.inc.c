@@ -23,7 +23,11 @@ static void SCRIPTED_WALK_BLEND_ANIM(void)
     s32 slotIndex;
 
     // Capture and retarget the child parts while leaving the placed root alone.
+#ifdef PC_PORT
+    for (slotIndex = SCRIPTED_WALK_FIRST_BLEND_SLOT; slotIndex < ARRAY_SIZE(((SCRIPTED_WALK_WORK_T*)0)->rig.slots); slotIndex++) {
+#else
     for (slotIndex = SCRIPTED_WALK_FIRST_BLEND_SLOT; slotIndex < ARRAY_SIZE(SCRIPTED_WALK_WORK->rig.slots); slotIndex++) {
+#endif
         animationSeekSlotWithBlend(&SCRIPTED_WALK_WORK->rig.anim, slotIndex, SCRIPTED_WALK_WORK->st.animId,
                                    SCRIPTED_WALK_TRACK_START_OFFSET,
                                    SCRIPTED_WALK_BLEND_FRAMES);

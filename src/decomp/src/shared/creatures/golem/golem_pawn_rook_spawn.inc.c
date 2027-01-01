@@ -71,7 +71,12 @@ static void _golemPawnRookSpawn(Enemy* enemy, Task* actor)
     model->lightMtx               = &work->lightMtx;
     model->colorMtx               = &work->colorMtx;
     work->actorId                 = GOLEM_PAWN_ROOK_ACTOR_ID;
+#ifdef PC_PORT
+    TaskDesc* binding = GOLEM_PAWN_ROOK_TASK_DESCRIPTORS;
+    work->taskTable               = binding;
+#else
     work->taskTable               = GOLEM_PAWN_ROOK_TASK_DESCRIPTORS;
+#endif
     work->hitEffectArg.coord      = &actor->extra.tmd->coords[GOLEM_PAWN_ROOK_BODY_PART];
     work->hitEffectArg.spawnArgLo = GOLEM_PAWN_ROOK_HIT_EFFECT_SIZE;
     work->hitEffectArg.spawnArgHi = GOLEM_PAWN_ROOK_HIT_EFFECT_KIND;
