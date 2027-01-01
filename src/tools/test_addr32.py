@@ -142,14 +142,8 @@ kern_return_t reserve_window(mach_vm_address_t *base);
 kern_return_t map_window(mach_vm_address_t base);
 int run(void *n);
 
-int32_t pc_call_i32_i32(uint32_t fn, int32_t a1)
-{
-    if (fn == 0x80010000u)
-        return a1 * 2;
-    if (fn == 0x80010010u)
-        return a1 + 1;
-    return -1000;
-}
+static int twice(int x) { return x * 2; }
+static int plus_one(int x) { return x + 1; }
 
 static void put(uint32_t address, uint32_t value) { *(uint32_t *)pc_ptr(address) = value; }
 
@@ -163,6 +157,11 @@ int main(void)
     mach_vm_address_t base = 0;
     if (reserve_window(&base) || map_window(base) || !pc_bind_window(base))
         return 100;
+    const PcThunk functions[] = {{0x80010000, (PcNative)twice, "i32_i32"},
+                                 {0x80010010, (PcNative)plus_one, "i32_i32"}};
+    PcImageThunks image = {"main", functions, 2, 0x80010000, 32};
+    if (pc_install_image_thunks(&image) != 2)
+        return 101;
     put(0x80002000, 7);
     put(0x80002020, 0x80010000u);
     put(0x80002024, 0x80010010u);
@@ -271,7 +270,6 @@ class Addr32(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(tree(outs[0]), tree(outs[1]))
             generated = outs[0]
-            self.assertIn("int32_t pc_call_i32_i32(uint32_t fn, int32_t a1);", (generated / "pc_calls.h").read_text())
             dump = ["-c", "-o", "/dev/null", "-Xclang", "-fdump-record-layouts"]
             original = subprocess.run(["clang", "--target=i686-pc-windows-msvc", "-w", *dump, root / "unit.c"],
                                       capture_output=True, text=True, env=self.env, check=True)
@@ -282,7 +280,7 @@ class Addr32(unittest.TestCase):
             (Path(tmp) / "main.c").write_text(CALLS_MAIN)
             exe = Path(tmp) / "check"
             sources = [Path(tmp) / "main.c", generated / "unit.c", build_game.ROOT / "tools" / "window_macos.c",
-                       build_game.ROOT / "port" / "src" / "address.c"]
+                       build_game.ROOT / "port" / "src" / "address.c", build_game.ROOT / "port/src/calls.c"]
             subprocess.run([*self.compile_args(generated), "-O1", *sources, "-o", exe], env=self.env, check=True,
                            capture_output=True, text=True)
             self.assertEqual(subprocess.run([exe]).returncode, 0)

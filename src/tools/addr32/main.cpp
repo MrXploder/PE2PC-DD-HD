@@ -1018,7 +1018,7 @@ public:
             stopAt(sm, at, "indirect call returning an unsupported type");
             return true;
         }
-        std::string params = "uint32_t fn";
+        std::string params = "uint32_t fn", types, args;
         for (unsigned i = 0; i < proto->getNumParams(); ++i) {
             std::string code = callCode(ctx, proto->getParamType(i), ctype);
             if (code.empty()) {
@@ -1026,6 +1026,8 @@ public:
                 return true;
             }
             name += "_" + code;
+            types += (i ? ", " : "") + ctype;
+            args += std::string(i ? ", a" : "a") + std::to_string(i + 1);
             params += ", " + ctype + " a" + std::to_string(i + 1);
         }
         SourceLocation paren = parenAfter(callee);
@@ -1033,7 +1035,12 @@ public:
             stopAt(sm, at, "indirect call whose parenthesis cannot be located");
             return true;
         }
-        callPrototypes[name] = retType + " " + name + "(" + params + ");\n";
+        if (types.empty())
+            types = "void";
+        callPrototypes[name] = "static inline " + retType + " " + name + "(" + params + ")\n{\n"
+            "    typedef " + retType + " (*Target)(" + types + ");\n"
+            "    " + (retType == "void" ? "" : "return ") + "((Target)pc_resolve_call(fn, \"" +
+            name.substr(8) + "\"))(" + args + ");\n}\n";
         wrapExpr(callee, 0, name + "(", "");
         replace(paren, paren, call->getNumArgs() ? ", " : "");
         return true;
@@ -1655,6 +1662,8 @@ int main(int argc, char **argv) {
         return 1;
 
     std::string header = "#ifndef PC_CALLS_H\n#define PC_CALLS_H\n\n#include <stdint.h>\n\n";
+    if (!callPrototypes.empty())
+        header += "#include \"pc/thunks.h\"\n\n";
     for (const auto &[name, text] : callPrototypes)
         header += text;
     header += "\n#endif\n";

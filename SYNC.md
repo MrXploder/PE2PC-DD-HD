@@ -2,9 +2,15 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Deck · 31 de diciembre de 2026 · Comprobación i686 de 1.5
+## Mac ARM64 · 31 de diciembre de 2026 · 1.6 completa
 
-Siguiente paso en un Mac, [1.6 · Resolver llamadas nativas](PLAN-64bits.md). Mantener un commit local por etapa. Quedan 23 tareas.
+Siguiente paso en un Mac, [1.7 · Entregar interrupciones](PLAN-64bits.md). Quedan 22 tareas. Mantener un commit local por etapa.
+
+- [Tabla de llamadas](src/docs/engine/ABI.md) compartida entre C y Rust. La cola sintética de 20 bytes pasa por el reescritor. En ambas ventanas se verificaron sondeo, finalización, cancelación, opcionales nulos y cambio de imagen en 0x8017D5D0. Durante la carga parcial no había destino. La RAM conservó los bytes de prueba.
+- Cinco procesos correctos en release y cinco en debug con `./build.sh --pilot`. Pasaron 28 pruebas de Python 3.12, formato de Rust y sintaxis de 604 unidades i686 y de `boot.c` en ARM64. Registros en `.local-codex/fase16/`.
+- Pendiente recompilar y probar i686 en la Deck. Sin enlace del programa completo, instalación ni discos. La generación general de tablas queda para 1.9 y el arranque para 1.10.
+
+## Deck · 31 de diciembre de 2026 · Comprobación i686 de 1.5
 
 - Rama `64bits`, revisión `8e5c4384e9bdae7394efb9c2186d3218b11d13c1`. Registros en `.local-codex/fase15-deck/`.
 - `./build.sh --no-install` generó un PE32 i386 en release. Pasaron formato, Clippy y 120 pruebas del programa con `./build.sh --check --test`. En el primer intento el entorno de solo lectura impidió abrir `dist.lock` antes de ejecutar las pruebas. La repetición con acceso a ese archivo terminó sin fallos.

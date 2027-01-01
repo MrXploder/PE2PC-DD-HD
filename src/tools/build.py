@@ -17,6 +17,31 @@ ARM64 = "aarch64-apple-darwin"
 INSTALLED = ROOT.parent / "pe2.exe"
 
 
+def pilot_queue(directory: Path) -> Path:
+    import build_game
+    import pclink
+
+    generated = directory / "queue"
+    step("queue", [build_game.ADDR32_BIN, "--root", ROOT, "--out", generated, "--image", "main",
+                   "--object", "pilot_queue", "--", "--target=i686-pc-windows-msvc", "tools/pilot_queue.c"])
+    images = pclink.snapshot_fingerprints()
+    load = 0x8017D5C0
+    names = [name for name, info in images.items() if info[0] == load and
+             any(s.typed_func and s.addr == load + 16 for s in pclink.elf_symbols(name))]
+    if len(names) < 2:
+        raise SystemExit("pilot requires two images sharing the entry at 0x8017D5D0")
+    lines = [f"#define LOAD 0x{load:X}u"]
+    for index, (table, sites) in enumerate((("a", [16, 24, 32]), ("b", [16])), 1):
+        data = bytes([index]) * 64
+        mask = [(site, site + 5) for site in sites]
+        prefix = pclink.masked_fnv(data, 0, 16, mask)
+        full = pclink.masked_fnv(data, 0, len(data), mask)
+        lines.append(f'#define IMAGE_{table.upper()} {{"{names[index - 1]}", {table}, {len(sites)}, LOAD, '
+                     f'64, 64, 0x{prefix:X}ull, 0x{full:X}ull}}')
+    (directory / "pilot_images.h").write_text("\n".join(lines) + "\n")
+    return generated
+
+
 def step(name: str, cmd: list) -> None:
     print(f"== {name}", flush=True)
     start = time.monotonic()
@@ -87,11 +112,15 @@ def main() -> None:
                                 "--filter", "main/tmd", "--profile", args.profile])
             tmd = ROOT / "build" / native / args.profile / "obj" / "main" / "main" / "tmd.o"
             objects.extend(["-C", f"link-arg={tmd}"])
-            for source in ("tools/window_macos.c", "port/src/address.c", "tools/pilot_memory.c",
+            queue = pilot_queue(directory)
+            for source in (queue / "tools/pilot_queue.c", "port/src/calls.c", "port/src/images.c",
+                           "tools/pilot_calls.c", "tools/window_macos.c", "port/src/address.c", "tools/pilot_memory.c",
                            "tools/pilot_tmd.c"):
                 obj = directory / Path(source).with_suffix(".o").name
                 step(source, ["clang", f"--target={native}", "-O2" if release else "-g",
-                              "-Iport/include", "-Wall", "-Werror", "-c", source, "-o", obj])
+                              "-Iport/include", f"-I{directory}", "-include", "pc/memory.h",
+                              *(["-include", queue / "pc_calls.h"] if isinstance(source, Path) else []),
+                              "-Wall", "-Werror", "-c", source, "-o", obj])
                 objects.extend(["-C", f"link-arg={obj}"])
             step("Rust pilot", ["rustc", "--target", native, "-O" if release else "-g",
                                 "--edition=2024", "tools/pilot.rs", *objects,

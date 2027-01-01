@@ -7,7 +7,12 @@ use memory::{pc_addr, pc_ptr, span};
 #[path = "../crates/pe2-host/src/mods/tmd_source.rs"]
 mod tmd_source;
 
+#[path = "../crates/pe2-host/src/runtime/calls.rs"]
+mod calls;
+
 unsafe extern "C" {
+    fn pilot_image(stage: i32);
+    fn pilot_queue(entry: *mut std::ffi::c_void, cancelled: i32) -> i32;
     fn map_window(base: u64) -> i32;
     fn pc_bind_window(base: usize) -> i32;
     fn pilot_store(address: u32, target: u32) -> u32;
@@ -184,6 +189,32 @@ fn tmd_case(base: u64) -> Vec<u32> {
     words
 }
 
+fn queue_case(base: u64) {
+    assert_eq!(unsafe { pc_bind_window(base as usize) }, 1);
+    let addr = 0x80004000;
+    let entry = pc_ptr(addr).cast();
+    let poll = 0x8017d5d0;
+    for (i, value) in [0, 123, poll, poll + 8, poll + 16].into_iter().enumerate() {
+        put(addr + i as u32 * 4, value);
+    }
+    unsafe { pilot_image(0) };
+    assert_eq!(unsafe { pilot_queue(entry, 0) }, 0);
+    assert_eq!(unsafe { pilot_queue(entry, 0) }, -7);
+    assert_eq!(unsafe { pilot_queue(entry, 1) }, 0);
+    put(addr + 12, 0);
+    put(addr + 16, 0);
+    assert_eq!(unsafe { pilot_queue(entry, 0) }, -7);
+    assert_eq!(unsafe { pilot_queue(entry, 1) }, 0);
+    assert_eq!(calls::call_psx(poll + 16, &[addr]), 0);
+    assert_eq!(calls::call_psx(poll + 8, &[]), 0);
+    unsafe { pilot_image(1) };
+    unsafe { pilot_image(2) };
+    assert_eq!(unsafe { pilot_queue(entry, 0) }, 42);
+    assert_eq!(calls::call_psx(poll, &[addr]), 42);
+    assert_eq!(get(addr + 8), poll);
+    assert_eq!(unsafe { pc_bind_window(0) }, 1);
+}
+
 fn main() {
     assert_eq!(unsafe { width() } as usize, std::mem::size_of::<usize>());
     assert_eq!(std::mem::size_of::<usize>(), 8);
@@ -207,6 +238,9 @@ fn main() {
     }
     assert_eq!(exercise(base, other), exercise(other, base));
     assert_eq!(tmd_case(base), tmd_case(other));
+    queue_case(base);
+    queue_case(other);
+    println!("queue OK");
     for start in [base, other] {
         assert_eq!(unsafe { release_window(start) }, 0);
         assert_eq!(unsafe { probe_page(start) }, 0);

@@ -24,6 +24,12 @@ pub mod stubs;
 pub mod vsync;
 pub mod watch;
 
+#[cfg(target_pointer_width = "64")]
+mod calls;
+#[cfg(target_pointer_width = "64")]
+pub use calls::call_psx;
+
+#[cfg(target_pointer_width = "32")]
 unsafe extern "C" {
     fn pc_thunk_at(addr: u32) -> i32;
 }
@@ -31,6 +37,7 @@ unsafe extern "C" {
 /// Calls code at a PSX address (a callback the game or a library
 /// registered) with up to four word arguments. Game functions run natively
 /// through their thunk; library code without one runs in the interpreter.
+#[cfg(target_pointer_width = "32")]
 pub fn call_psx(addr: u32, args: &[u32]) -> u32 {
     let mut a = [0u32; mips::MIPS_CALL_ARGS];
     a[..args.len()].copy_from_slice(args);

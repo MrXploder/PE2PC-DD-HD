@@ -4,7 +4,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if UINTPTR_MAX == UINT32_MAX
 #include <windows.h>
+#endif
 
 #include "pc/memory.h"
 #include "pc/runtime.h"
@@ -21,6 +23,7 @@ static uint32_t read_u32(const uint8_t* p)
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
 
+#if UINTPTR_MAX == UINT32_MAX
 /* One bit per RAM word: set where a thunk to native code is installed, so the
  * MIPS interpreter knows to call native code instead of decoding x86 bytes. */
 static uint8_t thunk_bitmap[PC_PSX_RAM_SIZE / 4 / 8];
@@ -426,6 +429,8 @@ int pc_install_image_thunks(const PcImageThunks* t)
     return (int)t->count;
 }
 
+#endif
+
 int pc_install_thunks(const char* image)
 {
     for (unsigned i = 0; i < pc_image_thunk_count; i++) {
@@ -455,7 +460,9 @@ int pc_boot_load(const uint8_t* exe, size_t size)
 
     if (pc_install_thunks("main") < 0)
         return PC_BOOT_ERR_THUNKS;
+#if UINTPTR_MAX == UINT32_MAX
     pc_install_runtime_thunks();
+#endif
     return PC_BOOT_OK;
 }
 

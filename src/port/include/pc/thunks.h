@@ -14,6 +14,9 @@
 typedef struct PcThunk {
     uint32_t psx_addr;
     void (*native)(void);
+#if UINTPTR_MAX > UINT32_MAX
+    const char* signature;
+#endif
 } PcThunk;
 
 typedef struct PcImageThunks {
@@ -38,6 +41,13 @@ typedef struct PcImageThunks {
     uint64_t text_hash;
     uint64_t text_prefix_hash;
 } PcImageThunks;
+
+#if UINTPTR_MAX > UINT32_MAX
+typedef void (*PcNative)(void);
+PcNative pc_lookup_call(uint32_t addr, const char* signature);
+PcNative pc_resolve_call(uint32_t addr, const char* signature);
+int pc_install_image_thunks(const PcImageThunks* image);
+#endif
 
 /* Recognizes images the game has loaded into PSX RAM since the last call
  * and installs their thunks (replacing those of the image they overwrote).

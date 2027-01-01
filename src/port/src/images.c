@@ -114,6 +114,7 @@ static int matches(const PcImageThunks* img)
     return fully_matches(img) || code_matches(img);
 }
 
+#if UINTPTR_MAX == UINT32_MAX
 /* Whether every thunk of `img` is still written: reloading an image over
  * itself restores its original code and erases them. */
 static int thunks_intact(const PcImageThunks* img)
@@ -124,6 +125,8 @@ static int thunks_intact(const PcImageThunks* img)
     }
     return 1;
 }
+
+#endif
 
 static int fits_in_ram(const PcImageThunks* img)
 {
@@ -155,6 +158,11 @@ int pc_scan_image_slot(Slot* slot, const PcImageThunks* images, unsigned count)
     int installed = 0;
     if (slot->installed >= 0) {
         const PcImageThunks* cur = &images[slot->installed];
+#if UINTPTR_MAX > UINT32_MAX
+        if (head_hash(cur) == slot->head && matches(cur))
+            return 0;
+        pc_clear_thunks(cur->load, cur->size);
+#else
         if (head_hash(cur) == slot->head) {
             if (thunks_intact(cur))
                 return 0;
@@ -167,6 +175,7 @@ int pc_scan_image_slot(Slot* slot, const PcImageThunks* images, unsigned count)
             }
             return installed;
         }
+#endif
     }
     int found = 0;
     /* An image whole as it is first; then one whose code alone is there
@@ -189,8 +198,11 @@ int pc_scan_image_slot(Slot* slot, const PcImageThunks* images, unsigned count)
                               ((int)i != slot->gone || head_hash(img) == slot->gone_head) && code_matches(img)))
                 continue;
             found = 1;
+#if UINTPTR_MAX == UINT32_MAX
             pc_clear_thunks(img->load, img->size);
-            pc_install_image_thunks(img);
+#endif
+            if (pc_install_image_thunks(img) < 0)
+                return -1;
             slot->installed = (int)i;
             slot->head = head_hash(img);
             slot->gone = -1;
@@ -220,7 +232,11 @@ int pc_scan_images(void)
     if (slot_count == 0)
         init_slots();
     int installed = 0;
-    for (unsigned s = 0; s < slot_count; s++)
-        installed += pc_scan_image_slot(&slots[s], pc_image_thunks, pc_image_thunk_count);
+    for (unsigned s = 0; s < slot_count; s++) {
+        int result = pc_scan_image_slot(&slots[s], pc_image_thunks, pc_image_thunk_count);
+        if (result < 0)
+            return -1;
+        installed += result;
+    }
     return installed;
 }
