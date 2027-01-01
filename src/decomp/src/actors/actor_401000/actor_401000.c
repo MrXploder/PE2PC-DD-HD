@@ -675,7 +675,7 @@ static s32 _actor401000ApplyGridPushback(GfxCoord* root, const WorldCollisionCon
         return 0;
     }
     savedCursor                                         = SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch);
-    SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorContactCappedPushScratch, savedCursor - 1);
     push                                                = savedCursor - 1;
     push->moved                                         = 0;
     // Apply whole-unit Y first, then capped X/Z and their fractional remainder.
@@ -806,7 +806,7 @@ static void _actor401000Chase(Task* task)
     work->stateTimer++;
     work->exitCounter++;
     savedCursor = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    chase       = (SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1);
+    chase       = (SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1));
     _actorPositionDeltaToPlayer(&gPlayerStatus, task->extra.tmd->coords, &savedCursor[-1].delta);
     task->extra.tmd->coords->composeStamp = GRAPHICS_COORD_DIRTY;
     _oddStrangerDriveAnimation(task);

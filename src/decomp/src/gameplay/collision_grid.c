@@ -285,7 +285,7 @@ static inline void Gp_ObjWorldPosInline(const WorldCollisionBody* obj, VECTOR* p
     VECTOR* vec;
     h                          = SCRATCH_STACK_CURSOR(u8);
     vec                        = (VECTOR*)(h - 0x30);
-    SCRATCH_STACK_CURSOR(void) = vec;
+    SCRATCH_STACK_SET_CURSOR(void, vec);
     gte_SetRotMatrix(&obj->coord->workm);
     gte_ldv0(&obj->pos);
     gte_rtv0();
@@ -562,7 +562,7 @@ static void _worldCollisionMarkGridFaceCandidates(VECTOR gridEndpoints[2], s32 u
 
     scratchCursor            = SCRATCH_STACK_CURSOR(u8);
     cellSize                 = gWorldCollisionActiveGrid->cellSize;
-    scratch                  = (_WorldCollisionGridCandidateScratch*)(SCRATCH_STACK_CURSOR(void) = scratchCursor - sizeof(*scratch));
+    scratch                  = (_WorldCollisionGridCandidateScratch*)(SCRATCH_STACK_SET_CURSOR(void, scratchCursor - sizeof(*scratch)));
     scratch->segmentDelta.vx = gridEndpoints[0].vx - gridEndpoints[1].vx;
     scratch->segmentDelta.vy = 0;
     targetZ                  = gridEndpoints[0].vz;

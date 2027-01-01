@@ -558,7 +558,7 @@ static void _lifedrainDrawMoteBillboards(const GfxCoord* coord, s16 animationFra
     scratch                                   = scratchEnd - 1;
     scratch->worldPoint.vy                    = (u16)coord->workm.t[1];
     worldZBits                                = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, scratch);
     scratch->worldPoint.vz                    = worldZBits;
     worldPoint                                = &scratch->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);

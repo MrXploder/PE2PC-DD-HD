@@ -139,7 +139,7 @@ static void _skullStalkerUpdateColor(Enemy* enemy, Task* task)
     worldPosition->vx                           = sampleCoord->workm.t[0];
     worldPosition->vy                           = sampleCoord->workm.t[1];
     worldPosition->vz                           = sampleCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, VECTOR) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, VECTOR, worldPosition);
     worldCoordUpdateActorColor(enemy, worldPosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, sizeof(*worldPosition));
 }
@@ -207,7 +207,7 @@ static void _skullStalkerFlatten(Task* task)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = task->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = task->extra.tmd->coords;
     if (work->flattenScaleY > SKULL_STALKER_FLATTEN_CUTOFF_Q12) {
         work->flattenScaleY -= SKULL_STALKER_FLATTEN_STEP_Q12;

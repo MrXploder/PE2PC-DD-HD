@@ -1564,7 +1564,7 @@ static void _shelterB4UpperSewerDrawWaterSurfaces(Task* task, const _ShelterB4Up
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
     scratchEnd                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchEnd - 1);
     scratch                                = scratchEnd - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);

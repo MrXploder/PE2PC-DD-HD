@@ -887,7 +887,7 @@ static void _actor521100ApproachState(Task* task)
     work                         = task->work;
     previousScratchTop           = SCRATCH_STACK_CURSOR(VECTOR);
     playerDelta                  = previousScratchTop - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = playerDelta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, playerDelta);
     previousScratchTop[-1].vx    = gPlayerStatus.coordMtx->t[0] - rootCoord->coord.t[0];
     playerDelta->vy              = 0;
     playerDelta->vz              = gPlayerStatus.coordMtx->t[2] - rootCoord->coord.t[2];
@@ -1047,7 +1047,7 @@ static void _actor521100AttackState(Task* task)
     previousScratchTop = SCRATCH_STACK_CURSOR(VECTOR);
     playerDelta        = previousScratchTop - 1;
 
-    SCRATCH_STACK_CURSOR(VECTOR) = playerDelta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, playerDelta);
     previousScratchTop[-1].vx    = gPlayerStatus.coordMtx->t[0] - rootCoord->coord.t[0];
     playerDelta->vy              = 0;
     playerDelta->vz              = gPlayerStatus.coordMtx->t[2] - rootCoord->coord.t[2];
@@ -1153,7 +1153,7 @@ static void _actor521100SlashAttack(Task* task)
     rootCoord                     = task->extra.tmd->coords;
     previousScratchTop            = SCRATCH_STACK_CURSOR(SVECTOR);
     impactOffset                  = previousScratchTop - 1;
-    SCRATCH_STACK_CURSOR(SVECTOR) = impactOffset;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, impactOffset);
     blendFrames                   = gActor521100AnimationFireTables.blendFrames[work->animationId];
 
     cueFrame = work->animationFrame;
@@ -1233,7 +1233,7 @@ static void _actor521100LongSlashAttack(Task* task)
     work                          = task->work;
     previousScratchTop            = SCRATCH_STACK_CURSOR(SVECTOR);
     impactOffset                  = previousScratchTop - 1;
-    SCRATCH_STACK_CURSOR(SVECTOR) = impactOffset;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, impactOffset);
     blendFrames                   = gActor521100AnimationFireTables.blendFrames[work->animationId];
     rootCoord                     = task->extra.tmd->coords;
 

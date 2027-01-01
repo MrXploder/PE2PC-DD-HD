@@ -1132,7 +1132,7 @@ static inline void _actor207200CreepingStrangerUpdateColor(Enemy* enemy, Task* t
     worldPosition->vx                         = bodyCoord->workm.t[0];
     worldPosition->vy                         = bodyCoord->workm.t[1];
     worldPosition->vz                         = bodyCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, void) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, void, worldPosition);
     worldCoordUpdateActorColor(enemy, worldPosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, sizeof(*worldPosition));
 }
@@ -1559,7 +1559,7 @@ static void _actor207200CreepingStrangerUpdateLiveColor(Enemy* enemy, Task* task
     worldPosition->vx                         = bodyCoord->workm.t[0];
     worldPosition->vy                         = bodyCoord->workm.t[1];
     worldPosition->vz                         = bodyCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, void) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, void, worldPosition);
     worldCoordUpdateActorColor(enemy, worldPosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, sizeof(*worldPosition));
 }
@@ -1602,7 +1602,7 @@ static void _actor207200CreepingStrangerFlatten(Task* task)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = task->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = task->extra.tmd->coords;
     if (work->flattenScaleY > ACTOR_207200_CREEPING_STRANGER_FLATTEN_CUTOFF_Q12) {
         work->flattenScaleY -= ACTOR_207200_CREEPING_STRANGER_FLATTEN_STEP_Q12;

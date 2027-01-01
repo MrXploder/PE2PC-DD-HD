@@ -795,7 +795,11 @@ static void _actor02400UpdateDormant(Task* task)
         work->counter  = 0;
         sceneEngageBattle(1);
     }
+#ifdef PC_PORT
+    SCRATCH_STACK_RELEASE_BLOCK(VECTOR);
+#else
     SCRATCH_STACK_CURSOR(VECTOR) += 1;
+#endif
 }
 
 /// Advances the amoeba's turning, surging and waking crawl phases.
@@ -1105,7 +1109,11 @@ static void _actor02400UpdateCast(Task* task)
             }
             break;
     }
+#ifdef PC_PORT
+    SCRATCH_STACK_RELEASE_BLOCK(VECTOR);
+#else
     SCRATCH_STACK_CURSOR(VECTOR) += 1;
+#endif
 }
 
 /// Flattens the stunned amoeba, cancels its charge and disables arm collision.

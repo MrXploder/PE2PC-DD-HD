@@ -6597,7 +6597,7 @@ static void _actor560800BendChainTowardTarget(Task* task)
     }
     savedScratch = SCRATCH_STACK_CURSOR(_Actor560800ChainScratch);
     work         = task->work;
-    scratch = SCRATCH_STACK_CURSOR(_Actor560800ChainScratch) = savedScratch - 1;
+    scratch = SCRATCH_STACK_SET_CURSOR(_Actor560800ChainScratch, savedScratch - 1);
     group                                                    = work->parent->work;
     memFillBytes(scratch, 0, sizeof(_Actor560800ChainScratch));
     memCopyBytes(work->rot, scratch->rot, sizeof(scratch->rot));

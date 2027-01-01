@@ -18,7 +18,7 @@ static s32 _oddStrangerApplyBodyPushback(Task* task, const WorldCollisionContact
     }
     task->extra.tmd->coords[1].composeStamp = GRAPHICS_COORD_DIRTY;
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorBodyPushScratch);
-    push                                    = (SCRATCH_STACK_CURSOR(ActorBodyPushScratch) = savedCursor - 1);
+    push                                    = (SCRATCH_STACK_SET_CURSOR(ActorBodyPushScratch, savedCursor - 1));
     // Measure every overlap from part 1's current composed position.
     actorRenderComposeCoord(&task->extra.tmd->coords[1]);
     push->position.vx = task->extra.tmd->coords[1].workm.t[0];

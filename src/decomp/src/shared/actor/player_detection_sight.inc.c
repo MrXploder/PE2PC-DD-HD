@@ -28,7 +28,7 @@ static s32 _playerDetectionSightBlocked(const Task* actor)
     scratch                                           = scratchTop - 1;
     scratch->localEye.vx                              = player->extra.tmd->coords->coord.t[0];
     scratch->localEye.vy                              = player->extra.tmd->coords->coord.t[1] - PLAYER_DETECTION_EYE_HEIGHT;
-    SCRATCH_STACK_CURSOR(PlayerDetectionSightScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(PlayerDetectionSightScratch, scratch);
     scratch->localEye.vz                              = player->extra.tmd->coords->coord.t[2];
     actorRenderComposeCoord(&gGfxViewCoord);
     // Keep the GTE input alias separate across the two view compositions.

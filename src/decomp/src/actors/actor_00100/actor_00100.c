@@ -308,7 +308,7 @@ static inline void _actorScaleMatrix(MATRIX* matrix, s16 scale)
 
     scratchHead                                   = SCRATCH_STACK_CURSOR(ActorScaleMatrixScratch);
     scratch                                       = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleMatrixScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleMatrixScratch, scratch);
     scratch->scale.vz                             = scale;
     scratch->scale.vy                             = scale;
     scratchHead[-1].scale.vx                      = scale;
@@ -1330,7 +1330,7 @@ static void _desertChaserDamage(Task* task)
     work  = task->work;
     if (enemy->hp > 0) {
         scratchHead = SCRATCH_STACK_CURSOR(DesertChaserDamageScratch);
-        scratch     = (SCRATCH_STACK_CURSOR(DesertChaserDamageScratch) = scratchHead - 1);
+        scratch     = (SCRATCH_STACK_SET_CURSOR(DesertChaserDamageScratch, scratchHead - 1));
         // A frame takes at most one direct hit, preferring the front sphere.
         scratch->hitKey = _desertChaserFindAttackContact(work->spheres[DESERT_CHASER_SPHERE_FRONT].contacts, &scratch->hitPos);
         if (scratch->hitKey == 0) {
@@ -1741,7 +1741,7 @@ static void _actor00100WaitPlayerTurnsAway(Task* task)
 
     scratchEnd = SCRATCH_STACK_CURSOR(ActorChaseScratch);
     work       = task->work;
-    scratch    = (SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1);
+    scratch    = (SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1));
     if (work->stateEntered != 0) {
         model                                                     = task->extra.tmd;
         ((Enemy*)task->spawnArg2.pointer)->node.state.parts.flags = 0;
@@ -1876,7 +1876,7 @@ static void _actor00100WaitInView(Task* task)
 
     scratchEnd = SCRATCH_STACK_CURSOR(_Actor00100ScreenWatchScratch);
     work       = task->work;
-    scratch    = (SCRATCH_STACK_CURSOR(_Actor00100ScreenWatchScratch) = scratchEnd - 1);
+    scratch    = (SCRATCH_STACK_SET_CURSOR(_Actor00100ScreenWatchScratch, scratchEnd - 1));
     if (work->stateEntered != 0) {
         model                                                     = task->extra.tmd;
         ((Enemy*)task->spawnArg2.pointer)->node.state.parts.flags = 0;

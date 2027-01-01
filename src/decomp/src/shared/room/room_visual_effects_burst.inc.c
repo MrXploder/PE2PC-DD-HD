@@ -25,7 +25,7 @@ static void _roomVisualEffectsDrawFlyingSpark(const GfxCoord* coord, s32 animati
     projection                                = scratchEnd - 1;
     projection->worldPoint.vy                 = coord->workm.t[1];
     worldZ                                    = coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = projection;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, projection);
     projection->worldPoint.vz                 = worldZ;
     worldPoint                                = &projection->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);

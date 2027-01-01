@@ -2512,7 +2512,7 @@ static inline void _actor00400UpdateModelColor(Task* task, GfxCoord* sampleCoord
     worldPosition->vx            = sampleCoord->workm.t[0];
     worldPosition->vy            = sampleCoord->workm.t[1];
     worldPosition->vz            = sampleCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR(VECTOR) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, worldPosition);
     worldCoordUpdateActorColor(task->spawnArg2.pointer, worldPosition, 0, 0);
     if (work->ambientOff != 0) {
         worldCoordSetModelAmbientColor(model, 0, 0, 0);

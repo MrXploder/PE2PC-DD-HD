@@ -1366,7 +1366,7 @@ static void _shelterB4WaterSupplyDrawXWaveStrips(Task* task)
     scratchTop                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     wavePhase                  = -(gDisplayState.animFrame * SHELTER_B4_WATER_SUPPLY_WAVE_PHASE_PER_FRAME);
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchTop - 1);
     strip                                  = scratchTop - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);

@@ -1893,7 +1893,7 @@ static void _actor01500DrawGroundShadow(Task* actor)
     scratchHead                  = SCRATCH_STACK_CURSOR(VECTOR);
     work                         = actor->work;
     rootCoord                    = actor->extra.tmd->coords;
-    SCRATCH_STACK_CURSOR(VECTOR) = scratchHead - 1;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scratchHead - 1);
     shadowCentre                 = (VECTOR3*)(scratchHead - 1);
     if (work->action != ACTOR_01500_ACTION_GROUNDED) {
         probeDisplacementY = worldCollisionProjectGroundPoint(GRAPHICS_MATRIX_TRANSLATION(&rootCoord->workm), shadowCentre);
@@ -1948,7 +1948,7 @@ static void _actor01500SquashCorpse(Task* actor)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = actor->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = actor->extra.tmd->coords;
     if (work->deathScaleY > ACTOR_01500_CORPSE_SCALE_CUTOFF_Q12) {
         work->deathScaleY -= ACTOR_01500_CORPSE_SCALE_STEP_Q12;

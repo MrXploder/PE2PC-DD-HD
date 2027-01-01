@@ -2328,7 +2328,7 @@ static void _actor03800SquashCorpse(Task* task)
     work                                    = task->work;
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = work->rootCoord;
     if (work->deathScaleY > ACTOR_03800_CORPSE_SCALE_CUTOFF_Q12) {
         work->deathScaleY = work->deathScaleY - ACTOR_03800_CORPSE_SCALE_STEP_Q12;

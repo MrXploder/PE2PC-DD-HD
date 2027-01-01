@@ -4346,7 +4346,7 @@ void effectSpriteTask80(Task* task)
     coord = task->extra.coordBody->coord;
     if (gRoomEffectState->effectControl < ROOM_EFFECT_CONTROL_CANCEL_MIN) {
         scratchStart                              = SCRATCH_STACK_CURSOR(EffectCentreScratch) - 1;
-        SCRATCH_STACK_CURSOR(EffectCentreScratch) = scratchStart;
+        SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, scratchStart);
         scratch                                   = scratchStart;
         // Choose lifetime and optional rise speed before any projection can reject it.
         if (task->state == EFFECT_DRAW_TASK_NEW) {
@@ -4786,7 +4786,7 @@ void effectSpriteTaskE0(Task* task)
         scratch                                  = scratchEnd - 1;
         scratch->worldPoint.vy                   = (u16)coord->workm.t[1];
         worldZ                                   = (u16)coord->workm.t[2];
-        SCRATCH_STACK_CURSOR(EffectShapeScratch) = scratch;
+        SCRATCH_STACK_SET_CURSOR(EffectShapeScratch, scratch);
         scratch->worldPoint.vz                   = worldZ;
         projectionScratch                        = scratch;
         gte_SetTransMatrix(&GsWSMATRIX);
@@ -4891,7 +4891,7 @@ void effectSpriteTaskE1(Task* task)
     } else {
         scratchEnd                               = SCRATCH_STACK_CURSOR(EffectShapeScratch);
         scratch                                  = scratchEnd - 1;
-        SCRATCH_STACK_CURSOR(EffectShapeScratch) = scratch;
+        SCRATCH_STACK_SET_CURSOR(EffectShapeScratch, scratch);
         projectionScratch                        = scratch;
         // Initialize before projection so offscreen ticks use the same lifetime.
         if (task->state == EFFECT_DRAW_TASK_NEW) {
@@ -5086,7 +5086,7 @@ static void _effectDrawSparkBurstBillboard(const GfxCoord* coord, u16 frame, u32
     scratch                                  = scratchEnd - 1;
     scratch->worldPoint.vy                   = (u16)coord->workm.t[1];
     worldZ                                   = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectShapeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectShapeScratch, scratch);
     scratch->worldPoint.vz                   = worldZ;
     projectionScratch                        = scratch;
     gte_SetTransMatrix(&GsWSMATRIX);
@@ -5433,7 +5433,7 @@ static void _playerActorWalkTextGrid(void)
     firstRowColorRgb                                                 = PLAYER_ACTOR_TEXT_GRID_FIRST_ROW_RGB;
     previousCursor                                                   = SCRATCH_STACK_CURSOR_AT(cursorSlot, _PlayerActorTextGridScratch);
     block                                                            = previousCursor - 1;
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, _PlayerActorTextGridScratch) = block;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, _PlayerActorTextGridScratch, block);
     grid                                                             = block;
     grid->colorRgb                                                   = firstRowColorRgb;
     grid->penY                                                       = PLAYER_ACTOR_TEXT_GRID_FIRST_ROW_Y;
@@ -6766,7 +6766,7 @@ static void _playerActorGetElevatedPointDelta(GfxCoord* coord, s32 unusedArgumen
 
     scratchEnd                   = SCRATCH_STACK_CURSOR(VECTOR);
     localOffset                  = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = localOffset;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, localOffset);
     localOffset->vx              = 0;
     localOffset->vy              = -PLAYER_ACTOR_ELEVATED_POINT_HEIGHT;
     localOffset->vz              = 0;
@@ -6807,7 +6807,7 @@ s32 playerActorPlanarDistance(const VECTOR3* firstPoint, const VECTOR3* secondPo
     xSquared                                           = head[-1].delta.vx;
     xSquared                                           = ABS(xSquared);
     xSquared                                           = xSquared * xSquared;
-    SCRATCH_STACK_CURSOR(PlayerActorPointDeltaScratch) = block;
+    SCRATCH_STACK_SET_CURSOR(PlayerActorPointDeltaScratch, block);
     distance                                           = SquareRoot0(xSquared + zSquared);
     SCRATCH_STACK_RELEASE_BLOCK(PlayerActorPointDeltaScratch);
     return distance;

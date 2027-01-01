@@ -166,7 +166,7 @@ static void _combatLightDrawOriginBillboard(GfxCoord* beamCoord, s16 radiusScale
     block->worldPoint.vx                         = (u16)beamCoord->workm.t[0];
     block->worldPoint.vy                         = (u16)beamCoord->workm.t[1];
     block->worldPoint.vz                         = (u16)beamCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectBillboardScratch) = block;
+    SCRATCH_STACK_SET_CURSOR(EffectBillboardScratch, block);
     gte_SetTransMatrix(&GsWSMATRIX);
     gte_SetRotMatrix(&GsWSMATRIX);
     gte_ldv0(&block->worldPoint);
@@ -250,7 +250,7 @@ static void _combatLightDrawConeQuad(GfxCoord* beamCoord, s16 azimuth, s16 brigh
     tipZ                                            = COMBAT_LIGHT_CONE_TIP_Z;
     scratchHead                                     = SCRATCH_STACK_CURSOR(OverlayFlaggedQuadScratch);
     block                                           = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(OverlayFlaggedQuadScratch) = block;
+    SCRATCH_STACK_SET_CURSOR(OverlayFlaggedQuadScratch, block);
     depthOutput                                     = &block->otz;
     gte_SetTransMatrix(&GsWSMATRIX);
     cornerAzimuth = azimuth;

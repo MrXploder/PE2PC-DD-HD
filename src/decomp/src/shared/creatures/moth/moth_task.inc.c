@@ -69,7 +69,7 @@ static void _mothSquash(Task* task)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = task->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = task->extra.tmd->coords;
     if (work->squashScale > MOTH_SQUASH_SCALE_CUTOFF) {
         work->squashScale -= MOTH_SQUASH_SCALE_STEP;

@@ -467,13 +467,13 @@ static inline s32 _oddStrangerOutOfRange(const SVECTOR* offset, s16 radius)
     savedCursor                               = SCRATCH_STACK_CURSOR(OverlayRangeScratch);
     scratch                                   = savedCursor - 1;
     scratch->dx                               = offset->vx;
-    SCRATCH_STACK_CURSOR(OverlayRangeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(OverlayRangeScratch, scratch);
     scratch->dz                               = offset->vz;
     scratch->radius                           = radius;
     scratch->dx                              *= scratch->dx;
     scratch->dz                              *= scratch->dz;
     scratch->radius                          *= scratch->radius;
-    SCRATCH_STACK_CURSOR(OverlayRangeScratch) = savedCursor;
+    SCRATCH_STACK_SET_CURSOR(OverlayRangeScratch, savedCursor);
     outside                                   = scratch->dx + scratch->dz >= scratch->radius;
     return outside;
 }

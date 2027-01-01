@@ -29,7 +29,7 @@ static inline void _madChaserUpdateColor(Enemy* enemy, const GfxCoord* sampleCoo
 
     samplePosition->vx           = sampleCoord->workm.t[0];
     samplePosition->vy           = sampleCoord->workm.t[1];
-    SCRATCH_STACK_CURSOR(VECTOR) = samplePosition;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, samplePosition);
     samplePosition->vz           = sampleCoord->workm.t[2];
     worldCoordUpdateActorColor(enemy, samplePosition, 0, 0);
     SCRATCH_STACK_RELEASE_BLOCK(VECTOR);
@@ -221,7 +221,7 @@ static inline void _madChaserUpdateRotation(Task* task)
     work->rotation.vy &= ACTOR_TRANSFORM_ANGLE_MASK;
     work->rotation.vz &= ACTOR_TRANSFORM_ANGLE_MASK;
     gfxSetRotIdentity(rotationMatrix);
-    SCRATCH_STACK_CURSOR(MATRIX) = rotationMatrix;
+    SCRATCH_STACK_SET_CURSOR(MATRIX, rotationMatrix);
     RotMatrixZ(work->rotation.vz, rotationMatrix);
     RotMatrixX(work->rotation.vx, rotationMatrix);
     RotMatrixY(work->rotation.vy, rotationMatrix);

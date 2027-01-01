@@ -482,7 +482,7 @@ static void _actor521100UpdateAnmcWomanFlattenColor(Enemy* enemy, Task* task)
 
     sampleCoord                  = &task->extra.tmd->coords[ACTOR_521100_FLATTEN_COLOR_SAMPLE_PART];
     scratchPosition              = SCRATCH_STACK_CURSOR(VECTOR) - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = scratchPosition;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scratchPosition);
     actorRenderComposeCoord(sampleCoord);
     scratchPosition->vx = sampleCoord->workm.t[0];
     scratchPosition->vy = sampleCoord->workm.t[1];
@@ -708,7 +708,7 @@ static void _actor521100AnmcWomanFlatten(Task* task)
 
     scratchHead = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work        = task->work;
-    scratch     = (SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratchHead - 1);
+    scratch     = (SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratchHead - 1));
     rootCoord   = task->extra.tmd->coords;
     if (work->st.flattenScaleY > ACTOR_521100_ANMC_WOMAN_FLATTEN_SCALE_FLOOR) {
         work->st.flattenScaleY -= ACTOR_521100_ANMC_WOMAN_FLATTEN_SCALE_STEP;

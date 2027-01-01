@@ -315,7 +315,7 @@ static void _maggotCaterpillarAimState(Task* actor)
     scratchEnd                   = SCRATCH_STACK_CURSOR(VECTOR);
     coord                        = actor->extra.tmd->coords;
     delta                        = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = delta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, delta);
     work                         = actor->work;
     work->yaw                    = ratan2((s32)coord->coord.m[0][2], (s32)coord->coord.m[2][2]) & (ONE - 1);
     scratchEnd[-1].vx            = (s32)(gPlayerStatus.coordMtx->t[0] - coord->coord.t[0]);
@@ -382,7 +382,7 @@ static void _maggotCaterpillarAmbushState(Task* actor)
 
     scratchEnd                   = SCRATCH_STACK_CURSOR(VECTOR);
     delta                        = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = delta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, delta);
     coord                        = actor->extra.tmd->coords;
     work                         = actor->work;
     step                         = work->step;
@@ -537,7 +537,7 @@ static void _maggotCaterpillarRoamState(Task* actor)
 
     scratchEnd                             = SCRATCH_STACK_CURSOR(ActorFaceScratch);
     scratch                                = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(ActorFaceScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorFaceScratch, scratch);
     work                                   = actor->work;
     step                                   = work->step;
     coord                                  = actor->extra.tmd->coords;
@@ -907,7 +907,7 @@ static void _maggotCaterpillarEntranceState(Task* actor)
     work         = actor->work;
     enemy        = actor->spawnArg2.pointer;
     scratchEnd   = SCRATCH_STACK_CURSOR(SVECTOR);
-    spawnOffset  = (SCRATCH_STACK_CURSOR(SVECTOR) = scratchEnd - 1);
+    spawnOffset  = (SCRATCH_STACK_SET_CURSOR(SVECTOR, scratchEnd - 1));
     entranceStep = work->step;
     coord        = model->coords;
     one          = WORLD_TARGET_NOT_LOCKABLE; // Retained shared value for visibility and the release test.
@@ -1017,7 +1017,7 @@ static void _maggotCaterpillarEntranceState(Task* actor)
             }
             break;
     }
-    SCRATCH_STACK_CURSOR(SVECTOR) = SCRATCH_STACK_CURSOR(SVECTOR) + 1;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, SCRATCH_STACK_CURSOR(SVECTOR) + 1);
 }
 
 /// Advances the burning damage cycle, periodic blast effects and positional sound.
@@ -1398,7 +1398,7 @@ static void _maggotCaterpillarDrawPuff(Task* actor, s32 frame)
     scratchEnd[-1].corners[0].vx = (u16)coord->workm.t[0];
     scratch                      = scratchEnd - 1;
     scratch->corners[0].vy       = (u16)coord->workm.t[1];
-    SCRATCH_STACK_CURSOR(u8)     = (u8*)scratch;
+    SCRATCH_STACK_SET_CURSOR(u8, (u8*)scratch);
     scratch->corners[0].vz       = (u16)coord->workm.t[2];
     projectedPoint               = &scratch->corners[0];
     gte_SetRotMatrix(&GsWSMATRIX);
@@ -1456,7 +1456,11 @@ static void _maggotCaterpillarDrawPuff(Task* actor, s32 frame)
         quad->y3    = (u16)scratch->corners[3].vy;
         addPrim(GPU_ORDERING_TABLE_ENTRY_AT_DEPTH(scratch->otz), quad);
     }
+#ifdef PC_PORT
+    SCRATCH_STACK_RELEASE_BYTES(sizeof(ActorScreenQuadScratch));
+#else
     SCRATCH_STACK_CURSOR(u8) += sizeof(ActorScreenQuadScratch);
+#endif
 }
 
 /// Draws the fading vertical thread of a hanging or falling actor.

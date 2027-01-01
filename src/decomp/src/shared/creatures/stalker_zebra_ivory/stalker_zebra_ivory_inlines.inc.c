@@ -59,7 +59,7 @@ static inline void _stalkerZebraIvoryTickAnimInline(Task* task)
         work->roll  &= ACTOR_TRANSFORM_ANGLE_MASK;                         \
         rotation     = SCRATCH_STACK_CURSOR(MATRIX) - 1;                   \
         gfxSetRotIdentity(rotation);                                       \
-        SCRATCH_STACK_CURSOR(MATRIX) = rotation;                           \
+        SCRATCH_STACK_SET_CURSOR(MATRIX, rotation);                       \
         RotMatrixZ(work->roll, rotation);                                  \
         RotMatrixX(work->pitch, rotation);                                 \
         RotMatrixY(work->yaw, rotation);                                   \

@@ -215,7 +215,7 @@ static void _mothContacts(Task* task)
 
     work        = task->work;
     scratchHead = SCRATCH_STACK_CURSOR(WorldCollisionDelta);
-    scratch     = (SCRATCH_STACK_CURSOR(WorldCollisionDelta) = scratchHead - 1);
+    scratch     = (SCRATCH_STACK_SET_CURSOR(WorldCollisionDelta, scratchHead - 1));
     rootCoord   = task->extra.tmd->coords;
     // Consume the previous collision pass before the next flight step.
     pushbackResult = worldCollisionResolvePushback(work->gridContacts, scratch, ARRAY_SIZE(work->gridContacts), 0);
@@ -557,7 +557,7 @@ static void _mothDeath(Enemy* enemy, Task* task)
         default:
             scratchHead                   = SCRATCH_STACK_CURSOR(SVECTOR);
             spinAngles                    = scratchHead - 1;
-            SCRATCH_STACK_CURSOR(SVECTOR) = spinAngles;
+            SCRATCH_STACK_SET_CURSOR(SVECTOR, spinAngles);
             switch (work->deathStep) {
                 case MOTH_DEATH_BEGIN:
                     gSceneCombatState.actor00700DeathAlert = 1;

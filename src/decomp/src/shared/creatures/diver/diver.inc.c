@@ -173,7 +173,7 @@ static void _diverDrawSpark(const GfxCoord* coord, u16 frameIndex, u16 size, s32
     block->worldPoint.vx                   = (u16)coord->workm.t[0];
     block->worldPoint.vy                   = (u16)coord->workm.t[1];
     block->worldPoint.vz                   = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(scratch, void) = block;
+    SCRATCH_STACK_SET_CURSOR_AT(scratch, void, block);
     gte_SetTransMatrix(&GsWSMATRIX);
     gte_SetRotMatrix(&GsWSMATRIX);
     gte_ldv0(&block->worldPoint);

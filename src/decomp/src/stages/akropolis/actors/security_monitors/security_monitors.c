@@ -413,7 +413,7 @@ static s32 _actorMovementStepForwardNonzero(GfxCoord* coord, s16 stepDistance)
     scratchEnd                    = SCRATCH_STACK_CURSOR(SVECTOR);
     displacement                  = scratchEnd - 1;
     gteDisplacement               = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(SVECTOR) = displacement;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, displacement);
     if (stepDistance != 0) {
         // The local axis and translation share the coordinate's parent space.
         gfxReadMatrixZAxis(&coord->coord, displacement);

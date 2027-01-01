@@ -147,7 +147,7 @@ static void _oddStrangerTick(Enemy* enemy, Task* actor)
     }
 
     savedCursor                                    = SCRATCH_STACK_CURSOR(ActorPartPositionScratch);
-    SCRATCH_STACK_CURSOR(ActorPartPositionScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorPartPositionScratch, savedCursor - 1);
     bodyPosition                                   = savedCursor - 1;
 
     if (work->hitCooldown > 0) {

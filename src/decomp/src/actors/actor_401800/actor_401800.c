@@ -614,7 +614,7 @@ static void _actor401800Chase(Task* task)
     }
     work->stateTimer++;
     savedCursor = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    chase       = (SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1);
+    chase       = (SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1));
     // Separate body overlap only when the room grid did not push the root.
     if (_actorContactApplyGridPushback(task->extra.tmd->coords, work->gridContacts, ARRAY_SIZE(work->gridContacts)) != 1) {
         _oddStrangerApplyBodyPushback(task, work->hitContacts, ARRAY_SIZE(work->hitContacts));
@@ -700,7 +700,7 @@ static inline void _actor401800PlayerJointOffsetXZ(const GfxCoord* reference, SV
 
     player                        = gameGetTaskSlot(GAME_TASK_SLOT_PLAYER);
     savedCursor                   = SCRATCH_STACK_CURSOR(SVECTOR);
-    SCRATCH_STACK_CURSOR(SVECTOR) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, savedCursor - 1);
     playerOrigin                  = savedCursor - 1;
     viewCoord                     = &gGfxViewCoord;
     longPointOutput               = &longPoint;

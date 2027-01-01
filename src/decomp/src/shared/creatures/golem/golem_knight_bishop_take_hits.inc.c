@@ -58,7 +58,7 @@ static void _golemKnightBishopTakeHits(Task* task)
     // Keep the cursor, reservation and working views distinct for the matched address calculations.
     previousTop                                        = SCRATCH_STACK_CURSOR(_GolemKnightBishopHitScratch);
     reservedBlock                                      = previousTop - 1;
-    SCRATCH_STACK_CURSOR(_GolemKnightBishopHitScratch) = reservedBlock;
+    SCRATCH_STACK_SET_CURSOR(_GolemKnightBishopHitScratch, reservedBlock);
     scratch                                            = reservedBlock;
     root                                               = task->extra.tmd->coords;
     enemy                                              = task->spawnArg2.pointer;

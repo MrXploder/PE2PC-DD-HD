@@ -1147,7 +1147,7 @@ static void _ratSquash(Task* actor)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = actor->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = actor->extra.tmd->coords;
     if (work->squashScale > RAT_SQUASH_SCALE_CUTOFF) {
         work->squashScale -= RAT_SQUASH_SCALE_STEP;

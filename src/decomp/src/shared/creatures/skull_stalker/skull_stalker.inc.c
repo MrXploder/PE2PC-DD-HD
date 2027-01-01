@@ -292,7 +292,7 @@ static void _skullStalkerProcessContacts(Task* task)
 
     work                                           = task->work;
     scratchHead                                    = SCRATCH_STACK_CURSOR(ActorContactDeltaScratch);
-    SCRATCH_STACK_CURSOR(ActorContactDeltaScratch) = scratchHead - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorContactDeltaScratch, scratchHead - 1);
     scratch                                        = scratchHead - 1;
     model                                          = task->extra.tmd;
     rootCoord                                      = model->coords;

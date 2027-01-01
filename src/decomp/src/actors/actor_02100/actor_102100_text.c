@@ -586,7 +586,7 @@ static void _actor02100Initialize(Enemy* enemy, Task* task)
     placementAngles               = &rotationCursor[-1].angles;
     placementAngles->vx           = 0;
     placementAngles->vy           = 0;
-    SCRATCH_STACK_CURSOR(SVECTOR) = placementAngles;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, placementAngles);
     placementAngles->vz           = enemy->place->mode;
     RotMatrix(placementAngles, &rotationCursor[-1].rotation);
     localMatrix = &coord->coord;
@@ -686,7 +686,7 @@ static void _actor02100Initialize(Enemy* enemy, Task* task)
     worldCollisionLinkBody(WORLD_COLLISION_LIST_PLAYER_ATTACKS, &work->enemyStrikeBody);
     work->enemyStrikeBody.flags                 = (u16)((work->enemyStrikeBody.flags & (WORLD_COLLISION_BODY_FLAGS_MASK ^ (WORLD_COLLISION_BODY_GRID_ENABLED | WORLD_COLLISION_BODY_PAIR_ENABLED))) | WORLD_COLLISION_BODY_CLIP_TO_GRID_CONTACT);
     task->state                                 = ACTOR_02100_TASK_ACTIVE;
-    SCRATCH_STACK_CURSOR(ActorEulerTurnScratch) = SCRATCH_STACK_CURSOR(ActorEulerTurnScratch) + 1;
+    SCRATCH_STACK_SET_CURSOR(ActorEulerTurnScratch, SCRATCH_STACK_CURSOR(ActorEulerTurnScratch) + 1);
 }
 
 /// Disables the beam's player/enemy pair and room-grid collision passes.
@@ -1415,7 +1415,7 @@ static inline void _actor02100BuildLockedBeamAndStrikePoints(Task* task, _Actor0
         work->beamPoints[0].vy     = 0;
         scratch->shortVec.vx       = 0;
         scratch->shortVec.vy       = 0;
-        SCRATCH_STACK_CURSOR(void) = scratch;
+        SCRATCH_STACK_SET_CURSOR(void, scratch);
         scratch->shortVec.vz       = work->beamLength;
         gte_SetRotMatrix(&work->aim);
         inputCursor = &scratch->shortVec;
@@ -1431,7 +1431,7 @@ static inline void _actor02100BuildLockedBeamAndStrikePoints(Task* task, _Actor0
         work->beamPoints[0].vy     = 0;
         lockedScratch->shortVec.vx = 0;
         lockedScratch->shortVec.vy = 0;
-        SCRATCH_STACK_CURSOR(void) = lockedScratch;
+        SCRATCH_STACK_SET_CURSOR(void, lockedScratch);
         lockedScratch->shortVec.vz = work->beamLength;
         gte_SetRotMatrix(&work->aim);
         inputCursor = &lockedScratch->shortVec;

@@ -2008,7 +2008,7 @@ static void _shelterB4ReservoirDrawMainWaterStrip(Task* task)
     scratchEnd                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchEnd - 1);
     scratch                                = scratchEnd - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);
@@ -2071,7 +2071,7 @@ static void _shelterB4ReservoirDrawZWaterStrips(Task* task)
     scratchEnd                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchEnd - 1);
     scratch                                = scratchEnd - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);
@@ -2134,7 +2134,7 @@ static void _shelterB4ReservoirDrawXWaterStrips(Task* task)
     scratchEnd                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchEnd - 1);
     scratch                                = scratchEnd - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);
@@ -2229,7 +2229,7 @@ static void _shelterB4ReservoirDrawView10WaterStrips(Task* task)
     scratchEnd                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchEnd - 1);
     scratch                                = scratchEnd - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);
@@ -2659,7 +2659,7 @@ static void _shelterB4ReservoirDrawBurstSprite(const GfxCoord* spriteCoord, u16 
     projection                                = scratchEnd - 1;
     projection->worldPoint.vy                 = (u16)spriteCoord->workm.t[1];
     worldZ                                    = (u16)spriteCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = projection;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, projection);
     projection->worldPoint.vz                 = worldZ;
     worldPoint                                = &projection->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);

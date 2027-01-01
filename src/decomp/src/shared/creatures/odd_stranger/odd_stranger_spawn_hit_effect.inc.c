@@ -183,7 +183,7 @@ static void _oddStrangerTakeHit(Task* task)
     // Resolve contact origin and release any held player before recoil/damage.
     if (enemy->hp > 0) {
         scratchHead        = SCRATCH_STACK_CURSOR(ActorHitScratch);
-        hitScratch         = (SCRATCH_STACK_CURSOR(ActorHitScratch) = scratchHead - 1);
+        hitScratch         = (SCRATCH_STACK_SET_CURSOR(ActorHitScratch, scratchHead - 1));
         hitScratch->hitKey = _actorContactFindAttack(&scratchHead[-1].hitPos, work->hitContacts, ARRAY_SIZE(work->hitContacts));
 #if ODD_STRANGER_BUILD == ODD_STRANGER_BUILD_401800
         if (hitScratch->hitKey == 0) {

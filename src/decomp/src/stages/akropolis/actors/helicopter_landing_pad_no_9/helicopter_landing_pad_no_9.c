@@ -440,7 +440,7 @@ void helicopterLandingPadNo9GolemFlameTask(Task* task)
         scratch                                  = projectionScratch;
         scratch->worldPoint.vy                   = (u16)coord->workm.t[1];
         worldZ                                   = (u16)coord->workm.t[2];
-        SCRATCH_STACK_CURSOR(EffectShapeScratch) = scratch;
+        SCRATCH_STACK_SET_CURSOR(EffectShapeScratch, scratch);
         scratch->worldPoint.vz                   = worldZ;
         gte_SetTransMatrix(&GsWSMATRIX);
         gte_SetRotMatrix(&GsWSMATRIX);

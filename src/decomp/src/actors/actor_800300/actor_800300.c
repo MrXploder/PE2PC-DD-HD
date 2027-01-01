@@ -502,7 +502,7 @@ static void _actor800300UpdateMove(Task* task)
     cursorSlot                                                = SCRATCH_STACK_CURSOR_SLOT;
     blockEnd                                                  = SCRATCH_STACK_CURSOR_AT(cursorSlot, CompanionMoveScratch);
     model                                                     = task->extra.tmd;
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, CompanionMoveScratch) = blockEnd - 1;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, CompanionMoveScratch, blockEnd - 1);
     // Retain the two model locals so the frame prologue keeps its original scheduling.
     coordsModel = model;
     block       = blockEnd - 1;
@@ -1073,7 +1073,7 @@ static void _actor800300ApproachState(Task* task)
     rootCoord                = task->extra.tmd->coords;
     playerCoord              = (gameGetTaskSlot(GAME_TASK_SLOT_PLAYER))->extra.tmd->coords;
     scratchEnd               = SCRATCH_STACK_CURSOR(u8);
-    SCRATCH_STACK_CURSOR(u8) = scratchEnd - ACTOR_800300_APPROACH_SCRATCH_BYTES;
+    SCRATCH_STACK_SET_CURSOR(u8, scratchEnd - ACTOR_800300_APPROACH_SCRATCH_BYTES);
     targetPoint              = (VECTOR3*)(scratchEnd - ACTOR_800300_APPROACH_SCRATCH_BYTES);
     actor                    = task->work;
     targetNode               = actor->targetNode;

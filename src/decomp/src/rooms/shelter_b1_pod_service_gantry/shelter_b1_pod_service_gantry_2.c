@@ -628,7 +628,7 @@ void shelterB1PodServiceGantryDrawChainGlow(const GfxCoord* coord, s32 chainNumb
 
     // Reserve and clear the local-point projection workspace.
     scratchEnd                 = SCRATCH_STACK_CURSOR(EffectCentreScratch);
-    SCRATCH_STACK_CURSOR(void) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(void, scratchEnd - 1);
     projection                 = SCRATCH_STACK_CURSOR(EffectCentreScratch);
     packedColorValue           = packedColor;
     colorBits                  = packedColorValue;

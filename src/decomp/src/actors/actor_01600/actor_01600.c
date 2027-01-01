@@ -749,14 +749,14 @@ static inline void _actor01600SampleColorAtCoord(Enemy* enemy, GfxCoord* sampleC
     scratchCursor = SCRATCH_STACK_CURSOR(VECTOR);
     position      = scratchCursor - 1;
 
-    SCRATCH_STACK_CURSOR(VECTOR) = position;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, position);
 
     position->vx = sampleCoord->workm.t[0];
     position->vy = sampleCoord->workm.t[1];
     position->vz = sampleCoord->workm.t[2];
     worldCoordUpdateActorColor(enemy, position, 0, 0);
 
-    SCRATCH_STACK_CURSOR(u8) = SCRATCH_STACK_CURSOR(u8) + sizeof(*position);
+    SCRATCH_STACK_SET_CURSOR(u8, SCRATCH_STACK_CURSOR(u8) + sizeof(*position));
 }
 
 /// Task-state dispatch for Scavenger setup, live updates and death (states 0..2).
@@ -1576,7 +1576,7 @@ static void _actor01600StepRoam(Task* actor)
     // The original reserves eight untouched bytes across all nested calls.
     scratchHead              = SCRATCH_STACK_CURSOR(u8);
     sightContacts            = work->sight.contacts;
-    SCRATCH_STACK_CURSOR(u8) = scratchHead - ACTOR_01600_ROAM_SCRATCH_BYTES;
+    SCRATCH_STACK_SET_CURSOR(u8, scratchHead - ACTOR_01600_ROAM_SCRATCH_BYTES);
     model                    = actor->extra.tmd;
     rootCoord                = model->coords;
     enemy                    = actor->spawnArg2.pointer;
@@ -4176,7 +4176,7 @@ static void _actor01600RefreshBodyColor(Enemy* enemy, Task* actor)
     position->vx                              = bodyCoord->workm.t[0];
     position->vy                              = bodyCoord->workm.t[1];
     position->vz                              = bodyCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, void) = position;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, void, position);
     worldCoordUpdateActorColor(enemy, position, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, sizeof(*position));
 }
@@ -4200,7 +4200,7 @@ static void _actor01600SquashCorpse(Task* actor)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = actor->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = actor->extra.tmd->coords;
     if (work->deathScaleY >= ACTOR_01600_CORPSE_MIN_SCALE_Y + 1) {
         work->deathScaleY = (u16)work->deathScaleY - ACTOR_01600_CORPSE_SCALE_STEP;
@@ -4246,7 +4246,7 @@ static void _actor01600Sidestep(Task* actor, s32 lateralDistance)
     scratch->step.vx                                 = (s16)lateralDistance;
     scratch->step.vy                                 = 0;
     scratch->step.vz                                 = 0;
-    SCRATCH_STACK_CURSOR(_Actor01600SidestepScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(_Actor01600SidestepScratch, scratch);
     gfxReadMatrixZAxis(&actor->extra.tmd->coords->coord, &scratch->facing);
     rotation     = &scratch->rotation;
     scratch->yaw = ratan2(scratch->facing.vx, scratch->facing.vz);
@@ -4294,7 +4294,7 @@ static void _actor01600StepRecoil(Task* actor)
     enum { ACTOR_01600_RECOIL_DECAY_STEP = 32 };
 
     scratchHead                  = SCRATCH_STACK_CURSOR(MATRIX);
-    SCRATCH_STACK_CURSOR(MATRIX) = scratchHead - 1;
+    SCRATCH_STACK_SET_CURSOR(MATRIX, scratchHead - 1);
     scratch                      = scratchHead - 1;
     work                         = actor->work;
     rootCoord                    = actor->extra.tmd->coords;

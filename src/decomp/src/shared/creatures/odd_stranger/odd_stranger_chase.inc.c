@@ -79,7 +79,7 @@ static void _oddStrangerCircleDash(Task* task)
         return;
     }
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     chase                                   = savedCursor - 1;
     task->extra.tmd->coords->composeStamp   = GRAPHICS_COORD_DIRTY;
     _oddStrangerDriveAnimation(task);
@@ -203,7 +203,7 @@ static void _oddStrangerTurnAround(Task* task)
     if (work->stateEntered != 0) {
         savedCursor                                               = SCRATCH_STACK_CURSOR(ActorChaseScratch);
         model                                                     = task->extra.tmd;
-        SCRATCH_STACK_CURSOR(ActorChaseScratch)                   = savedCursor - 1;
+        SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
         turnScratch                                               = savedCursor - 1;
         ((Enemy*)task->spawnArg2.pointer)->node.state.parts.flags = 0;
         model->flags                                              = 0;
@@ -229,7 +229,7 @@ static void _oddStrangerTurnAround(Task* task)
         return;
     }
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     turnScratch                             = savedCursor - 1;
     _oddStrangerDriveAnimation(task);
     _actorPositionDeltaToPlayer(&gPlayerStatus, task->extra.tmd->coords, &turnScratch->delta);
@@ -316,7 +316,7 @@ static void _oddStrangerSidestep(Task* task)
         return;
     }
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     sidestep                                = savedCursor - 1;
     if (work->stateEntered != 0) {
         model                                                     = task->extra.tmd;

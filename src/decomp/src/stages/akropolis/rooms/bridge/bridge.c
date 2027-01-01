@@ -2228,7 +2228,11 @@ void akropolisBridgeGroundGlowTask(Task* task)
     work  = task->spawnArg2.pointer;
     actorRenderComposeCoord(coord);
 
+#ifdef PC_PORT
+    scratchCursor  = (_QuadScratch**)SCRATCH_STACK_CURSOR_WORD;
+#else
     scratchCursor  = &SCRATCH_STACK_CURSOR(_QuadScratch);
+#endif
     cornerIndex    = 0;
     worldMatrix    = &coord->workm;
     unitCorners    = _gAkropolisBridgeGroundGlowUnitCorners;
@@ -2830,7 +2834,7 @@ static inline void _akropolisBridgeInitWalkerScale(BossStrangerWalker* walker)
     walker->scaleMtx.t[1]        = 0;
     walker->scaleMtx.t[0]        = 0;
     scaleVector                  = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = scaleVector;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scaleVector);
     if (scaleAmount != 0 && scaleAmount != ONE) {
         scaleVector->vz = scaleAmount;
         scaleVector->vy = scaleAmount;
@@ -3022,7 +3026,7 @@ static inline void _akropolisBridgeResetEnemyScaleOnEntry(_EnemyWork* work)
     walker                       = &work->walker;
     scaleAmount                  = walker->scale;
     scaleVector                  = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = scaleVector;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scaleVector);
     walker->scaleMtx.m[2][1]     = 0;
     walker->scaleMtx.m[2][0]     = 0;
     walker->scaleMtx.m[1][2]     = 0;
@@ -3069,7 +3073,7 @@ static inline void _akropolisBridgeResetEnemyScaleDuringShrink(_EnemyWork* work)
     walker->scaleMtx.t[0]    = 0;
     scaleVector              = (scratchEnd - 1);
 
-    SCRATCH_STACK_CURSOR(VECTOR) = scaleVector;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scaleVector);
     if (scaleAmount != 0 && scaleAmount != ONE) {
         scaleVector->vz        = scaleAmount;
         scaleVector->vy        = scaleAmount;
@@ -3159,7 +3163,7 @@ static inline void _akropolisBridgeGrowEnemyScale(_EnemyWork* work)
     walker->scaleMtx.t[0]    = 0;
     scaleVector              = scratchEnd - 1;
 
-    SCRATCH_STACK_CURSOR(VECTOR) = scaleVector;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scaleVector);
     if (scaleAmount != 0 && scaleAmount != ONE) {
         scaleVector->vz      = scaleAmount;
         scaleVector->vy      = scaleAmount;
@@ -3891,7 +3895,11 @@ static void _akropolisBridgeEnemyRelightModel(Task* task, s16 recomposeRoot)
     VECTOR*  previousTop;
     VECTOR*  worldPosition;
 
+#ifdef PC_PORT
+    scratchCursor  = (VECTOR**)SCRATCH_STACK_CURSOR_WORD;
+#else
     scratchCursor  = &SCRATCH_STACK_CURSOR(VECTOR);
+#endif
     previousTop    = *scratchCursor;
     worldPosition  = previousTop - 1;
     *scratchCursor = worldPosition;

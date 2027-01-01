@@ -56,7 +56,7 @@ static void _glowDrawWideDiamond(const SVECTOR* worldPoint, s32 pulseRate, s32 r
     u16                screenY;
 
     previousTop = SCRATCH_STACK_CURSOR(GlowCentreScratch);
-    block       = (SCRATCH_STACK_CURSOR(GlowCentreScratch) = previousTop - 1);
+    block       = (SCRATCH_STACK_SET_CURSOR(GlowCentreScratch, previousTop - 1));
 
     // Project once; all four packets share the resulting centre and depth.
     gte_SetTransMatrix(&gGfxViewCoord.workm);

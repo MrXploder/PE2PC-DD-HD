@@ -1507,7 +1507,11 @@ static void _actor403100TurnUpperArm(Task* task)
     MATRIX*   localRotation;
 
     root                          = task->extra.tmd->coords;
+#ifdef PC_PORT
+    SCRATCH_STACK_RESERVE_BLOCK(MATRIX);
+#else
     SCRATCH_STACK_CURSOR(MATRIX) -= 1;
+#endif
     rootRotation                  = SCRATCH_STACK_CURSOR(MATRIX);
     upperArm                      = &root[5];
     // Apply the shoulder offsets in the model root's frame.
@@ -1519,7 +1523,11 @@ static void _actor403100TurnUpperArm(Task* task)
     gfxCopyRotation(localRotation, rootRotation);
     upperArm->composeStamp = GRAPHICS_COORD_DIRTY;
     actorRenderComposeCoord(upperArm);
+#ifdef PC_PORT
+    SCRATCH_STACK_RELEASE_BLOCK(MATRIX);
+#else
     SCRATCH_STACK_CURSOR(MATRIX) += 1;
+#endif
 }
 /// Queues a subtractive arm-shadow quad from accepted packed XY/depth outputs.
 ///
@@ -1999,7 +2007,7 @@ static inline void _actor403100UpdateColor(Task* task, const GfxCoord* coord)
     worldPosition->vx            = coord->workm.t[0];
     worldPosition->vy            = coord->workm.t[1];
     worldPosition->vz            = coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(VECTOR) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, worldPosition);
     worldCoordUpdateActorColor(task->spawnArg2.pointer, worldPosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES(sizeof(VECTOR));
 }

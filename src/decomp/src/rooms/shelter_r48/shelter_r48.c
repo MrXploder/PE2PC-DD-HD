@@ -3399,7 +3399,7 @@ static void _shelterR48DrawBankedDriftSprite(const GfxCoord* coord, u16 frameAnd
 
     scratchEnd                      = SCRATCH_STACK_CURSOR(EffectShapeScratch);
     (scratchEnd - 1)->worldPoint.vx = coord->workm.t[0];
-    SCRATCH_STACK_CURSOR(void)      = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(void, scratchEnd - 1);
     projection                      = SCRATCH_STACK_CURSOR(EffectShapeScratch);
     projection->worldPoint.vy       = coord->workm.t[1];
     projection->worldPoint.vz       = coord->workm.t[2];
@@ -3493,7 +3493,7 @@ static void _shelterR48DrawAlternateDriftSprite(const GfxCoord* coord, u16 frame
 
     scratchEnd                      = SCRATCH_STACK_CURSOR(EffectShapeScratch);
     (scratchEnd - 1)->worldPoint.vx = coord->workm.t[0];
-    SCRATCH_STACK_CURSOR(void)      = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(void, scratchEnd - 1);
     projection                      = SCRATCH_STACK_CURSOR(EffectShapeScratch);
     projection->worldPoint.vy       = coord->workm.t[1];
     projection->worldPoint.vz       = coord->workm.t[2];

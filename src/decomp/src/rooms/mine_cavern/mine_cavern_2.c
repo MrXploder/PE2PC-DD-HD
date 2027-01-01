@@ -3825,7 +3825,7 @@ static void _mineCavernTargetCheckHit(Enemy* enemy, Task* task)
     scratchTop[-1].offset.vx                          = gPlayerStatus.coordMtx->t[0] - rootCoord->coord.t[0];
     playerOffset                                      = &scratchTop[-1].offset;
     playerOffset->vy                                  = gPlayerStatus.coordMtx->t[1] - rootCoord->coord.t[1];
-    SCRATCH_STACK_CURSOR(_MineCavernTargetHitScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(_MineCavernTargetHitScratch, scratchTop - 1);
     playerOffset->vz                                  = gPlayerStatus.coordMtx->t[2] - rootCoord->coord.t[2];
     hitScratch                                        = scratchTop - 1;
 

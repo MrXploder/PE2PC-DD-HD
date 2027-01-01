@@ -556,7 +556,7 @@ static inline void _actorMovementStepLocalZFromSave(McSaveData* save, GfxCoord* 
     if (save->state.actorsFrozen != ACTOR_MOVEMENT_FROZEN) {
         scratchEnd                    = SCRATCH_STACK_CURSOR(SVECTOR);
         displacement                  = scratchEnd - 1;
-        SCRATCH_STACK_CURSOR(SVECTOR) = displacement;
+        SCRATCH_STACK_SET_CURSOR(SVECTOR, displacement);
         gfxReadMatrixZAxis(&coord->coord, displacement);
         _actorMovementBuildDisplacement(displacement, stepDistance);
         coord->coord.t[0]  += displacement->vx;
@@ -1216,7 +1216,7 @@ static inline void _actorMovementStepLocalZ(GfxCoord* coord, s16 stepDistance)
 
     if (gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.actorsFrozen != ACTOR_MOVEMENT_FROZEN) {
         scratchEnd                    = SCRATCH_STACK_CURSOR(SVECTOR);
-        SCRATCH_STACK_CURSOR(SVECTOR) = scratchEnd - 1;
+        SCRATCH_STACK_SET_CURSOR(SVECTOR, scratchEnd - 1);
         displacement                  = scratchEnd - 1;
         gfxReadMatrixZAxis(&coord->coord, displacement);
         _actorMovementBuildDisplacement(displacement, stepDistance);
@@ -1489,7 +1489,7 @@ static void _actor356100Circle(Task* actor)
         return;
     }
     scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
     chase                                   = scratchEnd - 1;
     actor->extra.tmd->coords->composeStamp  = GRAPHICS_COORD_DIRTY;
     _actor356100UpdateAnimation(actor);
@@ -1584,7 +1584,7 @@ static void _actor356100TurnAround(Task* actor)
     if (work->stateEntered != 0) {
         scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
         model                                   = actor->extra.tmd;
-        SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+        SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
         turnScratch                             = scratchEnd - 1;
         enemy                                   = actor->spawnArg2.pointer;
         enemy->node.state.parts.flags           = 0;
@@ -1611,7 +1611,7 @@ static void _actor356100TurnAround(Task* actor)
         return;
     }
     scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
     turnScratch                             = scratchEnd - 1;
     _actor356100UpdateAnimation(actor);
     playerOffsetCoord       = actor->extra.tmd->coords;
@@ -1670,7 +1670,7 @@ static void _actor356100Sidestep(Task* actor)
 
     scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
     work                                    = actor->work;
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
     sidestep                                = scratchEnd - 1;
     if (work->stateEntered != 0) {
         model                         = actor->extra.tmd;
@@ -2219,7 +2219,7 @@ static inline void _actorMovementStepLocalZNonzero(GfxCoord* coord, s16 stepDist
     if (gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.actorsFrozen != ACTOR_MOVEMENT_FROZEN) {
         step                          = SCRATCH_STACK_CURSOR(SVECTOR) - 1;
         displacement                  = step;
-        SCRATCH_STACK_CURSOR(SVECTOR) = displacement;
+        SCRATCH_STACK_SET_CURSOR(SVECTOR, displacement);
         if (stepDistance != 0) {
             gfxReadMatrixZAxis(&coord->coord, displacement);
             _actorMovementBuildDisplacement(displacement, stepDistance);
@@ -2390,7 +2390,7 @@ static void _actor356100BackOff(Task* actor)
     playerOffsetCoord       = actor->extra.tmd->coords;
     scratchEnd              = SCRATCH_STACK_CURSOR_AT(scratchCursor, ActorChaseScratch);
     scratchEnd[-1].delta.vx = gPlayerStatus.coordMtx->t[0] - playerOffsetCoord->coord.t[0];
-    backOff                 = (SCRATCH_STACK_CURSOR_AT(scratchCursor, ActorChaseScratch) = scratchEnd - 1);
+    backOff                 = (SCRATCH_STACK_SET_CURSOR_AT(scratchCursor, ActorChaseScratch, scratchEnd - 1));
     backOff->delta.vy       = gPlayerStatus.coordMtx->t[1] - playerOffsetCoord->coord.t[1];
     backOff->delta.vz       = gPlayerStatus.coordMtx->t[2] - playerOffsetCoord->coord.t[2];
     backOff->turn           = _actorAngleTurnToOffset(actor->extra.tmd->coords, scratchEnd[-1].delta.vx, backOff->delta.vz);

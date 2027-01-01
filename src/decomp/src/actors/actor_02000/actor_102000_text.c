@@ -922,7 +922,7 @@ static void _golemPawnRookEngageState(Task* task)
 
     scratchTop                   = SCRATCH_STACK_CURSOR(VECTOR);
     toPlayer                     = scratchTop - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = toPlayer;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, toPlayer);
     work                         = task->work;
     step                         = work->step;
     rootCoord                    = task->extra.tmd->coords;

@@ -957,7 +957,7 @@ static void _shootingGalleryTargetsInitMount(Task* task)
     savedCursor                                = SCRATCH_STACK_CURSOR_AT(scratchSlot, VECTOR);
     playerOffset                               = savedCursor - 1;
     playerOffset->vx                           = playerCoord->coord.t[0] - rootCoord->coord.t[0];
-    SCRATCH_STACK_CURSOR_AT(scratchSlot, void) = playerOffset;
+    SCRATCH_STACK_SET_CURSOR_AT(scratchSlot, void, playerOffset);
     playerOffset->vz                           = playerCoord->coord.t[2] - rootCoord->coord.t[2];
     // Reject before acquiring work, child ownership or a battle reference.
     if ((!(task->spawnArg1.value & SPAWN_FORCE) &&
@@ -1253,7 +1253,7 @@ static void _shootingGalleryTargetsUpdateMountColor(Task* task)
     worldPosition->vx                          = rootCoord->workm.t[0];
     worldPosition->vy                          = rootCoord->workm.t[1];
     worldPosition->vz                          = rootCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(scratchSlot, void) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR_AT(scratchSlot, void, worldPosition);
     worldCoordUpdateActorColor(enemy, worldPosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(scratchSlot, sizeof(*worldPosition));
 }
@@ -1271,7 +1271,7 @@ static void _shootingGalleryTargetsUpdateMountRotation(Task* task)
     rotation     = SCRATCH_STACK_CURSOR(MATRIX) - 1;
     // Initialize before publishing the reservation for the axis helpers.
     gfxSetRotIdentity(rotation);
-    SCRATCH_STACK_CURSOR(MATRIX) = rotation;
+    SCRATCH_STACK_SET_CURSOR(MATRIX, rotation);
     RotMatrixZ(work->roll, rotation);
     RotMatrixX(work->pitch, rotation);
     RotMatrixY(work->yaw, rotation);
@@ -2186,7 +2186,7 @@ static void _shootingGalleryTargetsUpdateTargetRootColor(Task* task)
     worldPosition->vx                         = rootCoord->workm.t[0];
     worldPosition->vy                         = rootCoord->workm.t[1];
     worldPosition->vz                         = rootCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, void) = worldPosition;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, void, worldPosition);
     _shootingGalleryTargetsUpdateTargetColor(enemy, worldPosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, sizeof(*worldPosition));
 }
@@ -2204,7 +2204,7 @@ static void _shootingGalleryTargetsUpdateTargetRotation(Task* task)
     rotation     = SCRATCH_STACK_CURSOR(MATRIX) - 1;
     // Initialize the unpublished rotation before making room for the axis helpers.
     gfxSetRotIdentity(rotation);
-    SCRATCH_STACK_CURSOR(MATRIX) = rotation;
+    SCRATCH_STACK_SET_CURSOR(MATRIX, rotation);
     gfxRotMatrixZ(rotation, work->roll, GRAPHICS_ROTATION_COMPOSE);
     gfxRotMatrixX(rotation, work->pitch, GRAPHICS_ROTATION_COMPOSE);
     gfxRotMatrixY(rotation, work->yaw, GRAPHICS_ROTATION_COMPOSE);
@@ -2352,9 +2352,9 @@ static void _shootingGalleryTargetsMeasureTargetPlayerDistance(Task* task)
     scratchSlot                                = SCRATCH_STACK_CURSOR_SLOT;
     savedCursor                                = SCRATCH_STACK_CURSOR_AT(scratchSlot, VECTOR);
     offset                                     = savedCursor - 1;
-    SCRATCH_STACK_CURSOR_AT(scratchSlot, void) = offset;
+    SCRATCH_STACK_SET_CURSOR_AT(scratchSlot, void, offset);
     if (gPlayerActorTasks[PLAYER_ACTOR_TASK_PLAYER] == NULL) {
-        SCRATCH_STACK_CURSOR_AT(scratchSlot, void) = savedCursor;
+        SCRATCH_STACK_SET_CURSOR_AT(scratchSlot, void, savedCursor);
         return;
     }
     // Read local translations directly; the parent hierarchy is not composed here.
@@ -2378,7 +2378,7 @@ static void _shootingGalleryTargetsPlaceTargetOffset(GfxCoord* rootCoord)
     scratchSlot                                = SCRATCH_STACK_CURSOR_SLOT;
     savedCursor                                = SCRATCH_STACK_CURSOR_AT(scratchSlot, VECTOR);
     offset                                     = savedCursor - 1;
-    SCRATCH_STACK_CURSOR_AT(scratchSlot, void) = offset;
+    SCRATCH_STACK_SET_CURSOR_AT(scratchSlot, void, offset);
     offset->vx                                 = 0;
     offset->vy                                 = -0x180;
     offset->vz                                 = 0;

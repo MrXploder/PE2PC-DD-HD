@@ -138,7 +138,7 @@ static void _effectSpriteDrawBanked(const GfxCoord* coord, u16 frameAndPalette, 
     // Stage only the world centre; both pairs of corners are built in screen space.
     scratchTop                      = SCRATCH_STACK_CURSOR(EffectShapeScratch);
     (scratchTop - 1)->worldPoint.vx = coord->workm.t[0];
-    SCRATCH_STACK_CURSOR(void)      = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(void, scratchTop - 1);
     scratch                         = SCRATCH_STACK_CURSOR(EffectShapeScratch);
     scratch->worldPoint.vy          = coord->workm.t[1];
     scratch->worldPoint.vz          = coord->workm.t[2];

@@ -260,7 +260,7 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
     wavePhase                  = -(gDisplayState.animFrame * WATER_WAVE_STRIPS_PHASE_PER_FRAME);
 #endif
     // One scratch reservation holds the values reused across the surface list.
-    SCRATCH_STACK_CURSOR(WaterQuadScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(WaterQuadScratch, scratchTop - 1);
     strip                                  = scratchTop - 1;
     actorRenderComposeCoord(&gGfxViewCoord);
     gte_SetRotMatrix(&gGfxViewCoord.workm);

@@ -175,7 +175,7 @@ static inline void _actorContactTransformStagedPointToChainRoot(GfxCoord* startC
     scratch->vec.vy = point->vy;
     scratch->vec.vz = point->vz;
 
-    SCRATCH_STACK_CURSOR(OverlayCoordChainScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(OverlayCoordChainScratch, scratch);
     // Include the topmost node and retain the per-node halfword narrowing.
     while (scratch->coord != NULL) {
         _actorContactCarryPointToParent(scratch);

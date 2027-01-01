@@ -1181,8 +1181,16 @@ static void _neoArkBridgeDrawPulsingRedStar(const SVECTOR* worldPoint, s16 pulse
     u16                      screenX;
     u16                      screenY;
 
+#ifdef PC_PORT
+    scratchEnd = SCRATCH_STACK_GET_CURSOR(void);
+#else
     scratchEnd = *SCRATCH_STACK_CURSOR_SLOT;
+#endif
+#ifdef PC_PORT
+    projection = SCRATCH_STACK_SET_CURSOR(void, scratchEnd - 1);
+#else
     projection = (*SCRATCH_STACK_CURSOR_SLOT = scratchEnd - 1);
+#endif
 
     // Project the centre; the depth threshold keeps the radius divisor positive.
     gte_SetTransMatrix(&gGfxViewCoord.workm);

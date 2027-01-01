@@ -131,7 +131,7 @@ static void SPRITE_QUAD_FUNC(SPRITE_QUAD_POSITION_SOURCE_TYPE* pos, SPRITE_QUAD_
     block->worldPoint.vy                     = (u16)SPRITE_QUAD_TRANSLATION_COMPONENT(pos, 1);
     vz                                       = (u16)SPRITE_QUAD_TRANSLATION_COMPONENT(pos, 2);
     block->worldPoint.vz                     = vz;
-    SCRATCH_STACK_CURSOR(EffectShapeScratch) = block;
+    SCRATCH_STACK_SET_CURSOR(EffectShapeScratch, block);
     vec                                      = &block->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);
     gte_SetRotMatrix(&GsWSMATRIX);

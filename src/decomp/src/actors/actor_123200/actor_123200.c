@@ -552,7 +552,7 @@ static inline void _actor123200StepForward(GfxCoord* coord)
 
     scratchHead                   = SCRATCH_STACK_CURSOR(SVECTOR);
     displacement                  = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(SVECTOR) = displacement;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, displacement);
 
     gfxReadMatrixZAxis(&coord->coord, displacement);
     _actorMovementBuildDisplacement(displacement, ACTOR_123200_WALK_STEP_DISTANCE);

@@ -1119,7 +1119,7 @@ static void _actor800100UpdateMove(Task* task)
     cursorSlot                                                = SCRATCH_STACK_CURSOR_SLOT;
     blockEnd                                                  = SCRATCH_STACK_CURSOR_AT(cursorSlot, CompanionMoveScratch);
     model                                                     = task->extra.tmd;
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, CompanionMoveScratch) = blockEnd - 1;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, CompanionMoveScratch, blockEnd - 1);
     // The two model handles retain the entry loads around the scratch reservation.
     coordsModel = model;
     block       = blockEnd - 1;
@@ -1244,7 +1244,7 @@ static void _actor800100TickTextureSequences(Task* task)
     previousHead                                 = SCRATCH_STACK_CURSOR_AT(scratchCursor, RECT);
     actor                                        = task->work;
     reservedRect                                 = previousHead - 1;
-    SCRATCH_STACK_CURSOR_AT(scratchCursor, RECT) = reservedRect;
+    SCRATCH_STACK_SET_CURSOR_AT(scratchCursor, RECT, reservedRect);
     textureRect                                  = reservedRect;
 
     if ((s8)actor->textureSequenceA != ACTOR_800100_TEXTURE_SEQUENCE_OFF) {
@@ -3305,7 +3305,7 @@ static void _actor800100DrawAimBeamLine(const GfxCoord* beamCoord, s16 contactDi
     previousHead                                                           = SCRATCH_STACK_CURSOR_AT(scratchCursor, _Actor800100AimBeamLineScratch);
     reservedBlock                                                          = previousHead - 1;
     projectionScratch                                                      = reservedBlock;
-    SCRATCH_STACK_CURSOR_AT(scratchCursor, _Actor800100AimBeamLineScratch) = reservedBlock;
+    SCRATCH_STACK_SET_CURSOR_AT(scratchCursor, _Actor800100AimBeamLineScratch, reservedBlock);
 
     beamLength = contactDistance;
     if (contactDistance == 0) {

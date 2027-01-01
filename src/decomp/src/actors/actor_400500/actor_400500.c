@@ -2297,7 +2297,7 @@ static inline VECTOR* _actor400500PushCachedPosition(const GfxCoord* coord)
     position->vx                 = coord->workm.t[0];
     position->vy                 = coord->workm.t[1];
     position->vz                 = coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(VECTOR) = position;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, position);
     return position;
 }
 

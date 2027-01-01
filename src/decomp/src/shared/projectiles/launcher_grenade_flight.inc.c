@@ -125,7 +125,7 @@ static void _launcherGrenadeSpawn(Task* task)
 
     scratchHead                   = SCRATCH_STACK_CURSOR(SVECTOR);
     muzzleOffset                  = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(SVECTOR) = muzzleOffset;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, muzzleOffset);
     model                         = task->extra.tmd;
     launcherRow                   = ((u32)task->spawnArg1.value >> LAUNCHER_GRENADE_LAUNCHER_ROW_SHIFT) & LAUNCHER_GRENADE_LAUNCHER_ROW_MASK;
     rootCoord                     = model->coords;
@@ -260,7 +260,7 @@ static void _launcherGrenadeFly(Task* task)
     scratchHead = SCRATCH_STACK_CURSOR(_LauncherGrenadeFlightScratch);
     // Keep both addresses: classification uses the pre-reservation head,
     // while movement uses the reserved block. The two contact paths join below.
-    SCRATCH_STACK_CURSOR(_LauncherGrenadeFlightScratch) = scratchHead - 1;
+    SCRATCH_STACK_SET_CURSOR(_LauncherGrenadeFlightScratch, scratchHead - 1);
     scratch                                             = scratchHead - 1;
     coord->composeStamp                                 = GRAPHICS_COORD_DIRTY;
     if (worldCollisionCountContactsByKind(work->sphereContacts, WORLD_COLLISION_CONTACT_ENEMY_BODY) != 0) {

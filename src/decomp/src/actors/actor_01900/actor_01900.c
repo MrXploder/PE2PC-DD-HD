@@ -1724,7 +1724,7 @@ static s32 _actor01900ApplyCappedGridPushback(GfxCoord* coord, const WorldCollis
         return 0;
     }
     scratchEnd                                          = SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch);
-    SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorContactCappedPushScratch, scratchEnd - 1);
     scratch                                             = SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch);
     scratch->moved                                      = 0;
     if (worldCollisionResolvePushback(contacts, &scratch->delta, contactCount, NULL) != WORLD_COLLISION_PUSHBACK_NO_GRID_HIT) {
@@ -2153,7 +2153,7 @@ static void _actor01900StateTurnAround(Task* task)
     if (work->stateEntered != 0) {
         scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
         model                                   = task->extra.tmd;
-        SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+        SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
         turnScratch                             = scratchEnd - 1;
         _actor01900EnableCombatModel(task->spawnArg2.pointer, model);
         work->hitBody.radius    = ACTOR_01900_BODY_RADIUS;
@@ -2177,7 +2177,7 @@ static void _actor01900StateTurnAround(Task* task)
         return;
     }
     scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
     turnScratch                             = scratchEnd - 1;
     _actor01900UpdateAnimation(task);
     _actorPositionDeltaToPlayer(&gPlayerStatus, task->extra.tmd->coords, &turnScratch->delta);
@@ -2241,7 +2241,7 @@ static void _actor01900StateSidestep(Task* task)
 
     scratchEnd                              = SCRATCH_STACK_CURSOR(ActorChaseScratch);
     work                                    = task->work;
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, scratchEnd - 1);
     sidestepScratch                         = scratchEnd - 1;
     if (work->stateEntered != 0) {
         model = task->extra.tmd;

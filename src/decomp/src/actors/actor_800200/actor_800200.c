@@ -559,7 +559,7 @@ static void _actor800200InitTask(Task* task)
 
     actor                    = task->work;
     scratchEnd               = SCRATCH_STACK_CURSOR(u8);
-    SCRATCH_STACK_CURSOR(u8) = scratchEnd - ACTOR_800200_PROBE_SCRATCH_BYTES;
+    SCRATCH_STACK_SET_CURSOR(u8, scratchEnd - ACTOR_800200_PROBE_SCRATCH_BYTES);
     nearEndpoint             = (SVECTOR3*)(scratchEnd - ACTOR_800200_PROBE_SCRATCH_BYTES);
     model                    = task->extra.tmd;
     coordsSlot               = &model->coords;
@@ -699,7 +699,7 @@ static void _actor800200UpdateMove(Task* task)
     cursorSlot                                                = SCRATCH_STACK_CURSOR_SLOT;
     blockEnd                                                  = SCRATCH_STACK_CURSOR_AT(cursorSlot, CompanionMoveScratch);
     model                                                     = task->extra.tmd;
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, CompanionMoveScratch) = blockEnd - 1;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, CompanionMoveScratch, blockEnd - 1);
     coordsModel                                               = model;
     block                                                     = blockEnd - 1;
 

@@ -2197,7 +2197,7 @@ static inline void _worldCollisionGetBodyComposedPosition(const WorldCollisionBo
     VECTOR* rotatedOffset;
     scratchTop                 = SCRATCH_STACK_CURSOR(u8);
     rotatedOffset              = (VECTOR*)(scratchTop - WORLD_COLLISION_BODY_POSITION_SCRATCH_BYTES);
-    SCRATCH_STACK_CURSOR(void) = rotatedOffset;
+    SCRATCH_STACK_SET_CURSOR(void, rotatedOffset);
     gte_SetRotMatrix(&body->coord->workm);
     gte_ldv0(&body->pos);
     gte_rtv0();

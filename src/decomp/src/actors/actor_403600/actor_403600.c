@@ -1334,7 +1334,7 @@ static void _actor403600DrawScreenDistortion(Task* unusedFxTask, const Actor4036
     _Actor403600ScreenDistortionScratch* scratch;
 
     scratchHead              = SCRATCH_STACK_CURSOR(u8) - sizeof(_Actor403600ScreenDistortionScratch);
-    SCRATCH_STACK_CURSOR(u8) = scratchHead;
+    SCRATCH_STACK_SET_CURSOR(u8, scratchHead);
     scratch                  = (_Actor403600ScreenDistortionScratch*)scratchHead;
     // Redraw the same jitter while gameplay is held.
     if (gSceneCombatState.actorControl == SCENE_COMBAT_ACTORS_RUNNING) {
@@ -1470,7 +1470,7 @@ void actor403600SwingLooseParts(Task* fxTask, const Actor403600Work* work, Actor
     chainRoot = &bossTask->extra.tmd->coords[ACTOR_403600_CHAIN_ROOT_PART];
     if (gSceneCombatState.actorControl == SCENE_COMBAT_ACTORS_RUNNING) {
         scratchHead = SCRATCH_STACK_CURSOR(u8);
-        scratch     = (_Actor403600ChainScratch*)(SCRATCH_STACK_CURSOR(u8) = scratchHead - sizeof(_Actor403600ChainScratch));
+        scratch     = (_Actor403600ChainScratch*)(SCRATCH_STACK_SET_CURSOR(u8, scratchHead - sizeof(_Actor403600ChainScratch)));
         actorRenderComposeCoord(&bossTask->extra.tmd->coords[11]);
         // Store the loose endpoints in room axes before any dynamic pulling.
         if (fx->chainsPlaced == 0) {
@@ -2291,7 +2291,7 @@ void actor403600DrawRipple(const Actor403600Ripple* ripple, GfxCoord* discCoord)
 
     scratchHead                = SCRATCH_STACK_CURSOR(u8);
     scratchBlock               = scratchHead - sizeof(_Actor403600RadialGridScratch);
-    SCRATCH_STACK_CURSOR(void) = scratchBlock;
+    SCRATCH_STACK_SET_CURSOR(void, scratchBlock);
     scratch                    = (_Actor403600RadialGridScratch*)scratchBlock;
     actorRenderComposeCoord(discCoord);
     gte_SetRotMatrix(&discCoord->workm);
@@ -3330,8 +3330,8 @@ u32* actor403600DrawStreamGt3PlaneClamp(TmdStreamWorkspace* workspace, s32 objec
         packet           = (POLY_GT3*)workspace->primWrite;
         color            = _gActor403600NeutralLightColor;
         savedScratchHead = SCRATCH_STACK_CURSOR(u8);
-        scratch          = SCRATCH_STACK_CURSOR(_Actor403600TriScratch) =
-            (_Actor403600TriScratch*)(savedScratchHead - sizeof(_Actor403600TriScratch));
+        scratch          = SCRATCH_STACK_SET_CURSOR(_Actor403600TriScratch,
+            (_Actor403600TriScratch*)(savedScratchHead - sizeof(_Actor403600TriScratch)));
         // Save the part transform and compose it into the ripple plane frame.
         gte_sttr(&scratch->trans);
         gte_ReadRotMatrix(&scratch->savedRot);
@@ -3403,8 +3403,8 @@ u32* actor403600DrawStreamGt4PlaneClamp(TmdStreamWorkspace* workspace, s32 objec
         packet           = (POLY_GT4*)workspace->primWrite;
         color            = _gActor403600NeutralLightColor;
         savedScratchHead = SCRATCH_STACK_CURSOR(u8);
-        scratch          = SCRATCH_STACK_CURSOR(_Actor403600QuadScratch) =
-            (_Actor403600QuadScratch*)(savedScratchHead - sizeof(_Actor403600QuadScratch));
+        scratch          = SCRATCH_STACK_SET_CURSOR(_Actor403600QuadScratch,
+            (_Actor403600QuadScratch*)(savedScratchHead - sizeof(_Actor403600QuadScratch)));
         // Save the part transform and compose it into the ripple plane frame.
         gte_sttr(&scratch->trans);
         gte_ReadRotMatrix(&scratch->savedRot);
@@ -3496,8 +3496,8 @@ u32* actor403600XformStreamVertsPlaneClamp(TmdStreamWorkspace* workspace, s32 ob
             return elements;
         }
         savedScratchHead = SCRATCH_STACK_CURSOR(u8);
-        scratch          = SCRATCH_STACK_CURSOR(_Actor403600TriScratch) =
-            (_Actor403600TriScratch*)(savedScratchHead - sizeof(_Actor403600TriScratch));
+        scratch          = SCRATCH_STACK_SET_CURSOR(_Actor403600TriScratch,
+            (_Actor403600TriScratch*)(savedScratchHead - sizeof(_Actor403600TriScratch)));
         // Save the part transform and compose it into the ripple plane frame.
         gte_sttr(&scratch->trans);
         gte_ReadRotMatrix(&scratch->savedRot);

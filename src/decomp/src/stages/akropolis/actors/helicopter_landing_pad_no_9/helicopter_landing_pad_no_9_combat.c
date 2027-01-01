@@ -3138,7 +3138,7 @@ static void _helicopterLandingPadNo9TickTransformerBreak(Task* task)
     breakRequested                         = 0;
     scratchEnd                             = SCRATCH_STACK_CURSOR(ActorFaceScratch);
     contactCoord                           = &task->extra.tmd->coords[CABLE_TIP_PART];
-    SCRATCH_STACK_CURSOR(ActorFaceScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorFaceScratch, scratchEnd - 1);
     sparkScratch                           = scratchEnd - 1;
     work                                   = task->work;
     enemy                                  = task->spawnArg2.pointer;

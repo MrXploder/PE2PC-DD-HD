@@ -41,7 +41,7 @@ void glowDrawWedge(const GfxCoord* coord, s32 radiusScale, s32 angle, const u8 r
     block                                     = stackTop - 1;
     block->worldPoint.vy                      = (u16)coord->workm.t[1];
     worldZ                                    = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = block;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, block);
     block->worldPoint.vz                      = worldZ;
     worldPoint                                = &block->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);

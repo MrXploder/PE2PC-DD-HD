@@ -1341,7 +1341,7 @@ static void _actor00300TickPatrol(Task* task)
 
     stackTop                     = SCRATCH_STACK_CURSOR(VECTOR);
     routeDelta                   = stackTop - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = routeDelta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, routeDelta);
     work                         = task->work;
     step                         = work->actionStep;
     coord                        = task->extra.tmd->coords;
@@ -1443,7 +1443,7 @@ static void _actor00300TickPursuit(Task* task)
 
     stackTop                     = SCRATCH_STACK_CURSOR(VECTOR);
     playerDelta                  = stackTop - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = playerDelta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, playerDelta);
     work                         = task->work;
     coord                        = task->extra.tmd->coords;
     switch (work->actionStep) {
@@ -1644,7 +1644,7 @@ static void _actor00300TickFireballAttack(Task* task)
     ActorFaceScratch* scratch;
 
     stackTop = SCRATCH_STACK_CURSOR(ActorFaceScratch);
-    scratch  = (SCRATCH_STACK_CURSOR(ActorFaceScratch) = stackTop - 1);
+    scratch  = (SCRATCH_STACK_SET_CURSOR(ActorFaceScratch, stackTop - 1));
     work     = task->work;
     step     = work->actionStep;
     coord    = task->extra.tmd->coords;
@@ -1825,7 +1825,7 @@ static void _actor00300TickDrainAttack(Task* task)
 
     stackTop                     = SCRATCH_STACK_CURSOR(VECTOR);
     playerDelta                  = stackTop - 1;
-    SCRATCH_STACK_CURSOR(VECTOR) = playerDelta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, playerDelta);
     work                         = task->work;
     coord                        = task->extra.tmd->coords;
     switch (work->actionStep) {
@@ -2695,7 +2695,7 @@ static inline void _actor00300UpdateDrainModel(Task* task)
         stackTop                                = SCRATCH_STACK_CURSOR(ActorScaleScratch);
         scratch                                 = stackTop - 1;
         scaledCoord                             = task->extra.tmd->coords;
-        SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+        SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
         scratch->scale.vx                       = ONE;
         scratch->scale.vy                       = scaleY;
         scratch->scale.vz                       = ONE;
@@ -3326,7 +3326,7 @@ static void _actor00300SetRootScaleY(Task* task, const MATRIX* unscaledMatrix, s
 
     stackTop                                = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     scratch                                 = stackTop - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = task->extra.tmd->coords;
     scratch->scale.vx                       = ONE;
     scratch->scale.vy                       = scaleY;

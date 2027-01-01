@@ -501,7 +501,7 @@ static void _maggotCaterpillarSquash(Task* actor)
     scratchEnd                              = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = actor->work;
     scratch                                 = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     coord                                   = actor->extra.tmd->coords;
     if (work->vertical.squashScale > MAGGOT_CATERPILLAR_SQUASH_MIN_SCALE) {
         work->vertical.squashScale -= MAGGOT_CATERPILLAR_SQUASH_SCALE_STEP;
@@ -594,7 +594,7 @@ static void _maggotCaterpillarShrinkNode2(Task* actor)
     cursorSlot                                             = SCRATCH_STACK_CURSOR_SLOT;
     scratchEnd                                             = SCRATCH_STACK_CURSOR_AT(cursorSlot, ActorScaleScratch);
     scratch                                                = scratchEnd - 1;
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, ActorScaleScratch, scratch);
     coords                                                 = actor->extra.tmd->coords;
 
     scratch->scale.vx = ONE / 16;

@@ -17,7 +17,7 @@ static inline void _bossStrangerApplyFacingStep(BossStrangerWalker* walker, GfxC
 
     moveScratchEnd                = SCRATCH_STACK_CURSOR(SVECTOR);
     moveScratch                   = moveScratchEnd - 1;
-    SCRATCH_STACK_CURSOR(SVECTOR) = moveScratch;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, moveScratch);
     // Both aliases address the live move block; GTE transfers use this copy.
     gteMove = moveScratch;
     if (speed != 0) {

@@ -1519,7 +1519,7 @@ static s32 _actor03700NoticePlayer(Task* task)
     coord                                        = task->extra.tmd->coords;
     playerOffset->vx                             = (u16)gPlayerStatus.coordMtx->t[0] - (u16)coord->coord.t[0];
     offsetZ                                      = (u16)gPlayerStatus.coordMtx->t[2] - (u16)coord->coord.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, SVECTOR) = playerOffset;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, SVECTOR, playerOffset);
     playerOffset->vz                             = offsetZ;
     offsetX                                      = (scratchTop - 1)->vx;
     noticed                                      = 0;

@@ -914,7 +914,7 @@ static s32 _actor401300ApplyGridPushback(GfxCoord* coord, const WorldCollisionCo
     }
     savedHead                                           = SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch);
     reservedBlock                                       = savedHead - 1;
-    SCRATCH_STACK_CURSOR(ActorContactCappedPushScratch) = reservedBlock;
+    SCRATCH_STACK_SET_CURSOR(ActorContactCappedPushScratch, reservedBlock);
     scratch                                             = reservedBlock;
     scratch->moved                                      = 0;
     // Apply whole-unit correction before outward rounding of fractional X/Z.
@@ -2016,7 +2016,7 @@ static void _actor401300TakeHit(Task* actor)
     // Prefer a hit-body contact, then use the grid contacts as the fallback.
     if (enemy->hp > 0 && (work->state != ACTOR_401300_STATE_WITHDRAW || work->animId != ACTOR_401300_ANIM_LEAP)) {
         savedCursor        = SCRATCH_STACK_CURSOR(ActorHitScratch);
-        hitScratch         = (SCRATCH_STACK_CURSOR(ActorHitScratch) = savedCursor - 1);
+        hitScratch         = (SCRATCH_STACK_SET_CURSOR(ActorHitScratch, savedCursor - 1));
         hitScratch->hitKey = _actorContactFindAttack(&savedCursor[-1].hitPos, work->hitContacts, ARRAY_SIZE(work->hitContacts));
         if (hitScratch->hitKey == 0) {
             hitScratch->hitKey = _actorContactFindAttack(&hitScratch->hitPos, work->gridContacts, ARRAY_SIZE(work->gridContacts));
@@ -2619,7 +2619,7 @@ static void _actor401300StateChase(Task* actor)
     scratchTop[-1].delta.vx                      = gPlayerStatus.coordMtx->t[0] - rootBeforePush->coord.t[0];
     playerOffset->vy                             = gPlayerStatus.coordMtx->t[1] - rootBeforePush->coord.t[1];
     playerOffset->vz                             = gPlayerStatus.coordMtx->t[2] - rootBeforePush->coord.t[2];
-    SCRATCH_STACK_CURSOR(_Actor401300RunScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(_Actor401300RunScratch, scratchTop - 1);
     run                                          = scratchTop - 1;
     actor->extra.tmd->coords->composeStamp       = GRAPHICS_COORD_DIRTY;
     _actor401300UpdateAnimationEffects(actor);
@@ -2763,7 +2763,7 @@ static void _actor401300StateWithdraw(Task* actor)
     scratchTop = SCRATCH_STACK_CURSOR(_Actor401300RunScratch);
     runScratch = scratchTop - 1;
     work->stateTimer++;
-    SCRATCH_STACK_CURSOR(_Actor401300RunScratch) = runScratch;
+    SCRATCH_STACK_SET_CURSOR(_Actor401300RunScratch, runScratch);
     _actor401300UpdateAnimationEffects(actor);
     run = runScratch;
     switch (work->animId) {
@@ -2867,7 +2867,7 @@ static void _actor401300StateTurnAround(Task* actor)
     if (work->stateEntered != 0) {
         savedCursor                                                = SCRATCH_STACK_CURSOR(ActorChaseScratch);
         model                                                      = actor->extra.tmd;
-        SCRATCH_STACK_CURSOR(ActorChaseScratch)                    = savedCursor - 1;
+        SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
         turnScratch                                                = savedCursor - 1;
         ((Enemy*)actor->spawnArg2.pointer)->node.state.parts.flags = 0;
         model->flags                                               = 0;
@@ -2893,7 +2893,7 @@ static void _actor401300StateTurnAround(Task* actor)
         return;
     }
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     turnScratch                             = savedCursor - 1;
     _actor401300UpdateAnimationEffects(actor);
     _actorPositionDeltaToPlayer(&gPlayerStatus, actor->extra.tmd->coords, &turnScratch->delta);
@@ -2975,7 +2975,7 @@ static void _actor401300StateSidestep(Task* actor)
         return;
     }
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     sidestep                                = savedCursor - 1;
     if (work->stateEntered != 0) {
         model                                                      = actor->extra.tmd;
@@ -4509,7 +4509,7 @@ static void _actor401300StateStalk(Task* actor)
     }
     work->stateTimer++;
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     stalk                                   = savedCursor - 1;
     if (_actor401300ApplyGridPushback(actor->extra.tmd->coords, work->gridContacts, ARRAY_SIZE(work->gridContacts), ACTOR_401300_GRID_ROOT_Y_OFFSET) == 0) {
         _actor401300ApplyBodyPushback(actor, work->hitContacts, ARRAY_SIZE(work->hitContacts));
@@ -4919,7 +4919,7 @@ static void _actor401300StateCharge(Task* actor)
     offsetRoot               = actor->extra.tmd->coords;
     savedCursor              = SCRATCH_STACK_CURSOR_AT(cursorSlot, _Actor401300ChargeScratch);
     savedCursor[-1].delta.vx = playerStatus->coordMtx->t[0] - offsetRoot->coord.t[0];
-    charge                   = (SCRATCH_STACK_CURSOR_AT(cursorSlot, _Actor401300ChargeScratch) = savedCursor - 1);
+    charge                   = (SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, _Actor401300ChargeScratch, savedCursor - 1));
     charge->delta.vy         = playerStatus->coordMtx->t[1] - offsetRoot->coord.t[1];
     charge->delta.vz         = playerStatus->coordMtx->t[2] - offsetRoot->coord.t[2];
     save                     = &gMcSaveData[MEMORY_CARD_SAVE_LIVE];
@@ -5159,7 +5159,7 @@ static void _actor401300StateLeap(Task* actor)
     savedCursor[-1].delta.vx = playerStatus->coordMtx->t[0] - offsetRoot->coord.t[0];
     playerOffset             = &savedCursor[-1].delta;
     playerOffset->vy         = playerStatus->coordMtx->t[1] - offsetRoot->coord.t[1];
-    leap                     = (SCRATCH_STACK_CURSOR_AT(cursorSlot, _Actor401300LeapScratch) = savedCursor - 1);
+    leap                     = (SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, _Actor401300LeapScratch, savedCursor - 1));
     playerOffset->vz         = playerStatus->coordMtx->t[2] - offsetRoot->coord.t[2];
     _actor401300UpdateAnimationEffects(actor);
     switch (work->animId) {
@@ -5377,7 +5377,7 @@ static void _actor401300StateLeapIn(Task* actor)
     playerOffset                                                   = &savedCursor[-1].playerOffset;
     playerOffset->vy                                               = playerStatus->coordMtx->t[1] - offsetRoot->coord.t[1];
     playerOffset->vz                                               = playerStatus->coordMtx->t[2] - offsetRoot->coord.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, _Actor401300LeapInScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, _Actor401300LeapInScratch, savedCursor - 1);
     // The driver refreshes color before this cumulative-looking scale is applied.
     if (work->stateTimer < ACTOR_401300_LEAP_IN_COLOR_END_TICK) {
         _actorRenderScaleMatrix(&work->colorMtx, (work->stateTimer << ACTOR_401300_LEAP_IN_COLOR_FRACTION_BITS) / ACTOR_401300_LEAP_IN_COLOR_DIVISOR);
@@ -5845,7 +5845,7 @@ static void _actor401300Tick(Enemy* enemy, Task* actor)
     }
 
     savedCursor                                    = SCRATCH_STACK_CURSOR(ActorPartPositionScratch);
-    SCRATCH_STACK_CURSOR(ActorPartPositionScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorPartPositionScratch, savedCursor - 1);
     partPosition                                   = savedCursor - 1;
 
     // Take hits before testing state entry, so reactions enter immediately.

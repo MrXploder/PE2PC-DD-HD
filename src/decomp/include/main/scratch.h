@@ -54,10 +54,13 @@ enum { SCRATCH_STACK_HEAD_BYTE_OFFSET = 0x3FC };
 /// scratchpad storage. No bounds or alignment checks or block clearing occur;
 /// released storage can be reused, and resetting the cursor ends all current
 /// reservations.
-#define SCRATCH_STACK_CURSOR(type) (*(type**)SCRATCH_STACK_CURSOR_SLOT)
 #ifdef PC_PORT
 #define SCRATCH_STACK_GET_CURSOR(type) ((type*)pc_ptr(*SCRATCH_STACK_CURSOR_WORD))
-#define SCRATCH_STACK_SET_CURSOR(type, value) (*SCRATCH_STACK_CURSOR_WORD = pc_addr((type*)(value)))
+#define SCRATCH_STACK_CURSOR(type) SCRATCH_STACK_GET_CURSOR(type)
+#define SCRATCH_STACK_SET_CURSOR(type, value) ((type*)pc_ptr(*SCRATCH_STACK_CURSOR_WORD = pc_addr((type*)(value))))
+#else
+#define SCRATCH_STACK_CURSOR(type) (*(type**)SCRATCH_STACK_CURSOR_SLOT)
+#define SCRATCH_STACK_SET_CURSOR(type, value) SCRATCH_STACK_CURSOR(type) = value
 #endif
 
 /// Replaces the shared scratch-stack cursor with an absolute scratchpad pointer.
@@ -187,7 +190,13 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// the initialization, alignment, bounds and lifetime rules of
 /// `SCRATCH_STACK_CURSOR`. Captures no caller identifiers; the slot's stored
 /// pointer is deliberately reinterpreted for element-sized operations.
+#ifdef PC_PORT
+#define SCRATCH_STACK_CURSOR_AT(cursorSlot, type) ((type*)pc_ptr(*(u32*)(cursorSlot)))
+#define SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, type, value) ((type*)pc_ptr(*(u32*)(cursorSlot) = pc_addr((type*)(value))))
+#else
 #define SCRATCH_STACK_CURSOR_AT(cursorSlot, type) (*(type**)(cursorSlot))
+#define SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, type, value) SCRATCH_STACK_CURSOR_AT(cursorSlot, type) = value
+#endif
 
 /// Reserves one uninitialized block through a caller-held scratch cursor slot.
 ///
@@ -198,7 +207,11 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// Requires an initialized cursor, enough disjoint scratchpad storage below
 /// it, and alignment for the block; no bounds checks or rounding occur.
 /// Release in reverse order. Captures no caller variables.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RESERVE_BLOCK_AT(cursorSlot, blockType) ((blockType*)pc_ptr(*(u32*)(cursorSlot) -= (u32)sizeof(blockType)))
+#else
 #define SCRATCH_STACK_RESERVE_BLOCK_AT(cursorSlot, blockType) (SCRATCH_STACK_CURSOR_AT(cursorSlot, blockType) -= 1)
+#endif
 
 /// Releases one block through a caller-held scratch cursor slot.
 ///
@@ -210,7 +223,11 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// enclosing block or to the slot itself, not to a live `blockType` object.
 /// Released bytes are untouched and must no longer be used. No bounds checks,
 /// clearing or caller-variable capture occur.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RELEASE_BLOCK_AT(cursorSlot, blockType) ((blockType*)pc_ptr(*(u32*)(cursorSlot) += (u32)sizeof(blockType)))
+#else
 #define SCRATCH_STACK_RELEASE_BLOCK_AT(cursorSlot, blockType) (SCRATCH_STACK_CURSOR_AT(cursorSlot, blockType) += 1)
+#endif
 
 /// Releases a byte extent through a caller-held scratch cursor slot.
 ///
@@ -226,6 +243,10 @@ static inline void _scratchStackSetCursor(void* cursor)
 /// is unspecified; the count must not modify the slot. No bounds/alignment
 /// checks, clearing or caller-variable capture occur. The byte cast measures
 /// an extent independently of the block's object type.
+#ifdef PC_PORT
+#define SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, byteCount) pc_ptr(*(u32*)(cursorSlot) += (u32)(byteCount))
+#else
 #define SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, byteCount) (SCRATCH_STACK_CURSOR_AT(cursorSlot, void) = (u8*)SCRATCH_STACK_CURSOR_AT(cursorSlot, void) + (byteCount))
+#endif
 
 #endif // MAIN_SCRATCH_H

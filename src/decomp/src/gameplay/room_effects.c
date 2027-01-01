@@ -1590,7 +1590,7 @@ s32 worldCollisionProjectGroundCoord(const GfxCoord* sourceCoord, GfxCoord* hitC
     scratchEnd[-1].origin.vx                                = (u16)sourceCoord->workm.t[0];
     scratch->origin.vy                                      = (u16)sourceCoord->workm.t[1];
     originZBits                                             = (u16)sourceCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR(_WorldCollisionGroundProbeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(_WorldCollisionGroundProbeScratch, scratch);
     WORLD_COLLISION_QUERY_GROUND_PROJECTION(scratchEnd, scratch, originZBits, endpoint, hitResult);
     if (hitResult == 1) {
         viewMatrix           = &gGfxViewCoord.workm;
@@ -1619,7 +1619,7 @@ s32 worldCollisionProjectGroundPoint(const VECTOR3* sourcePoint, VECTOR3* hitPoi
     scratchEnd[-1].origin.vx                                = (u16)sourcePoint->vx;
     scratch->origin.vy                                      = (u16)sourcePoint->vy;
     originZBits                                             = (u16)sourcePoint->vz;
-    SCRATCH_STACK_CURSOR(_WorldCollisionGroundProbeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(_WorldCollisionGroundProbeScratch, scratch);
     WORLD_COLLISION_QUERY_GROUND_PROJECTION(scratchEnd, scratch, originZBits, endpoint, hitResult);
     if (hitResult == 1) {
         hitPoint->vx = scratch->endpoint.vx;

@@ -88,7 +88,7 @@ static void _flamethrowerFlameDrawNozzle(const VECTOR3* worldPosition, u16 anima
     scratch                                   = scratchEnd - 1;
     scratch->worldPoint.vy                    = (u16)worldPosition->vy;
     worldZ                                    = (u16)worldPosition->vz;
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, scratch);
     scratch->worldPoint.vz                    = worldZ;
     projectionPoint                           = &scratch->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);
@@ -362,7 +362,7 @@ static void _flamethrowerFlameDrawBlob(const VECTOR3* worldPosition, u16 animati
     scratch                                  = scratchEnd - 1;
     scratch->worldPoint.vy                   = (u16)worldPosition->vy;
     worldZ                                   = (u16)worldPosition->vz;
-    SCRATCH_STACK_CURSOR(EffectShapeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectShapeScratch, scratch);
     scratch->worldPoint.vz                   = worldZ;
     projectionScratch                        = scratch;
     gte_SetTransMatrix(&GsWSMATRIX);
@@ -429,7 +429,7 @@ static void _flamethrowerFlameDrawSplash(const VECTOR3* worldPosition, s32 halfS
     s32                         orderingDepth;
 
     scratchHead                                   = SCRATCH_STACK_CURSOR(EffectGroundQuadScratch) - 1;
-    SCRATCH_STACK_CURSOR(EffectGroundQuadScratch) = scratchHead;
+    SCRATCH_STACK_SET_CURSOR(EffectGroundQuadScratch, scratchHead);
     scratch                                       = scratchHead;
     gte_SetTransMatrix(&GsWSMATRIX);
     cornerIndex = 0;

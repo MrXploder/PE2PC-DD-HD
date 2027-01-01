@@ -518,11 +518,11 @@ static inline VECTOR* _actorAngleStageCoordPointOffset(const SVECTOR3* point, co
     scratchHead                  = SCRATCH_STACK_CURSOR(VECTOR);
     delta                        = scratchHead - 1;
     delta->vx                    = point->vx - originCoord->coord.t[0];
-    SCRATCH_STACK_CURSOR(VECTOR) = delta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, delta);
     delta->vy                    = point->vy - originCoord->coord.t[1];
     delta->vz                    = point->vz - originCoord->coord.t[2];
     // Consume the released block before another scratch reservation can reuse it.
-    SCRATCH_STACK_CURSOR(VECTOR) = scratchHead;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scratchHead);
     return delta;
 }
 

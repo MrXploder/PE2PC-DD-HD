@@ -595,7 +595,7 @@ static s32 _worldCollisionCollideSphereCapsulePair(WorldCollisionBody* sphereBod
     // Taking &scratch->sphereCenter after that store does not keep this order.
     scratchEnd                                          = SCRATCH_STACK_CURSOR(_WorldCollisionCapsuleScratch);
     sphereCenter                                        = &(scratchEnd - 1)->sphereCenter;
-    SCRATCH_STACK_CURSOR(_WorldCollisionCapsuleScratch) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(_WorldCollisionCapsuleScratch, scratchEnd - 1);
     capsule                                             = capsuleBody->context.capsule;
     scratch                                             = scratchEnd - 1;
     // Place the sphere and segment in their shared cached-transform frame.
@@ -1046,7 +1046,7 @@ s32 worldCollisionIntersectGridFace(s32 faceIndex, const VECTOR endpoints[2], SV
     s32                            edgeTolerance;
 
     scratchEnd                 = SCRATCH_STACK_CURSOR(_WorldCollisionGridRayScratch);
-    SCRATCH_STACK_CURSOR(void) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(void, scratchEnd - 1);
     face                       = &gWorldCollisionActiveGrid->faces[faceIndex];
     scratch                    = scratchEnd - 1;
 

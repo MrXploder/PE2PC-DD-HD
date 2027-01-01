@@ -351,7 +351,7 @@ static void _combustionDrawSmallFlame(const GfxCoord* coord, s16 animationFrame,
     scratch                                   = scratchTop - 1;
     scratch->worldPoint.vy                    = (u16)coord->workm.t[1];
     worldZ                                    = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, scratch);
     scratch->worldPoint.vz                    = worldZ;
     worldPoint                                = &scratch->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);
@@ -536,7 +536,7 @@ static void _combustionDrawEmber(const GfxCoord* coord, s32 animationFrame, s16 
     scratch                                   = scratchTop - 1;
     scratch->worldPoint.vy                    = (u16)coord->workm.t[1];
     worldZ                                    = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, scratch);
     scratch->worldPoint.vz                    = worldZ;
     worldPoint                                = &scratch->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);
@@ -653,7 +653,7 @@ static void _combustionDrawLargeFlame(const GfxCoord* coord, s16 animationFrame,
     scratch                                   = scratchTop - 1;
     scratch->worldPoint.vy                    = (u16)coord->workm.t[1];
     worldZ                                    = (u16)coord->workm.t[2];
-    SCRATCH_STACK_CURSOR(EffectCentreScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(EffectCentreScratch, scratch);
     scratch->worldPoint.vz                    = worldZ;
     worldPoint                                = &scratch->worldPoint;
     gte_SetTransMatrix(&GsWSMATRIX);

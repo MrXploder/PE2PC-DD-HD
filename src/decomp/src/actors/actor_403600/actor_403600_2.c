@@ -4827,7 +4827,7 @@ static void _actor403600SampleBossColor(Enemy* enemy, Task* task)
     position                     = SCRATCH_STACK_CURSOR(VECTOR) - 1;
     position->vx                 = work->worldCoord.workm.t[0];
     position->vy                 = work->worldCoord.workm.t[1];
-    SCRATCH_STACK_CURSOR(VECTOR) = position;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, position);
     position->vz                 = work->worldCoord.workm.t[2];
     worldCoordUpdateActorColor(enemy, position, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES(sizeof(*position));

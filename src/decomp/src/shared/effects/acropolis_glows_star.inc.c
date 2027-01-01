@@ -59,7 +59,7 @@ void GLOW_STAR_TASK(Task* task)
     block->worldPos.vx = coord->workm.t[0];
     block->worldPos.vy = coord->workm.t[1];
 
-    SCRATCH_STACK_CURSOR(OverlaySpriteScratch) = block;
+    SCRATCH_STACK_SET_CURSOR(OverlaySpriteScratch, block);
 
     block->worldPos.vz = coord->workm.t[2];
     gte_SetTransMatrix(&GsWSMATRIX);

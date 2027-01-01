@@ -1747,7 +1747,7 @@ static inline s32 actorOutsideRadius(SVECTOR* pos, s16 radius)
     OverlayRangeScratch* scratch;
     head                                      = SCRATCH_STACK_CURSOR(OverlayRangeScratch);
     scratch                                   = head - 1;
-    SCRATCH_STACK_CURSOR(OverlayRangeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(OverlayRangeScratch, scratch);
     scratch->dx                               = pos->vx;
     scratch->dz                               = pos->vz;
     scratch->radius                           = radius;
@@ -1795,7 +1795,7 @@ static inline void _actorRenderUpdateCoordColor(Enemy* enemy, const GfxCoord* sa
     samplePosition->vx           = sampleCoord->workm.t[0];
     samplePosition->vy           = sampleCoord->workm.t[1];
     samplePosition->vz           = sampleCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR(VECTOR) = samplePosition;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, samplePosition);
     worldCoordUpdateActorColor(enemy, samplePosition, 0, 0);
     SCRATCH_STACK_RELEASE_BLOCK(VECTOR);
 }
@@ -1821,7 +1821,7 @@ static inline void _actorRenderUpdateModelColor(Task* task)
     samplePosition->vx           = sampleCoord->workm.t[0];
     samplePosition->vy           = sampleCoord->workm.t[1];
     samplePosition->vz           = sampleCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR(VECTOR) = samplePosition;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, samplePosition);
     worldCoordUpdateActorColor(task->spawnArg2.pointer, samplePosition, 0, 0);
     SCRATCH_STACK_RELEASE_BLOCK(VECTOR);
 }

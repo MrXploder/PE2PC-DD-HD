@@ -124,7 +124,7 @@ static void _golemPawnRookCheckPlayerNoise(Task* actor)
     toPlayer->vz                 = playerDz;
     playerDx                     = toPlayer->vx;
     heardDistantAction           = 0;
-    SCRATCH_STACK_CURSOR(VECTOR) = toPlayer;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, toPlayer);
     playerDistance               = SquareRoot0((playerDx * playerDx) + (playerDz * playerDz));
     if (playerDistance < GOLEM_PAWN_ROOK_NOISE_SPOT_RANGE) {
         if (gSceneCombatState.signals.bytes.actionFlags & (SCENE_COMBAT_ACTION_NOISE | SCENE_COMBAT_ACTION_PE_ACTIVE | SCENE_COMBAT_ACTION_PE_CAST_OTHER | SCENE_COMBAT_ACTION_FOOTSTEP)) {

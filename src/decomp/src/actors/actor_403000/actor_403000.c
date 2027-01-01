@@ -2119,7 +2119,11 @@ static void _actor403000SpawnHitEffects(Task* task, s16 hitYaw, s32 attackKey)
     EffectSpawnArg*  spawnRecord;
     s32              hitYawMagnitude;
 
+#ifdef PC_PORT
+    hitOffsets      = (SCRATCH_STACK_RESERVE_BYTES(sizeof(SVECTOR) * ACTOR_403000_HIT_EFFECT_COUNT));
+#else
     hitOffsets      = (SCRATCH_STACK_CURSOR(SVECTOR) -= ACTOR_403000_HIT_EFFECT_COUNT);
+#endif
     hitYawMagnitude = (hitYaw >= 0) ? hitYaw : -hitYaw;
     work            = task->work;
     if (hitYawMagnitude < ACTOR_403000_HIT_FRONT_YAW_LIMIT) {
@@ -2176,7 +2180,11 @@ static void _actor403000SpawnHitEffects(Task* task, s16 hitYaw, s32 attackKey)
     work->hitEffectArg.spawnArgLo = ACTOR_403000_HIT_SECONDARY_ARGUMENT;
     work->hitEffectArg.spawnArgHi = ACTOR_403000_HIT_SECONDARY_REPEATS;
     effectSpawnHit(damageGetPlayerAttackEffectId(attackKey), &task->extra.tmd->coords[hitOffsets[1].pad], &hitOffsets[1], spawnRecord);
+#ifdef PC_PORT
+    SCRATCH_STACK_RELEASE_BYTES(sizeof(SVECTOR) * ACTOR_403000_HIT_EFFECT_COUNT);
+#else
     SCRATCH_STACK_CURSOR(SVECTOR) += ACTOR_403000_HIT_EFFECT_COUNT;
+#endif
 }
 
 /// Consumes new destroyed-target bits and reports a blast within 3000 horizontal units.
@@ -2965,7 +2973,7 @@ static inline SVECTOR* _actor403000ReserveScratchVector(void)
     SVECTOR* scratchEnd;
 
     scratchEnd                    = SCRATCH_STACK_CURSOR(SVECTOR);
-    SCRATCH_STACK_CURSOR(SVECTOR) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(SVECTOR, scratchEnd - 1);
     return scratchEnd - 1;
 }
 

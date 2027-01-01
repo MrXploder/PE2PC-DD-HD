@@ -772,7 +772,7 @@ void akropolisCafeteriaRoomVisualEffectsTwinTrailTask(Task* task)
         s32             launchMagnitude;
 
         scratchEnd                   = SCRATCH_STACK_CURSOR(MATRIX);
-        SCRATCH_STACK_CURSOR(MATRIX) = scratchEnd - 1;
+        SCRATCH_STACK_SET_CURSOR(MATRIX, scratchEnd - 1);
         work                         = task->work;
         coord                        = task->extra.tmd->coords;
         work->kickStrength--;

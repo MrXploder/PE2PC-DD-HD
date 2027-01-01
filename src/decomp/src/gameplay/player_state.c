@@ -1758,7 +1758,7 @@ void playerActorTurnAimTowardPoint(Task* task, const VECTOR3* targetPoint)
     originOffset = &head[-1].originOffset;
     modelCoords  = model->coords;
     actor        = task->work;
-    block = SCRATCH_STACK_CURSOR(_PlayerActorAimScratch) = head - 1;
+    block = SCRATCH_STACK_SET_CURSOR(_PlayerActorAimScratch, head - 1);
     block->originOffset.vx                               = 0;
     block->originOffset.vy                               = 0;
     block->originOffset.vz                               = 0;

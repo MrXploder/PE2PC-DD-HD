@@ -61,7 +61,7 @@ static void _glowDrawFactorDisc(const SVECTOR* worldPoint, s32 radiusScale, s32 
     u8                       blue;
 
     previousTop = SCRATCH_STACK_CURSOR(GlowCentreRadiusScratch);
-    block       = (SCRATCH_STACK_CURSOR(GlowCentreRadiusScratch) = previousTop - 1);
+    block       = (SCRATCH_STACK_SET_CURSOR(GlowCentreRadiusScratch, previousTop - 1));
 
     // Project the world point before allocating its glow packets.
     gte_SetTransMatrix(&gGfxViewCoord.workm);

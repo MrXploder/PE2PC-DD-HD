@@ -972,7 +972,7 @@ void worldTargetGetBodyPosition(const WorldTargetNode* node, VECTOR3* outPositio
 
     // Remove the view transform before applying the enemy's local body point.
     scratchTop                                        = SCRATCH_STACK_CURSOR(_WorldTargetPositionScratch);
-    SCRATCH_STACK_CURSOR(_WorldTargetPositionScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(_WorldTargetPositionScratch, scratchTop - 1);
     actorRenderComposeCoord(bodyCoord);
     bodyToWorld = &(scratchTop - 1)->bodyToWorld;
     gfxMakeRelativeTransform(&worldCoord->workm, &bodyCoord->workm, bodyToWorld);

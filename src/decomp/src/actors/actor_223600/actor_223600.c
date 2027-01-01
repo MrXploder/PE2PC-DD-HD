@@ -802,7 +802,7 @@ static void _actor223600Walk(Enemy* enemy, Task* task)
     work->stateFrame++;
     scratchTop                             = SCRATCH_STACK_CURSOR(ActorTurnScratch);
     scratchTop[-1].delta.vx                = work->walkTarget.vx - task->extra.tmd->coords->coord.t[0];
-    SCRATCH_STACK_CURSOR(ActorTurnScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorTurnScratch, scratchTop - 1);
     turnScratch                            = scratchTop - 1;
     turnScratch->delta.vy                  = 0;
     turnScratch->delta.vz                  = work->walkTarget.vz - task->extra.tmd->coords->coord.t[2];
@@ -916,7 +916,7 @@ static void _actor223600DropIn(Enemy* enemy, Task* task)
     scratchTop                                                              = SCRATCH_STACK_CURSOR_AT(reserveCursorSlot, _Actor223600AxisStepScratch);
     axisStep                                                                = &scratchTop[-1].step;
     gteStep                                                                 = &scratchTop[-1].step;
-    SCRATCH_STACK_CURSOR_AT(reserveCursorSlot, _Actor223600AxisStepScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR_AT(reserveCursorSlot, _Actor223600AxisStepScratch, scratchTop - 1);
 
     switch (work->driver.requestedSet) {
         case ACTOR_223600_ANIM_REQUEST_FALL:

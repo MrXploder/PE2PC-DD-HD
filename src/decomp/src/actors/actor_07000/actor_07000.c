@@ -2030,7 +2030,7 @@ static void _actor07000SlouchUpdateColor(Task* task)
     samplePosition->vx                          = sampleCoord->workm.t[0];
     samplePosition->vy                          = sampleCoord->workm.t[1];
     samplePosition->vz                          = sampleCoord->workm.t[2];
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, VECTOR) = samplePosition;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, VECTOR, samplePosition);
     worldCoordUpdateActorColor(enemy, samplePosition, 0, 0);
     SCRATCH_STACK_RELEASE_BYTES_AT(cursorSlot, sizeof(*samplePosition));
 }

@@ -270,7 +270,7 @@ static void _oddStrangerStalk(Task* task)
     work->stateTimer++;
     work->exitCounter++;
     savedCursor                             = SCRATCH_STACK_CURSOR(ActorChaseScratch);
-    SCRATCH_STACK_CURSOR(ActorChaseScratch) = savedCursor - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorChaseScratch, savedCursor - 1);
     chase                                   = savedCursor - 1;
     if (_actorContactApplyGridPushback(task->extra.tmd->coords, work->gridContacts, ARRAY_SIZE(work->gridContacts)) != 1) {
         if (_actorContactApplyGridPushback(task->extra.tmd->coords, work->hitContacts, ARRAY_SIZE(work->hitContacts)) != 1) {

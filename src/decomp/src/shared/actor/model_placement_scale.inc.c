@@ -42,7 +42,7 @@ static void _modelPlacementSetScaled(Task* modelTask, const MATRIX* unscaledMatr
 
     // Keep the cursor update and the retained block address as separate evaluations.
     stackTop                                = SCRATCH_STACK_CURSOR(ActorScaleScratch);
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = stackTop - 1;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, stackTop - 1);
     scratch                                 = stackTop - 1;
     rootCoord                               = modelTask->extra.tmd->coords;
 

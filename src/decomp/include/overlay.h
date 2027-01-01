@@ -172,10 +172,10 @@ static inline s32 _actorRangeOutsideRadiusXZ(const SVECTOR* offset, s16 radius)
     scratch->dz                               = offset->vz;
     scratch->radius                           = radius;
     scratch->dx                              *= scratch->dx;
-    SCRATCH_STACK_CURSOR(OverlayRangeScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(OverlayRangeScratch, scratch);
     scratch->dz                              *= scratch->dz;
     scratch->radius                          *= scratch->radius;
-    SCRATCH_STACK_CURSOR(OverlayRangeScratch) = savedCursor;
+    SCRATCH_STACK_SET_CURSOR(OverlayRangeScratch, savedCursor);
     // Read the released block before any other reservation can reuse it.
     return scratch->dx + scratch->dz >= scratch->radius;
 }
@@ -433,11 +433,11 @@ static inline VECTOR* _actorAngleStagePointOffset(const SVECTOR* point, const SV
     scratchHead                  = SCRATCH_STACK_CURSOR(VECTOR);
     delta                        = scratchHead - 1;
     delta->vx                    = point->vx - origin->vx;
-    SCRATCH_STACK_CURSOR(VECTOR) = delta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, delta);
     delta->vy                    = point->vy - origin->vy;
     delta->vz                    = point->vz - origin->vz;
     // Read the released block before anything can reserve scratch again.
-    SCRATCH_STACK_CURSOR(VECTOR) = scratchHead;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scratchHead);
     return delta;
 }
 
@@ -479,11 +479,11 @@ static inline s16 _actorAngleBearingXY(const SVECTOR* point, const SVECTOR3* ori
     scratchHead                  = SCRATCH_STACK_CURSOR(VECTOR);
     delta                        = scratchHead - 1;
     delta->vx                    = point->vx - origin->vx;
-    SCRATCH_STACK_CURSOR(VECTOR) = delta;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, delta);
     delta->vy                    = point->vy - origin->vy;
     delta->vz                    = point->vz - origin->vz;
     // Read the released block before anything can reserve scratch again.
-    SCRATCH_STACK_CURSOR(VECTOR) = scratchHead;
+    SCRATCH_STACK_SET_CURSOR(VECTOR, scratchHead);
     return ratan2(delta->vx, delta->vy);
 }
 

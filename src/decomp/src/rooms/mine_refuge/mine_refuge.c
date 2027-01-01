@@ -994,8 +994,16 @@ static void _mineRefugeDrawPulsingCyanStar(const SVECTOR* worldPoint, s32 pulseR
     u16                  screenX;
     u16                  screenY;
 
+#ifdef PC_PORT
+    scratchEnd   = SCRATCH_STACK_GET_CURSOR(void);
+#else
     scratchEnd   = *SCRATCH_STACK_CURSOR_SLOT;
+#endif
+#ifdef PC_PORT
+    scratchBlock = SCRATCH_STACK_SET_CURSOR(void, scratchEnd - 1);
+#else
     scratchBlock = (*SCRATCH_STACK_CURSOR_SLOT = scratchEnd - 1);
+#endif
 
     gte_SetTransMatrix(&gGfxViewCoord.workm);
     gte_SetRotMatrix(&gGfxViewCoord.workm);

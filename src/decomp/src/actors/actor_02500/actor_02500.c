@@ -664,7 +664,7 @@ static void _actor02500ResolveContacts(Task* actor)
     lastHitEffectKey = 0;
     work             = actor->work;
     scratchHead      = SCRATCH_STACK_CURSOR(ActorOverlapPushScratch);
-    scratch = SCRATCH_STACK_CURSOR(ActorOverlapPushScratch) = scratchHead - 1;
+    scratch = SCRATCH_STACK_SET_CURSOR(ActorOverlapPushScratch, scratchHead - 1);
     rootCoord                                               = actor->extra.tmd->coords;
     enemy                                                   = actor->spawnArg2.pointer;
     work->blocked                                           = 0;
@@ -832,7 +832,7 @@ static void _actor02500Wander(Task* actor)
 
     scratchHead                = SCRATCH_STACK_CURSOR(VECTOR);
     homeOffset                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(void) = homeOffset;
+    SCRATCH_STACK_SET_CURSOR(void, homeOffset);
     work                       = actor->work;
     wanderStep                 = work->actionStep;
     rootCoord                  = actor->extra.tmd->coords;
@@ -935,7 +935,7 @@ static void _actor02500Chase(Task* actor)
 
     scratchHead                = SCRATCH_STACK_CURSOR(VECTOR);
     targetOffset               = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(void) = targetOffset;
+    SCRATCH_STACK_SET_CURSOR(void, targetOffset);
     work                       = actor->work;
     chaseStep                  = work->actionStep;
     rootCoord                  = actor->extra.tmd->coords;
@@ -1822,7 +1822,7 @@ static void _actor02500SquashCorpse(Task* actor)
     scratchHead                             = SCRATCH_STACK_CURSOR(ActorScaleScratch);
     work                                    = actor->work;
     scratch                                 = scratchHead - 1;
-    SCRATCH_STACK_CURSOR(ActorScaleScratch) = scratch;
+    SCRATCH_STACK_SET_CURSOR(ActorScaleScratch, scratch);
     rootCoord                               = actor->extra.tmd->coords;
     if (work->deathScaleY > ACTOR_02500_CORPSE_SCALE_CUTOFF_Q12) {
         work->deathScaleY -= ACTOR_02500_CORPSE_SCALE_STEP_Q12;

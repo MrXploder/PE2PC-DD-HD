@@ -2055,7 +2055,7 @@ static void _gpuBlendRgb555(const u16* first, const u16* second, s32 firstWeight
     // Three slots below the saved cursor: first source, second source, result.
     scratchEnd                           = SCRATCH_STACK_CURSOR(u8);
     firstColor                           = (_Rgb555Scratch*)(scratchEnd - 3 * sizeof(_Rgb555Scratch));
-    SCRATCH_STACK_CURSOR(_Rgb555Scratch) = firstColor;
+    SCRATCH_STACK_SET_CURSOR(_Rgb555Scratch, firstColor);
 
     // Place each 5-bit channel in bits 7..11.
     _gpuUnpackRgb555(*first, firstColor);
@@ -3233,7 +3233,7 @@ void animationApplyBlendedPose(AnimationContext* context, s32 slotIndex, const A
     slot                                = &context->slots[slotIndex];
     scratchEnd                          = SCRATCH_STACK_CURSOR(AnimationPose);
     coordIndex                          = slot->coordIndex;
-    SCRATCH_STACK_CURSOR(AnimationPose) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(AnimationPose, scratchEnd - 1);
     destinationCoord                    = &context->coords[coordIndex];
     blendedTranslation                  = &scratchEnd[-1].translation;
     // Only translation-and-rotation tracks replace the local translation.
@@ -3264,7 +3264,7 @@ void animationApplyPoseWithBlendedRotation(AnimationContext* context, s32 slotIn
     slot                                = &context->slots[slotIndex];
     scratchEnd                          = SCRATCH_STACK_CURSOR(AnimationPose);
     coordIndex                          = slot->coordIndex;
-    SCRATCH_STACK_CURSOR(AnimationPose) = scratchEnd - 1;
+    SCRATCH_STACK_SET_CURSOR(AnimationPose, scratchEnd - 1);
     destinationCoord                    = &context->coords[coordIndex];
     // Translation comes only from the source pose; blend both rotations below.
     if (slot->poseEncoding == ANIMATION_POSE_TRANSLATION_ROTATION) {

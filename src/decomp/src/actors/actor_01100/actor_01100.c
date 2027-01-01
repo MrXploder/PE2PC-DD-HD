@@ -2654,7 +2654,7 @@ static inline u8* _actor01100ReadScratchCursor(void)
 /// intervening blocks in reverse order. Performs no clearing or bounds check.
 static inline void _actor01100WriteScratchCursor(u8* cursor)
 {
-    SCRATCH_STACK_CURSOR(u8) = cursor;
+    SCRATCH_STACK_SET_CURSOR(u8, cursor);
 }
 
 /// Measures squared XYZ separation from cached transforms, or INT_MAX without a player.
@@ -3490,7 +3490,7 @@ static void _actor01100ScaleMatrixColumns(MATRIX* matrix, VECTOR* scale)
 
     cursorSlot                                   = SCRATCH_STACK_CURSOR_SLOT;
     column                                       = SCRATCH_STACK_CURSOR_AT(cursorSlot, SVECTOR) - 1;
-    SCRATCH_STACK_CURSOR_AT(cursorSlot, SVECTOR) = column;
+    SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, SVECTOR, column);
 
     ACTOR_01100_SCALE_MATRIX_COLUMN(matrix, column, 0, scale->vx);
     ACTOR_01100_SCALE_MATRIX_COLUMN(matrix, column, 1, scale->vy);
@@ -3548,7 +3548,7 @@ static s32 _actor01100MeasurePlayerDistanceSquared(const GfxCoord* self)
         delta                                        = cursor - 1;
         delta->vx                                    = (u16)playerCoord->workm.t[0] - (u16)self->workm.t[0];
         delta->vy                                    = (u16)playerCoord->workm.t[1] - (u16)self->workm.t[1];
-        SCRATCH_STACK_CURSOR_AT(cursorSlot, SVECTOR) = delta;
+        SCRATCH_STACK_SET_CURSOR_AT(cursorSlot, SVECTOR, delta);
         delta->vz                                    = (u16)playerCoord->workm.t[2] - (u16)self->workm.t[2];
         distanceSquared                              = gfxDotProduct(delta, delta);
         SCRATCH_STACK_RELEASE_BLOCK_AT(cursorSlot, SVECTOR);
