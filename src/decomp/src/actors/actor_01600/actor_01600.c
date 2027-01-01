@@ -72,6 +72,16 @@
         }                                                                                                                                                             \
     }
 
+#ifdef PC_PORT
+#define PC_ACTOR_01600_SPAWN_BURST_PART(actor, input, ...) \
+    { \
+        TmdSource* pcSource = (input); \
+        ACTOR_01600_SPAWN_BURST_PART(actor, pcSource, __VA_ARGS__); \
+    }
+#else
+#define PC_ACTOR_01600_SPAWN_BURST_PART ACTOR_01600_SPAWN_BURST_PART
+#endif
+
 /// Navigation sweep steps, in yaw units, degrees and world-coordinate reach.
 enum {
     ACTOR_01600_PROBE_YAW_STEP    = 0x71,
@@ -4085,9 +4095,9 @@ static void _actor01600SpawnBurstParts(Task* actor)
     s32         partChoice;
 
     if (((_Actor01600Work*)actor->work)->burstState != ACTOR_01600_BURST_INTACT) {
-        ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstHead, 1, effect);
-        ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstEar, 2, effect);
-        ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstEar, 3, effect);
+        PC_ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstHead, 1, effect);
+        PC_ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstEar, 2, effect);
+        PC_ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstEar, 3, effect);
         effectSpawn(EFFECT_030, actor->extra.tmd->coords + 1, ACTOR_01600_MULTI_PART_BURST_SIZE, &_gActor01600BurstOffset);
         return;
     }
@@ -4097,13 +4107,13 @@ static void _actor01600SpawnBurstParts(Task* actor)
     switch (partChoice) {
         case 0:
         case 1:
-            ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstHead, 1, effect);
+            PC_ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstHead, 1, effect);
             break;
         case 2:
-            ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstEar, 2, effect);
+            PC_ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstEar, 2, effect);
             break;
         case 3:
-            ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstLeg, 6, effect);
+            PC_ACTOR_01600_SPAWN_BURST_PART(actor, &_gScavengerBurstLeg, 6, effect);
             break;
     }
     effectSpawn(EFFECT_030, actor->extra.tmd->coords + 1, ACTOR_01600_SINGLE_PART_BURST_SIZE, &_gActor01600BurstOffset);
@@ -4113,6 +4123,7 @@ static void _actor01600SpawnBurstParts(Task* actor)
     bufferModel->flags |= TMD_OBJECT_SKIP_AUTO_BUFFER;
 }
 
+#undef PC_ACTOR_01600_SPAWN_BURST_PART
 #undef ACTOR_01600_SPAWN_BURST_PART
 
 /// Dispatches the scavenger task's setup, live or death state to its enemy handler.

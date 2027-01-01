@@ -5,7 +5,12 @@ s32 actorMsgSetPairVisibility(Task* task, s32 msgId, s32 flags, s32 unusedArg)
     TmdObject* model;
     TmdObject* helperModel;
 
+#ifdef PC_PORT
+    Task* body = ACTOR_MESSAGE_BODY_TASK;
+    model = body->extra.tmd;
+#else
     model       = ACTOR_MESSAGE_BODY_TASK->extra.tmd;
+#endif
     helperModel = _gActorMsgHelperTask->extra.tmd;
 
     if (flags & ACTOR_MESSAGE_PAIR_SHOW) {

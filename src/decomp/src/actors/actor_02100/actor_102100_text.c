@@ -1,3 +1,6 @@
+#ifdef PC_PORT
+#include "pc/memory.h"
+#endif
 #include <psyq/sys/types.h>
 #include <psyq/libgte.h>
 #include <psyq/libgpu.h>
@@ -1903,7 +1906,11 @@ static void _actor02100DrawBeam(Task* task, s32 beamStyle)
             setaddr(line, getaddr(&gGpuCurrentOt[((u32)(scratch->depth << gDisplayState.otDepthShift) >> 4) & (GPU_ORDERING_TABLE_DEPTH_BYTE_MASK / sizeof(*gGpuCurrentOt))]));
             drawMode       = gGpuPrimCursor;
             gGpuPrimCursor = drawMode + 1;
+#ifdef PC_PORT
+            setaddr(&gGpuCurrentOt[((u32)(scratch->depth << gDisplayState.otDepthShift) >> 4) & (GPU_ORDERING_TABLE_DEPTH_BYTE_MASK / sizeof(*gGpuCurrentOt))], pc_addr(line));
+#else
             setaddr(&gGpuCurrentOt[((u32)(scratch->depth << gDisplayState.otDepthShift) >> 4) & (GPU_ORDERING_TABLE_DEPTH_BYTE_MASK / sizeof(*gGpuCurrentOt))], line);
+#endif
             // Additive blending, with dithering and drawing into the display area.
             setlen(drawMode, 1);
             drawMode->code[0] = _get_mode(1, 1, getTPage(0, GPU_BLEND_ADD, 0, 0));

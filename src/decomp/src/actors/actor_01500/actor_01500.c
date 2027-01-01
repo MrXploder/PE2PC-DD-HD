@@ -1340,10 +1340,20 @@ static void _actor01500SpawnBurstParts(Task* actor)
             }                                                                                                                                                                        \
         }                                                                                                                                                                            \
     }
-    ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstHead, location);
-    ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstWing, location);
-    ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstStinger, location);
-    ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstTail, location);
+#ifdef PC_PORT
+#define PC_ACTOR_01500_SPAWN_BURST_PART(actor, input, ...) \
+    { \
+        TmdSource* pcSource = (input); \
+        ACTOR_01500_SPAWN_BURST_PART(actor, pcSource, __VA_ARGS__); \
+    }
+#else
+#define PC_ACTOR_01500_SPAWN_BURST_PART ACTOR_01500_SPAWN_BURST_PART
+#endif
+    PC_ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstHead, location);
+    PC_ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstWing, location);
+    PC_ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstStinger, location);
+    PC_ACTOR_01500_SPAWN_BURST_PART(actor, &_gSucklerMindBurstTail, location);
+#undef PC_ACTOR_01500_SPAWN_BURST_PART
 #undef ACTOR_01500_SPAWN_BURST_PART
 }
 

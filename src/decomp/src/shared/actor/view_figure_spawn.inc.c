@@ -1,5 +1,14 @@
 /* Part of the view figure library; see view_figure.h. */
 
+#ifdef PC_PORT
+static inline Task** pc_figure_body_slot(void)
+{
+    return &ACTOR_MESSAGE_BODY_TASK;
+}
+#undef ACTOR_MESSAGE_BODY_TASK
+#define ACTOR_MESSAGE_BODY_TASK (*pc_figure_body_slot())
+#endif
+
 /// Initializes the singleton scripted figure and its carrier's helper model task.
 ///
 /// Publishes newly allocated zeroed work through both the task and the carrier's
@@ -37,7 +46,11 @@ static void _viewFigureSpawnState(Enemy* enemy, Task* task)
     enemy->node.state.parts.targeted = 0;
     model->otOffset                  = 0;
     rootCoord->composeStamp          = GRAPHICS_COORD_DIRTY;
+#ifdef PC_PORT
+    *pc_figure_body_slot() = task;
+#else
     ACTOR_MESSAGE_BODY_TASK          = task;
+#endif
     _gActorMsgHelperTask             = taskSpawnFromTable(VIEW_FIGURE_TASK_DESCS, VIEW_FIGURE_TASK_HELPER, 0, 0);
     animationInitContext(&_gViewFigureWork->rig.anim, _gViewFigureAnimSets, model,
                          _gViewFigureWork->rig.poses, _gViewFigureWork->rig.slots);

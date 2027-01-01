@@ -1,3 +1,6 @@
+#ifdef PC_PORT
+#include "pc/memory.h"
+#endif
 #include "ending_private.h"
 
 #include <psyq/sys/types.h>
@@ -979,7 +982,11 @@ static void _endingDrawCreditsRow(s32 bottomY, EndingStfCommand* commands)
                         setaddr(imageSprite, getaddr(gGpuCurrentOt + ENDING_CREDITS_TEXT_OT_INDEX));
                         drawPage       = gGpuPrimCursor;
                         gGpuPrimCursor = drawPage + 1;
+#ifdef PC_PORT
+                        setaddr(gGpuCurrentOt + ENDING_CREDITS_TEXT_OT_INDEX, pc_addr(imageSprite));
+#else
                         setaddr(gGpuCurrentOt + ENDING_CREDITS_TEXT_OT_INDEX, imageSprite);
+#endif
                         setlen(drawPage, 1);
                         drawPixelMode     = _gEndingCreditsSprites[imageIndex].pixelMode;
                         texturePageColumn = (u32)(texturePageX & ENDING_STF_VRAM_X_MASK) >> ENDING_STF_VRAM_PAGE_X_SHIFT;
