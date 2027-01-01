@@ -11,7 +11,7 @@ Actualizado el 31 de diciembre de 2026.
 | 5 | Pipeline de assets del mod pe2dd | Pendiente | Esta página |
 | 6 | Deuda técnica y documentación | Continuo | Esta página |
 | 7 | Distribución en Linux y Steam Deck | Pendiente | Esta página |
-| 8 | Migración a 64 bits | Fase 0 completa sin discos. [1.7 completa](src/docs/engine/ABI.md). 1.8 pendiente de contraste i686 en la Deck | [PLAN-64bits.md](PLAN-64bits.md) |
+| 8 | Migración a 64 bits | Fase 0 completa sin discos. [1.8 completa](src/docs/engine/ABI.md) en ARM64 e i686. Sigue 1.9 en Mac | [PLAN-64bits.md](PLAN-64bits.md) |
 
 Las líneas 3 a 7 salen de una revisión estática del código del 22 de diciembre de 2026 (runtime, mods y host). La línea 3 son cambios cortos que evitan perder configuración o mostrar recursos viejos; conviene hacerla antes del prototipo panorámico.
 
@@ -271,7 +271,7 @@ En la Deck se verificó i686 tras 1.5. Pasaron 604 unidades de C, 120 pruebas de
 
 En 1.5 el reescritor de direcciones generó y compiló para ARM64 la unidad de modelos 3D con la misma disposición de datos que i686. En el piloto, el código convertido creó un modelo desde su descripción y Rust leyó las mismas palabras. En todo el programa se generan 156 de 617 pares de unidad e imagen; las detenciones se concentran en unas pocas macros.
 
-En 1.6 se verificaron las llamadas por imagen y firma. En 1.7 se comprobó la entrega cooperativa en el piloto ARM64, incluido el reinicio con audio detenido y con desvanecimiento de 34 refrescos. En 1.8 coinciden los 71 estados de la lectura integrada en debug y release ARM64. Falta el contraste i686 en la Deck.
+En 1.6 se verificaron las llamadas por imagen y firma. En 1.7 se comprobó la entrega cooperativa en el piloto ARM64, incluido el reinicio con audio detenido y con desvanecimiento de 34 refrescos. En 1.8 coincidieron los 71 estados de la lectura integrada en debug y release ARM64 y en release i686. El siguiente paso es generalizar el enlace en Mac.
 
 Pruebas de referencia en la Deck, luego macOS ARM64, Linux x86-64 y Windows x64, con paridad completa en cada destino. Diseño, restricciones de plataforma, reglas de la reescritura de direcciones y avance en [PLAN-64bits.md](PLAN-64bits.md).
 

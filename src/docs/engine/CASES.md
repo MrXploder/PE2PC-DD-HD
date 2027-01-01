@@ -22,6 +22,8 @@ Para revisar una reproducción individual usar `python3 src/tools/compare_cases.
 
 ## Casos sintéticos de la Deck
 
+`pe2-test-proton` usa el prefijo `.test-proton/`. Si la instalación ya está preparada y su `dist.lock` es de solo lectura, el lanzador enlaza los archivos de Proton dentro del prefijo y crea allí su propio bloqueo. Si faltan el prefijo base o los ajustes de la distribución, hay que completar la preparación de Proton con acceso de escritura. Wine necesita permiso para ejecutar procesos i686 y crear el socket local de `wineserver`.
+
 En una copia de trabajo independiente de las referencias, con la toolchain local enlazada, ejecutar desde la raíz. La salida se crea en una carpeta nueva para conservar las anteriores. El banco de audio necesita Linux x86-64 con soporte i686, Clang, LLD y la biblioteca C de 32 bits en `/usr/lib32`. El resto se ejecuta en Windows i686 mediante Proton. No hacen falta discos ni partidas.
 
 ```bash

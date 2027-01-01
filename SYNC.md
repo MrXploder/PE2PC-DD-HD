@@ -2,11 +2,18 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Continuar en Steam Deck · 1.8 pendiente de contraste i686
+## Continuar en Mac ARM64 · 1.9
 
-En la copia principal, comprobar que la rama `64bits` contiene los cambios de 1.6, 1.7 y 1.8 y el [registro ARM64](sync/20261231-64bits/irq-arm64.jsonl). Si falta el registro, sincronizar primero con el Mac. No instalar ni ejecutar el programa. Mantener un commit local por etapa.
+En la rama `64bits`, seguir [1.9 del plan](PLAN-64bits.md#integración-del-programa-y-las-herramientas). Empezar por el código residente y sus dependencias. Separar las tablas de símbolos, firmas y huellas del formato COFF i386. La medición de 1.5 generó 156 de 617 pares de unidad e imagen. Revisar las macros que detienen la conversión, comprobar la disposición de los campos y medir la compilación por unidad y por imagen. Mantener un commit local por etapa.
 
-Ejecutar en Bash desde la raíz. La pasada rápida genera una referencia i686 nueva aunque no se conserve el lote de 0.8.
+## Deck · 31 de diciembre de 2026 · 1.8 completa
+
+- Base `42262ae`. `./build.sh --no-install` generó un PE32 i386 en release. Con `./build.sh --quick --check --no-install` pasaron formato, Clippy, 604 unidades de C, 21 pruebas de Python, 4 del importador y 120 del host. Se verificaron los doce casos sintéticos. Se omitió el grupo `Addr32` por falta de `xcrun`. La pasada rápida excluye los recursos opcionales, Vulkan, la repetición y los 16 casos externos.
+- Coincidieron los 71 estados de `irq` con el [registro ARM64](sync/20261231-64bits/irq-arm64.jsonl). Siete entregas, tres callbacks, traza `0x91c`, ocho sondeos y resultado 4294967295. Se verificó la memoria tras ambos sectores. Sin instalación, ejecución del programa ni acceso a discos. SHA-256 de `pe2.exe` sin cambios, `66489786eb7faf964650d7ef98b1f8820981edffcf0a36f7d3b62d595459b8a8`.
+- Registros en `.local-codex/fase18-deck.XBc1xGY3/`. El primer intento se detuvo al abrir `dist.lock` en una instalación de solo lectura. Con acceso de escritura pasó el lote `.local-codex/validacion.xniq3w72/`.
+- [Lanzador de pruebas](src/docs/engine/CASES.md#casos-sintéticos-de-la-deck) con bloqueo local. Con Proton 10.0, directorio de prueba de solo lectura y permiso para ejecutar Wine, pasó el lote `.local-codex/validacion.o61t165t/`. Coincidieron los doce registros anteriores y el caso `irq` de ARM64. El bloqueo de Steam conservó su fecha, tamaño e inodo. En el entorno restringido el bloqueo local funcionó, pero `winepath` terminó con SIGSYS y en modo WoW64 se denegó el socket de `wineserver`. Ejecutar las pruebas de Proton en un entorno que permita ambos.
+
+Para repetir el contraste desde la raíz, revisar las pruebas y las omisiones antes de aceptar el resultado. Si hay diferencias, conservar ambos registros y localizar el primer campo distinto.
 
 ```bash
 set -euo pipefail
@@ -26,8 +33,6 @@ cat "$out/omisiones.log"
 sha256sum -c "$work/antes.sha256"
 python3 -B src/tools/compare_cases.py "$out/1/irq.jsonl" "$ref" | tee "$work/compare.log"
 ```
-
-Comprobar las pruebas y las omisiones antes de aceptar la comparación. Se esperan 71 estados, siete entregas, tres callbacks, traza 0x91c y resultado 4294967295. La prueba i686 comprueba los 32 bytes tras cada sector, descontando los cinco bytes del salto de i686. Si hay diferencias, conservar ambos registros y localizar el primer campo distinto. No modificar la referencia para conseguir una coincidencia. Si pasan las comprobaciones, cerrar 1.8 en el plan y la hoja de ruta, actualizar este traspaso y continuar con 1.9 en Mac.
 
 ### Mac ARM64 · 31 de diciembre de 2026
 

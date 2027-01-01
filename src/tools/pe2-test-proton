@@ -22,6 +22,35 @@ export STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam"
 export STEAM_COMPAT_DATA_PATH="$(cd "$(dirname "$0")/../.." && pwd)/.test-proton"
 mkdir -p "$STEAM_COMPAT_DATA_PATH"
 export SteamAppId=0 SteamGameId=0
+
+dist="$(cd "$(dirname "$proton")" && pwd -P)"
+if [[ -d "$dist/files" && ! -w "$dist/dist.lock" && ( -e "$dist/dist.lock" || ! -w "$dist" ) ]]; then
+    key="$(printf '%s' "$dist" | sha256sum)"
+    local_dist="$STEAM_COMPAT_DATA_PATH/proton-${key%% *}"
+    mkdir -p "$local_dist"
+    (
+        flock -x 8
+        if [[ -e "$dist/dist.lock" ]]; then
+            exec 9<"$dist/dist.lock"
+            flock -s 9
+        fi
+        if [[ -f "$dist/steampipe_fixups.json" ]]; then
+            expected="$(python3 -c 'import os, sys; print(os.path.getmtime(sys.argv[1]))' "$dist/steampipe_fixups.json")"
+            actual="$(cat "$dist/files/steampipe_fixups_mtime")"
+        fi
+        if [[ ! -d "$dist/files/share/default_pfx" || -e "$dist/dist" || "${actual:-}" != "${expected:-}" ]]; then
+            echo "La instalación de Proton de solo lectura necesita preparación." >&2
+            exit 1
+        fi
+        for path in "$dist"/*; do
+            name="${path##*/}"
+            [[ "$name" == dist.lock || "$name" == __pycache__ ]] && continue
+            [[ -L "$local_dist/$name" ]] || ln -sT "$path" "$local_dist/$name"
+        done
+    ) 8<"$local_dist"
+    proton="$local_dist/${proton##*/}"
+fi
+
 # Initialize the prefix, then bypass the Steam launcher to preserve stdout and stderr.
 "$proton" getcompatpath "$1" >/dev/null
 exec "$proton" runinprefix "$@"
