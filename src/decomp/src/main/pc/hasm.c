@@ -20,6 +20,7 @@ extern const u8* gFsLzssInputCursor;
 extern u8* gFsPayloadWriteCursor;
 extern u16 gFsLzssDecodeStatus;
 extern const u8* gFsLzssInputEnd;
+#include "pc/memory.h"
 extern void* gFsLzssResumeAddress;
 extern u16 gFsLzssRingWriteIndex;
 extern u16 gFsLzssUnreadBitCount;
@@ -186,7 +187,7 @@ void fsDecompressStream(void)
     value  = (u32)(s32)gFsLzssTokenValue;
     take   = (u32)(s32)gFsLzssTokenBitsNeeded;
     offset = (u32)gFsLzssMatchReadIndex;
-    resume = (u32)gFsLzssResumeAddress;
+    resume = pc_addr(gFsLzssResumeAddress);
     gFsLzssResumeAddress = NULL;
 
 #define FS_REFILL()                                                                                   \
@@ -198,7 +199,7 @@ void fsDecompressStream(void)
 #define FS_SUSPEND_AT_END(where)                                                                      \
     do {                                                                                              \
         if (src == end) {                                                                             \
-            gFsLzssResumeAddress = (void*)(where);                                                         \
+            gFsLzssResumeAddress = pc_ptr(where);                                                         \
             goto save;                                                                                \
         }                                                                                             \
     } while (0)
@@ -222,7 +223,7 @@ next:
             /* The original's jump out has the flag's first step in its
              * delay slot, so that is done before saving. */
             value = mask & byte;
-            gFsLzssResumeAddress = (void*)FS_RESUME_FLAG;
+            gFsLzssResumeAddress = pc_ptr(FS_RESUME_FLAG);
             goto save;
         }
     }
@@ -535,7 +536,11 @@ static u32 tmdLinkPacket(TmdStreamWorkspace* ws, u8* packet, u32 otz, u32 bytes)
 
 /* Corner k's screen XY and colour in a packet whose corners are xyStride
  * bytes apart (8 untextured, 12 textured). */
-#define TMD_XY(packet, stride, k)    (*(u32*)((packet) + 0x08 + (k) * (stride)))
+static inline u32* pc_tmd_xy(u8* packet, u32 stride, u32 k)
+{
+    return (u32*)(packet + 0x08 + k * stride);
+}
+#define TMD_XY(packet, stride, k)    (*pc_tmd_xy(packet, stride, k))
 #define TMD_COLOR(packet, stride, k) (*(u32*)((packet) + 0x04 + (k) * (stride)))
 
 /* Projects a triangle (vertices: word 0's halves, word 1's low half) and
@@ -558,9 +563,9 @@ static s32 tmdProjectTriangle(const u32* element, const u8* verts, u8* packet, u
         return 0;
     }
     /* Through pcgte_store_sxy: the renderer may use the exact positions. */
-    pcgte_store_sxy(12, &TMD_XY(packet, xyStride, 0));
-    pcgte_store_sxy(13, &TMD_XY(packet, xyStride, 1));
-    pcgte_store_sxy(14, &TMD_XY(packet, xyStride, 2));
+    pcgte_store_sxy(12, pc_tmd_xy(packet, xyStride, 0));
+    pcgte_store_sxy(13, pc_tmd_xy(packet, xyStride, 1));
+    pcgte_store_sxy(14, pc_tmd_xy(packet, xyStride, 2));
     return 1;
 }
 
@@ -607,12 +612,12 @@ static s32 tmdProjectQuad(const u32* element, const u8* verts, u8* packet, u32 x
         if ((s32)pcgte_read_ctrl(31) < 0) {
             goto failed;
         }
-        pcgte_store_sxy(14, &TMD_XY(packet, xyStride, 3));
+        pcgte_store_sxy(14, pc_tmd_xy(packet, xyStride, 3));
     } else {
         reuse->key = w0 & 0xFFFF;
         TMD_XY(packet, xyStride, 3) = reuse->xy;
         if (reuse->stored) {
-            pc_pgxp_copy((u32)(uintptr_t)&TMD_XY(packet, xyStride, 3), (u32)(uintptr_t)reuse->stored);
+            pc_pgxp_copy((u32)(uintptr_t)pc_tmd_xy(packet, xyStride, 3), (u32)(uintptr_t)reuse->stored);
         }
     }
     tmdLoadVector(0, verts + (w1 & 0xFFFF));
@@ -624,19 +629,19 @@ static s32 tmdProjectQuad(const u32* element, const u8* verts, u8* packet, u32 x
     }
     pcgte_op(TMD_GTE_NCLIP);
     reuse->xy = pcgte_read_data(14);
-    pcgte_store_sxy(12, &TMD_XY(packet, xyStride, 2));
-    pcgte_store_sxy(13, &TMD_XY(packet, xyStride, 1));
-    pcgte_store_sxy(14, &TMD_XY(packet, xyStride, 0));
-    reuse->stored = &TMD_XY(packet, xyStride, 0);
+    pcgte_store_sxy(12, pc_tmd_xy(packet, xyStride, 2));
+    pcgte_store_sxy(13, pc_tmd_xy(packet, xyStride, 1));
+    pcgte_store_sxy(14, pc_tmd_xy(packet, xyStride, 0));
+    reuse->stored = pc_tmd_xy(packet, xyStride, 0);
     area = (s32)pcgte_read_data(24);
     if (mode & TMD_QUAD_RELOAD_XY) {
-        pcgte_load_sxy(14, &TMD_XY(packet, xyStride, 3));
+        pcgte_load_sxy(14, pc_tmd_xy(packet, xyStride, 3));
     }
     if (reverse ? area > 0 : area < 0) {
         return 1;
     }
     if (!(mode & TMD_QUAD_RELOAD_XY)) {
-        pcgte_load_sxy(14, &TMD_XY(packet, xyStride, 3));
+        pcgte_load_sxy(14, pc_tmd_xy(packet, xyStride, 3));
     }
     pcgte_op(TMD_GTE_NCLIP);
     area = (s32)pcgte_read_data(24);
@@ -1183,9 +1188,9 @@ static u32* tmdDrawPreXformTriangles(TmdStreamWorkspace* ws, u32* elements, u8 c
     for (; count != 0; count--, packet += bytes, element += stride) {
         u32 w0, w1;
         s32 area, d0, d1, d2;
-        pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 0));
-        pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 1));
-        pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 2));
+        pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 0));
+        pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 1));
+        pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 2));
         pcgte_op(TMD_GTE_NCLIP);
         w0   = ((u32*)element)[0];
         w1   = ((u32*)element)[1];
@@ -1230,15 +1235,15 @@ static u32* tmdDrawPreXformQuads(TmdStreamWorkspace* ws, u32* elements, u8 code,
     for (; count != 0; count--, packet += bytes, element += stride) {
         u32 w0, w1;
         s32 area, d0, d1, d2, d3;
-        pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 0));
-        pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 1));
-        pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 2));
+        pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 0));
+        pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 1));
+        pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 2));
         pcgte_op(TMD_GTE_NCLIP);
         w0   = ((u32*)element)[0];
         w1   = ((u32*)element)[1];
         area = (s32)pcgte_read_data(24);
         if (reverse ? area >= 0 : area <= 0) {
-            pcgte_load_sxy(15, &TMD_XY(packet, xyStride, 3));
+            pcgte_load_sxy(15, pc_tmd_xy(packet, xyStride, 3));
             pcgte_op(TMD_GTE_NCLIP);
             area = (s32)pcgte_read_data(24);
             if (reverse ? area <= 0 : area >= 0) {

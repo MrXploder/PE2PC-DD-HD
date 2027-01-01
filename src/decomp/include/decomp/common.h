@@ -55,15 +55,23 @@
 ///
 /// There is no NULL check. On the target, a zero-offset member preserves NULL
 /// for intrusive-list termination; NULL at a nonzero offset is invalid.
+#ifdef PC_PORT
+#define PARENT_OF(ptr, type, member) ((type*)((u8*)(ptr) - __builtin_offsetof(type, member)))
+#else
 #define PARENT_OF(ptr, type, member) ((type*)((u8*)(ptr) - OFFSET_OF(type, member)))
+#endif
 
 #define SECTION(x) __attribute__((section(x)))
 
 #define STATIC_ASSERT(cond, msg) \
     typedef char static_assertion_##msg[(cond) ? 1 : -1]
 
+#ifdef PC_PORT
+#define STATIC_ASSERT_SIZEOF(type, size) _Static_assert(sizeof(type) == (size), #type)
+#else
 #define STATIC_ASSERT_SIZEOF(type, size) \
     typedef char static_assertion_sizeof_##type[(sizeof(type) == (size)) ? 1 : -1]
+#endif
 
 /*
  * Matching helpers: empty GNU C statement-asm that emit no MIPS. Each use is a

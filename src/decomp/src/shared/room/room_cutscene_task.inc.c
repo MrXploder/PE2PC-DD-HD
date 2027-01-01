@@ -2,6 +2,16 @@
 
 #include "main/event_flags.h"
 
+#ifdef PC_PORT
+static inline Task** pc_sound_task_slot(void)
+{
+    return &ROOM_CUTSCENE_SOUND_TASK;
+}
+#define pc_sound_task() (*pc_sound_task_slot())
+#else
+#define pc_sound_task() ROOM_CUTSCENE_SOUND_TASK
+#endif
+
 /// Only companion family 1 participates in this runner's scripted-control hold.
 enum { ROOM_CUTSCENE_COMPANION_FAMILY = 1 };
 
@@ -94,7 +104,11 @@ static void _roomCutsceneTask(Task* task)
     switch (task->state) {
         // Take over presentation before selecting the scene resource.
         case ROOM_CUTSCENE_STATE_HOLD:
+#ifdef PC_PORT
+            *pc_sound_task_slot() = NULL;
+#else
             ROOM_CUTSCENE_SOUND_TASK = NULL;
+#endif
             playerActorSetScriptedControl(GAME_ACTOR_SCRIPTED_CONTROL_HOLD);
             save = &gMcSaveData[MEMORY_CARD_SAVE_LIVE];
             if (save->state.companionType == ROOM_CUTSCENE_COMPANION_FAMILY) {
@@ -140,7 +154,11 @@ static void _roomCutsceneTask(Task* task)
             }
             break;
         case ROOM_CUTSCENE_STATE_START_SCENE:
+#ifdef PC_PORT
+            *pc_sound_task_slot() =
+#else
             ROOM_CUTSCENE_SOUND_TASK =
+#endif
                 taskSpawnFromTable(_gRoomCutsceneTaskDescs, ROOM_CUTSCENE_TASK_SOUND, 0, cutscene->sceneSound);
             capStartSequenceSlot(cutscene->capSlot, CAP_PLAYBACK_IN_PLACE, ROOM_CUTSCENE_SCENE_VARIANT);
             task->state++;
@@ -148,9 +166,9 @@ static void _roomCutsceneTask(Task* task)
         case ROOM_CUTSCENE_STATE_WAIT_SCENE:
             if (padCheckButtons(0, PAD_BUTTON_QUERY_PRESSED, gPadConfirmButtonMask | gPadCancelButtonMask) != 0) {
                 sndEvtRequestScriptStop(cutscene->sceneSound, SOUND_SCRIPT_STOP_KEEP_RELEASE);
-                taskKill(ROOM_CUTSCENE_SOUND_TASK);
+                taskKill(pc_sound_task());
                 task->state++;
-            } else if (taskPollKill(ROOM_CUTSCENE_SOUND_TASK, &soundTaskStatus) != 0) {
+            } else if (taskPollKill(pc_sound_task(), &soundTaskStatus) != 0) {
                 task->state++;
             }
             break;
@@ -268,3 +286,5 @@ static void _roomCutsceneTask(Task* task)
             break;
     }
 }
+
+#undef pc_sound_task

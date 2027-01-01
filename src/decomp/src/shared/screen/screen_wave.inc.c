@@ -1,5 +1,15 @@
 /* Part of the screen wave library; see screen_wave.h. */
 
+#ifdef PC_PORT
+static inline ScreenWaveCtx** pc_wave_context_slot(void)
+{
+    return &SCREEN_WAVE_ACTIVE_CONTEXT;
+}
+#define pc_wave_context() (*pc_wave_context_slot())
+#else
+#define pc_wave_context() SCREEN_WAVE_ACTIVE_CONTEXT
+#endif
+
 /// Redraws the captured frame as a fresh 10-by-30 mesh of textured quads each tick.
 ///
 /// `task->spawnArg2.pointer` borrows a `ScreenWaveCtx` with positive `span`;
@@ -66,14 +76,18 @@ static void _screenWaveTask(Task* task)
                 SCREEN_WAVE_ROW_OSCILLATORS[waveIndex].speed  = (rand() * 100 + 20) >> 15;
             }
             _gScreenWaveAmplitude             = 0;
+#ifdef PC_PORT
+            *pc_wave_context_slot()        = task->spawnArg2.pointer;
+#else
             SCREEN_WAVE_ACTIVE_CONTEXT        = task->spawnArg2.pointer;
-            SCREEN_WAVE_ACTIVE_CONTEXT->frame = 0;
-            SCREEN_WAVE_ACTIVE_CONTEXT->state = SCREEN_WAVE_RAMP_RISING;
+#endif
+            pc_wave_context()->frame = 0;
+            pc_wave_context()->state = SCREEN_WAVE_RAMP_RISING;
             displaySetShakeY(DISPLAY_SHAKE_MIN);
             task->state++;
             break;
         case SCREEN_WAVE_TASK_DRAW:
-            rampContext = SCREEN_WAVE_ACTIVE_CONTEXT;
+            rampContext = pc_wave_context();
             switch (rampContext->state) {
                 case SCREEN_WAVE_RAMP_RISING:
                     if (rampContext->frame < rampContext->span) {
@@ -92,7 +106,7 @@ static void _screenWaveTask(Task* task)
                     displaySetShakeY(0);
                     break;
             }
-            _gScreenWaveAmplitude = SCREEN_WAVE_ACTIVE_CONTEXT->frame * SCREEN_WAVE_ACTIVE_CONTEXT->scale / SCREEN_WAVE_ACTIVE_CONTEXT->span;
+            _gScreenWaveAmplitude = pc_wave_context()->frame * pc_wave_context()->scale / pc_wave_context()->span;
             for (waveIndex = 0; waveIndex < SCREEN_WAVE_QUAD_COLUMNS + 1; waveIndex++) {
                 SCREEN_WAVE_COLUMN_OSCILLATORS[waveIndex].phase += SCREEN_WAVE_COLUMN_OSCILLATORS[waveIndex].speed;
             }
@@ -107,13 +121,13 @@ static void _screenWaveTask(Task* task)
                     quad           = gGpuPrimCursor;
                     gGpuPrimCursor = quad + 1;
                     setPolyFT4(quad);
-                    if (SCREEN_WAVE_ACTIVE_CONTEXT->modulateTexture == SCREEN_WAVE_TEXTURE_RAW) {
+                    if (pc_wave_context()->modulateTexture == SCREEN_WAVE_TEXTURE_RAW) {
                         setShadeTex(quad, 1);
                     } else {
                         setShadeTex(quad, 0);
-                        quad->r0 = SCREEN_WAVE_ACTIVE_CONTEXT->r;
-                        quad->g0 = SCREEN_WAVE_ACTIVE_CONTEXT->g;
-                        quad->b0 = SCREEN_WAVE_ACTIVE_CONTEXT->b;
+                        quad->r0 = pc_wave_context()->r;
+                        quad->g0 = pc_wave_context()->g;
+                        quad->b0 = pc_wave_context()->b;
                     }
                     leftU  = quadColumn * SCREEN_WAVE_CELL_WIDTH;
                     rightU = (quadColumn + 1) * SCREEN_WAVE_CELL_WIDTH;
@@ -171,3 +185,5 @@ static void _screenWaveTask(Task* task)
     SetDrawStp(maskCommand, 0);
     addPrim(&gGpuCurrentOt[SCREEN_WAVE_MASK_CLEAR_OT_INDEX], maskCommand);
 }
+
+#undef pc_wave_context

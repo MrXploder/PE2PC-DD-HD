@@ -1,5 +1,15 @@
 /* Part of the screen wave library; see screen_wave.h. */
 
+#ifdef PC_PORT
+static inline ScreenWaveCtx** pc_grid_context_slot(void)
+{
+    return &SCREEN_WAVE_ACTIVE_CONTEXT;
+}
+#define pc_grid_context() (*pc_grid_context_slot())
+#else
+#define pc_grid_context() SCREEN_WAVE_ACTIVE_CONTEXT
+#endif
+
 /// Scratch-stack block the grid task holds for the length of one tick: the
 /// frame's snapshot of every wave the vertex pass reads.
 ///
@@ -87,7 +97,7 @@ static void _screenWaveGridTask(Task* task)
 
     scratchTop                                   = SCRATCH_STACK_CURSOR(_ScreenWaveGridScratch);
     gCdCmdQueue.imageMdecMode                    = MDEC_IMAGE_MODE_RGB16_MASK_BIT;
-    SCRATCH_STACK_CURSOR(_ScreenWaveGridScratch) = scratchTop - 1;
+    SCRATCH_STACK_SET_CURSOR(_ScreenWaveGridScratch, scratchTop - 1);
     columnWaves                                  = scratchTop[-1].columns;
     waveSnapshot                                 = scratchTop - 1;
     switch (task->state) {
@@ -104,9 +114,13 @@ static void _screenWaveGridTask(Task* task)
                 SCREEN_WAVE_ROW_OSCILLATORS[index].speed  = ((rand() * 100) >> 15) + 20;
             }
             _gScreenWaveAmplitude             = 0;
+#ifdef PC_PORT
+            *pc_grid_context_slot()        = task->spawnArg2.pointer;
+#else
             SCREEN_WAVE_ACTIVE_CONTEXT        = task->spawnArg2.pointer;
-            SCREEN_WAVE_ACTIVE_CONTEXT->frame = 0;
-            SCREEN_WAVE_ACTIVE_CONTEXT->state = SCREEN_WAVE_RAMP_RISING;
+#endif
+            pc_grid_context()->frame = 0;
+            pc_grid_context()->state = SCREEN_WAVE_RAMP_RISING;
             displaySetShakeY(DISPLAY_SHAKE_MIN);
             for (index = 0; index < ARRAY_SIZE(SCREEN_WAVE_GRID); index++) {
                 leftTexturePage  = getTPage(SCREEN_WAVE_TEXTURE_16_BIT, GPU_BLEND_AVERAGE, 0, index << SCREEN_WAVE_FRAMEBUFFER_Y_SHIFT);
@@ -117,13 +131,13 @@ static void _screenWaveGridTask(Task* task)
                     quad = meshRows[quadRow];
                     for (quadColumn = 0; quadColumn < SCREEN_WAVE_QUAD_COLUMNS; quad++, quadColumn++) {
                         setPolyFT4(quad);
-                        if (SCREEN_WAVE_ACTIVE_CONTEXT->modulateTexture == SCREEN_WAVE_TEXTURE_RAW) {
+                        if (pc_grid_context()->modulateTexture == SCREEN_WAVE_TEXTURE_RAW) {
                             setShadeTex(quad, 1);
                         } else {
                             setShadeTex(quad, 0);
-                            quad->r0 = SCREEN_WAVE_ACTIVE_CONTEXT->r;
-                            quad->g0 = SCREEN_WAVE_ACTIVE_CONTEXT->g;
-                            quad->b0 = SCREEN_WAVE_ACTIVE_CONTEXT->b;
+                            quad->r0 = pc_grid_context()->r;
+                            quad->g0 = pc_grid_context()->g;
+                            quad->b0 = pc_grid_context()->b;
                         }
                         leftU  = quadColumn * SCREEN_WAVE_CELL_WIDTH;
                         rightU = (quadColumn + 1) * SCREEN_WAVE_CELL_WIDTH;
@@ -160,7 +174,7 @@ static void _screenWaveGridTask(Task* task)
             task->state++;
             break;
         case SCREEN_WAVE_TASK_DRAW:
-            rampContext = SCREEN_WAVE_ACTIVE_CONTEXT;
+            rampContext = pc_grid_context();
             switch (rampContext->state) {
                 case SCREEN_WAVE_RAMP_RISING:
                     if (rampContext->frame < rampContext->span) {
@@ -181,7 +195,7 @@ static void _screenWaveGridTask(Task* task)
                     displaySetShakeY(0);
                     break;
             }
-            _gScreenWaveAmplitude = SCREEN_WAVE_ACTIVE_CONTEXT->frame * SCREEN_WAVE_ACTIVE_CONTEXT->scale / SCREEN_WAVE_ACTIVE_CONTEXT->span;
+            _gScreenWaveAmplitude = pc_grid_context()->frame * pc_grid_context()->scale / pc_grid_context()->span;
             // Snapshot only the phase/offset word; speed and the unknown tail
             // stay untouched. The globals and scratch entries are word-aligned.
             for (index = 0; index < ARRAY_SIZE(waveSnapshot->columns); index++) {
@@ -247,3 +261,5 @@ static void _screenWaveGridTask(Task* task)
     addPrim(&gGpuCurrentOt[SCREEN_WAVE_MASK_CLEAR_OT_INDEX], maskCommand);
     SCRATCH_STACK_RELEASE_BLOCK(_ScreenWaveGridScratch);
 }
+
+#undef pc_grid_context

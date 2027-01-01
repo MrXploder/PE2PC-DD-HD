@@ -1014,7 +1014,11 @@ void mcResetSaveData(void)
         }
         _mcWriteBlockChecksum(section->buffer, bytesPerCopy);
         section++;
+#ifdef PC_PORT
+    } while (section < sections + MEMORY_CARD_BUFFER_SLOT_COUNT);
+#else
     } while (section < sections + ARRAY_SIZE(_gMcSaveSections));
+#endif
 
     gDisplayState.spriteVariant = MEMORY_CARD_DEFAULT_SPRITE_VARIANT;
     _mcSeedNewGameRecords();

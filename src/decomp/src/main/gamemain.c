@@ -643,6 +643,18 @@ static void _gameMainRunLoop(void)
     }
 }
 
+#ifdef PC_PORT
+static inline void pc_reset_view_coord(GfxCoord* node, GfxCoord* parent, s32 offsetZ)
+{
+    gfxSetRotIdentity(&node->coord);
+    node->parent = parent;
+    node->coord.t[0] = 0;
+    node->coord.t[1] = 0;
+    node->coord.t[2] = offsetZ;
+    node->composeStamp = GRAPHICS_COORD_DIRTY;
+}
+#endif
+
 void gfxResetView(void)
 {
     enum {
@@ -660,6 +672,9 @@ void gfxResetView(void)
     /// composition. The cached composed matrix is retained until rebuilt.
     /// Expands to a compound statement; use standalone in a braced body.
     /// Defined only around this three-node reset.
+#ifdef PC_PORT
+#define GRAPHICS_RESET_VIEW_COORD(node, parentCoord, offsetZ) pc_reset_view_coord(&(node), parentCoord, offsetZ)
+#else
 #define GRAPHICS_RESET_VIEW_COORD(node, parentCoord, offsetZ) \
     {                                                         \
         gfxSetRotIdentity(&(node).coord);                     \
@@ -669,6 +684,7 @@ void gfxResetView(void)
         (node).coord.t[2]   = (offsetZ);                      \
         (node).composeStamp = GRAPHICS_COORD_DIRTY;           \
     }
+#endif
 
     // World nodes inherit view translation, then view rotation, then the root offset.
     GRAPHICS_RESET_VIEW_COORD(gGfxViewOffsetCoord, NULL, GRAPHICS_DEFAULT_VIEW_OFFSET_Z);

@@ -507,7 +507,11 @@ static void (*_gSndEvtHandlers[])(SndEvt* event) = {
     _sndEvtHandleScriptDuckRelease, // SOUND_EVENT_SCRIPT_DUCK_RELEASE
     _sndEvtHandleScriptKeyOff,      // SOUND_EVENT_SCRIPT_KEY_OFF
 };
+#ifdef PC_PORT
+STATIC_ASSERT((sizeof(_gSndEvtHandlers) / sizeof(_gSndEvtHandlers[0])) == SOUND_EVENT_SCRIPT_KEY_OFF + 1, sound_event_handler_count);
+#else
 STATIC_ASSERT(ARRAY_SIZE(_gSndEvtHandlers) == SOUND_EVENT_SCRIPT_KEY_OFF + 1, sound_event_handler_count);
+#endif
 
 /// MIDI event decoders for the eight status classes 0x8..0xF.
 ///
@@ -524,7 +528,11 @@ static _MidiEventHandler _gMidiEventHandlers[] = {
     _midiHandlePitchBend,           // 0xE: pitch bend
     _midiHandleSystemEvent,         // 0xF: system and meta events
 };
+#ifdef PC_PORT
+STATIC_ASSERT((sizeof(_gMidiEventHandlers) / sizeof(_gMidiEventHandlers[0])) == 8, midi_event_handler_count);
+#else
 STATIC_ASSERT(ARRAY_SIZE(_gMidiEventHandlers) == 8, midi_event_handler_count);
+#endif
 volatile s32 gSndLoadBankId = SOUND_LOAD_BANK_NONE;
 /// Failure result of the resident sound-bank transfer, cleared for each new load.
 ///
@@ -642,7 +650,11 @@ static u8 _gMidiSequenceMixLevels[] = {
     0x5A,
     0x60,
 };
+#ifdef PC_PORT
+STATIC_ASSERT((sizeof(_gMidiSequenceMixLevels) / sizeof(_gMidiSequenceMixLevels[0])) == 100, midi_sequence_mix_level_count);
+#else
 STATIC_ASSERT(ARRAY_SIZE(_gMidiSequenceMixLevels) == 100, midi_sequence_mix_level_count);
+#endif
 
 /// Clears every reservation, payload and link in the resident sound-event pool.
 ///

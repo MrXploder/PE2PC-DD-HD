@@ -131,7 +131,12 @@ static u8* _gMemUnusedDevKitAddress = D_80400000;
 /// later. This address is also the map-overlay load base: occupants and pending
 /// CPU/GPU/decoder users must finish before the region is reclaimed. The macro
 /// specifies an address only, with neither an object layout nor an allocation.
+#ifdef PC_PORT
+#include "pc/memory.h"
+static inline u8* pc_memory_default_image_region_base(void) { return (u8*)pc_ptr(0x80179950u); }
+#else
 #define MEMORY_DEFAULT_IMAGE_REGION_BASE ((u8*)0x80179950)
+#endif
 
 /// Map-owned image-memory rows indexed directly by stage ID 0..5.
 ///
@@ -250,10 +255,17 @@ void memConfigureImageMemory(s32 stageId, s32 areaId)
     areaSlots = _gGfxImageSlotTablesByStage[stageId];
     // Initially keep the active heap below the resident image workspace.
     if ((gDisplayState.videoMode == DISPLAY_VIDEO_NORMAL) || (stageId == GAME_STAGE_NONE)) {
+#ifdef PC_PORT
+        gMemSavedImageRegion      = pc_memory_default_image_region_base();
+        gMemSavedImageRegionBytes = MEMORY_IMAGE_DEFAULT_REGION_BYTES;
+        gGpuPrimitiveBufferBase   = pc_memory_default_image_region_base();
+        gMemActiveAuxHeap         = pc_memory_default_image_region_base() + MEMORY_PRIMITIVE_HEAP_BYTES;
+#else
         gMemSavedImageRegion      = MEMORY_DEFAULT_IMAGE_REGION_BASE;
         gMemSavedImageRegionBytes = MEMORY_IMAGE_DEFAULT_REGION_BYTES;
         gGpuPrimitiveBufferBase   = MEMORY_DEFAULT_IMAGE_REGION_BASE;
         gMemActiveAuxHeap         = MEMORY_DEFAULT_IMAGE_REGION_BASE + MEMORY_PRIMITIVE_HEAP_BYTES;
+#endif
         gMemActiveAuxHeapBytes    = MEMORY_IMAGE_DEFAULT_REGION_BYTES - MEMORY_IMAGE_REGION_EXTENSION_BYTES - MEMORY_PRIMITIVE_HEAP_BYTES;
     } else {
         gMemSavedImageRegion      = areaSlots[areaId].regionBase;

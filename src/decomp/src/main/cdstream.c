@@ -450,6 +450,16 @@ typedef struct {
     volatile CdStreamState state;    // control block shared by the tick and the callbacks
     _CdStreamChannels      channels; // left and right SPU voice attributes
 } CdStreamRuntime;
+#ifdef PC_PORT
+static inline CdStreamRuntime* pc_stream_from_state(volatile CdStreamState* state)
+{
+    return PARENT_OF(state, CdStreamRuntime, state);
+}
+static inline CdStreamRuntime* pc_stream_from_channels(_CdStreamChannels* channels)
+{
+    return PARENT_OF(channels, CdStreamRuntime, channels);
+}
+#endif
 STATIC_ASSERT_SIZEOF(CdStreamRuntime, 0xD8);
 STATIC_ASSERT(OFFSET_OF(CdStreamRuntime, channels) == 0x58, cd_stream_channels_offset);
 
@@ -1500,7 +1510,11 @@ void cdStreamOpen(const CdStreamParams* params)
     }
     setup.state->chunkVsyncs    = chunkVsyncs;
     setup.state->ringHalf       = CD_STREAM_RING_HALF_SHORT_BYTES;
+#ifdef PC_PORT
+    voiceAttrs                  = pc_stream_from_state(setup.state)->channels.voiceAttr;
+#else
     voiceAttrs                  = PARENT_OF(setup.state, CdStreamRuntime, state)->channels.voiceAttr;
+#endif
     setup.state->sector         = params->sectorBuf;
     setup.state->voiceL         = params->voiceL;
     adsr1                       = CD_STREAM_ADSR1;
@@ -1791,7 +1805,11 @@ static void _cdStreamAdvanceEvenChunk(void)
     playhead = _gCdStreamRuntime.state.playhead;
     if (!(((u8)_gCdStreamRuntime.state.flags0 >> CD_STREAM_VOICES_ON_BIT) & 1) && (((u8)_gCdStreamRuntime.state.flags0 >> CD_STREAM_KEY_ON_BIT) & 1)) {
         cdStreamAllocVoices((s8*)&_gCdStreamRuntime.state.voiceL, (s8*)&_gCdStreamRuntime.state.voiceR);
+#ifdef PC_PORT
+        voiceAttrs          = pc_stream_from_state(&_gCdStreamRuntime.state)->channels.voiceAttr;
+#else
         voiceAttrs          = PARENT_OF(&_gCdStreamRuntime.state, CdStreamRuntime, state)->channels.voiceAttr;
+#endif
         voiceAttrs->voice   = (s32)(1 << (s8)_gCdStreamRuntime.state.voiceL);
         voiceAttrs[1].voice = (s32)(1 << _gCdStreamRuntime.state.voiceR);
         spuKeyOnStreamVoice((s8)_gCdStreamRuntime.state.voiceL);
@@ -1804,7 +1822,11 @@ static void _cdStreamAdvanceEvenChunk(void)
         voiceAttrs[1].adsr2 = CD_STREAM_ADSR2;
         spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceL, voiceAttrs);
         // Both voice records belong to the runtime object containing the stream state.
+#ifdef PC_PORT
+        spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceR, pc_stream_from_state(&_gCdStreamRuntime.state)->channels.voiceAttr + 1);
+#else
         spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceR, PARENT_OF(&_gCdStreamRuntime.state, CdStreamRuntime, state)->channels.voiceAttr + 1);
+#endif
         _gCdStreamRuntime.state.flags1 &= CD_STREAM_CLEAR_VOICE_COPY;
         if (_gCdStreamRuntime.state.startCb != NULL) {
             _gCdStreamRuntime.state.startCb((1 << _gCdStreamRuntime.state.voiceL) | (1 << _gCdStreamRuntime.state.voiceR));
@@ -2079,7 +2101,11 @@ void cdStreamPollPlayback(void)
                 } else {
                     playhead = _gCdStreamRuntime.state.playhead;
                     if (playhead == 0) {
+#ifdef PC_PORT
+                        voiceAttrs = pc_stream_from_state(&_gCdStreamRuntime.state)->channels.voiceAttr;
+#else
                         voiceAttrs = PARENT_OF(&_gCdStreamRuntime.state, CdStreamRuntime, state)->channels.voiceAttr;
+#endif
                         cdStreamAllocVoices((s8*)&_gCdStreamRuntime.state.voiceL, (s8*)&_gCdStreamRuntime.state.voiceR);
                         voiceAttrs->voice   = (s32)(1 << (s8)_gCdStreamRuntime.state.voiceL);
                         voiceAttrs[1].voice = (s32)(1 << _gCdStreamRuntime.state.voiceR);
@@ -2094,9 +2120,17 @@ void cdStreamPollPlayback(void)
                         _gCdStreamRuntime.state.flags1 |= CD_STREAM_SEEK_ENABLED;
                     }
                     if (_gCdStreamRuntime.state.flags1 & CD_STREAM_VOICE_COPY) {
+#ifdef PC_PORT
+                        spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceL, pc_stream_from_state(&_gCdStreamRuntime.state)->channels.voiceAttr);
+#else
                         spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceL, PARENT_OF(&_gCdStreamRuntime.state, CdStreamRuntime, state)->channels.voiceAttr);
+#endif
                         // Both voice records belong to the runtime object containing the stream state.
+#ifdef PC_PORT
+                        spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceR, pc_stream_from_state(&_gCdStreamRuntime.state)->channels.voiceAttr + 1);
+#else
                         spuQueueVoiceAttributes((s8)_gCdStreamRuntime.state.voiceR, PARENT_OF(&_gCdStreamRuntime.state, CdStreamRuntime, state)->channels.voiceAttr + 1);
+#endif
                         _gCdStreamRuntime.state.flags1 &= CD_STREAM_CLEAR_VOICE_COPY;
                     }
                     // On the final chunk, stop on entry, halfway through, or after it plays out.
@@ -2632,7 +2666,11 @@ static void _cdStreamSectorReadyCallback(u8 interrupt, u8* result)
                             timingState->chunkVsyncs = chunkVsyncs;
                             channels                 = &_gCdStreamRuntime.channels;
                             /* Recover the common allocation from its channel member. */
+#ifdef PC_PORT
+                            channelState                = &pc_stream_from_channels(channels)->state;
+#else
                             channelState                = &PARENT_OF(channels, CdStreamRuntime, channels)->state;
+#endif
                             channels->voiceAttr[0].addr = channelState->spuBase;
                             /* The channels' SPU buffers sit back to back, ringHalf * 2 + 0x40 bytes apart. */
                             channels->voiceAttr[1].addr  = channelState->spuBase + (channelState->ringHalf * 2 + 0x40);
@@ -2942,7 +2980,11 @@ void cdStreamSetVolume(s16 volume)
     channels = &_gCdStreamRuntime.channels;
     /* _gCdStreamRuntime.state sits directly before the channels; reaching it back from
      * `channels` keeps one base register for both objects. */
+#ifdef PC_PORT
+    state = &pc_stream_from_channels(channels)->state;
+#else
     state = &PARENT_OF(channels, CdStreamRuntime, channels)->state;
+#endif
 
     if ((state->flags0 >> CD_STREAM_ENGAGED_BIT) & 1) {
         if (state->flags1 & CD_STREAM_VOICE_COPY) {

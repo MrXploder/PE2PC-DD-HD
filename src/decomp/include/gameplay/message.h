@@ -7,6 +7,9 @@
 #include "common.h"
 
 #include "main/task_types.h"
+#ifdef PC_PORT
+#include "pc/memory.h"
+#endif
 
 /// Requests and resolves a room transition within the active stage.
 ///
@@ -634,8 +637,15 @@ s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondA
 /// The cast encodes the complete object address in the PS1's 32-bit integer
 /// message ABI. Keep it in the call expression: an inline parameter or union
 /// temporary can make GCC retain a stack address across successive dispatches.
+#ifdef PC_PORT
+static inline s32 TASK_MESSAGE_DISPATCH_POINTER(Task* receiver, s32 messageId, const void* first, s32 second)
+{
+    return taskMessageDispatch(receiver, messageId, (s32)pc_addr(first), second);
+}
+#else
 #define TASK_MESSAGE_DISPATCH_POINTER(receiver, messageId, payload, secondArg) \
     taskMessageDispatch((receiver), (messageId), (s32)(payload), (secondArg))
+#endif
 
 /// Dispatches a synchronous task message with an object address as its second payload.
 ///
@@ -651,8 +661,15 @@ s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondA
 /// The cast encodes the complete object address in the PS1's 32-bit integer
 /// message ABI. Keep it in the call expression: an inline parameter or union
 /// temporary can make GCC retain a stack address across successive dispatches.
+#ifdef PC_PORT
+static inline s32 TASK_MESSAGE_DISPATCH_SECOND_POINTER(Task* receiver, s32 messageId, s32 first, const void* second)
+{
+    return taskMessageDispatch(receiver, messageId, first, (s32)pc_addr(second));
+}
+#else
 #define TASK_MESSAGE_DISPATCH_SECOND_POINTER(receiver, messageId, firstArg, payload) \
     taskMessageDispatch((receiver), (messageId), (firstArg), (s32)(payload))
+#endif
 
 /// Dispatches a synchronous task message with object addresses in both payload words.
 ///
@@ -671,7 +688,14 @@ s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondA
 /// Each argument is evaluated once, with ordinary function-argument ordering.
 /// The casts encode the complete object addresses as the PS1's 32-bit integer
 /// message ABI words directly in the call expression.
+#ifdef PC_PORT
+static inline s32 TASK_MESSAGE_DISPATCH_POINTERS(Task* receiver, s32 messageId, const void* first, const void* second)
+{
+    return taskMessageDispatch(receiver, messageId, (s32)pc_addr(first), (s32)pc_addr(second));
+}
+#else
 #define TASK_MESSAGE_DISPATCH_POINTERS(receiver, messageId, firstPayload, secondPayload) \
     taskMessageDispatch((receiver), (messageId), (s32)(firstPayload), (s32)(secondPayload))
+#endif
 
 #endif // GAMEPLAY_MESSAGE_H

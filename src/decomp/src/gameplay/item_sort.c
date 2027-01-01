@@ -5,6 +5,10 @@
 #include "attachments.h"
 #include "gameplay/inventory.h"
 #include "inventory.h"
+
+#ifdef PC_PORT
+static s32 _pcStackRoom(const InventoryItemRange* range, s32 itemId);
+#endif
 #include "items.h"
 #include "telephone.h"
 

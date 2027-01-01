@@ -408,7 +408,12 @@ u16 gFsLzssUnreadBitMask;
 ///
 /// This encoded -1 pointer is compared or forwarded to ContinueDraw, never
 /// dereferenced by the CPU. Its u_long* type matches BreakDraw's opaque result.
+#ifdef PC_PORT
+#include "pc/memory.h"
+static inline u_long* pc_file_system_draw_break_failed(void) { return (u_long*)pc_ptr(0xffffffffu); }
+#else
 #define FILE_SYSTEM_DRAW_BREAK_FAILED ((u_long*)-1)
+#endif
 
 #include "fs.h"
 #include "main/stream.h"
@@ -1701,7 +1706,11 @@ u8 fsUploadImageChunk(const FsImageChunk* imageChunk, u8 ignoreGpuTimeLimit)
     // Suspend draw DMA before reusing the GPU for this upload.
     do {
         drawResumeAddress = BreakDraw();
+#ifdef PC_PORT
+        if (drawResumeAddress != pc_file_system_draw_break_failed()) {
+#else
         if (drawResumeAddress != FILE_SYSTEM_DRAW_BREAK_FAILED) {
+#endif
             break;
         }
         if (GetRCnt(RCntCNT2) >= FILE_SYSTEM_IMAGE_UPLOAD_TIME_LIMIT_TICKS) {
@@ -1844,7 +1853,11 @@ u8 fsUploadImageStrips(s32 inputMode)
         return FILE_SYSTEM_IMAGE_STRIPS_TIMER_FAILED;
     }
     // Suspend draw DMA before sharing the GPU and upload buffer.
+#ifdef PC_PORT
+    drawBreakFailed = pc_file_system_draw_break_failed();
+#else
     drawBreakFailed = FILE_SYSTEM_DRAW_BREAK_FAILED;
+#endif
     residentInput   = (u8)inputMode;
     for (;;) {
         drawResumeAddress = BreakDraw();
@@ -1853,7 +1866,11 @@ u8 fsUploadImageStrips(s32 inputMode)
         }
         if (GetRCnt(RCntCNT2) >= FILE_SYSTEM_STRIP_GPU_TIME_LIMIT_TICKS) {
             if (residentInput == 0) {
+#ifdef PC_PORT
+                _fsResumeDrawing(pc_file_system_draw_break_failed());
+#else
                 _fsResumeDrawing(FILE_SYSTEM_DRAW_BREAK_FAILED);
+#endif
                 return FILE_SYSTEM_IMAGE_STRIPS_RETRY;
             }
         }

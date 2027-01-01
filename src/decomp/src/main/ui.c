@@ -2990,7 +2990,14 @@ static void _uiPanelOpening(UiPanel* panel, Task* owningTask)
     u32 savedControl;
 
     // Suspend input during opening, preserving control changes from the callback.
+#ifdef PC_PORT
+    savedControl = panel->control.word;
+    panel->control.word = savedControl << USER_INTERFACE_OPENING_CONTROL_SHIFT;
+    _uiLayoutOpeningPanel(panel);
+    panel->contentCallback(owningTask);
+#else
     USER_INTERFACE_RUN_OPENING_PANEL_CONTENT(panel, owningTask, savedControl);
+#endif
     // Content may change the lifecycle; only an unchanged opening state becomes open.
     panel->animationTicks -= gDisplayState.frameTicks;
     if (panel->animationTicks <= 0) {

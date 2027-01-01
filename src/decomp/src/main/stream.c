@@ -26,7 +26,12 @@
 
 #ifdef PC_PORT
 extern s32 pc_movie_load_image(const RECT* rect, const u_long* pixels, s32 width, s32 first);
-#define STREAM_LOAD_STRIP(rect, pixels, first) pc_movie_load_image((rect), (const u_long*)(pixels), gStreamMovieWidthPixels, (first))
+static inline s32 pc_stream_load_strip(const RECT* rect, const void* pixels, s32 first)
+{
+    extern u16 gStreamMovieWidthPixels;
+    return pc_movie_load_image(rect, (const u_long*)pixels, gStreamMovieWidthPixels, first);
+}
+#define STREAM_LOAD_STRIP(rect, pixels, first) pc_stream_load_strip(rect, pixels, first)
 #else
 #define STREAM_LOAD_STRIP(rect, pixels, first) LoadImage((rect), (pixels))
 #endif

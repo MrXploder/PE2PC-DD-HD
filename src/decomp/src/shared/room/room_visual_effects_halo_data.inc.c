@@ -10,4 +10,9 @@
 /// The carrier supplies either a three-row array or `RoomFxHaloStorage`.
 /// Only those rows are read; the latter also preserves an unread halfword
 /// whose role is unproven. Storage remains live while the overlay is loaded.
+#ifdef PC_PORT
+typedef ROOM_VISUAL_EFFECTS_HALO_STORAGE_TYPE PcHaloShades ROOM_VISUAL_EFFECTS_HALO_STORAGE_BOUND;
+static PcHaloShades _gRoomVisualEffectsHaloShades = ROOM_VISUAL_EFFECTS_HALO_STORAGE_INITIALIZER;
+#else
 static ROOM_VISUAL_EFFECTS_HALO_STORAGE_TYPE _gRoomVisualEffectsHaloShades ROOM_VISUAL_EFFECTS_HALO_STORAGE_BOUND = ROOM_VISUAL_EFFECTS_HALO_STORAGE_INITIALIZER;
+#endif
