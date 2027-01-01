@@ -196,13 +196,57 @@ class Addr32(unittest.TestCase):
                 f"-I{generated}", f"-I{build_game.ROOT / 'port' / 'include'}", "-include", "pc/memory.h",
                 "-include", str(generated / "pc_calls.h")]
 
-    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None, defines=()):
+    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None, defines=(), signatures=False):
         return subprocess.run(
             [self.binary, "--root", root, "--out", out, "--image", "main", "--object", Path(source).stem,
-             *(["--symbols", symbols] if symbols else []), "--", "--target=i686-pc-windows-msvc",
+             *(["--symbols", symbols] if symbols else []), *(["--signatures"] if signatures else []), "--", "--target=i686-pc-windows-msvc",
              f"-resource-dir={self.resource_dir}", "-w", "-Wno-error=implicit-function-declaration", *defines,
              source],
             cwd=root, capture_output=True, text=True)
+
+    def test_array_bounds_and_pointer_initializers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            (root / "unit.c").write_text(
+                '#define ARRAY_SIZE(a) ((int)(sizeof(a) / sizeof((a)[0])))\n'
+                'char gHead[4];\n'
+                'int count(void) { char *items[2] = {gHead, gHead}; return ARRAY_SIZE(items); }\n')
+            out = Path(tmp) / "out"
+            proc = self.run_tool(root, out, "unit.c", symbols)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            generated = (out / "unit.c").read_text()
+            self.assertIn("return 2;", generated)
+            self.assertEqual(generated.count("0x80002004u"), 2)
+
+    def test_signature_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            (root / "unit.c").write_text("static int twice(char *p, unsigned short k) { return *p + k; }\n")
+            out = Path(tmp) / "out"
+            proc = self.run_tool(root, out, "unit.c", symbols, signatures=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual((out / "signatures.tsv").read_text(), f"twice\t{0x80010000}\ti32_p_u16\n")
+
+    def test_alias_spelling_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            source = ('#define DEFINE_ALIAS(orig, alias) extern __typeof__(orig) alias; '
+                      '__asm__("_" #alias " = _" #orig)\n'
+                      'int gHead; DEFINE_ALIAS(gHead, other);\n')
+            (root / "unit.c").write_text(source)
+            out = Path(tmp) / "out"
+            proc = self.run_tool(root, out, "unit.c", symbols)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("DEFINE_ALIAS(gHead, other)", (out / "unit.c").read_text())
 
     def test_identical_and_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -287,6 +331,9 @@ class Addr32(unittest.TestCase):
 
     def test_unsafe_function_and_native_addresses_stop(self):
         cases = {
+            "int TASK_MESSAGE_DISPATCH_POINTER(void*, int, const void*, int);\n"
+            "int g(void) { int local; return TASK_MESSAGE_DISPATCH_POINTER(0, 0, &local, 0); }\n":
+                "stack address in message payload: local",
             "int g(int (*f)())\n{\n    return f(1);\n}\n": "bad.c:3:12: addr32: indirect call without a prototype",
             "struct S { int (*cb)(int); };\nint h(int x) { return x; }\n"
             "void g(struct S *s)\n{\n    s->cb = h;\n}\n": "bad.c:5:13: addr32: function 'h'",

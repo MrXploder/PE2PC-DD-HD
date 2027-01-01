@@ -35,6 +35,7 @@ struct Options {
     std::string object;
     std::vector<std::string> symbols;
     bool keepOutput = false;
+    bool signatures = false;
 };
 
 Options options;
@@ -47,7 +48,7 @@ struct Sym {
 
 std::vector<std::map<std::string, std::vector<Sym>>> tables;
 std::string unitStem;
-std::map<std::string, std::string> callPrototypes;
+std::map<std::string, std::string> callPrototypes, definitions;
 
 std::optional<uint32_t> lookupIn(const std::map<std::string, std::vector<Sym>> &table, const std::string &name) {
     auto it = table.find(name);
@@ -492,7 +493,22 @@ public:
         return RecursiveASTVisitor::TraverseStmt(s, queue);
     }
 
-    bool dataTraverseStmtPre(Stmt *s) { return !dropped.count(s); }
+    bool dataTraverseStmtPre(Stmt *s) {
+        if (dropped.count(s))
+            return false;
+        // Resolve the original bound before adapting pointer elements to 32-bit words.
+        auto *expr = dyn_cast<ParenExpr>(s);
+        auto loc = s->getBeginLoc();
+        if (expr && loc.isMacroID() && Lexer::getImmediateMacroName(loc, sm, pl.lo) == "ARRAY_SIZE") {
+            auto range = sm.getImmediateExpansionRange(loc);
+            Expr::EvalResult value;
+            if (range.getBegin().isFileID() && expr->EvaluateAsInt(value, ctx)) {
+                replace(range.getBegin(), range.getEnd(), std::to_string(value.Val.getInt().getSExtValue()));
+                return false;
+            }
+        }
+        return true;
+    }
 
     QualType mapT(QualType q, bool mem, bool longs) {
         if (const ArrayType *at = ctx.getAsArrayType(q)) {
@@ -942,6 +958,10 @@ public:
     }
 
     bool VisitDeclRefExpr(DeclRefExpr *d) {
+        // DEFINE_ALIAS uses the same identifier for typeof and assembler spelling.
+        auto loc = d->getBeginLoc();
+        if (loc.isMacroID() && Lexer::getImmediateMacroName(loc, sm, pl.lo) == "DEFINE_ALIAS")
+            return true;
         if (auto *fn = dyn_cast<FunctionDecl>(d->getDecl())) {
             if (!directCallee(d) && !addressOfParent(d))
                 functionConstant(d->getBeginLoc(), d->getEndLoc(), fn);
@@ -991,9 +1011,31 @@ public:
 
     bool VisitCallExpr(CallExpr *call) {
         const Expr *callee = call->getCallee();
-        if (auto *d = dyn_cast<DeclRefExpr>(callee->IgnoreParenImpCasts()))
-            if (isa<FunctionDecl>(d->getDecl()))
+        if (auto *d = dyn_cast<DeclRefExpr>(callee->IgnoreParenImpCasts())) {
+            if (const auto *fn = dyn_cast<FunctionDecl>(d->getDecl())) {
+                // The message ABI carries a window address in each pointer payload.
+                const auto name = fn->getName();
+                if (call->getNumArgs() == 4 && (name == "TASK_MESSAGE_DISPATCH_POINTER" ||
+                    name == "TASK_MESSAGE_DISPATCH_SECOND_POINTER" || name == "TASK_MESSAGE_DISPATCH_POINTERS")) {
+                    for (unsigned i = 2; i < 4; ++i) {
+                        const Expr *arg = call->getArg(i);
+                        if (!arg->getType()->isPointerType())
+                            continue;
+                        nativeStored(arg);
+                        const Expr *base = arg->IgnoreParenCasts();
+                        if (const auto *op = dyn_cast<UnaryOperator>(base)) {
+                            if (op->getOpcode() != UO_AddrOf)
+                                continue;
+                            base = op->getSubExpr();
+                        } else if (!base->getType()->isArrayType())
+                            continue;
+                        if (const auto *var = baseVar(base); var && var->hasLocalStorage())
+                            stopAt(sm, arg->getBeginLoc(), "stack address in message payload: " + var->getNameAsString());
+                    }
+                }
                 return true;
+            }
+        }
         QualType ct = callee->getType();
         if (!isFnPtr(ct))
             return true;
@@ -1211,8 +1253,12 @@ public:
         return true;
     }
 
+    std::set<const InitListExpr *> visitedLists;
+
     bool VisitInitListExpr(InitListExpr *ile) {
-        if (ile->getSemanticForm())
+        if (auto *semantic = ile->getSemanticForm())
+            ile = semantic;
+        if (!visitedLists.insert(ile).second)
             return true;
         QualType t = ile->getType();
         if (const ArrayType *at = ctx.getAsArrayType(t)) {
@@ -1245,6 +1291,26 @@ public:
     }
 
     bool VisitFunctionDecl(FunctionDecl *fd) {
+        // Keep signatures in the same encoding as indirect calls, before rewriting types.
+        if (options.signatures && fd->doesThisDeclarationHaveABody() && !tables.empty()) {
+            std::string name = fd->getNameAsString();
+            if (auto addr = lookupIn(tables.front(), name)) {
+                const auto *proto = fd->getType()->getAs<FunctionProtoType>();
+                std::string type, signature;
+                if (proto && !proto->isVariadic()) {
+                    signature = callCode(ctx, proto->getReturnType(), type);
+                    for (auto param : proto->param_types()) {
+                        std::string code = callCode(ctx, param, type);
+                        if (signature.empty() || code.empty()) {
+                            signature.clear();
+                            break;
+                        }
+                        signature += "_" + code;
+                    }
+                }
+                definitions[name] = std::to_string(*addr) + "\t" + signature;
+            }
+        }
         QualType ret = fd->getReturnType();
         QualType n = mapT(ret, false, false);
         if (ctx.hasSameType(n, ret))
@@ -1623,6 +1689,8 @@ int main(int argc, char **argv) {
             options.image = value();
         else if (a == "--object")
             options.object = value();
+        else if (a == "--signatures")
+            options.signatures = true;
         else if (a == "--keep-output")
             options.keepOutput = true;
         else if (a == "--symbols")
@@ -1635,7 +1703,7 @@ int main(int argc, char **argv) {
     for (++i; i < argc; ++i)
         args.push_back(argv[i]);
     if (options.root.empty() || options.out.empty() || options.image.empty() || args.empty()) {
-        llvm::errs() << "usage: addr32 --root DIR --out DIR --image NAME [--object NAME] [--keep-output] [--symbols TSV]... -- CLANG-ARGS SOURCE\n";
+        llvm::errs() << "usage: addr32 --root DIR --out DIR --image NAME [--object NAME] [--keep-output] [--signatures] [--symbols TSV]... -- CLANG-ARGS SOURCE\n";
         return 2;
     }
     unitStem = llvm::sys::path::stem(options.object).str();
@@ -1672,6 +1740,12 @@ int main(int argc, char **argv) {
         header += text;
     header += "\n#endif\n";
     outputs["pc_calls.h"] = header;
+    if (options.signatures) {
+        std::string text;
+        for (const auto &[name, entry] : definitions)
+            text += name + "\t" + entry + "\n";
+        outputs["signatures.tsv"] = text;
+    }
     for (const auto &[rel, content] : outputs) {
         llvm::SmallString<256> path(options.out);
         llvm::sys::path::append(path, rel);

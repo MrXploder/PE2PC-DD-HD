@@ -88,6 +88,23 @@ def parse_maps(out_dir: Path) -> dict[str, set[str]]:
     return members
 
 
+def unit_pairs(units, image_filter=""):
+    """Reject collisions before parallel jobs share output paths."""
+    seen = set()
+    pairs = []
+    for unit in units:
+        if not unit["overlays"]:
+            raise ValueError(f"unlinked unit: {unit['object']}")
+        for image in unit["overlays"]:
+            key = (image, unit["object"])
+            if key in seen:
+                raise ValueError(f"duplicate unit/image: {key}")
+            seen.add(key)
+            if not image_filter or image == image_filter:
+                pairs.append((unit, image))
+    return pairs
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--build-ninja", type=Path, default=DECOMP / "build.ninja")
@@ -100,6 +117,7 @@ def main() -> None:
     if pclink.from_snapshot():
         # Without the decomp's PSX build: the units in snapshot/.
         units = json.loads((pclink.SNAPSHOT / "units.json").read_text(encoding="utf-8"))
+        unit_pairs(units)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(units, indent=1), encoding="utf-8")
         print(f"wrote {args.out}: {len(units)} units, from the snapshot")
@@ -116,6 +134,7 @@ def main() -> None:
     if unlinked:
         raise SystemExit(f"{len(unlinked)} units are not linked into any image, e.g. {unlinked[:5]}")
 
+    unit_pairs(units)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(units, indent=1), encoding="utf-8")
     overlays = {o for u in units for o in u["overlays"]}

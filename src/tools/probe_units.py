@@ -50,7 +50,17 @@ def main() -> None:
     parser.add_argument("--filter", default="", help="only objects starting with this prefix")
     parser.add_argument("--show", type=int, default=0, help="print first errors of N failing units")
     parser.add_argument("--top", type=int, default=20)
+    parser.add_argument("--addr32", action="store_true", help="compile ARM64 pairs and check layouts")
+    parser.add_argument("--image", default="", help="with --addr32: limit to one image")
     args = parser.parse_args()
+    if args.addr32:
+        from build_game import addr32_mode
+        if args.units != ROOT / "build" / "units.json" or args.show or args.top != 20:
+            parser.error("--addr32 uses the build inventory and writes addr32-report.json")
+        addr32_mode(args.filter, "release", False, True, args.image)
+        return
+    if args.image:
+        parser.error("--image requires --addr32")
 
     units = [u for u in json.loads(args.units.read_text()) if u["object"].startswith(args.filter)]
     if not units:
