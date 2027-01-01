@@ -128,6 +128,7 @@ class Translator:
         self.operands = outputs + inputs
         self.n_out = len(outputs)
         self.gprs: set[int] = set()
+        self.address_inputs: set[int] = set()
         self.lines: list[str] = []
 
     def gpr(self, tok: str) -> str:
@@ -157,6 +158,8 @@ class Translator:
         if not m:
             raise TranslateError(f"bad memory operand {mem!r}")
         off, base = m.groups()
+        if base.startswith("%"):
+            self.address_inputs.add(int(base[1:]))
         if off and off.startswith("%"):
             return f"({self.gpr(base)} + {self.gpr(off)})"
         off = int(off, 0) if off else 0
@@ -237,6 +240,9 @@ class Translator:
         for i, (constraint, expr) in enumerate(self.operands):
             if constraint.startswith("="):
                 decls.append(f"uint32_t _a{i};")
+            elif i in self.address_inputs:
+                # Keep native addresses as pointers. Offsets in the instructions are bytes.
+                decls.append(f"unsigned char* _a{i} = (unsigned char*)({expr});")
             else:
                 decls.append(f"uintptr_t _a{i} = (uintptr_t)({expr});")
         decls += [f"uint32_t _r{n};" for n in sorted(self.gprs)]

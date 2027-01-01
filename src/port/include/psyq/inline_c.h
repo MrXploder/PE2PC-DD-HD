@@ -18,19 +18,19 @@
 /* ---- loads -------------------------------------------------------------- */
 
 /* V0 from an SVECTOR. */
-#define gte_ldv0(r0)                                                                                  \
-    do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        pcgte_write_data(0, PCMEM_LW(_a0));                                                           \
-        pcgte_write_data(1, PCMEM_LW((_a0 + 4)));                                                     \
-    } while (0)
+static inline void gte_ldv0(const void* r0)
+{
+    const unsigned char* _a0 = (const unsigned char*)r0;
+    pcgte_write_data(0, PCMEM_LW(_a0));
+    pcgte_write_data(1, PCMEM_LW((_a0 + 4)));
+}
 
 /* V0, V1 and V2 from three SVECTORs. */
 #define gte_ldv3(r0, r1, r2)                                                                          \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        uintptr_t _a1 = (uintptr_t)(r1);                                                              \
-        uintptr_t _a2 = (uintptr_t)(r2);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
+        unsigned char* _a1 = (unsigned char*)(r1);                                                    \
+        unsigned char* _a2 = (unsigned char*)(r2);                                                    \
         pcgte_write_data(0, PCMEM_LW(_a0));                                                           \
         pcgte_write_data(1, PCMEM_LW((_a0 + 4)));                                                     \
         pcgte_write_data(2, PCMEM_LW(_a1));                                                           \
@@ -42,7 +42,7 @@
 /* V0 from a VECTOR (x and y packed into one register). */
 #define gte_ldlv0(r0)                                                                                 \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t1 = PCMEM_LHU((_a0 + 4));                                                          \
         uint32_t _t0 = PCMEM_LHU(_a0);                                                                \
         _t1 = _t1 << 16;                                                                              \
@@ -54,7 +54,7 @@
 /* IR1-3 from a matrix column (elements 6 bytes apart). */
 #define gte_ldclmv(r0)                                                                                \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LHU(_a0);                                                                \
         uint32_t _t1 = PCMEM_LHU((_a0 + 6));                                                          \
         uint32_t _t2 = PCMEM_LHU((_a0 + 12));                                                         \
@@ -66,35 +66,35 @@
 /* IR1-3 from a VECTOR. */
 #define gte_ldlvl(r0)                                                                                 \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         pcgte_write_data(9, PCMEM_LW(_a0));                                                           \
         pcgte_write_data(10, PCMEM_LW((_a0 + 4)));                                                    \
         pcgte_write_data(11, PCMEM_LW((_a0 + 8)));                                                    \
     } while (0)
 
 /* IR1-3 from an SVECTOR. */
-#define gte_ldsv(r0)                                                                                  \
-    do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        uint32_t _t0 = PCMEM_LHU(_a0);                                                                \
-        uint32_t _t1 = PCMEM_LHU((_a0 + 2));                                                          \
-        uint32_t _t2 = PCMEM_LHU((_a0 + 4));                                                          \
-        pcgte_write_data(9, _t0);                                                                     \
-        pcgte_write_data(10, _t1);                                                                    \
-        pcgte_write_data(11, _t2);                                                                    \
-    } while (0)
+static inline void gte_ldsv(const void* r0)
+{
+    const unsigned char* _a0 = (const unsigned char*)r0;
+    uint32_t _t0 = PCMEM_LHU(_a0);
+    uint32_t _t1 = PCMEM_LHU((_a0 + 2));
+    uint32_t _t2 = PCMEM_LHU((_a0 + 4));
+    pcgte_write_data(9, _t0);
+    pcgte_write_data(10, _t1);
+    pcgte_write_data(11, _t2);
+}
 
 /* RGBC from a CVECTOR. */
-#define gte_ldrgb(r0)                                                                                 \
-    do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        pcgte_write_data(6, PCMEM_LW(_a0));                                                           \
-    } while (0)
+static inline void gte_ldrgb(const void* r0)
+{
+    const unsigned char* _a0 = (const unsigned char*)r0;
+    pcgte_write_data(6, PCMEM_LW(_a0));
+}
 
 /* IR1-3 from a CVECTOR's red, green and blue. */
 #define gte_ldcv(r0)                                                                                  \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LBU(_a0);                                                                \
         uint32_t _t1 = PCMEM_LBU((_a0 + 1));                                                          \
         uint32_t _t2 = PCMEM_LBU((_a0 + 2));                                                          \
@@ -112,7 +112,7 @@
 /* Outer-product operands: the rotation diagonal (RT11, RT22, RT33) ... */
 #define gte_ldopv1(r0)                                                                                \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LW(_a0);                                                                 \
         uint32_t _t1 = PCMEM_LW((_a0 + 4));                                                           \
         pcgte_write_ctrl(0, _t0);                                                                     \
@@ -122,7 +122,7 @@
     } while (0)
 #define gte_ldopv1SV(r0)                                                                              \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LH(_a0);                                                                 \
         uint32_t _t1 = PCMEM_LH((_a0 + 2));                                                           \
         pcgte_write_ctrl(0, _t0);                                                                     \
@@ -134,14 +134,14 @@
 /* ... and the other vector, in IR1-3. */
 #define gte_ldopv2(r0)                                                                                \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         pcgte_write_data(11, PCMEM_LW((_a0 + 8)));                                                    \
         pcgte_write_data(9, PCMEM_LW(_a0));                                                           \
         pcgte_write_data(10, PCMEM_LW((_a0 + 4)));                                                    \
     } while (0)
 #define gte_ldopv2SV(r0)                                                                              \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LH(_a0);                                                                 \
         uint32_t _t1 = PCMEM_LH((_a0 + 2));                                                           \
         uint32_t _t2 = PCMEM_LH((_a0 + 4));                                                           \
@@ -154,7 +154,7 @@
  * the SVECTOR's padding in RT21). */
 #define gte_ldsvrtrow0(r0)                                                                            \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LW(_a0);                                                                 \
         uint32_t _t1 = PCMEM_LW((_a0 + 4));                                                           \
         pcgte_write_ctrl(0, _t0);                                                                     \
@@ -176,37 +176,39 @@
 
 /* A MATRIX's 3x3 part into the rotation (RT) or light colour (LCM)
  * registers, or its translation into TR. */
-#define PSX_GTE_SET_MATRIX(r0, first)                                                                 \
-    do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        uint32_t _t0 = PCMEM_LW(_a0);                                                                 \
-        uint32_t _t1 = PCMEM_LW((_a0 + 4));                                                           \
-        pcgte_write_ctrl((first), _t0);                                                               \
-        pcgte_write_ctrl((first) + 1, _t1);                                                           \
-        _t0 = PCMEM_LW((_a0 + 8));                                                                    \
-        _t1 = PCMEM_LW((_a0 + 12));                                                                   \
-        uint32_t _t2 = PCMEM_LW((_a0 + 16));                                                          \
-        pcgte_write_ctrl((first) + 2, _t0);                                                           \
-        pcgte_write_ctrl((first) + 3, _t1);                                                           \
-        pcgte_write_ctrl((first) + 4, _t2);                                                           \
-    } while (0)
+static inline void pc_gte_set_matrix(const void* matrix, unsigned first)
+{
+    const uint32_t* words = (const uint32_t*)matrix;
+    uint32_t t0 = words[0];
+    uint32_t t1 = words[1];
+    pcgte_write_ctrl(first, t0);
+    pcgte_write_ctrl(first + 1, t1);
+    t0 = words[2];
+    t1 = words[3];
+    uint32_t t2 = words[4];
+    pcgte_write_ctrl(first + 2, t0);
+    pcgte_write_ctrl(first + 3, t1);
+    pcgte_write_ctrl(first + 4, t2);
+}
+#define PSX_GTE_SET_MATRIX(r0, first) pc_gte_set_matrix((r0), (first))
 #define gte_SetRotMatrix(r0)   PSX_GTE_SET_MATRIX(r0, 0)
 #define gte_SetColorMatrix(r0) PSX_GTE_SET_MATRIX(r0, 16)
-#define gte_SetTransMatrix(r0)                                                                        \
-    do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        uint32_t _t0 = PCMEM_LW((_a0 + 20));                                                          \
-        uint32_t _t1 = PCMEM_LW((_a0 + 24));                                                          \
-        pcgte_write_ctrl(5, _t0);                                                                     \
-        uint32_t _t2 = PCMEM_LW((_a0 + 28));                                                          \
-        pcgte_write_ctrl(6, _t1);                                                                     \
-        pcgte_write_ctrl(7, _t2);                                                                     \
-    } while (0)
+
+static inline void gte_SetTransMatrix(const void* matrix)
+{
+    const uint32_t* words = (const uint32_t*)matrix;
+    uint32_t t0 = words[5];
+    uint32_t t1 = words[6];
+    pcgte_write_ctrl(5, t0);
+    uint32_t t2 = words[7];
+    pcgte_write_ctrl(6, t1);
+    pcgte_write_ctrl(7, t2);
+}
 
 /* TR from a VECTOR. */
 #define gte_SetTransVector(r0)                                                                        \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = PCMEM_LW(_a0);                                                                 \
         uint32_t _t1 = PCMEM_LW((_a0 + 4));                                                           \
         uint32_t _t2 = PCMEM_LW((_a0 + 8));                                                           \
@@ -230,7 +232,7 @@
 /* The rotation and translation back into a MATRIX. */
 #define gte_ReadRotMatrix(r0)                                                                         \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_ctrl(0);                                                            \
         uint32_t _t1 = pcgte_read_ctrl(1);                                                            \
         PCMEM_SW(_a0, _t0);                                                                           \
@@ -253,14 +255,14 @@
 
 #define PSX_GTE_ST1(r0, reg, off)                                                                     \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         PCMEM_SW((_a0 + (off)), pcgte_read_data(reg));                                                \
     } while (0)
 
 /* IR1-3 into a matrix column (elements 6 bytes apart) or an SVECTOR. */
 #define gte_stclmv(r0)                                                                                \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_data(9);                                                            \
         uint32_t _t1 = pcgte_read_data(10);                                                           \
         uint32_t _t2 = pcgte_read_data(11);                                                           \
@@ -270,7 +272,7 @@
     } while (0)
 #define gte_stsv(r0)                                                                                  \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_data(9);                                                            \
         uint32_t _t1 = pcgte_read_data(10);                                                           \
         uint32_t _t2 = pcgte_read_data(11);                                                           \
@@ -282,7 +284,7 @@
 /* IR1-3 into a CVECTOR's red, green and blue. */
 #define gte_stcv(r0)                                                                                  \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_data(9);                                                            \
         uint32_t _t1 = pcgte_read_data(10);                                                           \
         uint32_t _t2 = pcgte_read_data(11);                                                           \
@@ -294,14 +296,14 @@
 /* IR1-3 or MAC1-3 into a VECTOR. */
 #define gte_stlvl(r0)                                                                                 \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         PCMEM_SW(_a0, pcgte_read_data(9));                                                            \
         PCMEM_SW((_a0 + 4), pcgte_read_data(10));                                                     \
         PCMEM_SW((_a0 + 8), pcgte_read_data(11));                                                     \
     } while (0)
 #define gte_stlvnl(r0)                                                                                \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         PCMEM_SW(_a0, pcgte_read_data(25));                                                           \
         PCMEM_SW((_a0 + 4), pcgte_read_data(26));                                                     \
         PCMEM_SW((_a0 + 8), pcgte_read_data(27));                                                     \
@@ -321,7 +323,7 @@
 /* FLAG. */
 #define gte_stflg(r0)                                                                                 \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_ctrl(31);                                                           \
         PCMEM_SW(_a0, _t0);                                                                           \
     } while (0)
@@ -329,7 +331,7 @@
 /* SZ3 / 4 (an ordering-table depth). */
 #define gte_stszotz(r0)                                                                               \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_data(19);                                                           \
         _t0 = (uint32_t)((int32_t)_t0 >> 2);                                                          \
         PCMEM_SW(_a0, _t0);                                                                           \
@@ -338,7 +340,7 @@
 /* TR into a VECTOR. */
 #define gte_sttr(r0)                                                                                  \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         uint32_t _t0 = pcgte_read_ctrl(5);                                                            \
         uint32_t _t1 = pcgte_read_ctrl(6);                                                            \
         uint32_t _t2 = pcgte_read_ctrl(7);                                                            \
@@ -351,16 +353,16 @@
  * at the given offsets). */
 #define gte_stsxy3(r0, r1, r2)                                                                        \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
-        uintptr_t _a1 = (uintptr_t)(r1);                                                              \
-        uintptr_t _a2 = (uintptr_t)(r2);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
+        unsigned char* _a1 = (unsigned char*)(r1);                                                    \
+        unsigned char* _a2 = (unsigned char*)(r2);                                                    \
         pcgte_store_sxy(12, (uint32_t*)_a0);                                                           \
         pcgte_store_sxy(13, (uint32_t*)_a1);                                                           \
         pcgte_store_sxy(14, (uint32_t*)_a2);                                                           \
     } while (0)
 #define PSX_GTE_STSXY3_AT(r0, o0, o1, o2)                                                             \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         pcgte_store_sxy(12, (uint32_t*)(_a0 + (o0)));                                                  \
         pcgte_store_sxy(13, (uint32_t*)(_a0 + (o1)));                                                  \
         pcgte_store_sxy(14, (uint32_t*)(_a0 + (o2)));                                                  \
@@ -377,7 +379,7 @@
 /* RGB0-2 into a gouraud-textured primitive's three colours. */
 #define PSX_GTE_STRGB3_AT(r0, o0, o1, o2)                                                             \
     do {                                                                                              \
-        uintptr_t _a0 = (uintptr_t)(r0);                                                              \
+        unsigned char* _a0 = (unsigned char*)(r0);                                                    \
         PCMEM_SW((_a0 + (o0)), pcgte_read_data(20));                                                  \
         PCMEM_SW((_a0 + (o1)), pcgte_read_data(21));                                                  \
         PCMEM_SW((_a0 + (o2)), pcgte_read_data(22));                                                  \

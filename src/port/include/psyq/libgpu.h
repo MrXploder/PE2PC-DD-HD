@@ -27,8 +27,16 @@ typedef struct {
 #define getcode(p)        (u_char)(((P_TAG*)(p))->code)
 
 /* Linking packets into an ordering table entry. */
-#define addPrim(ot, p)       setaddr(p, getaddr(ot)), setaddr(ot, p)
-#define addPrims(ot, p0, p1) setaddr(p1, getaddr(ot)), setaddr(ot, p0)
+static inline unsigned addPrims(void* ot, void* first, void* last)
+{
+    ((P_TAG*)last)->addr = ((P_TAG*)ot)->addr;
+    return (((P_TAG*)ot)->addr = (u_long)first);
+}
+
+static inline unsigned addPrim(void* ot, void* packet)
+{
+    return addPrims(ot, packet, packet);
+}
 
 /* Texture page and CLUT words. */
 #define getTPage(tp, abr, x, y)                                                                       \
@@ -86,10 +94,11 @@ typedef struct {
 /* Drawing-mode packets: texture page (GP0 E1) and texture window (E2). */
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000) | ((dtd) ? 0x0200 : 0) | ((dfe) ? 0x0400 : 0) | ((tpage) & 0x9ff))
 #define setDrawTPage(p, dfe, dtd, tpage) setlen(p, 1), ((u_long*)(p))[1] = _get_mode(dfe, dtd, tpage)
-#define _get_tw(tw)                                                                                   \
-    (tw ? ((0xe2000000) | ((((tw)->y & 0xff) >> 3) << 15) | ((((tw)->x & 0xff) >> 3) << 10) |          \
-           (((~((tw)->h - 1) & 0xff) >> 3) << 5) | (((~((tw)->w - 1) & 0xff) >> 3)))                  \
-        : 0)
+static inline u_long _get_tw(const RECT* tw)
+{
+    return tw ? (0xe2000000u | (((tw->y & 0xff) >> 3) << 15) | (((tw->x & 0xff) >> 3) << 10) |
+                 (((~(tw->h - 1) & 0xff) >> 3) << 5) | ((~(tw->w - 1) & 0xff) >> 3)) : 0;
+}
 #define setTexWindow(p, tw) setlen(p, 2), ((u_long*)(p))[1] = _get_tw(tw), ((u_long*)(p))[2] = 0
 
 /* Polygons. */
