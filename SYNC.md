@@ -4,7 +4,16 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md).
 
 ## Continuar en Mac ARM64 · 1.9
 
-En la rama `64bits`, seguir [1.9 del plan](PLAN-64bits.md#integración-del-programa-y-las-herramientas). Empezar por el código residente y sus dependencias. Separar las tablas de símbolos, firmas y huellas del formato COFF i386. La medición de 1.5 generó 156 de 617 pares de unidad e imagen. Revisar las macros que detienen la conversión, comprobar la disposición de los campos y medir la compilación por unidad y por imagen. Mantener un commit local por etapa.
+En la rama `64bits`, continuar [1.9](PLAN-64bits.md#integración-del-programa-y-las-herramientas). El programa completo aún no se enlaza. Mantener un commit local por etapa.
+
+### Mac ARM64 · 1 de enero de 2027 · avance parcial
+
+- [Inventario y comandos](src/docs/engine/ABI.md#inventario-por-imagen--19-en-curso). En release se generaron y compilaron 474 de 617 pares en 35,65 s de pared, con cero diferencias de disposición y las 5.388 funciones estáticas previstas para esos pares. Se detuvo la generación de 143 pares. El lote devuelve 1. De 410 imágenes, 287 completaron sus unidades y coincidieron con el resumen de direcciones esperado.
+- En `main` compilan 40 de 41 pares. Las 795 direcciones coinciden con el resumen de referencia. Queda `main/pc/menu` por el callback de la línea 126 y los datos y textos propios del port. Mantener la reserva de direcciones del port en 1.10. El resumen coincidente por sí solo no demuestra que la imagen esté completa.
+- Se identificaron 7.541 firmas y quedaron 11 sin representar. Revisar primero las funciones de `main/task` que reciben `TaskSpawnArg` por valor. El informe parcial contiene 633 nombres externos distintos, incluidos símbolos del host y del sistema. Falta enlazar los cuerpos con nombres por imagen, validar las tablas completas y comparar cada grupo con la fase 0.
+- El control de punteros de mensajes detectó 260 usos de pila en 64 pares. En 53 son la única detención. Empezar por `gameplay/direction_input.c:304` y `gameplay/evs_scripts.c:496`. Comprobar quién conserva, modifica o devuelve el contenido antes de asignar espacio en la ventana. No truncar direcciones ni omitir el control. Otras detenciones incluyen macros, literales y llamadas indirectas sin prototipo.
+- Pasaron 39 pruebas con Python 3.12, la comprobación sintáctica i686 de 604 unidades y cinco ejecuciones del piloto por perfil. Coincidieron los 71 estados de `irq` en debug y release con el registro de 1.8. Se comparó el preprocesado MIPS sin `PC_PORT` con la copia inicial, sin diferencias tras normalizar espacios en 615 pares. Quedan la verificación binaria PSX y la compilación y pruebas de la Deck.
+- Resultados locales en `.local-codex/addr32-19k.json`, `full19k.log`, `tests19k.log`, `i68619k.log`, `psx19k.log`, `pilot19k.log`, `debug19k.log` e `irq19k-*.jsonl`.
 
 ## Deck · 31 de diciembre de 2026 · 1.8 completa
 

@@ -120,3 +120,19 @@ El piloto comprueba también la entrada, el salto atrás con `goto`, la espera v
 El piloto enlaza `runtime/cdrom.rs` con dos sectores sintéticos. El callback en 0x801F0030 recibe ocho bytes dentro de la ventana. El piloto reserva 0x801F0040 para ellos mediante `bind_result`. La asignación definitiva del host corresponde a 1.10. Se comprueban los datos por KSEG1 tras cada transferencia y el destino de 0x801F0014 antes y después de cada cambio. La función inicial suma uno. Tras el primer sector no hay destino y tras el segundo la nueva función resta uno. La llamada indirecta pasa por el C convertido. Se rechazan un búfer fuera de rango y una firma incorrecta. Corromper la cabecera o la cola retira el destino.
 
 Tras `./build.sh --pilot`, ejecutar `src/target/aarch64-apple-darwin/release/pilot ruta-nueva.jsonl` para exportar el caso `irq`. Se exige igualdad entre ventanas. En i686 se normalizan los bytes 20 a 24 del módulo antes de verificar la memoria lógica. Comparar los registros con `src/tools/compare_cases.py` según [SYNC.md](../../../SYNC.md).
+
+## Inventario por imagen · 1.9 en curso
+
+Desde `src/`, con la toolchain ARM64 activada o instalada en la ubicación predeterminada:
+
+```sh
+python3.12 tools/gen_units.py
+python3.12 tools/probe_units.py --addr32 --image main
+python3.12 tools/probe_units.py --addr32
+```
+
+Cada invocación devuelve error si se detiene la generación, falla la compilación, difiere la disposición de los campos o falta una función estática esperada. El informe queda en `build/aarch64-apple-darwin/release/addr32-report.json`. Con `--image` o `--filter` se escribe `addr32-selection.json` para conservar la medición completa. Los tiempos de compilación por imagen suman los de sus unidades. Se ejecutan en paralelo, por lo que la suma no equivale al tiempo de pared. Este último cubre la generación, compilación y comparación de estructuras, sin la lectura posterior de símbolos.
+
+El conversor registra las firmas de las definiciones de cada unidad en `signatures.tsv` antes de transformar los tipos. La firma vacía señala un tipo no representable en la tabla actual. Se conserva la función estática tomando su dirección en un archivo C auxiliar. El inventario cruza las definiciones con los símbolos de texto observados en el objeto y compara el resumen de direcciones con `snapshot/images.tsv`. Una coincidencia acredita el conjunto de direcciones, sin validar las firmas ni el enlace.
+
+La sección `unresolved` contiene las referencias externas de los objetos compilados, descontando las definiciones de su propia imagen y de la residente presentes en la misma ejecución. Incluye dependencias del host y del sistema. Las imágenes detenidas pueden dejar referencias pendientes. No se usan objetos conservados de ejecuciones anteriores para completar el informe. Las tablas definitivas requieren firmas válidas, direcciones únicas y la huella prevista.
