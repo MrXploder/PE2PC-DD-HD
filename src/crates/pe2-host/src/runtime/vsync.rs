@@ -8,8 +8,9 @@ use std::time::{Duration, Instant};
 
 use super::{call_psx, irq};
 
-/// NTSC field rate: 59.94 Hz.
-const FIELD: Duration = Duration::from_nanos(16_683_350);
+#[path = "field.rs"]
+mod field;
+use field::FIELD;
 /// NTSC horizontal line rate.
 const HSYNC_HZ: f64 = 15_734.264;
 
@@ -84,11 +85,8 @@ fn schedule_vblank(at: Instant) {
             super::stubs::refresh_pads();
             super::scan_images();
             // Keep the field rate regardless of delivery latency.
-            let mut next = at + FIELD;
             let now = Instant::now();
-            if next < now {
-                next = now + FIELD; // fell far behind (debugger, stall): resync
-            }
+            let next = field::next(at, now);
             if super::trace("spu") && now - at > FIELD * 3 {
                 eprintln!("[spu {:8.3}] vblank delivered {} ms late", super::spu::stamp(), (now - at).as_millis());
             }
@@ -173,6 +171,8 @@ fn field_lines() -> Option<i32> {
 /// coming during those loops as they do on the console.
 #[unsafe(no_mangle)]
 pub extern "C" fn pcrt_VSync(mode: i32) -> i32 {
+    #[cfg(target_pointer_width = "64")]
+    irq::pc_irq_poll();
     match mode {
         m if m < 0 => return VBLANKS.load(Ordering::SeqCst) as i32,
         1 => return field_lines().unwrap_or_else(|| hsyncs_since(last_call_at())) & 0xFFFF,

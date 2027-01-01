@@ -634,6 +634,8 @@ pub extern "C" fn pcrt_CdControlB(com: u8, param: *const u8, result: *mut u8) ->
 
 #[unsafe(no_mangle)]
 pub extern "C" fn pcrt_CdSync(mode: i32, result: *mut u8) -> i32 {
+    #[cfg(target_pointer_width = "64")]
+    irq::pc_irq_poll();
     let _g = irq::guard();
     if mode == 0 {
         irq::wait_until(|| with_drive(|d| d.sync_status != CDL_NO_INTR));
@@ -645,6 +647,8 @@ pub extern "C" fn pcrt_CdSync(mode: i32, result: *mut u8) -> i32 {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn pcrt_CdReady(mode: i32, result: *mut u8) -> i32 {
+    #[cfg(target_pointer_width = "64")]
+    irq::pc_irq_poll();
     let _g = irq::guard();
     if mode == 0 {
         irq::wait_until(|| with_drive(|d| d.ready_status != CDL_NO_INTR));

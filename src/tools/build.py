@@ -42,10 +42,30 @@ def pilot_queue(directory: Path) -> Path:
     return generated
 
 
-def step(name: str, cmd: list) -> None:
+def pilot_audio(directory: Path) -> Path:
+    main = ROOT / "decomp/src/main"
+    functions = []
+    for file, signature in (
+        ("sndbank", "void linInterpSetup(LinInterp* ramp, s32 startLevel, s32 endLevel, s32 updateCount)"),
+        ("sndbank", "s32 linInterpApply(LinInterp* ramp, s32 level)"),
+        ("sndbank", "void linInterpStep(LinInterp* ramp)"),
+        ("cdaudio", "static void _cdAudioStartFadeOut(s32 updateCount)"),
+        ("cdaudio", "s32 cdAudioCancel(void)"),
+        ("cdaudio", "static inline void _cdAudioAdvanceStopFade(volatile CdAudioProgress* progress)"),
+        ("cdaudio", "static s32 _cdAudioStopDriver(void)"),
+        ("boot", "void cdAudioCancelAndWait(void)"),
+    ):
+        source = (main / f"{file}.c").read_text()
+        start = source.index(signature + "\n{")
+        functions.append(source[start:source.index("\n}", start) + 2])
+    (directory / "pilot_audio.h").write_text("\n".join(functions) + "\n")
+    return ROOT / "tools/pilot_audio.c"
+
+
+def step(name: str, cmd: list, timeout=None) -> None:
     print(f"== {name}", flush=True)
     start = time.monotonic()
-    if subprocess.run([str(c) for c in cmd], cwd=ROOT).returncode:
+    if subprocess.run([str(c) for c in cmd], cwd=ROOT, timeout=timeout).returncode:
         raise SystemExit(f"failed: {name}")
     print(f"   {time.monotonic() - start:.1f} s", flush=True)
 
@@ -112,15 +132,28 @@ def main() -> None:
                                 "--filter", "main/tmd", "--profile", args.profile])
             tmd = ROOT / "build" / native / args.profile / "obj" / "main" / "main" / "tmd.o"
             objects.extend(["-C", f"link-arg={tmd}"])
+            import build_game
+
             queue = pilot_queue(directory)
-            for source in (queue / "tools/pilot_queue.c", "port/src/calls.c", "port/src/images.c",
-                           "tools/pilot_calls.c", "tools/window_macos.c", "port/src/address.c", "tools/pilot_memory.c",
-                           "tools/pilot_tmd.c"):
+            converted = queue / "tools/pilot_queue.c"
+            audio = pilot_audio(directory)
+            for source in (converted, audio, "port/src/calls.c", "port/src/images.c", "port/src/gte.c",
+                           "port/src/pgxp.c", "tools/pilot_calls.c", "tools/window_macos.c", "port/src/address.c",
+                           "tools/pilot_memory.c", "tools/pilot_tmd.c"):
                 obj = directory / Path(source).with_suffix(".o").name
-                step(source, ["clang", f"--target={native}", "-O2" if release else "-g",
-                              "-Iport/include", f"-I{directory}", "-include", "pc/memory.h",
-                              *(["-include", queue / "pc_calls.h"] if isinstance(source, Path) else []),
-                              "-Wall", "-Werror", "-c", source, "-o", obj])
+                flags = [f"--target={native}", "-O2" if release else "-g", "-Iport/include", f"-I{directory}",
+                         "-include", "pc/memory.h", "-Wall", "-Werror"]
+                if source == audio:
+                    flags.extend(["-Idecomp/include", "-Idecomp/include/decomp", "-Idecomp/src/main",
+                                  "-D_LANGUAGE_C", "-DPC_PORT"])
+                if source == converted:
+                    flags.extend(["-include", queue / "pc_calls.h"])
+                if source in (converted, audio):
+                    error = build_game.compile_cooperative(source, obj, flags, os.environ, args.profile)
+                    if error:
+                        raise SystemExit(error)
+                else:
+                    step(source, ["clang", *flags, "-c", source, "-o", obj])
                 objects.extend(["-C", f"link-arg={obj}"])
             step("Rust pilot", ["rustc", "--target", native, "-O" if release else "-g",
                                 "--edition=2024", "tools/pilot.rs", *objects,
@@ -128,7 +161,7 @@ def main() -> None:
             step("format", ["file", pilot])
             step("libraries", ["otool", "-L", pilot])
             for attempt in range(1, 6):
-                step(f"pilot {attempt}", [pilot])
+                step(f"pilot {attempt}", [pilot], timeout=15)
             return
         obj = output / "toolchain.o"
         subprocess.run(["rustc", "--target", native, "--crate-type=lib", "--emit=obj",

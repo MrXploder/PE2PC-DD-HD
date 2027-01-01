@@ -1599,7 +1599,11 @@ private:
 
 } // namespace
 
+int instrumentInterrupts(const char *input, const char *output);
+
 int main(int argc, char **argv) {
+    if (argc == 4 && std::string(argv[1]) == "--interrupts")
+        return instrumentInterrupts(argv[2], argv[3]);
     std::vector<std::string> args;
     int i = 1;
     for (; i < argc && std::string(argv[i]) != "--"; ++i) {

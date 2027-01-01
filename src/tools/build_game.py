@@ -299,16 +299,29 @@ def addr32_compile_args(generated: Path, unit: dict, profile: str) -> list:
     return args
 
 
+def compile_cooperative(source: Path, obj: Path, flags: list, env: dict, profile: str) -> str:
+    raw = obj.with_suffix(".bc")
+    instrumented = obj.with_suffix(".irq.bc")
+    commands = [
+        ["clang", *flags, "-Xclang", "-disable-llvm-passes", "-emit-llvm", "-c", source, "-o", raw],
+        [ADDR32_BIN, "--interrupts", raw, instrumented],
+        ["clang", f"--target={ADDR32_TARGET}", "-O2" if profile == "release" else "-O0",
+         "-c", instrumented, "-o", obj],
+    ]
+    for command in commands:
+        proc = subprocess.run(command, capture_output=True, text=True, errors="replace", env=env)
+        if proc.returncode:
+            obj.unlink(missing_ok=True)
+            return proc.stderr or f"{command[0]} failed ({proc.returncode})"
+    return ""
+
+
 def compile_addr32(unit: dict, image: str, env: dict, profile: str) -> str:
     generated = ADDR32_OUT / image / unit["object"]
     source = generated / (DECOMP / unit["source"]).resolve().relative_to(ROOT.resolve())
     obj = BUILD / ADDR32_TARGET / profile / "obj" / image / f"{unit['object']}.o"
     obj.parent.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.run(["clang", *addr32_compile_args(generated, unit, profile), "-c", "-o", obj, source],
-                          capture_output=True, text=True, errors="replace", env=env)
-    if proc.returncode:
-        obj.unlink(missing_ok=True)
-    return proc.stderr if proc.returncode else ""
+    return compile_cooperative(source, obj, addr32_compile_args(generated, unit, profile), env, profile)
 
 
 def addr32_layouts(unit: dict, image: str, env: dict, resource_dir: str) -> list[str]:

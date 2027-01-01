@@ -6,6 +6,7 @@ pub mod gpu;
 pub mod hw;
 #[cfg(test)]
 mod image_cases;
+#[cfg_attr(target_pointer_width = "64", path = "cooperative.rs")]
 pub mod irq;
 pub mod libpress;
 pub mod lowmem;

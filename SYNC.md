@@ -2,9 +2,16 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Mac ARM64 · 31 de diciembre de 2026 · 1.6 completa
+## Mac ARM64 · 31 de diciembre de 2026 · 1.7 completa
 
-Siguiente paso en un Mac, [1.7 · Entregar interrupciones](PLAN-64bits.md). Quedan 22 tareas. Mantener un commit local por etapa.
+Siguiente paso en un Mac, [1.8 · Validar el piloto](PLAN-64bits.md). Quedan 21 tareas. Mantener un commit local por etapa.
+
+- [Entrega cooperativa](src/docs/engine/ABI.md) en el hilo del programa. Se verificaron orden por vencimiento y secuencia, pausa, máscara, protecciones anidadas, ausencia de reentrada, los 64 registros GTE y la espera por ciclos. En cada perfil se comprobaron en el bitcode 36 entradas de función y 13 destinos de saltos hacia atrás.
+- Cinco procesos correctos por perfil con `./build.sh --pilot` en release y debug. El reinicio con audio detenido no necesitó refrescos. Con desvanecimiento coincidieron los 34 estados esperados. Dispositivos simulados. Pasaron 28 pruebas de Python 3.12, formato de Rust y sintaxis de 604 unidades i686. Registros en `.local-codex/fase17/`.
+- Retraso máximo en las cinco pasadas finales de release de 4.007.867 ns y en debug de 26.525 ns. En la prueba inicial con avisos preprogramados y rampa simulada se observó un máximo de 33.992 µs. La versión final usa el cálculo de vencimiento de VSync y la interpolación original. No se determinó la causa del pico inicial.
+- Sin discos ni instalación. Pendiente recompilar i686 en la Deck tras 1.6 y 1.7. El host completo y los tiempos con dispositivos reales siguen sin validar. Para 1.8 comprobar la actualización de la tabla al terminar la lectura, antes de devolver el control.
+
+## Mac ARM64 · 31 de diciembre de 2026 · 1.6 completa
 
 - [Tabla de llamadas](src/docs/engine/ABI.md) compartida entre C y Rust. La cola sintética de 20 bytes pasa por el reescritor. En ambas ventanas se verificaron sondeo, finalización, cancelación, opcionales nulos y cambio de imagen en 0x8017D5D0. Durante la carga parcial no había destino. La RAM conservó los bytes de prueba.
 - Cinco procesos correctos en release y cinco en debug con `./build.sh --pilot`. Pasaron 28 pruebas de Python 3.12, formato de Rust y sintaxis de 604 unidades i686 y de `boot.c` en ARM64. Registros en `.local-codex/fase16/`.

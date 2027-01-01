@@ -1,3 +1,13 @@
+#[path = "../crates/pe2-host/src/runtime/cooperative.rs"]
+mod irq;
+mod pilot_irq;
+
+mod controls {
+    pub fn fast_loading() -> bool {
+        false
+    }
+}
+
 const WINDOW: u64 = 1 << 32;
 
 #[path = "../crates/pe2-host/src/runtime/memory.rs"]
@@ -238,6 +248,7 @@ fn main() {
     }
     assert_eq!(exercise(base, other), exercise(other, base));
     assert_eq!(tmd_case(base), tmd_case(other));
+    pilot_irq::exercise();
     queue_case(base);
     queue_case(other);
     println!("queue OK");
