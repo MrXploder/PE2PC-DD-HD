@@ -38,8 +38,23 @@ static const PcThunk a[] = {
 };
 static const PcThunk b[] = {{LOAD + 16, (PcNative)poll_b, "i32_p"}};
 
-const PcImageThunks pc_image_thunks[] = {IMAGE_A, IMAGE_B};
-const unsigned pc_image_thunk_count = 2;
+static uint32_t first(uint32_t value) { return value + 1; }
+static uint32_t second(uint32_t value) { return value - 1; }
+
+static const PcThunk read_1[] = {{0x801f0014, (PcNative)first, "u32_u32"}};
+static const PcThunk read_2[] = {{0x801f0014, (PcNative)second, "u32_u32"}};
+
+const PcImageThunks pc_image_thunks[] = {IMAGE_A, IMAGE_B, READ_1, READ_2};
+const unsigned pc_image_thunk_count = sizeof(pc_image_thunks) / sizeof(pc_image_thunks[0]);
+
+void pilot_ready(uint8_t status, void* result);
+
+void pilot_install_ready(void)
+{
+    static const PcThunk ready[] = {{0x801f0030, (PcNative)pilot_ready, "v_u8_p"}};
+    static const PcImageThunks resident = {"ready", ready, 1, 0x801f0030, 8};
+    assert(pc_install_image_thunks(&resident) == 1);
+}
 
 void pilot_image(int stage)
 {

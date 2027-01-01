@@ -185,16 +185,37 @@ fn from_bcd(b: u8) -> u8 {
     (b >> 4) * 10 + (b & 0xF)
 }
 
+#[cfg(target_pointer_width = "64")]
+static RESULT_ADDRESS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+#[cfg(target_pointer_width = "64")]
+pub fn bind_result(address: u32) -> bool {
+    if super::memory::span(address, 8, 1, true).is_none() {
+        return false;
+    }
+    RESULT_ADDRESS.store(address, std::sync::atomic::Ordering::Release);
+    true
+}
+
 /// Calls a libcd callback `void (*)(u_char intr, u_char *result)`.
 fn call_cb(cb: u32, intr: u8, result: [u8; 8]) {
     if cb == 0 {
         return;
     }
+    #[cfg(target_pointer_width = "32")]
     static mut CB_RESULT: [u8; 8] = [0; 8];
     // SAFETY: only the IRQ thread calls callbacks, one at a time.
+    #[cfg(target_pointer_width = "32")]
     let ptr = unsafe {
         CB_RESULT = result;
         std::ptr::addr_of_mut!(CB_RESULT) as u32
+    };
+    #[cfg(target_pointer_width = "64")]
+    let ptr = {
+        let address = RESULT_ADDRESS.load(std::sync::atomic::Ordering::Acquire);
+        let buffer = super::memory::span(address, 8, 1, true).expect("unbound CD result");
+        write_result(buffer.as_ptr(), &result);
+        address
     };
     call_psx(cb, &[u32::from(intr), ptr]);
     // The game decompresses code packages inside its CD callbacks and may

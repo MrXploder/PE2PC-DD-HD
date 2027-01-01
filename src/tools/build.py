@@ -38,6 +38,12 @@ def pilot_queue(directory: Path) -> Path:
         full = pclink.masked_fnv(data, 0, len(data), mask)
         lines.append(f'#define IMAGE_{table.upper()} {{"{names[index - 1]}", {table}, {len(sites)}, LOAD, '
                      f'64, 64, 0x{prefix:X}ull, 0x{full:X}ull}}')
+    for index in (1, 2):
+        data = bytes([index]) * 32
+        prefix = pclink.masked_fnv(data, 0, 16, [])
+        full = pclink.masked_fnv(data, 0, 32, [(20, 25)])
+        lines.append(f'#define READ_{index} {{"read-{index}", read_{index}, 1, 0x801f0000, '
+                     f'32, 32, 0x{prefix:X}ull, 0x{full:X}ull}}')
     (directory / "pilot_images.h").write_text("\n".join(lines) + "\n")
     return generated
 

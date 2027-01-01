@@ -2,9 +2,38 @@
 
 Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md). Al terminar, reescribir este archivo con los resultados y los pasos pendientes.
 
-## Mac ARM64 · 31 de diciembre de 2026 · 1.7 completa
+## Continuar en Steam Deck · 1.8 pendiente de contraste i686
 
-Siguiente paso en un Mac, [1.8 · Validar el piloto](PLAN-64bits.md). Quedan 21 tareas. Mantener un commit local por etapa.
+En la copia principal, comprobar que la rama `64bits` contiene los cambios de 1.6, 1.7 y 1.8 y el [registro ARM64](sync/20261231-64bits/irq-arm64.jsonl). Si falta el registro, sincronizar primero con el Mac. No instalar ni ejecutar el programa. Mantener un commit local por etapa.
+
+Ejecutar en Bash desde la raíz. La pasada rápida genera una referencia i686 nueva aunque no se conserve el lote de 0.8.
+
+```bash
+set -euo pipefail
+git status -sb
+git log -3 --oneline
+test "$(git branch --show-current)" = 64bits
+ref=sync/20261231-64bits/irq-arm64.jsonl
+test -s "$ref"
+mkdir -p .local-codex
+work=$(mktemp -d .local-codex/fase18-deck.XXXXXXXX)
+sha256sum pe2.exe > "$work/antes.sha256"
+./build.sh --no-install 2>&1 | tee "$work/build.log"
+./build.sh --quick --check --no-install 2>&1 | tee "$work/quick.log"
+out=$(sed -n 's/^Registros en //p' "$work/quick.log" | tail -1)
+test -s "$out/1/irq.jsonl"
+cat "$out/omisiones.log"
+sha256sum -c "$work/antes.sha256"
+python3 -B src/tools/compare_cases.py "$out/1/irq.jsonl" "$ref" | tee "$work/compare.log"
+```
+
+Comprobar las pruebas y las omisiones antes de aceptar la comparación. Se esperan 71 estados, siete entregas, tres callbacks, traza 0x91c y resultado 4294967295. La prueba i686 comprueba los 32 bytes tras cada sector, descontando los cinco bytes del salto de i686. Si hay diferencias, conservar ambos registros y localizar el primer campo distinto. No modificar la referencia para conseguir una coincidencia. Si pasan las comprobaciones, cerrar 1.8 en el plan y la hoja de ruta, actualizar este traspaso y continuar con 1.9 en Mac.
+
+### Mac ARM64 · 31 de diciembre de 2026
+
+Base `a169390` más cambios de 1.8. Cinco procesos por perfil y una exportación adicional por perfil en dos ventanas por proceso. Coincidieron debug y release. Pasaron 28 pruebas de Python 3.12, formato de Rust y sintaxis de 604 unidades i686. Sin discos ni instalación. Registros locales en `.local-codex/fase18/`. La referencia i686 no estaba disponible en el Mac.
+
+## Mac ARM64 · 31 de diciembre de 2026 · 1.7 completa
 
 - [Entrega cooperativa](src/docs/engine/ABI.md) en el hilo del programa. Se verificaron orden por vencimiento y secuencia, pausa, máscara, protecciones anidadas, ausencia de reentrada, los 64 registros GTE y la espera por ciclos. En cada perfil se comprobaron en el bitcode 36 entradas de función y 13 destinos de saltos hacia atrás.
 - Cinco procesos correctos por perfil con `./build.sh --pilot` en release y debug. El reinicio con audio detenido no necesitó refrescos. Con desvanecimiento coincidieron los 34 estados esperados. Dispositivos simulados. Pasaron 28 pruebas de Python 3.12, formato de Rust y sintaxis de 604 unidades i686. Registros en `.local-codex/fase17/`.

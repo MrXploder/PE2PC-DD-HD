@@ -20,3 +20,8 @@ int pilot_queue(Entry* entry, int cancelled)
         entry->done();
     return result;
 }
+
+unsigned pilot_dispatch(unsigned (**entry)(unsigned), unsigned value)
+{
+    return (*entry)(value);
+}

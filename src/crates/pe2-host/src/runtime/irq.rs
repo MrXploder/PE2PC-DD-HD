@@ -427,6 +427,7 @@ mod tests {
     }
 
     static CALLBACKS: AtomicU32 = AtomicU32::new(0);
+    static MEMORY_MISMATCH: AtomicBool = AtomicBool::new(false);
     static READ_TRACE: AtomicU32 = AtomicU32::new(0);
     static PROTECTED: AtomicBool = AtomicBool::new(false);
     static ORDER: AtomicU32 = AtomicU32::new(0);
@@ -448,6 +449,15 @@ mod tests {
         if status == 1 && index < 2 {
             let address = image_cases::LOAD + index * 16;
             cdrom::pcrt_CdGetSector(crate::runtime::memory::pc_ptr(address), 4);
+            let mut expected = image_cases::bytes(2);
+            if index == 0 {
+                expected[16..].copy_from_slice(&image_cases::bytes(1)[16..]);
+            }
+            let mut actual = unsafe { crate::runtime::memory::pc_ptr(image_cases::LOAD).cast::<[u8; 32]>().read() };
+            actual[20..25].fill(0);
+            if actual != expected {
+                MEMORY_MISMATCH.store(true, Ordering::SeqCst);
+            }
         }
         0
     }
@@ -581,6 +591,7 @@ mod tests {
         let trace = READ_TRACE.load(Ordering::SeqCst);
         assert_eq!(callbacks, 3);
         assert_eq!(trace, 0x91c);
+        assert!(!MEMORY_MISMATCH.load(Ordering::SeqCst), "logical module memory after CD read");
         for _ in 0..8 {
             assert_eq!(cdrom::pcrt_CdReady(1, null_mut()), 4);
             assert_eq!(cdrom::pcrt_CdSync(1, null_mut()), 2);

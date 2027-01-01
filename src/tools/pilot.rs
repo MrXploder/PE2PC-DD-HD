@@ -1,3 +1,10 @@
+#[path = "../crates/pe2-host/src/disc/sector.rs"]
+pub mod disc;
+#[path = "pilot_drive.rs"]
+pub mod runtime;
+use runtime::mods;
+mod pilot_read;
+
 #[path = "../crates/pe2-host/src/runtime/cooperative.rs"]
 mod irq;
 mod pilot_irq;
@@ -252,10 +259,28 @@ fn main() {
     queue_case(base);
     queue_case(other);
     println!("queue OK");
+    let mut reference = None;
+    for start in [base, other] {
+        assert_eq!(unsafe { pc_bind_window(start as usize) }, 1);
+        let rows = pilot_read::exercise();
+        assert_eq!(reference.get_or_insert_with(|| rows.clone()), &rows);
+        assert_eq!(unsafe { pc_bind_window(0) }, 1);
+    }
     for start in [base, other] {
         assert_eq!(unsafe { release_window(start) }, 0);
         assert_eq!(unsafe { probe_page(start) }, 0);
     }
+    let rows = reference.unwrap();
+    if let Some(path) = std::env::args_os().nth(1) {
+        use std::io::Write;
+        let mut file = std::fs::File::create_new(path).unwrap();
+        writeln!(file, r#"{{"type":"case","version":1,"name":"irq","revision":"{}","architecture":"aarch64","config":{{}},"seed":{},"inputs":["irq"]}}"#, option_env!("PE2_COMMIT").unwrap_or("local"), 0x504532).unwrap();
+        for row in &rows {
+            writeln!(file, "{row}").unwrap();
+        }
+        writeln!(file, r#"{{"type":"end","count":{},"status":"ok"}}"#, rows.len()).unwrap();
+    }
+    println!("irq read OK {} states", rows.len());
     println!("tmd OK");
     println!("memory OK {base:#x} {other:#x}");
 }
