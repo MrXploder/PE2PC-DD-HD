@@ -839,6 +839,16 @@ static inline void _worldTargetRotatePosition(const MATRIX* rotation, SVECTOR* p
     gte_ApplyMatrixSV(rotation, &inputPosition, position);
 }
 
+#ifdef PC_PORT
+// Keep the container conversion out of the nested position macro.
+static inline Enemy* pcTargetEnemy(const WorldTargetNode* node)
+{
+    return WORLD_TARGET_ENEMY_FROM_NODE(node);
+}
+#else
+#define pcTargetEnemy(node) WORLD_TARGET_ENEMY_FROM_NODE(node)
+#endif
+
 void worldTargetUpdatePlayerRelativePositions(void)
 {
     /// Places a live embedded enemy's body anchor in its composed cache frame.
@@ -849,13 +859,13 @@ void worldTargetUpdatePlayerRelativePositions(void)
     /// repeatedly and must have no side effects; captures no local identifiers.
 #define WORLD_TARGET_WRITE_BODY_IN_COMPOSED_FRAME(targetNode, position)                                  \
     {                                                                                                    \
-        (position)->vx = WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->bodyPos.vx;                           \
-        (position)->vy = WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->bodyPos.vy;                           \
-        (position)->vz = WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->bodyPos.vz;                           \
-        _worldTargetRotatePosition(&WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord->workm, (position)); \
-        (position)->vx += WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord->workm.t[0];                   \
-        (position)->vy += WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord->workm.t[1];                   \
-        (position)->vz += WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord->workm.t[2];                   \
+        (position)->vx = pcTargetEnemy(targetNode)->bodyPos.vx;                                          \
+        (position)->vy = pcTargetEnemy(targetNode)->bodyPos.vy;                                          \
+        (position)->vz = pcTargetEnemy(targetNode)->bodyPos.vz;                                          \
+        _worldTargetRotatePosition(&pcTargetEnemy(targetNode)->coord->workm, (position));                \
+        (position)->vx += pcTargetEnemy(targetNode)->coord->workm.t[0];                                  \
+        (position)->vy += pcTargetEnemy(targetNode)->coord->workm.t[1];                                  \
+        (position)->vz += pcTargetEnemy(targetNode)->coord->workm.t[2];                                  \
     }
     WorldTargetNode*                node;
     Task*                           playerTask;

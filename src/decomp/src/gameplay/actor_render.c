@@ -103,18 +103,34 @@ static inline void _actorRenderComposeListedCoords(void)
     gActorRenderCoordPassCounter += 1;
 }
 
+#ifdef PC_PORT
+// The list head stores a 32-bit address. Read the link before recovering the model.
+static inline TmdObject* pcTmdFromLink(TmdListNode* link)
+{
+    return PARENT_OF(link, TmdObject, link);
+}
+#endif
+
 void actorRenderComposeAndDrawFlaggedModels(GsOT* unusedOt)
 {
     // Compose both lists before drawing, including models omitted from this pass.
     _actorRenderComposeListedCoords();
+#ifdef PC_PORT
+    tmdDrawFlaggedModels(pcTmdFromLink(gTmdList.next));
+#else
     tmdDrawFlaggedModels(PARENT_OF(gTmdList.next, TmdObject, link));
+#endif
 }
 
 void actorRenderComposeAndDrawActiveModels(GsOT* unusedOt)
 {
     // Compose both lists before drawing, including hidden and unbuffered models.
     _actorRenderComposeListedCoords();
+#ifdef PC_PORT
+    tmdDrawActiveModels(pcTmdFromLink(gTmdList.next));
+#else
     tmdDrawActiveModels(PARENT_OF(gTmdList.next, TmdObject, link));
+#endif
 }
 
 void actorRenderComposeCoord(GfxCoord* coord)

@@ -275,6 +275,17 @@ static inline void _gpuUploadImageEntry(RECT* scratchDestination, const GpuImage
     LoadImage(scratchDestination, upload->pixels);
 }
 
+#ifdef PC_PORT
+// Resolve the embedded node outside the GTE macros before following the stored coordinate.
+static inline MATRIX* pcTargetWorkMatrix(const WorldTargetNode* node)
+{
+    Enemy* enemy = WORLD_TARGET_ENEMY_FROM_NODE(node);
+    return &enemy->coord->workm;
+}
+#else
+#define pcTargetWorkMatrix(node) &WORLD_TARGET_ENEMY_FROM_NODE(node)->coord->workm
+#endif
+
 /// Updates a live readout's packed screen position from its target's body point.
 ///
 /// The binding must have been found on the tracked list and belong to a live
@@ -297,8 +308,8 @@ static inline void _worldTargetProjectReadout(WorldTargetReadout* readout)
     projection->point.vx = WORLD_TARGET_ENEMY_FROM_NODE(node)->bodyPos.vx;
     projection->point.vy = WORLD_TARGET_ENEMY_FROM_NODE(node)->bodyPos.vy;
     projection->point.vz = WORLD_TARGET_ENEMY_FROM_NODE(node)->bodyPos.vz;
-    gte_SetRotMatrix(&WORLD_TARGET_ENEMY_FROM_NODE(node)->coord->workm);
-    gte_SetTransMatrix(&WORLD_TARGET_ENEMY_FROM_NODE(node)->coord->workm);
+    gte_SetRotMatrix(pcTargetWorkMatrix(node));
+    gte_SetTransMatrix(pcTargetWorkMatrix(node));
     gte_ldv0(&projection->point);
     gte_rtps();
     gte_stsxy(packedScreen);
@@ -405,8 +416,8 @@ void worldTargetDrawOverlay(void)
             projection->point.vy = WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->bodyPos.vy;
             projection->point.vz = WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->bodyPos.vz;
             actorRenderComposeCoord(WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord);
-            gte_SetRotMatrix(&WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord->workm);
-            gte_SetTransMatrix(&WORLD_TARGET_ENEMY_FROM_NODE(targetNode)->coord->workm);
+            gte_SetRotMatrix(pcTargetWorkMatrix(targetNode));
+            gte_SetTransMatrix(pcTargetWorkMatrix(targetNode));
             gte_RotTransPers(&projection->point, &projection->screen, &projection->depthCue,
                              &projection->projectionFlags, &projection->orderingDepth);
             WORLD_TARGET_EASE_CURSOR(targetNode, projection, cursorEasing);
@@ -1030,8 +1041,8 @@ static s32 _worldTargetProjectBodyPoint(const WorldTargetNode* node, s32* packed
     projection->point.vx = WORLD_TARGET_ENEMY_FROM_NODE(node)->bodyPos.vx;
     projection->point.vy = WORLD_TARGET_ENEMY_FROM_NODE(node)->bodyPos.vy;
     projection->point.vz = WORLD_TARGET_ENEMY_FROM_NODE(node)->bodyPos.vz;
-    gte_SetRotMatrix(&WORLD_TARGET_ENEMY_FROM_NODE(node)->coord->workm);
-    gte_SetTransMatrix(&WORLD_TARGET_ENEMY_FROM_NODE(node)->coord->workm);
+    gte_SetRotMatrix(pcTargetWorkMatrix(node));
+    gte_SetTransMatrix(pcTargetWorkMatrix(node));
     gte_ldv0(&projection->point);
     gte_rtps();
     gte_stsxy(packedScreen);
