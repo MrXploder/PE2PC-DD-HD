@@ -1,3 +1,7 @@
+#ifdef PC_PORT
+#include <abs.h>
+#endif
+
 /* Part of the Pawn/Rook GOLEM library; see golem_pawn_rook.h. */
 
 /// Cancels a Beam Sword charge into stagger and disarms its strike contact.
