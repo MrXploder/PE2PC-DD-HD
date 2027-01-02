@@ -176,6 +176,7 @@ public:
     std::map<unsigned, std::vector<Def>> defs;
     std::map<unsigned, std::set<unsigned>> expansions;
     std::map<unsigned, std::string> defNames;
+    std::map<unsigned, unsigned> identifierAliases; // expansion -> definition
     std::map<unsigned, std::set<Rec>> files;
     std::map<unsigned, std::map<unsigned, std::set<Rec>>> bodies;
     std::map<unsigned, bool> inRootCache;
@@ -434,6 +435,9 @@ public:
         const MacroInfo *mi = md.getMacroInfo();
         if (!mi)
             return;
+        if (range.getBegin().isFileID() && !mi->isFunctionLike() && mi->getNumTokens() == 1 &&
+            mi->tokens().front().is(tok::identifier))
+            pl.identifierAliases[range.getBegin().getRawEncoding()] = mi->getDefinitionLoc().getRawEncoding();
         pl.expansions[mi->getDefinitionLoc().getRawEncoding()].insert(range.getBegin().getRawEncoding());
     }
 
@@ -1371,6 +1375,12 @@ public:
     }
 
     bool declaratorEnd(SourceLocation from, SourceLocation name, SourceLocation &endTok, std::string *tail = nullptr) {
+        // Only the declarator needs the alias token. Keep expression edits on the macro body.
+        if (name.isMacroID()) {
+            auto use = sm.getImmediateExpansionRange(name).getBegin();
+            if (use.isFileID() && pl.identifierAliases.count(use.getRawEncoding()))
+                name = use;
+        }
         if (from.isMacroID() || name.isMacroID()) {
             stopAt(sm, name, "declaration inside a macro");
             return false;
@@ -1507,6 +1517,17 @@ public:
     void emitGroup(const std::vector<const DeclaratorDecl *> &list, const std::vector<QualType> &news) {
         const DeclaratorDecl *firstD = list[0];
         SourceLocation start = firstD->getBeginLoc();
+        // Preserve the inline record definition. Its fields have independent edits.
+        if (const auto *v = dyn_cast<VarDecl>(firstD); v && list.size() == 1 && dropsInit(v) &&
+            v->getStorageClass() == SC_Static && v->getType()->isRecordType() &&
+            !v->getType()->getAsRecordDecl()->getIdentifier() && ctx.hasSameType(v->getType(), news[0])) {
+            auto eq = Lexer::findNextToken(v->getLocation(), sm, pl.lo);
+            auto end = v->getInit()->getEndLoc();
+            if (eq && eq->is(tok::equal) && end.isFileID() && sm.getFileID(eq->getLocation()) == sm.getFileID(end)) {
+                replace(eq->getLocation(), end, "");
+                return;
+            }
+        }
         for (const TagDecl *t : tags)
             if (t->getBeginLoc().isValid() && !sm.isBeforeInTranslationUnit(t->getBeginLoc(), start) &&
                 sm.isBeforeInTranslationUnit(t->getEndLoc(), firstD->getLocation())) {
@@ -1560,6 +1581,14 @@ public:
                 if (!ready(prevEnd, endTok, m))
                     return;
                 pl.add(m, {0, 0, 0, 1, 0, "; " + storage + text, ""}, prevEnd);
+            }
+            // The new declaration spells the actual name, so this alias use no longer
+            // participates in the consistency check for edits to the macro body.
+            if (d->getLocation().isMacroID()) {
+                unsigned use = sm.getImmediateExpansionRange(d->getLocation()).getBegin().getRawEncoding();
+                auto alias = pl.identifierAliases.find(use);
+                if (alias != pl.identifierAliases.end())
+                    pl.expansions[alias->second].erase(use);
             }
             if (i + 1 < list.size()) {
                 SourceLocation cur = after;

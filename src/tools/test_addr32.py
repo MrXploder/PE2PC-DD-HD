@@ -233,6 +233,33 @@ class Addr32(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual((out / "signatures.tsv").read_text(), f"twice\t{0x80010000}\ti32_p_u16\n")
 
+    def test_named_alias_and_inline_record_keep_storage_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text("tableA\t80002000\t\t\ntableB\t80003000\t\t\n"
+                               "point\t80004000\tl\tbuild/USA/src/unit.i\n")
+            (root / "unit.c").write_text(
+                "#if DAY\n#define TABLE tableA\n#else\n#define TABLE tableB\n#endif\n"
+                "int TABLE[2] = { 1, 2 };\n"
+                "static const struct { short x; short y; } point = { 3, 4 };\n"
+                "int read_point(void) { return TABLE[1] + point.y; }\n")
+            for day, table, address in [(1, "tableA", "0x80002000u"), (0, "tableB", "0x80003000u")]:
+                out = Path(tmp) / table
+                define = f"-DDAY={day}"
+                proc = self.run_tool(root, out, "unit.c", symbols, defines=(define,))
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                text = (out / "unit.c").read_text()
+                self.assertIn("extern int " + table, text)
+                self.assertIn("static const struct { short x; short y; } point", text)
+                self.assertNotIn("{ 3, 4 }", text)
+                self.assertIn(address, text)
+                self.assertIn("0x80004000u", text)
+                check = subprocess.run([*self.compile_args(out), define, "-fsyntax-only", out / "unit.c"],
+                                       env=self.env, capture_output=True, text=True)
+                self.assertEqual(check.returncode, 0, check.stderr)
+
     def test_alias_spelling_preserved(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "src"
