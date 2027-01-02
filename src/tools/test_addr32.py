@@ -233,6 +233,27 @@ class Addr32(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual((out / "signatures.tsv").read_text(), f"twice\t{0x80010000}\ti32_p_u16\n")
 
+    def test_signature_transparent_word_parameter_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            for name, attr, definition, expected in [
+                ("signed", "int", "int twice(Word w) { return w.bits; }", "i32_i32"),
+                ("unsigned", "unsigned", "int twice(Word w) { return w.bits; }", "i32_u32"),
+                ("ordinary", "", "int twice(Word w) { return w.bits; }", ""),
+                ("result", "int", "Word twice(Word w) { return w; }", ""),
+            ]:
+                annotation = " __attribute__((transparent_union))" if attr else ""
+                (root / "unit.c").write_text(
+                    f"typedef union {{ {attr or 'int'} bits; void *pointer; }} Word{annotation};\n"
+                    f"static {definition}\n")
+                out = Path(tmp) / name
+                proc = self.run_tool(root, out, "unit.c", symbols, signatures=True)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual((out / "signatures.tsv").read_text(), f"twice\t{0x80010000}\t{expected}\n")
+
     def test_named_alias_and_inline_record_keep_storage_layout(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "src"

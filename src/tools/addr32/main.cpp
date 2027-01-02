@@ -1304,6 +1304,17 @@ public:
                 if (proto && !proto->isVariadic()) {
                     signature = callCode(ctx, proto->getReturnType(), type);
                     for (auto param : proto->param_types()) {
+                        // A transparent union uses its first member's ABI for arguments only.
+                        // Record the word passed by value without changing the C declaration.
+                        if (param->isUnionType()) {
+                            auto *record = param->getAsRecordDecl()->getDefinition();
+                            if (record && record->hasAttr<TransparentUnionAttr>() && !record->field_empty() &&
+                                ctx.getTypeSize(param) == 32) {
+                                QualType first = (*record->field_begin())->getType();
+                                if (first->isIntegerType() && ctx.getTypeSize(first) == 32)
+                                    param = first;
+                            }
+                        }
                         std::string code = callCode(ctx, param, type);
                         if (signature.empty() || code.empty()) {
                             signature.clear();
