@@ -1,3 +1,4 @@
+#include "pc/message.h"
 #include "pc/memory.h"
 #include "pc/thunks.h"
 
@@ -56,6 +57,40 @@ PcNative pc_resolve_call(uint32_t addr, const char* signature)
         abort();
     }
     return target;
+}
+
+/* The receiver's signature determines which words are addresses. A borrowed
+ * native pointer must never be truncated to satisfy an integer parameter. */
+int32_t pc_call_message(uint32_t addr, void* receiver, int32_t id, int32_t first, int32_t second,
+                        const void* firstPtr, const void* secondPtr, unsigned pointerMask)
+{
+    const PcThunk* f = lookup(addr);
+    if (f && pointerMask <= 3) {
+        const char* args = f->signature;
+        int returnsWord = !strncmp(args, "i32_", 4);
+        if (returnsWord || !strncmp(args, "v_", 2)) {
+            args += returnsWord ? 4 : 2;
+#define CALL_MESSAGE(signature, A, B, a, b)                                                  \
+            if (!strcmp(args, signature)) {                                                 \
+                if (returnsWord)                                                            \
+                    return ((int32_t (*)(void*, int32_t, A, B))f->native)(receiver, id, a, b); \
+                ((void (*)(void*, int32_t, A, B))f->native)(receiver, id, a, b);              \
+                return 0;                                                                   \
+            }
+            // Convert only the arguments actually consumed by the selected handler.
+#define WORD(bit, value, ptr) ((pointerMask & (bit)) ? (int32_t)pc_addr(ptr) : (value))
+#define PTR(bit, value, ptr) ((pointerMask & (bit)) ? (void*)(ptr) : ((value) ? pc_ptr((uint32_t)(value)) : NULL))
+            CALL_MESSAGE("p_i32_i32_i32", int32_t, int32_t, WORD(1, first, firstPtr), WORD(2, second, secondPtr))
+            CALL_MESSAGE("p_i32_p_i32", void*, int32_t, PTR(1, first, firstPtr), WORD(2, second, secondPtr))
+            CALL_MESSAGE("p_i32_i32_p", int32_t, void*, WORD(1, first, firstPtr), PTR(2, second, secondPtr))
+            CALL_MESSAGE("p_i32_p_p", void*, void*, PTR(1, first, firstPtr), PTR(2, second, secondPtr))
+#undef PTR
+#undef WORD
+#undef CALL_MESSAGE
+        }
+    }
+    fprintf(stderr, "message 0x%08X: id %d, active %s\n", addr, id, f ? f->signature : "none");
+    abort();
 }
 
 uint32_t pc_call_words(uint32_t addr, const uint32_t* args, size_t count)
