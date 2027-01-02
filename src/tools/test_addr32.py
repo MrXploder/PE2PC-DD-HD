@@ -221,6 +221,29 @@ class Addr32(unittest.TestCase):
             self.assertIn("return 2;", generated)
             self.assertEqual(generated.count("0x80002004u"), 2)
 
+    def test_removed_initializer_does_not_constrain_live_macro(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            (root / "unit.c").write_text(
+                "#define ARRAY_SIZE(a) ((int)(sizeof(a) / sizeof((a)[0])))\n"
+                "#define CHECK(e) typedef char check[(e) ? 1 : -1]\n"
+                "char *items[3];\n"
+                "static int counter = ARRAY_SIZE(items);\n"
+                "CHECK(ARRAY_SIZE(items) == 3);\n"
+                "int read_count(void) { return counter; }\n")
+            out = Path(tmp) / "out"
+            proc = self.run_tool(root, out, "unit.c", symbols)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            text = (out / "unit.c").read_text()
+            self.assertNotIn("counter = ARRAY_SIZE", text)
+            self.assertIn("0x80002000u", text)
+            check = subprocess.run([*self.compile_args(out), "-fsyntax-only", out / "unit.c"],
+                                   env=self.env, capture_output=True, text=True)
+            self.assertEqual(check.returncode, 0, check.stderr)
+
     def test_signature_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "src"

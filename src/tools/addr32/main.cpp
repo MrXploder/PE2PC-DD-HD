@@ -175,6 +175,7 @@ public:
     const LangOptions &lo;
     std::map<unsigned, std::vector<Def>> defs;
     std::map<unsigned, std::set<unsigned>> expansions;
+    std::map<unsigned, unsigned> invocationEnds; // file spelling of complete macro calls
     std::map<unsigned, std::string> defNames;
     std::map<unsigned, unsigned> identifierAliases; // expansion -> definition
     std::map<unsigned, std::set<Rec>> files;
@@ -309,6 +310,26 @@ public:
         return rel + ":" + std::to_string(p.getLine());
     }
 
+    // A removed initializer or folded array bound no longer uses its macros.
+    // Partial replacements and wrappers still require consistent body edits.
+    bool replacedInvocation(unsigned raw) const {
+        auto end = invocationEnds.find(raw);
+        if (end == invocationEnds.end())
+            return false;
+        auto loc = SourceLocation::getFromRawEncoding(raw);
+        auto edits = files.find(sm.getFileID(loc).getHashValue());
+        if (edits == files.end())
+            return false;
+        unsigned begin = sm.getFileOffset(loc);
+        for (const Rec &r : edits->second) {
+            if (r.b > begin)
+                break;
+            if (r.kind == 1 && r.e >= end->second)
+                return true;
+        }
+        return false;
+    }
+
     void finish() {
         for (auto &[def, insts] : bodies) {
             std::set<unsigned> all = expansions[def];
@@ -320,6 +341,8 @@ public:
             bool bad = false;
             for (unsigned inst : all) {
                 auto it = insts.find(inst);
+                if (it == insts.end() && replacedInvocation(inst))
+                    continue;
                 const std::set<Rec> &cur = it == insts.end() ? empty : it->second;
                 if (!base) {
                     base = &cur;
@@ -438,6 +461,9 @@ public:
         if (range.getBegin().isFileID() && !mi->isFunctionLike() && mi->getNumTokens() == 1 &&
             mi->tokens().front().is(tok::identifier))
             pl.identifierAliases[range.getBegin().getRawEncoding()] = mi->getDefinitionLoc().getRawEncoding();
+        if (range.getBegin().isFileID() && range.getEnd().isFileID() &&
+            pl.sm.getFileID(range.getBegin()) == pl.sm.getFileID(range.getEnd()))
+            pl.invocationEnds[range.getBegin().getRawEncoding()] = pl.endOffset(range.getEnd());
         pl.expansions[mi->getDefinitionLoc().getRawEncoding()].insert(range.getBegin().getRawEncoding());
     }
 
