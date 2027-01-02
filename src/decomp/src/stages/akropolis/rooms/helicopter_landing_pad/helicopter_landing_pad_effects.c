@@ -293,7 +293,7 @@ static void _akropolisHelicopterLandingPadTurnPlayerToExit(Task* task)
     targetTransform.rot.vx = 0;
     targetTransform.rot.vy = EXIT_YAW;
     targetTransform.rot.vz = 0;
-    TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &targetTransform, 0);
+    TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &targetTransform, 0);
     task->state = task->state + 1;
 }
 
@@ -316,7 +316,7 @@ static void _akropolisHelicopterLandingPadDescendExitStairs(Task* task)
     playerTask      = gameGetTaskSlot(GAME_TASK_SLOT_PLAYER);
     climb.descend   = true;
     climb.stepCount = EXIT_STAIR_STEPS;
-    TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_CLIMB_STAIRS, &climb, 0);
+    TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_CLIMB_STAIRS, &climb, 0);
     task->state = task->state + 1;
 }
 

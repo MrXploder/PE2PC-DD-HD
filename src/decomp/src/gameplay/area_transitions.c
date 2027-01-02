@@ -772,7 +772,7 @@ static void _directionStartStairTurn(void)
         facing.rot.vx = 0;
         facing.rot.vz = 0;
         facing.rot.vy = gDirectionActionParameter1 << DIRECTION_STAIR_YAW_SHIFT;
-        TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &facing, 0);
+        TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &facing, 0);
         gDirectionActionPhase++;
     }
 }
@@ -807,7 +807,7 @@ static void _directionStartStairClimb(void)
     playerTask      = gameGetTaskSlot(GAME_TASK_SLOT_PLAYER);
     climb.descend   = (gDirectionActionControl >> DIRECTION_STAIR_DESCEND_SHIFT) & DIRECTION_STAIR_DESCEND_MASK;
     climb.stepCount = gDirectionActionParameter0 & DIRECTION_STAIR_STEP_COUNT_MASK;
-    TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_CLIMB_STAIRS, &climb, 0);
+    TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_CLIMB_STAIRS, &climb, 0);
     gDirectionSecondaryActionParameter1 = 0;
     gDirectionSecondaryActionParameter0 = 0;
     gDirectionSecondaryActionControl    = 0;

@@ -171,7 +171,7 @@ static void _akropolisFountainClimbTurnPlayer(Task* task)
     facing.rot.vx = 0;
     facing.rot.vy = ACTOR_TRANSFORM_ANGLE_HALF_TURN;
     facing.rot.vz = 0;
-    TASK_MESSAGE_DISPATCH_POINTER(player, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &facing, 0);
+    TASK_MESSAGE_BORROW_FIRST(player, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &facing, 0);
     task->state = task->state + 1;
 }
 
@@ -194,7 +194,7 @@ static void _akropolisFountainClimbStep(Task* task)
     player          = gameGetTaskSlot(GAME_TASK_SLOT_PLAYER);
     climb.descend   = CLIMB_ASCEND;
     climb.stepCount = 1;
-    TASK_MESSAGE_DISPATCH_POINTER(player, GAME_ACTOR_MESSAGE_CLIMB_STAIRS, &climb, 0);
+    TASK_MESSAGE_BORROW_FIRST(player, GAME_ACTOR_MESSAGE_CLIMB_STAIRS, &climb, 0);
     task->state = task->state + 1;
 }
 
@@ -217,7 +217,7 @@ static void _akropolisFountainClimbMovePlayer(Task* task)
     destination.pos.vx = 2599;
     destination.pos.vy = -200;
     destination.pos.vz = -6054;
-    TASK_MESSAGE_DISPATCH_POINTER(player, GAME_ACTOR_MESSAGE_MOVE_TO, &destination, 0);
+    TASK_MESSAGE_BORROW_FIRST(player, GAME_ACTOR_MESSAGE_MOVE_TO, &destination, 0);
     task->state = task->state + 1;
 }
 

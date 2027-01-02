@@ -154,7 +154,7 @@ static void _akropolisForkedRoadOutboundMoviePathTask(Task* task)
             entryPose.pos.vx = _gAkropolisForkedRoadMoviePlayerPositions[0].vx - APPROACH_X_DISTANCE;
             entryPose.pos.vy = _gAkropolisForkedRoadMoviePlayerPositions[0].vy;
             entryPose.pos.vz = _gAkropolisForkedRoadMoviePlayerPositions[0].vz;
-            TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &entryPose, 0);
+            TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &entryPose, 0);
             task->state = task->state + 1;
             break;
 
@@ -163,7 +163,7 @@ static void _akropolisForkedRoadOutboundMoviePathTask(Task* task)
             approachTarget.pos.vx = _gAkropolisForkedRoadMoviePlayerPositions[0].vx;
             approachTarget.pos.vy = _gAkropolisForkedRoadMoviePlayerPositions[0].vy;
             approachTarget.pos.vz = _gAkropolisForkedRoadMoviePlayerPositions[0].vz;
-            TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &approachTarget, 0);
+            TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &approachTarget, 0);
             task->state = task->state + 1;
             break;
 
@@ -284,7 +284,7 @@ static void _akropolisForkedRoadReturnMoviePathTask(Task* task)
                     exitPose.rot.vz = 0;
                     exitPose.rot.vx = 0;
                     exitPose.rot.vy = YAW;
-                    TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &exitPose, 0);
+                    TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &exitPose, 0);
                     taskSpawnFromTable(gAkropolisForkedRoadMovieTaskDescriptors, AKROPOLIS_FORKED_ROAD_TASK_SKIP_FADE_IN, 0, 0);
                     task->state = task->state + 1;
                     break;
@@ -297,7 +297,7 @@ static void _akropolisForkedRoadReturnMoviePathTask(Task* task)
                 exitPose.pos.vx = -0x190;
                 exitPose.pos.vy = 1;
                 exitPose.pos.vz = _gAkropolisForkedRoadMoviePlayerPositions[FRAME_ORIGIN - cdQueue->movieFrame].vz;
-                TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &exitPose, 0);
+                TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &exitPose, 0);
                 task->state = task->state + 1;
             }
             break;

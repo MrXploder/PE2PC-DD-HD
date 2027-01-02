@@ -4656,7 +4656,7 @@ static void _actor403100BeginHeldPlayerSqueeze(Task* task)
         taskMessageDispatch(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_END_SCRIPTED, 0, 0);
         _actor403100PlayPlayerAnimation(ACTOR_403100_PLAYER_HELD_CLIP, ANIMATION_MESSAGE_REPLACE_AND_PLAY);
         pressHold.pressCount = ACTOR_403100_SQUEEZE_BUTTON_PRESSES;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &pressHold, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &pressHold, 0);
         _gActor403100Work->holdStartHp = _gActor403100Enemy->hp;
     }
 }
@@ -4764,7 +4764,7 @@ static void _actor403100StepHeldPlayerSqueeze(Task* task)
         _gActor403100Work->promptPending = 0;
         _actor403100PlayPlayerAnimation(ACTOR_403100_SQUEEZE_PLAYER_CLIP, ANIMATION_MESSAGE_REPLACE_AND_PLAY);
         pressHold.pressCount = ACTOR_403100_HOLD_BUTTON_PRESSES;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &pressHold, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &pressHold, 0);
         _gActor403100Work->stateCounter = _gActor403100Work->stateCounter + 1;
     }
     // A finished hold retaliates with flame only after enough Burner HP was lost.
@@ -6714,7 +6714,7 @@ static void _actor403100PlacePlayer(s16 x, s16 y, s16 z, s16 yaw)
     transform.rot.vx = 0;
     transform.rot.vy = yaw;
     transform.rot.vz = 0;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &transform, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &transform, 0);
 }
 /// Refreshes transient light slot 2 with the Burner's flickering breath colour.
 ///

@@ -21,7 +21,7 @@ void roomEventDepartureTask(Task* task)
                 task->state = ROOM_EVENT_DEPARTURE_STATE_START_SOUND;
                 break;
             }
-            TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
             task->state++;
             break;
         case ROOM_EVENT_DEPARTURE_STATE_WAIT_TURN:

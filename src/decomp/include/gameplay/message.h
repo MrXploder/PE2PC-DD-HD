@@ -627,10 +627,19 @@ s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondA
 #if defined(PC_PORT) && defined(PC_ADDR32)
 s32 pcDispatchMessage(Task* receiver, s32 messageId, s32 first, s32 second,
                       const void* firstPtr, const void* secondPtr, unsigned pointerMask);
-static inline s32 pcBorrowFirst(Task* receiver, s32 messageId, const void* first, s32 second)
+// Use only for handlers that consume both arguments before dispatch returns.
+static inline s32 TASK_MESSAGE_BORROW_FIRST(Task* receiver, s32 messageId, const void* first, s32 second)
 {
     return pcDispatchMessage(receiver, messageId, 0, second, first, NULL, 1);
 }
+
+static inline s32 TASK_MESSAGE_BORROW_BOTH(Task* receiver, s32 messageId, const void* first, const void* second)
+{
+    return pcDispatchMessage(receiver, messageId, 0, 0, first, second, 3);
+}
+#else
+#define TASK_MESSAGE_BORROW_FIRST TASK_MESSAGE_DISPATCH_POINTER
+#define TASK_MESSAGE_BORROW_BOTH TASK_MESSAGE_DISPATCH_POINTERS
 #endif
 
 /// Dispatches a synchronous task message with an object address as its first payload.

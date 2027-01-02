@@ -1033,7 +1033,7 @@ static void _dryfieldWaterTankExecuteEventCommand(Task* task)
             break;
         case DRYFIELD_WATER_TANK_EVENT_COMMAND_TURN_PLAYER:
             commandMessage.turn.rot.vy = ACTOR_TRANSFORM_ANGLE_HALF_TURN;
-            TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &commandMessage.turn, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->player, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &commandMessage.turn, 0);
             break;
         case DRYFIELD_WATER_TANK_EVENT_COMMAND_PLAY_MOVIE:
             movieStep = work->commandStep;
@@ -1210,7 +1210,7 @@ void dryfieldWaterTankMovePlayerFirstLegTask(Task* task)
     placement.rot.vy = 1 - ACTOR_TRANSFORM_ANGLE_HALF_TURN;
     placement.rot.vz = 0;
     task->killCountdown++;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
 }
 
 void dryfieldWaterTankMovePlayerSecondLegTask(Task* task)
@@ -1230,7 +1230,7 @@ void dryfieldWaterTankMovePlayerSecondLegTask(Task* task)
     placement.rot.vy = ACTOR_TRANSFORM_ANGLE_TURN / 4;
     placement.rot.vz = 0;
     task->killCountdown++;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
 }
 
 #include "../../shared/water_tank_sway_task.inc.c"

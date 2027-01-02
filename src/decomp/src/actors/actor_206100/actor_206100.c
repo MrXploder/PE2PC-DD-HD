@@ -1548,7 +1548,7 @@ static void _actor206100EntranceRelocateTick(Task* task)
         playerTransform.rot.vx = 0;
         playerTransform.rot.vy = ACTOR_206100_ENTRANCE_PLAYER_YAW;
         playerTransform.rot.vz = 0;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &playerTransform, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &playerTransform, 0);
         requestWork                                            = task->work;
         requestWork->animStep                                  = ANIMATION_RATE_ONE;
         requestWork->animClip                                  = ACTOR_206100_ENTRANCE_RELOCATE_CLIP;
@@ -1621,7 +1621,7 @@ static void _actor206100EntranceDepartureTick(Task* task)
         playerTransform.rot.vx = 0;
         playerTransform.rot.vy = 0xA00;
         playerTransform.rot.vz = 0;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &playerTransform, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &playerTransform, 0);
         requestWork              = task->work;
         requestWork->animStep    = ANIMATION_RATE_ONE;
         requestWork->animClip    = ACTOR_206100_ENTRANCE_ARRIVAL_CLIP;

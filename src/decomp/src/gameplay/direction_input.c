@@ -301,11 +301,7 @@ void directionQueryWarp(void)
                 _gDirectionWarpSoundId = DIRECTION_WARP_SOUND_NONE;
             }
             DIRECTION_PREPARE_WARP_TURN(turnRequest, warpEntry, playerActor, departureFacingPoint);
-#if defined(PC_PORT) && defined(PC_ADDR32)
-            pcBorrowFirst(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
-#else
-            TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
-#endif
+            TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
             if (warpEntry.flags & DIRECTION_WARP_FLAG_FADE_DEPARTURE) {
                 gDirectionWarpDepartureShade = DIRECTION_WARP_DEPARTURE_FADE_START;
             }
@@ -337,11 +333,7 @@ void directionQueryWarp(void)
                 return;
             }
             DIRECTION_PREPARE_WARP_TURN(turnRequest, warpEntry, playerActor, stayFacingPoint);
-#if defined(PC_PORT) && defined(PC_ADDR32)
-            pcBorrowFirst(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
-#else
-            TASK_MESSAGE_DISPATCH_POINTER(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
-#endif
+            TASK_MESSAGE_BORROW_FIRST(playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &turnRequest, 0);
             gDirectionActionPhase++;
             break;
 

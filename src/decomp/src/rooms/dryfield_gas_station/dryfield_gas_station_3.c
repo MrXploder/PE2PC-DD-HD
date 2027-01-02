@@ -961,7 +961,7 @@ static void _dryfieldGasStationExecuteCutsceneCommand(Task* task)
                     payload.move.displacement.vy   = 0;
                     payload.move.displacement.vz   = (_gDryfieldGasStationArrivalPlayerPlacements[DRYFIELD_GAS_STATION_PLACEMENT_END].pos.vz - _gDryfieldGasStationArrivalPlayerPlacements[DRYFIELD_GAS_STATION_PLACEMENT_START].pos.vz) / DRYFIELD_GAS_STATION_WALK_DELTA_DIVISOR;
                     payload.move.collisionRequests = 0;
-                    TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_MOVE_BY, &payload.move, 0);
+                    TASK_MESSAGE_BORROW_FIRST(work->player, GAME_ACTOR_MESSAGE_MOVE_BY, &payload.move, 0);
                     work->walkFrames++;
                     if (work->walkFrames < DRYFIELD_GAS_STATION_WALK_UPDATE_COUNT) {
                         return;

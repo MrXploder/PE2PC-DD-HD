@@ -1820,7 +1820,7 @@ static void _actor400600StartGrabHold(Task* task)
     }
     // The player hold handler reads pressCount only, so animation stays unwritten.
     pressHoldRequest.pressCount = ACTOR_400600_GRAB_PRESS_COUNT;
-    if (TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &pressHoldRequest, 0) != 0) {
+    if (TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &pressHoldRequest, 0) != 0) {
         taskMessageDispatch(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_END_SCRIPTED, 0, 0);
         if (work->onCeiling == 0) {
             _actor400600SelectStateInline(task, ACTOR_400600_STATE_WALK);

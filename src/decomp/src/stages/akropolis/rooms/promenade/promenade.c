@@ -435,7 +435,7 @@ static void _akropolisPromenadeMoviePathTask(Task* task)
                     playerPlacement.rot.vz = 0;
                     playerPlacement.rot.vx = 0;
                     playerPlacement.rot.vy = EXIT_YAW;
-                    TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &playerPlacement, 0);
+                    TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &playerPlacement, 0);
                     taskSpawnFromTable(_gAkropolisPromenadeMovieTaskDescriptors, MOVIE_SCENE_FADE_TASK, 0, 0);
                     task->state = task->state + 1;
                     break;
@@ -449,7 +449,7 @@ static void _akropolisPromenadeMoviePathTask(Task* task)
                 playerPlacement.pos.vx = EXIT_X;
                 playerPlacement.pos.vy = EXIT_Y;
                 playerPlacement.pos.vz = _gAkropolisPromenadeArrivalMoviePlayerPositions[FRAME_ORIGIN - cdQueue->movieFrame].vz - Z_OFFSET;
-                TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &playerPlacement, 0);
+                TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &playerPlacement, 0);
                 task->state = task->state + 1;
             }
             break;

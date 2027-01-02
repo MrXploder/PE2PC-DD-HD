@@ -603,7 +603,7 @@ static inline void _akropolisSanctuaryCutscenePlacePlayer(_CutsceneWork* work)
     placement.rot.vx = 0;
     placement.rot.vy = 0;
     placement.rot.vz = 0;
-    TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->playerTask, GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
 }
 
 /// Applies each pending script request for the cutscene's player placement once.

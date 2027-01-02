@@ -5720,7 +5720,7 @@ void actor503500KnockbackTask(Task* task)
             moveRequest.displacement.vx            = work->displacementCarry.fixed.vx.halves.integer;
             moveRequest.displacement.vy            = work->displacementCarry.fixed.vy.halves.integer;
             moveRequest.displacement.vz            = work->displacementCarry.fixed.vz.halves.integer;
-            if (TASK_MESSAGE_DISPATCH_POINTER(player, GAME_ACTOR_MESSAGE_MOVE_BY, &moveRequest, 0) != 0) {
+            if (TASK_MESSAGE_BORROW_FIRST(player, GAME_ACTOR_MESSAGE_MOVE_BY, &moveRequest, 0) != 0) {
                 work->speed = 0;
             }
             work->displacementCarry.fixed.vx.word = work->displacementCarry.fixed.vx.halves.fraction;

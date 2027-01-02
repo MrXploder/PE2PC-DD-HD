@@ -614,7 +614,7 @@ void akropolisHelicopterLandingPadMovePlayerToSceneMarkTask(Task* task)
         case START:
             moveAnim.approachAnimId = APPROACH_CLIP;
             moveAnim.arrivalAnimId  = ARRIVAL_CLIP;
-            TASK_MESSAGE_DISPATCH_POINTERS(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_MOVE_TO, &gAkropolisHelicopterLandingPadSceneMarkStorage.destination, &moveAnim);
+            TASK_MESSAGE_BORROW_BOTH(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_MOVE_TO, &gAkropolisHelicopterLandingPadSceneMarkStorage.destination, &moveAnim);
             task->state++;
             break;
         case WAIT:

@@ -1452,7 +1452,7 @@ static void _actor405800TryStartPlayerHold(Task* task)
     }
     // The player reads only pressCount; the companion fallback payload is unused.
     escapeRequest.pressCount = ACTOR_405800_HOLD_ESCAPE_BUTTON_PRESSES;
-    if (TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &escapeRequest, 0) != 0) {
+    if (TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_AWAIT_BUTTON_PRESSES, &escapeRequest, 0) != 0) {
         taskMessageDispatch(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_END_SCRIPTED, PLAYER_ACTOR_END_SCRIPTED_DEFAULT, 0);
         if (work->onCeiling == 0) {
             _stalkerZebraIvorySelectState(task, STALKER_ZEBRA_IVORY_STATE_WALK);

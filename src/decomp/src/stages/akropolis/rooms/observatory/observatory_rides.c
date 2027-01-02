@@ -135,7 +135,7 @@ static void _akropolisObservatoryForkedRoadArrivalMoviePathTask(Task* task)
                     exitPlacement.rot.vz = 0;
                     exitPlacement.rot.vx = 0;
                     exitPlacement.rot.vy = MOVIE_EXIT_YAW;
-                    TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &exitPlacement, 0);
+                    TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &exitPlacement, 0);
                     taskSpawnFromTable(gAkropolisObservatoryArrivalTaskDescs, MOVIE_SKIP_FADE_IN_TASK, 0, 0);
                     task->state = task->state + 1;
                     break;
@@ -149,7 +149,7 @@ static void _akropolisObservatoryForkedRoadArrivalMoviePathTask(Task* task)
                 exitPlacement.pos.vx = -0x968;
                 exitPlacement.pos.vy = -0xBAD;
                 exitPlacement.pos.vz = -0x6D4;
-                TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &exitPlacement, 0);
+                TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &exitPlacement, 0);
                 task->state = task->state + 1;
             }
             break;
@@ -227,7 +227,7 @@ static void _akropolisObservatoryPromenadeArrivalMoviePathTask(Task* task)
                     exitPlacement.rot.vz = 0;
                     exitPlacement.rot.vx = 0;
                     exitPlacement.rot.vy = MOVIE_EXIT_YAW;
-                    TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &exitPlacement, 0);
+                    TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &exitPlacement, 0);
                     taskSpawnFromTable(gAkropolisObservatoryArrivalTaskDescs, MOVIE_SKIP_FADE_IN_TASK, 0, 0);
                     task->state = task->state + 1;
                     break;
@@ -241,7 +241,7 @@ static void _akropolisObservatoryPromenadeArrivalMoviePathTask(Task* task)
                 exitPlacement.pos.vx = -0x8F8;
                 exitPlacement.pos.vy = -0xBAD;
                 exitPlacement.pos.vz = -0x2936;
-                TASK_MESSAGE_DISPATCH_POINTER(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &exitPlacement, 0);
+                TASK_MESSAGE_BORROW_FIRST(((RoomMoviePathWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &exitPlacement, 0);
                 task->state = task->state + 1;
             }
             break;

@@ -1222,7 +1222,7 @@ static void _actor160900UpdatePlayerCue(Task* task)
                 message.destination.vx = -0x7D0;
                 message.destination.vy = 0;
                 message.destination.vz = 0xC80;
-                TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_RUN_TO, &message.destination, 0);
+                TASK_MESSAGE_BORROW_FIRST(work->player, GAME_ACTOR_MESSAGE_RUN_TO, &message.destination, 0);
                 work->playerCue.step++;
             }
             return;

@@ -3877,7 +3877,7 @@ static void _mineMesaPlayerPathTask(Task* task)
     placement.rot.vy  = PATH_YAW;
     placement.rot.vz  = 0;
     task->killCountdown++;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
 }
 
 /// Fades retained head aiming in or out by 256 Q12 units per call.

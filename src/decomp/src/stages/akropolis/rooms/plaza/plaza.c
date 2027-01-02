@@ -962,7 +962,7 @@ static void _akropolisPlazaSergeantSceneTask(Task* task)
             destination.pos.vx = AKROPOLIS_PLAZA_SERGEANT_SPOT_X;
             destination.pos.vy = 0;
             destination.pos.vz = AKROPOLIS_PLAZA_SERGEANT_SPOT_Z;
-            TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &destination, 0);
+            TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &destination, 0);
             task->state = task->state + 1;
             return;
         case WAIT_MOVE:
@@ -970,7 +970,7 @@ static void _akropolisPlazaSergeantSceneTask(Task* task)
                 return;
             }
             heading.rot.vy = AKROPOLIS_PLAZA_SCENE_FACING;
-            TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &heading, 0);
+            TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &heading, 0);
             task->state = task->state + 1;
             return;
         case WAIT_TURN:
@@ -1074,7 +1074,7 @@ static inline void _akropolisPlazaPlacePlayerAtModelRoot(Task* task, s32 yaw)
     placement.rot.vz = 0;
     placement.rot.vx = 0;
     placement.rot.vy = yaw;
-    TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
+    TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_PLACE, &placement, 0);
 }
 
 /// The helicopter wreck (CAP 9): the player walks to the wreck and its movie plays with the scene's script, the player
@@ -1103,7 +1103,7 @@ static void _akropolisPlazaHelicopterWreckSceneTask(Task* task)
             destination.pos.vx = AKROPOLIS_PLAZA_HELICOPTER_SPOT_X;
             destination.pos.vy = 0;
             destination.pos.vz = AKROPOLIS_PLAZA_HELICOPTER_SPOT_Z;
-            TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &destination, 0);
+            TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &destination, 0);
             task->state = task->state + 1;
             return;
         case WAIT_MOVE:
@@ -1111,7 +1111,7 @@ static void _akropolisPlazaHelicopterWreckSceneTask(Task* task)
                 return;
             }
             heading.rot.vy = AKROPOLIS_PLAZA_SCENE_FACING;
-            TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &heading, 0);
+            TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &heading, 0);
             task->state = task->state + 1;
             return;
         case WAIT_TURN:
@@ -1218,7 +1218,7 @@ static void _akropolisPlazaEntranceSceneTask(Task* task)
             walkDestination.pos.vx = AKROPOLIS_PLAZA_ENTRANCE_SPOT_X;
             walkDestination.pos.vy = 0;
             walkDestination.pos.vz = AKROPOLIS_PLAZA_ENTRANCE_SPOT_Z;
-            TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &walkDestination, 0);
+            TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &walkDestination, 0);
             task->state = task->state + 1;
             return;
         case WAIT_WALK:
@@ -1226,7 +1226,7 @@ static void _akropolisPlazaEntranceSceneTask(Task* task)
                 return;
             }
             heading.rot.vy = ACTOR_TRANSFORM_ANGLE_TURN;
-            TASK_MESSAGE_DISPATCH_POINTER(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &heading, 0);
+            TASK_MESSAGE_BORROW_FIRST(((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_TURN_TO_YAW, &heading, 0);
             task->state = task->state + 1;
             return;
         case WAIT_TURN:
@@ -1275,7 +1275,7 @@ static void _akropolisPlazaEntranceSceneTask(Task* task)
             insideDestination.pos.vx = AKROPOLIS_PLAZA_ENTRANCE_SPOT_X;
             insideDestination.pos.vy = 0;
             insideDestination.pos.vz = AKROPOLIS_PLAZA_INSIDE_SPOT_Z;
-            TASK_MESSAGE_DISPATCH_POINTER(
+            TASK_MESSAGE_BORROW_FIRST(
                 ((_EventWork*)task->work)->playerTask, GAME_ACTOR_MESSAGE_MOVE_TO, &insideDestination, 0);
             officerAnimation.source.index         = POLICE_OFFICERS_FOLLOW_UP_ROOKIE;
             officerAnimation.animationId          = POLICE_ROOKIE_ANIMATION_WATCH_AYA_ENTER;
