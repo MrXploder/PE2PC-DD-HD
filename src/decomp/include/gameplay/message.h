@@ -624,6 +624,15 @@ STATIC_ASSERT_SIZEOF(ActorMotionWalkAnim, 8);
 /// and zero is not a universal success or failure code.
 s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondArg);
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+s32 pcDispatchMessage(Task* receiver, s32 messageId, s32 first, s32 second,
+                      const void* firstPtr, const void* secondPtr, unsigned pointerMask);
+static inline s32 pcBorrowFirst(Task* receiver, s32 messageId, const void* first, s32 second)
+{
+    return pcDispatchMessage(receiver, messageId, 0, second, first, NULL, 1);
+}
+#endif
+
 /// Dispatches a synchronous task message with an object address as its first payload.
 ///
 /// `receiver` must be a live task. Its message table and `messageId` select the

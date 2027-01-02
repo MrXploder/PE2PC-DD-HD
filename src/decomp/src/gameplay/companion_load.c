@@ -627,7 +627,19 @@ void fadeResumeSessionTask(Task* task)
     }
 }
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+#include "pc/message.h"
+
 s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondArg)
+{
+    return pcDispatchMessage(receiver, messageId, firstArg, secondArg, NULL, NULL, 0);
+}
+
+s32 pcDispatchMessage(Task* receiver, s32 messageId, s32 firstArg, s32 secondArg,
+                      const void* firstPtr, const void* secondPtr, unsigned pointerMask)
+#else
+s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondArg)
+#endif
 {
     const TaskMessageEntry* entry;
 
@@ -645,7 +657,11 @@ s32 taskMessageDispatch(Task* receiver, s32 messageId, s32 firstArg, s32 secondA
             entry++;
         } while (entry->messageId != messageId);
     }
+#if defined(PC_PORT) && defined(PC_ADDR32)
+    return pc_call_message((u32)entry->handler, receiver, messageId, firstArg, secondArg, firstPtr, secondPtr, pointerMask);
+#else
     return entry->handler(receiver, messageId, firstArg, secondArg);
+#endif
 }
 
 /// Binds borrowed collision records for initial room setup without clearing lists.

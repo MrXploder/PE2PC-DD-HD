@@ -266,7 +266,7 @@ def build_addr32() -> Path:
 
 
 def addr32_args(unit: dict, resource_dir: str) -> list[str]:
-    args = [*GAME_CFLAGS, f"-resource-dir={resource_dir}"]
+    args = [*GAME_CFLAGS, "-DPC_ADDR32", f"-resource-dir={resource_dir}"]
     args += [f"-I{p}" for p in INCLUDES]
     for name, value in unit["defines"].items():
         args.append(f"-D{name}" if value is None else f"-D{name}={value}")
@@ -292,7 +292,7 @@ def addr32_compile_args(generated: Path, unit: dict, profile: str) -> list:
     flags += ["-O2", "-g0"] if profile == "release" else ["-O0", "-g"]
     mapped = [generated / p.resolve().relative_to(root) if p.resolve().is_relative_to(root) else p
               for p in INCLUDES]
-    args = [*flags, "--target=aarch64-apple-darwin", "-ffp-contract=off", "-ferror-limit=0",
+    args = [*flags, "-DPC_ADDR32", "--target=aarch64-apple-darwin", "-ffp-contract=off", "-ferror-limit=0",
             *(f"-I{p}" for p in mapped), f"-I{ROOT / 'port' / 'include'}", "-include", "pc/memory.h",
             "-include", generated / "pc_calls.h"]
     for name, value in unit["defines"].items():
