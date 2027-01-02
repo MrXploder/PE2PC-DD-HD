@@ -28,6 +28,13 @@
 
 #include "assets/rooms/akropolis/patio/stranger_schema.h"
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+#include <psyq/stdio.h>
+#define PATIO_LEAPING_STRANGERS_PRINTF printf
+#else
+#define PATIO_LEAPING_STRANGERS_PRINTF GPU_printf
+#endif
+
 /// Work block of the overlay's actor, allocated zeroed by its spawn state and kept at `Task::work` for the task's
 /// life.
 typedef struct {
@@ -587,9 +594,9 @@ static s32 _patioLeapingStrangersApplyCommand(Task* task, s32 messageId, const A
             work->turnWeightRising = command;
             break;
         default:
-            GPU_printf("%s=(%d,%d,%d)\n", "pos", rootCoord->coord.t[0], rootCoord->coord.t[1], rootCoord->coord.t[2]);
+            PATIO_LEAPING_STRANGERS_PRINTF("%s=(%d,%d,%d)\n", "pos", rootCoord->coord.t[0], rootCoord->coord.t[1], rootCoord->coord.t[2]);
             gfxExtractSmallestEuler(&rootAngles, &rootCoord->coord);
-            GPU_printf("%s=(%d,%d,%d)\n", "rot", rootAngles.vx, rootAngles.vy, rootAngles.vz);
+            PATIO_LEAPING_STRANGERS_PRINTF("%s=(%d,%d,%d)\n", "rot", rootAngles.vx, rootAngles.vy, rootAngles.vz);
             break;
     }
     return 0;
