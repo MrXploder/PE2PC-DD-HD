@@ -471,7 +471,7 @@ void neoArkShrinePuzzleIdle(Task* task)
     ActionPrompt*           prompt  = gActionPromptSlots;
     NeoArkShrinePuzzleWork* work    = task->work;
 
-    neoArkShrineDrawPuzzleFrame(task);
+    SHRINE_DRAW_FRAME_WITH_TASK(task);
     gGameSession->hideHud = true;
     if (capIsBusy() != 0) {
         prompt->mode        = ACTION_PROMPT_MODE_HIDDEN;

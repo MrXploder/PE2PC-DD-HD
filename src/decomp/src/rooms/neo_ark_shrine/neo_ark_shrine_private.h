@@ -161,7 +161,13 @@ void neoArkShrineAnimateAndDrawPuzzle(void);
 /// Has `neoArkShrineAnimateAndDrawPuzzle`'s board, texture and GPU requirements.
 /// The parameter list remains unspecified: callers supply either no argument
 /// or their task, which is ignored; their argument setup is present in the binary.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+void neoArkShrineDrawPuzzleFrame(void);
+#define SHRINE_DRAW_FRAME_WITH_TASK(arg) ((void)(arg), neoArkShrineDrawPuzzleFrame())
+#else
 void neoArkShrineDrawPuzzleFrame();
+#define SHRINE_DRAW_FRAME_WITH_TASK(arg) neoArkShrineDrawPuzzleFrame(arg)
+#endif
 
 /// Restores the starting tile origins and cell-to-tile order and clears the layout latch and restore request.
 ///

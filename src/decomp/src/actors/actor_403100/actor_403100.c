@@ -432,7 +432,13 @@ static void _actor403100StepDefeatRewardWait(Task* task);
 
 static void _actor403100DrawArmShadow(Task* task, s16 startPartIndex, s16 endPartIndex, s16 halfWidth, s16 floorY);
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static void _actor403100UpdateAnimation(void);
+#define ACTOR_403100_UPDATE_WITH_TASK(arg) ((void)(arg), _actor403100UpdateAnimation())
+#else
 static void _actor403100UpdateAnimation();
+#define ACTOR_403100_UPDATE_WITH_TASK(arg) _actor403100UpdateAnimation(arg)
+#endif
 static void _actor403100TurnUpperArm(Task* task);
 static void _actor403100BeginLowHealthScene(Task* task);
 static void _actor403100StepLowHealthScene(Task* task);
@@ -1412,7 +1418,7 @@ static void _actor403100PlaceHeldPlayer(Task* task)
     // Sample two ticks ahead for the held pose, then rewind the actor below.
     _gActor403100Work->animationRate = originalRate * 2;
     _actor403100RequestAnimationBlend(animationId, _gActor403100Work->animationRate, 0);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _actor403100TurnUpperArm(task);
     _actor403100TurnForearm(task);
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
@@ -1438,7 +1444,7 @@ static void _actor403100PlaceHeldPlayer(Task* task)
     // Reverse the sampled advance and restore the pending playback rate.
     _gActor403100Work->animationRate = (-originalRate) << 1;
     _actor403100RequestAnimationBlend(_gActor403100Work->animationId, _gActor403100Work->animationRate, 0);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _gActor403100Work->animationRate = (s16)savedRateBits;
     _actor403100RequestAnimationBlend(_gActor403100Work->animationId, originalRate, 0);
 }
@@ -1471,7 +1477,11 @@ static void _actor403100ApplyAnimationBlend(void)
 /// calls increment the unsigned counter with wrap. Every call ticks the slots,
 /// even before the first request. The singleton rig and its borrowed sets
 /// must remain live. Callers pass either no arguments or an ignored task pointer.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static void _actor403100UpdateAnimation(void)
+#else
 static void _actor403100UpdateAnimation()
+#endif
 {
     s32 slotIndex;
     if (_gActor403100Work->animationRequest == ACTOR_403100_ANIMATION_REQUEST_BLEND) {
@@ -2076,7 +2086,7 @@ static void _actor403100StepDefeat(Task* task)
 
     // The defeat callback advances the pose before root and joint composition.
     handlers[(s16)_gActor403100Work->state](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _actor403100SetRootYaw(task);
     _actor403100ScaleRoot(task, _gActor403100Work->defeatScale);
     _actor403100TurnUpperArm(task);
@@ -2716,7 +2726,7 @@ static void _actor403100BeginSceneAdvance(Task* task)
     _gActor403100Work->rotation.vy      = 0;
     _gActor403100Work->stateFrames      = 0;
     _gActor403100Work->sceneScale       = ACTOR_403100_SCENE_ADVANCE_SCALE_Q12;
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _gActor403100Work->subState += 1;
 }
 /// Plays the scripted advance impact and its two room-sprite cues.
@@ -2752,7 +2762,7 @@ static void _actor403100StepSceneAdvanceImpact(Task* task)
     if ((s16)_gActor403100Work->stateFrames == ACTOR_403100_ADVANCE_IMPACT_END_TICK) {
         _gActor403100Work->subState += 1;
     }
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
 }
 /// Starts the scripted flame breath at its fixed room placement.
 ///
@@ -2782,7 +2792,7 @@ static void _actor403100BeginSceneFlameBreath(Task* task)
     _gActor403100Work->rotation.vy      = 0;
     _gActor403100Work->stateFrames      = 0;
     _gActor403100Work->sceneScale       = ACTOR_403100_SCENE_BREATH_SCALE_Q12;
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _gActor403100Work->subState += 1;
 }
 
@@ -3264,7 +3274,7 @@ static void _actor403100Initialize(Task* task)
     _gActor403100Work->bufferReleaseDelay = ACTOR_403100_BUFFER_RELEASE_DISABLED;
     animationInitContext(&_gActor403100Work->rig.anim, _gActor403100AnimationSets, model, _gActor403100Work->rig.poses, _gActor403100Work->rig.slots);
     _actor403100RequestAnimationReset(ACTOR_403100_ANIMATION_WALK);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     rootCoord->parent = &gGfxViewCoord;
     _actor403100InitCombatBodies(task);
     for (flameIndex = ARRAY_SIZE(_gActor403100Flames) - 1; flameIndex >= 0; flameIndex--) {
@@ -3576,7 +3586,7 @@ static void _actor403100StepFight(Task* task)
             _actor403100StepJawPitchKick(task);
             _actor403100StepHeadPitchKick();
             _actor403100UpdateWalk(task);
-            _actor403100UpdateAnimation(task);
+            ACTOR_403100_UPDATE_WITH_TASK(task);
             _gActor403100Work->previousAnimationFlags = _gActor403100Work->rig.slots[1].status.fields.flags;
             _actor403100StepScreenShake();
             _actor403100AimHead(task, _gActor403100Work->aimMode);
@@ -6456,7 +6466,7 @@ static void _actor403100ProbeArmPlayerContact(Task* task)
     // Rewind the pose sample and restore the forward playback rate.
     _gActor403100Work->animationRate = -(s16)savedRateBits;
     _actor403100RequestAnimationBlendInline(_gActor403100Work->animationId, _gActor403100Work->animationRate, 0);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _gActor403100Work->animationRate = (s16)savedRateBits;
     _actor403100RequestAnimationBlendInline(_gActor403100Work->animationId, _gActor403100Work->animationRate, 0);
 }
@@ -7533,7 +7543,7 @@ static void _actor403100DispatchSceneEntrance(Task* task)
 
     handlers = _gActor403100SceneEntranceSteps;
     handlers.funcs[(s16)_gActor403100Work->subState](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
 }
 /// Dispatches the aimed scene impact, advances animation, then applies head aiming.
 ///
@@ -7546,7 +7556,7 @@ static void _actor403100DispatchSceneAimAndImpact(Task* task)
 
     handlers = _gActor403100SceneAimAndImpactSteps;
     handlers.funcs[(s16)_gActor403100Work->subState](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _actor403100AimHead(task, _gActor403100Work->aimMode);
 }
 /// Dispatches the scripted advance and balcony impact cues with model flags reset.
@@ -7579,7 +7589,7 @@ static void _actor403100DispatchSceneFlameBreath(Task* task)
     handlers     = _gActor403100SceneFlameBreathSteps;
     model->flags = 0;
     handlers.funcs[(s16)_gActor403100Work->subState](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _actor403100AimHead(task, _gActor403100Work->aimMode);
 }
 /// Dispatches the balcony sprite impact and its timed sound and shake cues.
@@ -7608,7 +7618,7 @@ static void _actor403100DispatchSceneTurn(Task* task)
     handlers     = _gActor403100SceneTurnSteps;
     model->flags = 0;
     handlers.funcs[(s16)_gActor403100Work->subState](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
 }
 /// Dispatches the scene's flame bursts and walking retreat, then advances animation.
 ///
@@ -7624,7 +7634,7 @@ static void _actor403100DispatchSceneFlameRetreat(Task* task)
     handlers     = _gActor403100SceneFlameRetreatSteps;
     model->flags = 0;
     handlers.funcs[(s16)_gActor403100Work->subState](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
 }
 /// Dispatches the final scene departure and reward release, then advances animation.
 ///
@@ -7641,7 +7651,7 @@ static void _actor403100DispatchSceneDeparture(Task* task)
     handlers     = _gActor403100SceneDepartureSteps;
     model->flags = 0;
     handlers.funcs[(s16)_gActor403100Work->subState](task);
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
 }
 /// Leaves scene state 9 idle while the event script controls the encounter.
 ///
@@ -7710,7 +7720,7 @@ static void _actor403100BeginSceneAimAndImpact(Task* task)
     _gActor403100Work->aimMode          = ACTOR_403100_AIM_ANIMATED;
     _gActor403100Work->animationId      = ACTOR_403100_ANIMATION_SCENE_IMPACT;
     _gActor403100Work->animationRequest = ACTOR_403100_ANIMATION_REQUEST_RESET;
-    _actor403100UpdateAnimation(task);
+    ACTOR_403100_UPDATE_WITH_TASK(task);
     _gActor403100Work->rotation.vy = 0;
     rootCoord->coord.t[0]          = -0x1710;
     rootCoord->coord.t[1]          = 0;

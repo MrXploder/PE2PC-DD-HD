@@ -118,7 +118,7 @@ enum {
         gNeoArkShrinePuzzleLayoutActive = (active);                                                            \
         prompt->mode                    = ACTION_PROMPT_MODE_HIDDEN;                                           \
         prompt->cursorSpeed             = ACTION_PROMPT_SPEED_STOPPED;                                         \
-        neoArkShrineDrawPuzzleFrame((task));                                                                   \
+        SHRINE_DRAW_FRAME_WITH_TASK((task));                                                                   \
         work->timer = 0;                                                                                       \
         (task)->state++;                                                                                       \
     }
@@ -142,7 +142,7 @@ enum {
         prompt->mode        = ACTION_PROMPT_MODE_HIDDEN;                                            \
         prompt->cursorSpeed = ACTION_PROMPT_SPEED_STOPPED;                                          \
         work->timer         = work->timer + 1;                                                      \
-        neoArkShrineDrawPuzzleFrame((task));                                                        \
+        SHRINE_DRAW_FRAME_WITH_TASK((task));                                                        \
         if (work->timer >= NEO_ARK_SHRINE_LAYOUT_WAIT_FRAMES) {                                     \
             /* Update both locations in each branch before requesting the object rebuild. */        \
             if (gameFlagGetNibble(GAME_FLAG_0E9) == 0) {                                            \
@@ -1451,7 +1451,11 @@ void neoArkShrinePuzzleCursorTask(Task* task)
     states[task->state](task);
 }
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+void neoArkShrineDrawPuzzleFrame(void)
+#else
 void neoArkShrineDrawPuzzleFrame()
+#endif
 {
     neoArkShrineAnimateAndDrawPuzzle();
 }
@@ -1553,7 +1557,7 @@ static void _neoArkShrineOpenPuzzleCommands(Task* task)
     ActionPrompt*           prompt = gActionPromptSlots;
     NeoArkShrinePuzzleWork* work   = task->work;
 
-    neoArkShrineDrawPuzzleFrame(task);
+    SHRINE_DRAW_FRAME_WITH_TASK(task);
     prompt->mode        = ACTION_PROMPT_MODE_HIDDEN;
     prompt->cursorSpeed = ACTION_PROMPT_SPEED_STOPPED;
     itemMenuOpenHotspotCommands(prompt->screen.xy.x, prompt->screen.xy.y, work->promptKind);
@@ -1576,7 +1580,7 @@ static void _neoArkShrineResolvePuzzleExamine(Task* task)
 
     prompt->mode        = ACTION_PROMPT_MODE_HIDDEN;
     prompt->cursorSpeed = ACTION_PROMPT_SPEED_STOPPED;
-    neoArkShrineDrawPuzzleFrame(task);
+    SHRINE_DRAW_FRAME_WITH_TASK(task);
     if (itemMenuIsHotspotActionConfirmed() == 0) {
         task->state = NEO_ARK_SHRINE_PUZZLE_STATE_IDLE;
         return;
