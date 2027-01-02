@@ -211,7 +211,11 @@ static WorldCoordRoomLights   _gShelterB4ReservoirRoomLights;
 static s32                    _shelterB4ReservoirRejectKeyItemMessage(Task* task, s32 messageId, s32 itemId, s32 secondArg);
 static s32                    _shelterB4ReservoirResolveTransitionMessage(Task* task, s32 messageId, RoomEventMsg* request, RoomEventMsg* reply);
 static s32                    _shelterB4ReservoirCommandMessage(Task* task, s32 messageId, s32 command, s32 secondArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32                    _shelterB4ReservoirIgnoreRoomActionMessage(Task* task, s32 messageId, const void* firstArg, s32 secondArg);
+#else
 static s32                    _shelterB4ReservoirIgnoreRoomActionMessage(Task* task, s32 messageId, s32 firstArg, s32 secondArg);
+#endif
 static s32                    _shelterB4ReservoirSoundMessage(Task* task, s32 messageId, s32 soundCommand, s32 secondArg);
 static void                   _shelterB4ReservoirWaterEventTask(Task* task);
 static void                   _shelterB4ReservoirExitTask(Task* task);
@@ -1668,7 +1672,11 @@ static s32 _shelterB4ReservoirCommandMessage(Task* task, s32 messageId, s32 comm
 /// Ignores `DIRECTION_MESSAGE_ROOM_ACTION` and returns zero.
 ///
 /// Neither payload word nor the receiving task is inspected or retained.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _shelterB4ReservoirIgnoreRoomActionMessage(Task* task, s32 messageId, const void* firstArg, s32 secondArg)
+#else
 static s32 _shelterB4ReservoirIgnoreRoomActionMessage(Task* task, s32 messageId, s32 firstArg, s32 secondArg)
+#endif
 {
     return 0;
 }

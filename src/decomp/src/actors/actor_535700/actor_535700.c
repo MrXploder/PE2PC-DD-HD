@@ -79,7 +79,11 @@ static s32 _actor535700ApplyWalkerCommand(Task* unusedTask, s32 messageId, const
 
 static TmdSource _gGolemPawnBody;
 static TmdSource _gGolemBeamSword;
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32       _actor535700IgnorePairWalkerCommand(Task* unusedTask, s32 messageId, const void* unusedArgument, s32 unusedSecondArgument);
+#else
 static s32       _actor535700IgnorePairWalkerCommand(Task* unusedTask, s32 messageId, s32 unusedArgument, s32 unusedSecondArgument);
+#endif
 static void      _actor535700PairWalkerTask(Task* task);
 
 static void _actor535700SetBlackoutFrames(s32 frames);
@@ -1052,7 +1056,11 @@ static void _actor535700PairWalkerTask(Task* task)
 ///
 /// The receiver, message ID and both payload words are unused; no payload is
 /// dereferenced or retained. Returns 0 without changing either model.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _actor535700IgnorePairWalkerCommand(Task* unusedTask, s32 messageId, const void* unusedArgument, s32 unusedSecondArgument)
+#else
 static s32 _actor535700IgnorePairWalkerCommand(Task* unusedTask, s32 messageId, s32 unusedArgument, s32 unusedSecondArgument)
+#endif
 {
     return 0;
 }

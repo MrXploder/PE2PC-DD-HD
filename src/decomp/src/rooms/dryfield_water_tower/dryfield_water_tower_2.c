@@ -2221,7 +2221,7 @@ static void _dryfieldWaterTowerStepPropFall(Task* task)
 
             case DRYFIELD_WATER_TOWER_PROP_FALL_START_COPY:
                 command.command = DRYFIELD_WATER_TOWER_FALLING_PROP_STATE_FALL;
-                TASK_MESSAGE_DISPATCH_POINTER(work->fallingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+                TASK_MESSAGE_BORROW_FIRST(work->fallingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
                 work->phase++;
                 /* fallthrough */
 
@@ -2663,7 +2663,7 @@ static void _dryfieldWaterTowerDispatchPropSceneRequest(Task* task)
 
             taskMessageDispatch(work->playerTask, GAME_ACTOR_MESSAGE_SET_MODEL_DRAW, PLAYER_ACTOR_MODEL_DRAW_SHOW_AUTO, 0);
             command.command = DRYFIELD_WATER_TOWER_SLIDING_PROP_STATE_SLIDE_OUT;
-            TASK_MESSAGE_DISPATCH_POINTER(work->slidingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->slidingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
             break;
         }
 
@@ -2694,7 +2694,7 @@ static void _dryfieldWaterTowerDispatchPropSceneRequest(Task* task)
                 taskMessageDispatch(work->playerTask, GAME_ACTOR_MESSAGE_SET_MODEL_DRAW, PLAYER_ACTOR_MODEL_DRAW_HIDE_ALLOCATE, 0);
             }
             command.command = DRYFIELD_WATER_TOWER_SLIDING_PROP_STATE_SLIDE_BACK;
-            TASK_MESSAGE_DISPATCH_POINTER(work->slidingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->slidingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
             break;
         }
 
@@ -2702,7 +2702,7 @@ static void _dryfieldWaterTowerDispatchPropSceneRequest(Task* task)
             ActorCommand command;
 
             command.command = DRYFIELD_WATER_TOWER_FALLING_PROP_STATE_FALL;
-            TASK_MESSAGE_DISPATCH_POINTER(work->fallingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->fallingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
             break;
         }
 
@@ -2711,7 +2711,7 @@ static void _dryfieldWaterTowerDispatchPropSceneRequest(Task* task)
 
             TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, GAME_ACTOR_MESSAGE_PLACE, &_gDryfieldWaterTowerClosingPlayerPlacements[DRYFIELD_WATER_TOWER_PLAYER_CLOSING_MARK], 0);
             command.command = DRYFIELD_WATER_TOWER_FALLING_PROP_STATE_DROP;
-            TASK_MESSAGE_DISPATCH_POINTER(work->fallingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->fallingPropTask, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
             break;
         }
 
@@ -2804,7 +2804,7 @@ static u16 _dryfieldWaterTowerStepTimedRun(Task* task)
                 hideCommand.context.loc.stage = gGameSession->location.stage;
                 hideCommand.context.loc.area  = gGameSession->location.area;
                 hideCommand.command           = DRYFIELD_WATER_TOWER_CHASER_COMMAND_HIDE;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &hideCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &hideCommand, ACTOR_COMMAND_MESSAGE_APPLY);
                 work->nextView            = viewFindLogicalIndex(DRYFIELD_WATER_TOWER_RUN_MAPPED_VIEW);
                 work->runningSoundStarted = 0;
                 evsStartScriptWithSkip(_gDryfieldWaterTowerRunOpeningScript, EVENT_SCRIPT_HUD_HIDE_RESTORE, _gDryfieldWaterTowerRunOpeningSkipScript);
@@ -2843,7 +2843,7 @@ static u16 _dryfieldWaterTowerStepTimedRun(Task* task)
             startRunCommand.context.loc.stage = gGameSession->location.stage;
             startRunCommand.context.loc.area  = gGameSession->location.area;
             startRunCommand.command           = DRYFIELD_WATER_TOWER_CHASER_COMMAND_START_RUN;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &startRunCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &startRunCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             gDryfieldWaterTowerRunElapsedFrames = 0;
             work->mechanismState                = GAME_FLAG_WATER_TOWER_MECHANISM_TOWER_OPERATED;
             gameFlagSetNibble(GAME_FLAG_WATER_TOWER_MECHANISM_STATE, GAME_FLAG_WATER_TOWER_MECHANISM_TOWER_OPERATED);
@@ -2884,7 +2884,7 @@ static u16 _dryfieldWaterTowerStepTimedRun(Task* task)
                 endRunCommand.context.loc.stage = gGameSession->location.stage;
                 endRunCommand.context.loc.area  = gGameSession->location.area;
                 endRunCommand.command           = DRYFIELD_WATER_TOWER_CHASER_COMMAND_END_RUN;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &endRunCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &endRunCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             }
             memCopyBytes(_gDryfieldWaterTowerCollision04648, _gDryfieldWaterTowerRoomCollisionGridVerts, sizeof(_gDryfieldWaterTowerCollision04648));
             memCopyBytes(_gDryfieldWaterTowerCollision045F8, _gDryfieldWaterTowerRoomCollisionGridNormals, sizeof(_gDryfieldWaterTowerCollision045F8));
@@ -2911,7 +2911,7 @@ static inline u16 _dryfieldWaterTowerWaitForChasersStep(Task* task)
             command.context.loc.stage = gGameSession->location.stage;
             command.context.loc.area  = gGameSession->location.area;
             command.command           = DRYFIELD_WATER_TOWER_CHASER_COMMAND_START_FINAL_BATTLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
             work->phase++;
             break;
         case DRYFIELD_WATER_TOWER_CLOSING_PHASE_WAIT:
@@ -3500,7 +3500,7 @@ static void _dryfieldWaterTowerStartChaserBattleOnce(void)
         command.context.loc.stage = gGameSession->location.stage;
         command.context.loc.area  = gGameSession->location.area;
         command.command           = DRYFIELD_WATER_TOWER_CHASER_COMMAND_START_BATTLE;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
         work->actorCommandSent = 1;
     }
 }

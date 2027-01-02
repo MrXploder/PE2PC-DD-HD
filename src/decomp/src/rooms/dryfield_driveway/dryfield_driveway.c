@@ -69,7 +69,11 @@ static WorldCollisionTrigger _gDryfieldDrivewayActionTriggers[11];
 static WorldCoordRoomLights  _gDryfieldDrivewayRoomLights;
 static s32                   _dryfieldDrivewayUseKeyItem(Task* unusedTask, s32 unusedMessageId, s32 itemId, s32 unusedSecondArg);
 static s32                   _dryfieldDrivewayIgnoreRoomCommand(Task* unusedTask, s32 unusedMessageId, s32 unusedCommandId, s32 unusedCommandArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32                   _dryfieldDrivewayIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, const void* unusedRequestWord, s32 unusedSecondArg);
+#else
 static s32                   _dryfieldDrivewayIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, s32 unusedRequestWord, s32 unusedSecondArg);
+#endif
 static void                  _dryfieldDrivewaySetEncounterWave(s32 waveStage);
 static void                  _dryfieldDrivewayIdleRoomTask(Task* unusedTask);
 static void                  _dryfieldDrivewaySetPlayerUpdateHold(u8 holdPlayerUpdate);
@@ -973,7 +977,11 @@ static s32 _dryfieldDrivewayIgnoreRoomCommand(Task* unusedTask, s32 unusedMessag
 ///
 /// The borrowed action request stays an unused argument word; it is never
 /// dereferenced or retained. All other callback arguments are ignored too.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _dryfieldDrivewayIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, const void* unusedRequestWord, s32 unusedSecondArg)
+#else
 static s32 _dryfieldDrivewayIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, s32 unusedRequestWord, s32 unusedSecondArg)
+#endif
 {
     return 0;
 }

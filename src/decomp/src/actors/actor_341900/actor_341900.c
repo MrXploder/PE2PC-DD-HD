@@ -1104,7 +1104,7 @@ static void _actor341900EventTask(Task* task)
             areaId                    = gGameSession->location.area;
             command.command           = ACTOR_341900_ACTOR_COMMAND_STOP;
             command.context.loc.area  = areaId;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
             // Build the display tasks after the live actors receive their stop command.
             spawnWork          = task->work;
             spawnWork->glutton = taskSpawnFromTable(gActor341900GluttonEntranceTaskDescs, ACTOR_341900_TASK_GLUTTON_BODY, ACTOR_341900_GLUTTON_PART_BODY, task);
@@ -1205,7 +1205,7 @@ static void _actor341900BroadcastActorCommand(s16 commandId)
     command.context.loc.stage = gGameSession->location.stage;
     command.context.loc.area  = gGameSession->location.area;
     command.command           = commandId;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Sets the live Glutton body's model drawing with an `ACTOR_MESSAGE_DRAW_*` mode.

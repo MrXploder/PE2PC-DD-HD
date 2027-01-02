@@ -1905,7 +1905,7 @@ static inline void _dryfieldWaterTankStartPropSlide(const _DryfieldWaterTankProp
     taskMessageDispatch(work->playerTask, GAME_ACTOR_MESSAGE_SET_MODEL_DRAW, PLAYER_ACTOR_MODEL_DRAW_HIDE_ALLOCATE, 0);
     taskMessageDispatch(work->propTask, ACTOR_MESSAGE_SET_MODEL_DRAW, ACTOR_MESSAGE_DRAW_SHOW, 0);
     slideCommand.command = DRYFIELD_WATER_TANK_PROP_STATE_SLIDING;
-    TASK_MESSAGE_DISPATCH_POINTER(work->propTask, ACTOR_COMMAND_MESSAGE_APPLY, &slideCommand, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->propTask, ACTOR_COMMAND_MESSAGE_APPLY, &slideCommand, 0);
 }
 
 void dryfieldWaterTankPropSceneTask(Task* task)

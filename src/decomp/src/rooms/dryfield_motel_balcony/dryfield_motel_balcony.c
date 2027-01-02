@@ -101,7 +101,11 @@ static WorldCoordRoomLights       _gDryfieldMotelBalconyRoomLights[1];
 
 static s32 _dryfieldMotelBalconyUseKeyItemMsg(Task* task, s32 messageId, s32 itemId, s32 secondArg);
 static s32 _dryfieldMotelBalconyCommandMsg(Task* task, s32 messageId, s32 commandId, s32 secondArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _dryfieldMotelBalconyRoomActionMsg(Task* task, s32 messageId, const void* firstArg, s32 secondArg);
+#else
 static s32 _dryfieldMotelBalconyRoomActionMsg(Task* task, s32 messageId, s32 firstArg, s32 secondArg);
+#endif
 
 /// Bodyless transition task spawned by this room's event gate at priority 32.
 ///
@@ -1546,7 +1550,11 @@ static s32 _dryfieldMotelBalconyCommandMsg(Task* task, s32 messageId, s32 comman
 ///
 /// The unused first word transports a `DirectionActionRequest` address; retain
 /// the integer message ABI because this handler never accesses the payload.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _dryfieldMotelBalconyRoomActionMsg(Task* task, s32 messageId, const void* firstArg, s32 secondArg)
+#else
 static s32 _dryfieldMotelBalconyRoomActionMsg(Task* task, s32 messageId, s32 firstArg, s32 secondArg)
+#endif
 {
     return 0;
 }

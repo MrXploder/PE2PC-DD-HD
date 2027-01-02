@@ -480,7 +480,7 @@ static inline void _dryfieldBreezewayBroadcastActorCommand(u16 command)
     msg.context.loc.stage = gGameSession->location.stage;
     msg.context.loc.area  = gGameSession->location.area;
     msg.command           = command;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &msg, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &msg, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Plays a clip from the current character's equipped-weapon bank under scripted control.

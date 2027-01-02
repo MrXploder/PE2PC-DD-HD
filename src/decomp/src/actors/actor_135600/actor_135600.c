@@ -50,7 +50,11 @@ static void _actor135600IdleKyleMadiganWalk(Task* task);
 static void _actor135600RunKyleMadiganWalkStep(Task* task);
 static void _actor135600BeginKyleMadiganWalk(Task* task);
 static s32  _actor135600SetKyleMadiganDrawMode(Task* task, s32 msgId, s32 mode, s32 unusedArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32  _actor135600IgnoreKyleMadiganCommand(Task* task, s32 msgId, const void* unusedFirstArg, s32 unusedArg);
+#else
 static s32  _actor135600IgnoreKyleMadiganCommand(Task* task, s32 msgId, s32 unusedFirstArg, s32 unusedArg);
+#endif
 static void _actor135600KyleMadiganHandTask(Task* handTask);
 static void _actor135600KyleMadiganHeldItemTask(Task* itemTask);
 static void _actor135600KyleMadiganWalkerTask(Task* task);
@@ -782,7 +786,11 @@ static s32 _actor135600SetKyleMadiganDrawMode(Task* task, s32 msgId, s32 mode, s
 ///
 /// Installed for `ACTOR_COMMAND_MESSAGE_APPLY`; ignores the receiver, message
 /// ID and both payload words, retaining no borrowed command data.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _actor135600IgnoreKyleMadiganCommand(Task* task, s32 msgId, const void* unusedFirstArg, s32 unusedArg)
+#else
 static s32 _actor135600IgnoreKyleMadiganCommand(Task* task, s32 msgId, s32 unusedFirstArg, s32 unusedArg)
+#endif
 {
     return 0;
 }

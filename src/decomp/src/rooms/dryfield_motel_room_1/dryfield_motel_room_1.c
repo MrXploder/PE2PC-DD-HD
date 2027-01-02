@@ -104,7 +104,7 @@ static void _dryfieldMotelRoom1InitRoomTask(Task* task)
         entryCommand.context.loc.stage = gGameSession->location.stage;
         entryCommand.context.loc.area  = gGameSession->location.area;
         entryCommand.command           = DRYFIELD_MOTEL_ROOM_1_ENTRY_ACTOR_COMMAND;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &entryCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &entryCommand, ACTOR_COMMAND_MESSAGE_APPLY);
     }
     task->state += 1;
 }

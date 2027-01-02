@@ -127,7 +127,11 @@ s32 shelterB6TrainingRoomHandlePartCommand(Task* unusedTask, s32 unusedMessageId
 ///
 /// Returns zero without reading either payload word or changing room state.
 /// All callback arguments are unused.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+s32 shelterB6TrainingRoomIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, const void* unusedFirstArg, s32 unusedSecondArg);
+#else
 s32 shelterB6TrainingRoomIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, s32 unusedFirstArg, s32 unusedSecondArg);
+#endif
 
 /// Starts the skippable defeat scene and latches its pending departure.
 ///

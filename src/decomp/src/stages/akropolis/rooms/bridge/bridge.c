@@ -1044,7 +1044,7 @@ static void _akropolisBridgeWaitForKeypadResult(Task* task)
             task->state                                            = task->state + 1;
         } else {
             gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.location.view = VIEW_KEYPAD_MOVIE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &movieCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &movieCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             task->state = task->state + 1;
         }
     }
@@ -1608,7 +1608,7 @@ static void _akropolisBridgeKeypadCheckCode(Task* task)
         // Keep the inherited blink counters on acceptance.
         ActorCommand acceptedCommand = { { { GAME_STAGE_AKROPOLIS, AKROPOLIS_ROOM_ID_BRIDGE } }, COMMAND_KEYPAD_ACCEPTED };
 
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &acceptedCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &acceptedCommand, ACTOR_COMMAND_MESSAGE_APPLY);
         sndEvtRequestScriptStart(SOUND_AKROPOLIS_BRIDGE_CODE_ACCEPTED, 0, 0);
         task->state = KEYPAD_STATE_ACCEPTED;
     }

@@ -3123,7 +3123,7 @@ static void _actor04000InitHangingPool(Task* task)
     command.context.loc.area       = GAME_AREA_DRYFIELD_NIGHT_TOILET;
     _gActor04000ActiveDropTasks[0] = NULL;
     command.command                = ACTOR_04000_POOL_COMMAND_HANG;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &command, ACTOR_COMMAND_MESSAGE_APPLY);
     task->state++;
 }
 

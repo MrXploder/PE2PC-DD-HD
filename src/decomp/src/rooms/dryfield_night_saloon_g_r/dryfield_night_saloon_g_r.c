@@ -2895,7 +2895,7 @@ static inline void _dryfieldNightSaloonGRStartEncounterActors(void)
     startCommand.context.loc.stage = gGameSession->location.stage;
     startCommand.context.loc.area  = gGameSession->location.area;
     startCommand.command           = DRYFIELD_NIGHT_SALOON_G_R_COMMAND_START_ENCOUNTER;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &startCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &startCommand, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Starts the saloon entry scene and releases its encounter from room triggers.
@@ -2950,7 +2950,7 @@ static inline void _dryfieldNightSaloonGRHideEncounterActors(void)
     hideCommand.context.loc.stage = gGameSession->location.stage;
     hideCommand.context.loc.area  = gGameSession->location.area;
     hideCommand.command           = DRYFIELD_NIGHT_SALOON_G_R_COMMAND_HIDE_ENCOUNTER_ACTORS;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &hideCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &hideCommand, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Registers the night saloon's room receiver and hides its pending encounter actors.

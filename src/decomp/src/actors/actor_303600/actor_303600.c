@@ -512,7 +512,7 @@ static void _actor303600DispatchCutsceneCue(Task* task)
         request.context.loc.stage = gGameSession->location.stage;                                                                                       \
         request.context.loc.area  = gGameSession->location.area;                                                                                        \
         request.command           = (cue);                                                                                                              \
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY); \
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY); \
         publishedWork->lastActorCommand = (cue);                                                                                                        \
     }
 
@@ -730,7 +730,7 @@ static void _actor303600SendCutsceneEndCommand(void)
         endCommand.context.loc.stage = gGameSession->location.stage;
         endCommand.context.loc.area  = gGameSession->location.area;
         endCommand.command           = ACTOR_303600_CUTSCENE_END_ACTOR_COMMAND;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &endCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &endCommand, ACTOR_COMMAND_MESSAGE_APPLY);
         work->lastActorCommand = ACTOR_303600_CUTSCENE_END_ACTOR_COMMAND;
         work->endCommandSent   = true;
     }
@@ -748,7 +748,7 @@ static void _actor303600SendCutsceneEndCommand(void)
         (endCommand).context.loc.stage = gGameSession->location.stage;                                                                                       \
         (endCommand).context.loc.area  = gGameSession->location.area;                                                                                        \
         (endCommand).command           = ACTOR_303600_SKIP_END_ACTOR_COMMAND;                                                                                \
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &(endCommand), ACTOR_COMMAND_MESSAGE_APPLY); \
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &(endCommand), ACTOR_COMMAND_MESSAGE_APPLY); \
         (work)->lastActorCommand = ACTOR_303600_SKIP_END_ACTOR_COMMAND;                                                                                      \
         (work)->endCommandSent   = true;                                                                                                                     \
     }

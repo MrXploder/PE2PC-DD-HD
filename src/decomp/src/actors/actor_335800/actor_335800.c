@@ -246,7 +246,11 @@ static s32  _actor335800FlintStartWalk(Task* task, s32 messageId, const ActorTra
 static s32  _actor335800FlintPlayAnimation(Task* task, s32 messageId, const AnimationPlayRequest* request, s32 unusedArg);
 static s32  _actorMsgPlaceEuler(Task* task, s32 msgId, const ActorTransform* placement, s32 unusedArg);
 static s32  _actor335800FlintSetDrawMode(Task* task, s32 messageId, s32 mode, s32 unusedArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32  _actor335800FlintIgnoreCommand(Task* task, s32 messageId, const void* unusedCommand, s32 unusedArg);
+#else
 static s32  _actor335800FlintIgnoreCommand(Task* task, s32 messageId, s32 unusedCommand, s32 unusedArg);
+#endif
 static void _actor335800CancelStreamedScene(void);
 static void _actor335800SetSceneRoom(u8 room);
 static void _actor335800PlacePlayerForScene(void);
@@ -2192,7 +2196,11 @@ static s32 _actor335800FlintSetDrawMode(Task* task, s32 messageId, s32 mode, s32
 /// Acknowledges any actor command to Flint without changing the task.
 ///
 /// All arguments, including the command payload word, are ignored; returns 0.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _actor335800FlintIgnoreCommand(Task* task, s32 messageId, const void* unusedCommand, s32 unusedArg)
+#else
 static s32 _actor335800FlintIgnoreCommand(Task* task, s32 messageId, s32 unusedCommand, s32 unusedArg)
+#endif
 {
     return 0;
 }

@@ -5003,7 +5003,7 @@ static void _actor560800RelightCast(void)
         _Actor560800CutsceneWork* dispatchWork = _gActor560800CutsceneTask->work;
 
         scratch.command.command = ACTOR_560800_CHAIN_COMMAND_RELIGHT;
-        TASK_MESSAGE_DISPATCH_POINTER(dispatchWork->chainGroup, ACTOR_COMMAND_MESSAGE_APPLY, &scratch.command, 0);
+        TASK_MESSAGE_BORROW_FIRST(dispatchWork->chainGroup, ACTOR_COMMAND_MESSAGE_APPLY, &scratch.command, 0);
     }
 #undef ACTOR_560800_RELIGHT_MODEL
 }
@@ -6189,7 +6189,7 @@ static void _actor560800SendChainCommand(s16 commandId)
     ActorCommand              command;
 
     command.command = commandId;
-    TASK_MESSAGE_DISPATCH_POINTER(work->chainGroup, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->chainGroup, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
 }
 
 /// Sends a synchronous action command to the scene's carrier.
@@ -6204,7 +6204,7 @@ static void _actor560800SendCarrierCommand(s16 commandId)
     ActorCommand              command;
 
     command.command = commandId;
-    TASK_MESSAGE_DISPATCH_POINTER(work->carrierModel, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->carrierModel, ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
 }
 
 /// Replaces a pending cue and restarts its handler sequence.

@@ -683,7 +683,7 @@ static void _directionDispatchRoomAction(void)
             request.actionId = gDirectionActionParameter0;
             request.argument = gDirectionActionParameter1;
             roomTask         = gameGetTaskSlot(GAME_TASK_SLOT_ROOM);
-            TASK_MESSAGE_DISPATCH_POINTER(roomTask, DIRECTION_MESSAGE_ROOM_ACTION, &request, 0);
+            TASK_MESSAGE_BORROW_FIRST(roomTask, DIRECTION_MESSAGE_ROOM_ACTION, &request, 0);
         }
     }
     // Consume the request even when an event or CAP playback blocks dispatch.

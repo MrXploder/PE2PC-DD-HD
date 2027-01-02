@@ -128,7 +128,11 @@ extern TmdSource gKyleHandLeft;
 extern TmdSource gKyleP229;
 static s32       _actorMsgPlaceEuler(Task* task, s32 msgId, const ActorTransform* placement, s32 unusedArg);
 static s32       _actor350700KyleMadiganWalkerSetDrawModeMsg(Task* task, s32 msgId, s32 mode, s32 unusedArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32       _actor350700KyleMadiganWalkerIgnoreCommandMsg(Task* task, s32 msgId, const void* unusedFirstArg, s32 unusedArg);
+#else
 static s32       _actor350700KyleMadiganWalkerIgnoreCommandMsg(Task* task, s32 msgId, s32 unusedFirstArg, s32 unusedArg);
+#endif
 static void      _actor350700KyleMadiganAttachmentTask(Task* task);
 static void      _actor350700KyleMadiganWalkerTask(Task* task);
 
@@ -596,7 +600,11 @@ static s32 _actor350700KyleMadiganWalkerSetDrawModeMsg(Task* task, s32 msgId, s3
 ///
 /// Ignores every argument, dereferences no payload and always returns 0. This
 /// consumes scene broadcasts while animation and walk messages drive the actor.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _actor350700KyleMadiganWalkerIgnoreCommandMsg(Task* task, s32 msgId, const void* unusedFirstArg, s32 unusedArg)
+#else
 static s32 _actor350700KyleMadiganWalkerIgnoreCommandMsg(Task* task, s32 msgId, s32 unusedFirstArg, s32 unusedArg)
+#endif
 {
     return 0;
 }

@@ -571,6 +571,9 @@ static WorldCollisionGrid    _gShelterB3DumpingHoleCollisionGrid;
 static WorldCollisionTrigger _gShelterB3DumpingHoleRoom2ViewBoundaries[8];
 static WorldCollisionTrigger _gShelterB3DumpingHoleRoom2ActionTriggers[8];
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static
+#endif
 s32         _shelterB3DumpingHoleEncounterStopMessage(Task* task, s32 messageId, ActorCommand* request, s32 unused);
 static void _shelterB3DumpingHoleEncounterTask(Task* task);
 static void _shelterB3DumpingHoleEncounterMadChaserTask(Task* task);
@@ -3324,7 +3327,7 @@ static void _shelterB3DumpingHoleDebrisEventHandlePlayerCommand(Task* directorTa
                     commandArea                            = gGameSession->location.area;
                     request.actorCommand.command           = SHELTER_B3_DUMPING_HOLE_DEBRIS_ACTOR_COMMAND_RISE_PROP;
                     request.actorCommand.context.loc.area  = commandArea;
-                    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
+                    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
                     work->playerTimer = 0;
                     work->playerStep++;
                     return;
@@ -3456,7 +3459,7 @@ static void _shelterB3DumpingHoleDebrisEventHandleSceneCommand(Task* directorTas
                     commandArea                    = gGameSession->location.area;
                     actorCommand.command           = SHELTER_B3_DUMPING_HOLE_DEBRIS_ACTOR_COMMAND_PLAY_POSE;
                     actorCommand.context.loc.area  = commandArea;
-                    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+                    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
                     break;
                 default:
                     return;
@@ -3468,14 +3471,14 @@ static void _shelterB3DumpingHoleDebrisEventHandleSceneCommand(Task* directorTas
             commandArea                    = gGameSession->location.area;
             actorCommand.command           = SHELTER_B3_DUMPING_HOLE_DEBRIS_ACTOR_COMMAND_RESTORE_POSE;
             actorCommand.context.loc.area  = commandArea;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             break;
         case SHELTER_B3_DUMPING_HOLE_DEBRIS_SCENE_COMMAND_RESUME_BATTLE:
             actorCommand.context.loc.stage = gGameSession->location.stage;
             commandArea                    = gGameSession->location.area;
             actorCommand.command           = SHELTER_B3_DUMPING_HOLE_ACTOR_COMMAND_RESUME_BATTLE;
             actorCommand.context.loc.area  = commandArea;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             break;
         case SHELTER_B3_DUMPING_HOLE_DEBRIS_SCENE_COMMAND_PLACE_ACTOR1:
             TASK_MESSAGE_DISPATCH_POINTER(work->placement1Actor, ACTOR_MESSAGE_PLACE, &_gShelterB3DumpingHoleDebrisActor1Transform, 0);
@@ -3691,7 +3694,7 @@ static void _shelterB3DumpingHoleBroadcastActorCommand(s16 command)
     request.context.loc.stage = gGameSession->location.stage;
     request.context.loc.area  = gGameSession->location.area;
     request.command           = command;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 void shelterB3DumpingHoleSpawnActorSprite(GfxCoord* sourceCoord, const SVECTOR* worldOffset)
@@ -4119,7 +4122,7 @@ static void _shelterB3DumpingHoleCollapseEventHandleCommand(Task* task)
             scratch.actorCommand.context.loc.stage = gGameSession->location.stage;
             scratch.actorCommand.context.loc.area  = gGameSession->location.area;
             scratch.actorCommand.command           = SHELTER_B3_DUMPING_HOLE_COLLAPSE_ACTOR_COMMAND_START;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &scratch.actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &scratch.actorCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             work->command = SHELTER_B3_DUMPING_HOLE_COLLAPSE_COMMAND_NONE;
             return;
         case SHELTER_B3_DUMPING_HOLE_COLLAPSE_COMMAND_COLLAPSE:
@@ -4233,7 +4236,7 @@ static void _shelterB3DumpingHoleCollapseEventHandleCommand(Task* task)
             effectScratch.actorCommand.context.loc.area  = gGameSession->location.area;
             endCommand                                   = &effectScratch.actorCommand;
             endCommand->command                          = SHELTER_B3_DUMPING_HOLE_COLLAPSE_ACTOR_COMMAND_SKIP_SHORT;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, endCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, endCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             displaySetShakeY(0);
             work->command = SHELTER_B3_DUMPING_HOLE_COLLAPSE_COMMAND_NONE;
             return;
@@ -4251,7 +4254,7 @@ static void _shelterB3DumpingHoleCollapseEventHandleCommand(Task* task)
             effectScratch.actorCommand.context.loc.area  = gGameSession->location.area;
             finishCommand                                = &effectScratch.actorCommand;
             finishCommand->command                       = SHELTER_B3_DUMPING_HOLE_COLLAPSE_ACTOR_COMMAND_RESET_VIEW;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, finishCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, finishCommand, ACTOR_COMMAND_MESSAGE_APPLY);
             animationRequest               = &animation;
             animation.source.index         = gPlayerStatus.weapon + (gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.characterId == SHELTER_B3_DUMPING_HOLE_PRIMARY_CHARACTER ? SHELTER_B3_DUMPING_HOLE_PRIMARY_ANIMATION_BANK_OFFSET : SHELTER_B3_DUMPING_HOLE_NONPRIMARY_ANIMATION_BANK_OFFSET);
             animationRequest->animationId  = PLAYER_ANIMATION_IDLE;
@@ -4337,7 +4340,7 @@ static void _shelterB3DumpingHoleCollapseEventSkip(void)
     request.context.loc.stage                  = gGameSession->location.stage;
     request.context.loc.area                   = gGameSession->location.area;
     request.command                            = SHELTER_B3_DUMPING_HOLE_ACTOR_COMMAND_COLLAPSE_SKIP_LONG;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
 
     displaySetShakeY(0);
     taskMessageDispatch(work->placement0Actor, ACTOR_MESSAGE_SET_MODEL_DRAW, SHELTER_B3_DUMPING_HOLE_ACTOR0_DRAW_SHOW_ALLOCATE, 0);
@@ -4988,7 +4991,7 @@ static void _shelterB3DumpingHoleEncounterRevealMadChaser(Task* waveTask)
         request.context.loc.stage = SHELTER_B3_DUMPING_HOLE_MAD_CHASER_COMMAND_STAGE;
         request.context.loc.area  = SHELTER_B3_DUMPING_HOLE_MAD_CHASER_COMMAND_AREA;
         request.command           = waveTask->spawnArg1.halves.low;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
         waveTask->state += 1;
     }
 }
@@ -5086,7 +5089,7 @@ static void _shelterB3DumpingHoleEncounterPairRevealSecond(Task* waveTask)
             request.context.loc.stage = OVERLAY_ENCOUNTER_PAIR_COMMAND_STAGE;
             request.context.loc.area  = OVERLAY_ENCOUNTER_PAIR_COMMAND_AREA;
             request.command           = waveTask->spawnArg1.halves.low;
-            TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+            TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
         }
     }
     work->frames = 0;

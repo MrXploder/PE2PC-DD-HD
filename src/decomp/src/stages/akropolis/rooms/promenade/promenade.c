@@ -80,7 +80,11 @@ static s32  _akropolisPromenadeResolveRoomTransition(Task* unusedTask, s32 unuse
 static s32  _akropolisPromenadeRejectKeyItemUse(Task* unusedTask, s32 unusedMessageId, s32 unusedItemId, s32 unusedSecondArg);
 static s32  _akropolisPromenadeHandleRoomCommand(Task* unusedTask, s32 unusedMessageId, s32 command, s32 unusedSecondArg);
 static s32  _akropolisPromenadeHandleSoundCue(Task* unusedTask, s32 unusedMessageId, s32 cueIndex, s32 unusedSecondArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32  _akropolisPromenadeIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, const void* unusedRequest, s32 unusedSecondArg);
+#else
 static s32  _akropolisPromenadeIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, s32 unusedRequest, s32 unusedSecondArg);
+#endif
 static void _akropolisPromenadeTranslucentPlaneTask(Task* task);
 
 /// Overlay-lifetime arrival latch and battle follow-up states, stored as s32.
@@ -287,7 +291,11 @@ static s32 _akropolisPromenadeHandleRoomCommand(Task* unusedTask, s32 unusedMess
 }
 
 /// Room actions do nothing here, and the reply is left unset.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _akropolisPromenadeIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, const void* unusedRequest, s32 unusedSecondArg)
+#else
 static s32 _akropolisPromenadeIgnoreRoomAction(Task* unusedTask, s32 unusedMessageId, s32 unusedRequest, s32 unusedSecondArg)
+#endif
 {
 }
 

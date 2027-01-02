@@ -94,7 +94,11 @@ s32 dryfieldNightMotelBalconyIgnoreCommandMsg(Task* unusedTask, s32 unusedMessag
     return 0;
 }
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+s32 dryfieldNightMotelBalconyIgnoreRoomActionMsg(Task* unusedTask, s32 unusedMessageId, const void* unusedFirstArg, s32 unusedSecondArg)
+#else
 s32 dryfieldNightMotelBalconyIgnoreRoomActionMsg(Task* unusedTask, s32 unusedMessageId, s32 unusedFirstArg, s32 unusedSecondArg)
+#endif
 {
     return 0;
 }

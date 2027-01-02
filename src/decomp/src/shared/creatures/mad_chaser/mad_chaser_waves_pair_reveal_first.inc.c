@@ -24,7 +24,7 @@ static void _overlayEncounterPairRevealFirst(Task* waveTask)
         request.context.loc.stage = OVERLAY_ENCOUNTER_PAIR_COMMAND_STAGE;
         request.context.loc.area  = OVERLAY_ENCOUNTER_PAIR_COMMAND_AREA;
         request.command           = waveTask->spawnArg1.value;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
     }
     work->frames = 0;
     waveTask->state++;

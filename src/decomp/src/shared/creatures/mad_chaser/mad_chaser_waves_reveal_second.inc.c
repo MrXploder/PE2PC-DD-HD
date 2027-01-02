@@ -32,7 +32,7 @@ static void _overlayEncounterRevealSlouch(Task* waveTask)
         request.context.loc.stage = OVERLAY_ENCOUNTER_SLOUCH_COMMAND_STAGE;
         request.context.loc.area  = OVERLAY_ENCOUNTER_SLOUCH_COMMAND_AREA;
         request.command           = waveTask->spawnArg1.value;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
         waveTask->state++;
     }
 }

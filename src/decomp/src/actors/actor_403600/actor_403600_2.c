@@ -4720,7 +4720,7 @@ static void _actor403600UpdateSceneFigure(Enemy* enemy, Task* task)
             forwardCommand.context.loc.stage = GAME_STAGE_MINE_SHELTER;
             forwardCommand.context.loc.area  = GAME_AREA_SHELTER_B2_POD_BOTTOM;
             forwardCommand.command           = ACTOR_303600_SHAFT_COMMAND_SCROLL_FORWARD;
-            TASK_MESSAGE_DISPATCH_POINTER(_gActor403600SceneShaftTask, ACTOR_COMMAND_MESSAGE_APPLY, &forwardCommand, 0);
+            TASK_MESSAGE_BORROW_FIRST(_gActor403600SceneShaftTask, ACTOR_COMMAND_MESSAGE_APPLY, &forwardCommand, 0);
             gDisplayState.screenDistance = ACTOR_403600_SCENE_SCREEN_DISTANCE;
             gte_SetGeomScreen(gDisplayState.screenDistance);
             gte_SetGeomOffset(0, 0);
@@ -4739,7 +4739,7 @@ static void _actor403600UpdateSceneFigure(Enemy* enemy, Task* task)
             reverseCommand.context.loc.stage = GAME_STAGE_MINE_SHELTER;
             reverseCommand.context.loc.area  = GAME_AREA_SHELTER_B2_POD_BOTTOM;
             reverseCommand.command           = ACTOR_303600_SHAFT_COMMAND_REVERSE_SCROLL;
-            TASK_MESSAGE_DISPATCH_POINTER(_gActor403600SceneShaftTask, ACTOR_COMMAND_MESSAGE_APPLY, &reverseCommand, 0);
+            TASK_MESSAGE_BORROW_FIRST(_gActor403600SceneShaftTask, ACTOR_COMMAND_MESSAGE_APPLY, &reverseCommand, 0);
         }
     } else {
         if (work->phaseFrame >= ACTOR_403600_SCENE_FADE_START_FRAME) {

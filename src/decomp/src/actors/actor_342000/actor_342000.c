@@ -1340,7 +1340,7 @@ static void _actor342000IncineratorEventTask(Task* task)
                 sceneCommand.context.loc.stage = gGameSession->location.stage;
                 sceneCommand.context.loc.area  = gGameSession->location.area;
                 sceneCommand.command           = 0;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &sceneCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &sceneCommand, ACTOR_COMMAND_MESSAGE_APPLY);
                 work->doors[0] = taskSpawnFromTable(gActor342000IncineratorEventTaskDescs, ACTOR_342000_EVENT_FIRST_DOOR_TASK, 0, task);
                 work->doors[1] = taskSpawnFromTable(gActor342000IncineratorEventTaskDescs, ACTOR_342000_EVENT_SECOND_DOOR_TASK, 0, task);
                 task->state++;
@@ -1423,7 +1423,7 @@ static void _actor342000IncineratorEventTask(Task* task)
                 sceneCommand.context.loc.stage = gGameSession->location.stage;
                 sceneCommand.context.loc.area  = gGameSession->location.area;
                 sceneCommand.command           = 0;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &sceneCommand, ACTOR_COMMAND_MESSAGE_APPLY);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &sceneCommand, ACTOR_COMMAND_MESSAGE_APPLY);
                 task->killCountdown = 0;
                 task->state++;
                 break;

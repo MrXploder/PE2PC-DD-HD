@@ -111,7 +111,11 @@ extern TmdSource gKyleHandLeft2;
 static s32       _actor120400StartKyleMadiganWalk(Task* task, s32 msgId, const ActorTransform* placement,
                                                   const ActorMotionWalkAnim* walkAnim);
 static s32       _actor120400SetKyleMadiganDrawMode(Task* task, s32 msgId, s32 mode, s32 unusedArg);
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32       _actor120400IgnoreKyleMadiganCommand(Task* task, s32 msgId, const void* unusedFirstArg, s32 unusedArg);
+#else
 static s32       _actor120400IgnoreKyleMadiganCommand(Task* task, s32 msgId, s32 unusedFirstArg, s32 unusedArg);
+#endif
 static void      _actor120400KyleMadiganHandTask(Task* handTask);
 static void      _actor120400KyleMadiganWalkerTask(Task* task);
 
@@ -501,7 +505,11 @@ static s32 _actor120400SetKyleMadiganDrawMode(Task* task, s32 msgId, s32 mode, s
 ///
 /// Installed for `ACTOR_COMMAND_MESSAGE_APPLY`; ignores the receiver, message
 /// ID and both payload words and retains no borrowed command data.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _actor120400IgnoreKyleMadiganCommand(Task* task, s32 msgId, const void* unusedFirstArg, s32 unusedArg)
+#else
 static s32 _actor120400IgnoreKyleMadiganCommand(Task* task, s32 msgId, s32 unusedFirstArg, s32 unusedArg)
+#endif
 {
     return 0;
 }

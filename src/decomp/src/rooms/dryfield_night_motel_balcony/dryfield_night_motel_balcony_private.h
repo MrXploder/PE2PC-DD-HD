@@ -98,7 +98,11 @@ s32 dryfieldNightMotelBalconyIgnoreCommandMsg(Task* unusedTask, s32 unusedMessag
 /// Ignores direction's room-action message and returns zero.
 ///
 /// Handles `DIRECTION_MESSAGE_ROOM_ACTION`; all arguments are unused.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+s32 dryfieldNightMotelBalconyIgnoreRoomActionMsg(Task* unusedTask, s32 unusedMessageId, const void* unusedFirstArg, s32 unusedSecondArg);
+#else
 s32 dryfieldNightMotelBalconyIgnoreRoomActionMsg(Task* unusedTask, s32 unusedMessageId, s32 unusedFirstArg, s32 unusedSecondArg);
+#endif
 
 /// Hands presentation to the balcony movie sequence and releases its starter task.
 ///

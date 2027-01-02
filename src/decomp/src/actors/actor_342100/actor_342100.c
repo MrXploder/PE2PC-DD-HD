@@ -792,9 +792,9 @@ static void _actor342100SetBlazeBodyFireMode(s32 spreadToWholeBody)
         stopRequest.context.loc.area  = ACTOR_342100_BLAZE_STOP_COMMAND_AREA;
         stopRequest.context.loc.stage = ACTOR_342100_BLAZE_STOP_COMMAND_STAGE;
         stopRequest.command           = OVERLAY_ENCOUNTER_COMMAND_STOP;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &stopRequest, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &stopRequest, ACTOR_COMMAND_MESSAGE_APPLY);
         if (work->encounterTask != NULL) {
-            TASK_MESSAGE_DISPATCH_POINTER(work->encounterTask, ACTOR_COMMAND_MESSAGE_APPLY, &stopRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->encounterTask, ACTOR_COMMAND_MESSAGE_APPLY, &stopRequest, 0);
         }
         work->bodyFireTask = taskSpawnFromTable(gActor342100EncounterBlazeTaskDescriptors, ACTOR_342100_BLAZE_BODY_FIRE_DESCRIPTOR, 0, 0);
         return;

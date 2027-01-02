@@ -1301,7 +1301,7 @@ static void _shelterB2PodBottomInitializeRoomTask(Task* task)
         command.context.loc.stage = GAME_STAGE_NONE;
         command.context.loc.area  = 0;
         command.command           = ACTOR_403600_COMMAND_START_FIGHT;
-        TASK_MESSAGE_DISPATCH_POINTER(sceneFindPlacedActor(BOSS_PLACEMENT_INDEX), ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
+        TASK_MESSAGE_BORROW_FIRST(sceneFindPlacedActor(BOSS_PLACEMENT_INDEX), ACTOR_COMMAND_MESSAGE_APPLY, &command, 0);
     }
     task->state++;
 }

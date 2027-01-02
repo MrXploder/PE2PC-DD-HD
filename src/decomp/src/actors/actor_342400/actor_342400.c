@@ -312,7 +312,7 @@ static void _actor342400WaveCullPair(Task* waveTask)
             request.context.loc.stage = 0;                                                                                \
             request.context.loc.area  = 0;                                                                                \
             request.command           = ACTOR_342400_WAVE_SUCKLERCEPH_RESTART_PUFFING;                                    \
-            TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);                           \
+            TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);                           \
             work->enemyMember = NULL;                                                                                     \
         }                                                                                                                 \
     } else {                                                                                                              \
@@ -738,7 +738,7 @@ static void _actor342400WaveRevealMadChaser(Task* waveTask)
         request.context.loc.stage = 0;
         request.context.loc.area  = ACTOR_342400_WAVE_MAD_CHASER_COMMAND_AREA;
         request.command           = waveTask->spawnArg1.value;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
         waveTask->state++;
     }
 }
@@ -775,7 +775,7 @@ static void _actor342400WaveWatchMadChaser(Task* waveTask)
         request.context.loc.stage = 0;
         request.context.loc.area  = ACTOR_342400_WAVE_MAD_CHASER_COMMAND_AREA;
         request.command           = MAD_CHASER_COMMAND_SHRINK_DEATH;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
         _gActor342400EncounterSlots[(s16)(waveTask->spawnArg1.value >> 16)].status = OVERLAY_ENCOUNTER_SLOT_DONE;
         taskKill(waveTask);
     }
@@ -851,7 +851,7 @@ static void _actor342400WaveWatchSlouch(Task* waveTask)
         request.context.loc.stage = 0;
         request.context.loc.area  = 0;
         request.command           = ACTOR_342400_WAVE_SLOUCH_RESTART_PUFFING;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
         _gActor342400EncounterSlots[(s16)(waveTask->spawnArg1.value >> 16)].status = OVERLAY_ENCOUNTER_SLOT_DONE;
         taskKill(waveTask);
     }
@@ -898,7 +898,7 @@ static void _overlayEncounterPairRevealSecond(Task* waveTask)
         request.context.loc.stage = OVERLAY_ENCOUNTER_PAIR_COMMAND_STAGE;
         request.context.loc.area  = OVERLAY_ENCOUNTER_PAIR_COMMAND_AREA;
         request.command           = waveTask->spawnArg1.value;
-        TASK_MESSAGE_DISPATCH_POINTER(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(enemyTask, ACTOR_COMMAND_MESSAGE_APPLY, &request, 0);
     }
     work->frames = 0;
     waveTask->state++;

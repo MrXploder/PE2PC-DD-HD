@@ -141,7 +141,7 @@ static void _akropolisPatioInitializeRoomTask(Task* task)
     if (gameFlagGetNibble(EVENT_FLAG_AKROPOLIS_CAFETERIA_ROUTE_PROGRESS) < AKROPOLIS_CAFETERIA_ROUTE_BOSS_DEFEATED) {
         if (gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.location.roomState == AKROPOLIS_ROOM_STATE_PATIO_PRE_SWAT_CUTSCENE) {
             TASK_MESSAGE_DISPATCH_POINTER(sceneFindPlacedActor(AKROPOLIS_PATIO_SWAT_ACTOR), ACTOR_MESSAGE_PLACE, &_gAkropolisPatioRestoredSwatPlacement, 0);
-            TASK_MESSAGE_DISPATCH_POINTER(sceneFindPlacedActor(AKROPOLIS_PATIO_SWAT_ACTOR), ACTOR_COMMAND_MESSAGE_APPLY, &_gAkropolisPatioSwatSlumpCommand, 0);
+            TASK_MESSAGE_BORROW_FIRST(sceneFindPlacedActor(AKROPOLIS_PATIO_SWAT_ACTOR), ACTOR_COMMAND_MESSAGE_APPLY, &_gAkropolisPatioSwatSlumpCommand, 0);
             taskMessageDispatch(sceneFindPlacedActor(AKROPOLIS_PATIO_SWAT_ACTOR), ACTOR_MESSAGE_SET_MODEL_DRAW, ACTOR_MESSAGE_DRAW_SHOW, 0);
             _gAkropolisPatioPlayerHeadAimTask = taskSpawnFromTable(_gAkropolisPatioSceneTaskDescs, AKROPOLIS_PATIO_HEAD_AIM_TASK_ENTRY, 0, 0);
         }
@@ -154,15 +154,15 @@ static void _akropolisPatioInitializeRoomTask(Task* task)
     if ((gGameSession->location.variant == AKROPOLIS_PATIO_OPENING_VARIANT) && (gameFlagGetNibble(EVENT_FLAG_AKROPOLIS_PATIO_CUTSCENE_PROGRESS) <= AKROPOLIS_PATIO_CUTSCENE_START) && (gameFlagGetNibble(EVENT_FLAG_AKROPOLIS_PATIO_CUTSCENE_PROGRESS) <= AKROPOLIS_PATIO_CUTSCENE_START)) {
         placedActor = sceneFindPlacedActor(AKROPOLIS_PATIO_STRANGER_ACTOR);
         if (placedActor != 0) {
-            TASK_MESSAGE_DISPATCH_POINTER(placedActor, ACTOR_COMMAND_MESSAGE_APPLY, &_gAkropolisPatioHideStrangerCommand, 0);
+            TASK_MESSAGE_BORROW_FIRST(placedActor, ACTOR_COMMAND_MESSAGE_APPLY, &_gAkropolisPatioHideStrangerCommand, 0);
         }
     }
     if ((gGameSession->location.variant == AKROPOLIS_PATIO_AMBUSH_VARIANT) && (gameFlagGetNibble(EVENT_FLAG_AKROPOLIS_PATIO_AMBUSH_SCENE_SEEN) == 0)) {
         actorCommand.context.loc.stage = GAME_STAGE_AKROPOLIS;
         actorCommand.context.loc.area  = AKROPOLIS_ROOM_ID_PATIO;
         actorCommand.command           = 0;
-        TASK_MESSAGE_DISPATCH_POINTER(sceneFindPlacedActor(AKROPOLIS_PATIO_AMBUSH_ACTOR_1), ACTOR_COMMAND_MESSAGE_APPLY, &actorCommand, 0);
-        TASK_MESSAGE_DISPATCH_POINTER(sceneFindPlacedActor(AKROPOLIS_PATIO_AMBUSH_ACTOR_2), ACTOR_COMMAND_MESSAGE_APPLY, &actorCommand, 0);
+        TASK_MESSAGE_BORROW_FIRST(sceneFindPlacedActor(AKROPOLIS_PATIO_AMBUSH_ACTOR_1), ACTOR_COMMAND_MESSAGE_APPLY, &actorCommand, 0);
+        TASK_MESSAGE_BORROW_FIRST(sceneFindPlacedActor(AKROPOLIS_PATIO_AMBUSH_ACTOR_2), ACTOR_COMMAND_MESSAGE_APPLY, &actorCommand, 0);
     }
     task->state = task->state + 1;
 }

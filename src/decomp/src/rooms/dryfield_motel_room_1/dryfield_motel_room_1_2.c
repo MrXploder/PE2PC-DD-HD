@@ -1276,7 +1276,7 @@ static inline void _dryfieldMotelRoom1BroadcastActorCommand(u16 command)
     request.context.loc.stage = gGameSession->location.stage;
     request.context.loc.area  = gGameSession->location.area;
     request.command           = command;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &request, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Takes scripted player control and plays a clip from the equipped-weapon bank.

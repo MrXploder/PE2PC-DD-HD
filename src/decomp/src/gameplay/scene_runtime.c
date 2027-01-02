@@ -455,7 +455,11 @@ static s32 _sceneFindOtherChild(Task* scene, s32 messageId, s32 childId, Task** 
 
 static s32 _sceneExitPlacedActors(Task* scene, s32 messageId, s32 firstArg, s32 secondArg);
 
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _sceneBroadcastToPlacedActors(Task* scene, s32 messageId, const void* payload, s32 childMessage);
+#else
 static s32 _sceneBroadcastToPlacedActors(Task* scene, s32 messageId, s32 payload, s32 childMessage);
+#endif
 
 static Enemy* _enemyAllocateWork(Task* task, Enemy* parent);
 
@@ -4372,7 +4376,11 @@ static s32 _sceneExitPlacedActors(Task* scene, s32 messageId, s32 firstArg, s32 
 /// Children publish live `Enemy` work. Save the next sibling before dispatch can
 /// unlink the child; callbacks must leave it and the traversal boundary usable.
 /// Returns 0 and discards child results.
+#if defined(PC_PORT) && defined(PC_ADDR32)
+static s32 _sceneBroadcastToPlacedActors(Task* scene, s32 messageId, const void* payload, s32 childMessage)
+#else
 static s32 _sceneBroadcastToPlacedActors(Task* scene, s32 messageId, s32 payload, s32 childMessage)
+#endif
 {
     Task*  head;
     Task*  child;
@@ -4390,7 +4398,15 @@ static s32 _sceneBroadcastToPlacedActors(Task* scene, s32 messageId, s32 payload
         bank  = enemy->workType >> SCENE_ACTOR_BANK_SHIFT;
         next  = child->nextSibling;
         if (bank == SCENE_PLACED_ACTOR_BANK) {
+#if defined(PC_PORT) && defined(PC_ADDR32)
+            // Commands borrow the original object. Other broadcasts transport a word.
+            if (childMessage == ACTOR_COMMAND_MESSAGE_APPLY)
+                TASK_MESSAGE_BORROW_FIRST(child, childMessage, payload, 0);
+            else
+                taskMessageDispatch(child, childMessage, (s32)pc_addr(payload), 0);
+#else
             taskMessageDispatch(child, childMessage, payload, 0);
+#endif
         }
         child = next;
     } while (child != head);

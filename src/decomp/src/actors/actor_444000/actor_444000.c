@@ -2996,7 +2996,7 @@ static void _actor444000EventDismissMadChasers(void)
     msg.context.loc.stage = ACTOR_444000_MAD_CHASER_COMMAND_STAGE;
     msg.context.loc.area  = ACTOR_444000_MAD_CHASER_COMMAND_AREA;
     msg.command           = MAD_CHASER_COMMAND_VANISH;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &msg, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &msg, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Broadcasts a command in the current session's stage/area namespace.
@@ -3012,7 +3012,7 @@ static void _actor444000EventBroadcastCommand(s16 command)
     msg.context.loc.stage = gGameSession->location.stage;
     msg.context.loc.area  = gGameSession->location.area;
     msg.command           = command;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &msg, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &msg, ACTOR_COMMAND_MESSAGE_APPLY);
 }
 
 /// Ends the event's battle once and selects its post-boss scene music.
@@ -4442,7 +4442,7 @@ static void _actor444000Spawn(Enemy* enemy, Task* task)
     _gActor444000GluttonMadChaserCommand.command.context.loc.stage = ACTOR_444000_MAD_CHASER_CONTEXT_STAGE;
     _gActor444000GluttonMadChaserCommand.command.context.loc.area  = ACTOR_444000_MAD_CHASER_CONTEXT_AREA;
     _gActor444000GluttonMadChaserCommand.command.command           = ACTOR_444000_MAD_CHASER_COMMAND_NONE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
 
     work->wallDistance = work->wallDistanceTarget = ACTOR_444000_INITIAL_WALL_DISTANCE;
     for (summonIndex = 0; summonIndex < ARRAY_SIZE(work->summons); summonIndex++) {
@@ -4804,7 +4804,7 @@ static void _actor444000InhaleState(Task* task)
         _gActor444000GluttonMadChaserCommand.command.context.loc.stage = ACTOR_444000_MAD_CHASER_CONTEXT_STAGE;
         _gActor444000GluttonMadChaserCommand.command.context.loc.area  = ACTOR_444000_MAD_CHASER_CONTEXT_AREA;
         _gActor444000GluttonMadChaserCommand.command.command           = MAD_CHASER_COMMAND_PULL;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
     }
 
     playerCoord = player->extra.tmd->coords;
@@ -4977,7 +4977,7 @@ static void _actor444000InhaleState(Task* task)
         _gActor444000GluttonMadChaserCommand.command.context.loc.stage = ACTOR_444000_MAD_CHASER_CONTEXT_STAGE;
         _gActor444000GluttonMadChaserCommand.command.context.loc.area  = ACTOR_444000_MAD_CHASER_CONTEXT_AREA;
         _gActor444000GluttonMadChaserCommand.command.command           = MAD_CHASER_COMMAND_VANISH;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
         work->state = ACTOR_444000_STATE_CHOOSE_ATTACK;
         for (dragScratch->slot = 0; dragScratch->slot < ARRAY_SIZE(work->summons); dragScratch->slot++) {
             work->summons[dragScratch->slot] = NULL;
@@ -5167,7 +5167,7 @@ static void _actor444000CatchPlayerState(Task* task)
         _gActor444000GluttonMadChaserCommand.command.context.loc.stage = ACTOR_444000_MAD_CHASER_CONTEXT_STAGE;
         _gActor444000GluttonMadChaserCommand.command.context.loc.area  = ACTOR_444000_MAD_CHASER_CONTEXT_AREA;
         _gActor444000GluttonMadChaserCommand.command.command           = MAD_CHASER_COMMAND_VANISH;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
     } else {
         catchScratch = SCRATCH_STACK_RESERVE_BLOCK(_Actor444000CatchScratch);
         _gluttonTickAnim(task);
@@ -6167,7 +6167,7 @@ static void _actor444000SummonState(Task* task)
             nextRandomState                                        = RANDOM_LCG_NEXT(gRandomLcgState);
             _gActor444000GluttonMadChaserCommand.command.command  |= (s16)(((((u32)nextRandomState >> 16) % 3) * ACTOR_444000_SUMMON_MOVE_STRIDE) | MAD_CHASER_COMMAND_EMERGE);
             gRandomLcgState                                        = nextRandomState;
-            TASK_MESSAGE_DISPATCH_POINTER(work->summons[summonScratch->slot]->task, ACTOR_COMMAND_MESSAGE_APPLY, &_gActor444000GluttonMadChaserCommand.command, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->summons[summonScratch->slot]->task, ACTOR_COMMAND_MESSAGE_APPLY, &_gActor444000GluttonMadChaserCommand.command, 0);
         }
     }
     SCRATCH_STACK_RELEASE_BLOCK(GluttonSummonScratch);
@@ -6435,7 +6435,7 @@ static void _actor444000Tick(Enemy* enemy, Task* task)
                     _gActor444000GluttonMadChaserCommand.command.context.loc.stage = ACTOR_444000_MAD_CHASER_CONTEXT_STAGE;
                     _gActor444000GluttonMadChaserCommand.command.context.loc.area  = ACTOR_444000_MAD_CHASER_CONTEXT_AREA;
                     _gActor444000GluttonMadChaserCommand.command.command           = MAD_CHASER_COMMAND_VANISH;
-                    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
+                    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_BROADCAST_TO_ACTORS, &_gActor444000GluttonMadChaserCommand.command, ACTOR_COMMAND_MESSAGE_APPLY);
                     break;
 
                 case 3:
