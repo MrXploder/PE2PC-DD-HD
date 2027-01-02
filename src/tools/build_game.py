@@ -400,12 +400,26 @@ def addr32_mode(filter_prefix: str, profile: str, measure: bool, layouts: bool, 
             for image, obj, stop, errors, diff, generation, compilation in results]
     elapsed = time.perf_counter() - started
     unresolved = inventory(rows, directory / "obj", env, statics, ADDR32_TARGET, ADDR32_OUT)
-    from addr32_report import image_summary
+    from addr32_report import image_summary, validate_tables
     report = dict(wall_seconds=elapsed, pairs=rows, unresolved=unresolved, images=image_summary(rows))
+    complete = not (image_filter or filter_prefix)
+    link = directory / "link"
+    if link.exists():
+        shutil.rmtree(link)
+    defects = {}
+    if complete:
+        tables, signatures, defects = validate_tables(rows, pairs)
+        report["table_defects"] = defects
+        if not defects:
+            pclink.write_image_tables(tables, pclink.ImageCatalog(units), link, signatures=signatures)
     directory.mkdir(parents=True, exist_ok=True)
-    report_path = directory / ("addr32-selection.json" if image_filter or filter_prefix else "addr32-report.json")
+    report_path = directory / ("addr32-report.json" if complete else "addr32-selection.json")
     report_path.write_text(json.dumps(report, indent=2) + "\n")
     print(f"inventory: {report_path}")
+    if complete and defects:
+        print(f"image tables not written: {sum(map(len, defects.values()))} defects in {len(defects)} images")
+    elif complete:
+        print(f"image tables: {link / 'thunks.c'}")
     stopped = [r for r in results if r[2]]
     broken = [r for r in results if r[3]]
     different = [r for r in results if r[4]]
@@ -429,7 +443,7 @@ def addr32_mode(filter_prefix: str, profile: str, measure: bool, layouts: bool, 
             print(f"  {difference}")
     if layouts:
         print(f"{sum(len(r[4]) for r in results)} layout differences in {len(different)} pairs")
-    if stopped or broken or different or any(row["missing_static"] for row in rows):
+    if stopped or broken or different or defects or any(row["missing_static"] for row in rows):
         raise SystemExit(1)
 
 

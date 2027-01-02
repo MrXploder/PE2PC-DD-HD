@@ -6,6 +6,14 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md).
 
 En la rama `64bits`, continuar [1.9](PLAN-64bits.md#integración-del-programa-y-las-herramientas). El programa completo aún no se enlaza. Mantener un commit local por etapa.
 
+### Mac ARM64 (M5) · 2 de enero de 2027 · avance parcial
+
+- `./toolchain/setup.sh` instaló la toolchain en `toolchain/mac/`. Los seis paquetes coincidieron con el manifiesto. No se instaló nada fuera del repositorio.
+- [Validación de tablas](src/docs/engine/ABI.md#inventario-por-imagen--19-en-curso). La ejecución completa contrasta el inventario con los 617 pares y escribe `link/thunks.c` e `images.tsv` solo si no hay defectos.
+- En release se generaron y compilaron 612 de 617 pares en 127,48 s de pared, sin diferencias de disposición. Se encontraron las 9.995 funciones estáticas previstas y 12.745 funciones con firma válida. De 410 imágenes, 407 completaron sus pares y coincidieron con el resumen esperado. `main` sigue con 40 de 41 pares y sus 795 direcciones coinciden. El informe contiene 700 nombres externos distintos. El lote devuelve 1 y no escribe tablas: hay seis defectos en tres imágenes.
+- Pares detenidos: `main/pc/menu`, por sus callbacks, datos y textos del port; `gameplay/item_menu:1185`, por usar `_itemMenuDrawTransferSortRow` como valor; `gameplay/captions:1355`, por guardar la dirección nativa de `pc_cap_translate` en memoria del programa; `gameplay/pad_input:665`, por usar `pcSaveAnywherePrepare` y `pcSaveAnywhereDone` como valores; y `patio_leaping_strangers:590,592`, por dos llamadas variádicas mediante `GPU_printf`. Los cuatro primeros necesitan direcciones PSX para funciones y datos propios del port. Decidir si se adelanta a 1.9 esa reserva, prevista para 1.10. En `gameplay` el resumen parcial no coincide por los tres pares que faltan.
+- Pasaron 51 pruebas de Python 3.12, sin omisiones. Registros en `.local-codex/full19z.log` y `.local-codex/addr32-19z.json`.
+
 ### Mac ARM64 · 1 de enero de 2027 · avance parcial
 
 - [Inventario y comandos](src/docs/engine/ABI.md#inventario-por-imagen--19-en-curso). En release se generaron y compilaron 534 de 617 pares en 46,68 s de pared, con cero diferencias de disposición y las 7.268 funciones estáticas previstas para esos pares. Se detuvo la generación de 83 pares. El lote devuelve 1. De 410 imágenes, 343 completaron sus unidades y coincidieron con el resumen de direcciones esperado.
