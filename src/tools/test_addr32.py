@@ -323,10 +323,20 @@ class Addr32(unittest.TestCase):
 
     @unittest.skipUnless(platform.system() == "Darwin" and platform.machine() == "arm64", "needs macOS ARM64")
     def test_rewritten_unit_keeps_layout_and_words(self):
+        self.check_layout_and_words(UNIT)
+
+    @unittest.skipUnless(platform.system() == "Darwin" and platform.machine() == "arm64", "needs macOS ARM64")
+    def test_complete_macro_at_pointer_expression_boundary(self):
+        source = "#define STEP 8\n#define NODE(p) ((Node *)(p))\n" + UNIT
+        source = source.replace("*pp = (*pp)->next;", "*pp = NODE(*pp)->next;")
+        source = source.replace("a->name = (char *)(addr + 8);", "a->name = (char *)a + STEP;")
+        self.check_layout_and_words(source)
+
+    def check_layout_and_words(self, source):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "src"
             root.mkdir()
-            (root / "unit.c").write_text(UNIT)
+            (root / "unit.c").write_text(source)
             outs = [Path(tmp) / "a", Path(tmp) / "b"]
             for out in outs:
                 proc = self.run_tool(root, out, "unit.c")

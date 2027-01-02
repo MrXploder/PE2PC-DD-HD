@@ -692,9 +692,23 @@ public:
 
     void wrapExpr(const Expr *e, int role, const std::string &prefix, const std::string &suffix) {
         Mapped m;
-        if (!ready(first(e), last(e), m))
+        // A complete macro invocation may form one end of a larger expression.
+        // Only wrap the source spelling if Clang can map both boundaries exactly.
+        SourceLocation b = first(e), end = last(e);
+        if (b.isMacroID() != end.isMacroID()) {
+            auto range = Lexer::makeFileCharRange(CharSourceRange::getTokenRange(b, end), sm, pl.lo);
+            if (range.isValid() && range.isCharRange() && pl.inRoot(sm.getFileID(range.getBegin()))) {
+                m.fid = sm.getFileID(range.getBegin());
+                m.b = sm.getFileOffset(range.getBegin());
+                m.e = sm.getFileOffset(range.getEnd());
+                m.body = false;
+                pl.add(m, {0, 0, 0, 0, role, prefix, suffix}, b);
+                return;
+            }
+        }
+        if (!ready(b, end, m))
             return;
-        pl.add(m, {0, 0, 0, 0, role, prefix, suffix}, first(e));
+        pl.add(m, {0, 0, 0, 0, role, prefix, suffix}, b);
     }
 
     void replace(SourceLocation b, SourceLocation e, const std::string &text) {
