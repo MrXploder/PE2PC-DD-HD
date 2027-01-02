@@ -1348,9 +1348,15 @@ static void _actor07000SlouchBurst(Task* task)
 /// on success, and the writable EffectWork* effectLocal twice, or three times on
 /// success. Captures the local descriptor-slot constant and package texture copier.
 /// Expands to one compound statement; failed allocation skips the texture copy.
+// Keep the address conversion uniform across calls with different model symbols.
+#ifdef PC_PORT
+#define ACTOR_07000_SLOUCH_BURST_MODEL(source) ((TmdSource*)(source))
+#else
+#define ACTOR_07000_SLOUCH_BURST_MODEL(source) (source)
+#endif
 #define ACTOR_07000_SLOUCH_SPAWN_BURST_PART(modelSource, partIndex, sourceTask, effectLocal)                                                                                      \
     {                                                                                                                                                                             \
-        gTaskBank8Descs[ACTOR_07000_SLOUCH_BODY_PART_EFFECT_SLOT].data.model = (modelSource);                                                                                     \
+        gTaskBank8Descs[ACTOR_07000_SLOUCH_BODY_PART_EFFECT_SLOT].data.model = ACTOR_07000_SLOUCH_BURST_MODEL(modelSource);                                                       \
         (effectLocal)                                                        = effectSpawn(EFFECT_BURST_BODY_PART_BANK8, (sourceTask)->extra.tmd->coords + (partIndex), 0, NULL); \
         if ((effectLocal) != NULL) {                                                                                                                                              \
             _actor07000SlouchCopyTexturePlacement((effectLocal)->task, (sourceTask));                                                                                             \
@@ -1376,6 +1382,7 @@ static void _actor07000SlouchBurst(Task* task)
     effectSpawn(EFFECT_030, task->extra.tmd->coords + 1, ACTOR_07000_SLOUCH_BURST_PARTICLE_SIZE, NULL);
     effectSpawn(EFFECT_030, task->extra.tmd->coords + 4, ACTOR_07000_SLOUCH_BURST_PARTICLE_SIZE, NULL);
 #undef ACTOR_07000_SLOUCH_SPAWN_BURST_PART
+#undef ACTOR_07000_SLOUCH_BURST_MODEL
 }
 
 /// Creates and launches the Slouch's coordinate-only swept projectile.

@@ -1335,9 +1335,15 @@ static void _actor207200CreepingStrangerBurstRandomPart(Task* task)
 /// on success, and writable EffectWork* effectLocal twice, or three times on success.
 /// Arguments must have no side effects. Captures only the package texture copier,
 /// forms one compound statement, and skips texture copying on allocation failure.
+// Keep the address conversion uniform across calls with different model symbols.
+#ifdef PC_PORT
+#define ACTOR_207200_CREEPING_STRANGER_BURST_MODEL(source) ((TmdSource*)(source))
+#else
+#define ACTOR_207200_CREEPING_STRANGER_BURST_MODEL(source) (source)
+#endif
 #define ACTOR_207200_CREEPING_STRANGER_SPAWN_BURST_PART(modelSource, partIndex, sourceTask, effectLocal)                                                                  \
     {                                                                                                                                                                     \
-        gTaskBank8Descs[TASK_BANK8_BURST_MODEL_PART_SLOT].data.model = (modelSource);                                                                                     \
+        gTaskBank8Descs[TASK_BANK8_BURST_MODEL_PART_SLOT].data.model = ACTOR_207200_CREEPING_STRANGER_BURST_MODEL(modelSource);                                           \
         (effectLocal)                                                = effectSpawn(EFFECT_BURST_BODY_PART_BANK8, (sourceTask)->extra.tmd->coords + (partIndex), 0, NULL); \
         if ((effectLocal) != NULL) {                                                                                                                                      \
             _actor207200CreepingStrangerCopyBurstTextures((effectLocal)->task, (sourceTask));                                                                             \
@@ -1369,6 +1375,7 @@ static void _actor207200CreepingStrangerBurstRandomPart(Task* task)
     effectSpawn(EFFECT_030, task->extra.tmd->coords + ACTOR_207200_CREEPING_STRANGER_LEG_PART, ACTOR_207200_CREEPING_STRANGER_BURST_PARTICLE_SPEED, NULL);
 
 #undef ACTOR_207200_CREEPING_STRANGER_SPAWN_BURST_PART
+#undef ACTOR_207200_CREEPING_STRANGER_BURST_MODEL
 }
 
 /// Dispatches task states 0 spawn, 1 live and 2 death for the Creeping Stranger.

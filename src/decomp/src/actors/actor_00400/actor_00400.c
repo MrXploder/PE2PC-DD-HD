@@ -1294,7 +1294,11 @@ static void _actor00400InitCollisionBodies(Task* task)
     worldCollisionInitContacts(work->attackContacts, ARRAY_SIZE(work->attackContacts), 0);
     work->attackBody.flags &= (WORLD_COLLISION_BODY_FLAGS_MASK ^ WORLD_COLLISION_BODY_PAIR_ENABLED);
 
+#ifdef PC_PORT
+    ACTOR_00400_LINK_SPHERE(work->gridBody, &task->extra.tmd->coords[0], work->gridContacts,
+#else
     ACTOR_00400_LINK_SPHERE(work->gridBody, task->extra.tmd->coords, work->gridContacts,
+#endif
                             ACTOR_00400_COLLISION_BODY_KEY, ACTOR_00400_COLLISION_GRID_RADIUS, WORLD_COLLISION_LIST_ENEMY_BODIES);
     worldCollisionInitContacts(work->gridContacts, ARRAY_SIZE(work->gridContacts), 0);
     if (work->gridCollision != 0) {
