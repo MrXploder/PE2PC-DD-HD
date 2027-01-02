@@ -76,7 +76,11 @@ static void _generalStoreUnderpassTransitionTask(Task* task)
                 GENERAL_STORE_UNDERPASS_FADE.blend      = SCREEN_FADE_SUBTRACT;
                 GENERAL_STORE_UNDERPASS_FADE.phase      = SCREEN_FADE_RUNNING;
                 GENERAL_STORE_UNDERPASS_FADE.rampFrames = GENERAL_STORE_TRANSITION_FADE_FRAMES;
+#ifdef PC_PORT
+                taskSpawn(GENERAL_STORE_TRANSITION_FADE_TASK_BANK, GENERAL_STORE_TRANSITION_FADE_TASK_TYPE, 0, &(GENERAL_STORE_UNDERPASS_FADE));
+#else
                 taskSpawn(GENERAL_STORE_TRANSITION_FADE_TASK_BANK, GENERAL_STORE_TRANSITION_FADE_TASK_TYPE, 0, &GENERAL_STORE_UNDERPASS_FADE);
+#endif
                 task->state += 1;
                 return;
             }
