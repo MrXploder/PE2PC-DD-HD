@@ -7,20 +7,27 @@
 /// writable SVECTOR lvalue. Arguments are evaluated repeatedly. The caller
 /// supplies GLUTTON_THROW_LOCAL_Y_TURN in 4096 units per turn. No pointer is
 /// retained; invoke as a standalone statement. Undefined after the function.
+#ifdef PC_PORT
+#define GLUTTON_THROW_ESCORT_COORD(work) (&(work)->escorts[0]->task->extra.tmd->coords[1])
+#define GLUTTON_THROW_SPHERE_MATRIX(task) (&(task)->extra.coordBody->coord->coord)
+#else
+#define GLUTTON_THROW_ESCORT_COORD(work) &(work)->escorts[0]->task->extra.tmd->coords[1]
+#define GLUTTON_THROW_SPHERE_MATRIX(task) &(task)->extra.coordBody->coord->coord
+#endif
 #define GLUTTON_PLACE_THROWN_SPHERE(task, hostWork, launchPoint)                                                      \
     {                                                                                                                 \
-        _actorRenderAccumulateWorldRotation(&(hostWork)->escorts[0]->task->extra.tmd->coords[1],                      \
-                                            &(task)->extra.coordBody->coord->coord);                                  \
+        _actorRenderAccumulateWorldRotation(GLUTTON_THROW_ESCORT_COORD(hostWork),                                     \
+                                            GLUTTON_THROW_SPHERE_MATRIX(task));                                       \
                                                                                                                       \
         (launchPoint).vx = (launchPoint).vy = (launchPoint).vz = 0;                                                   \
-        _actorRenderTransformLocalPointToWorld(&(hostWork)->escorts[0]->task->extra.tmd->coords[1], &(launchPoint));  \
+        _actorRenderTransformLocalPointToWorld(GLUTTON_THROW_ESCORT_COORD(hostWork), &(launchPoint));                 \
                                                                                                                       \
         (task)->extra.coordBody->coord->coord.t[0]   = (launchPoint).vx;                                              \
         (task)->extra.coordBody->coord->coord.t[1]   = (launchPoint).vy;                                              \
         (task)->extra.coordBody->coord->coord.t[2]   = (launchPoint).vz;                                              \
         (task)->extra.coordBody->coord->composeStamp = GRAPHICS_COORD_DIRTY;                                          \
                                                                                                                       \
-        gfxRotMatrixY(&(task)->extra.coordBody->coord->coord, GLUTTON_THROW_LOCAL_Y_TURN, GRAPHICS_ROTATION_COMPOSE); \
+        gfxRotMatrixY(GLUTTON_THROW_SPHERE_MATRIX(task), GLUTTON_THROW_LOCAL_Y_TURN, GRAPHICS_ROTATION_COMPOSE);      \
         actorRenderComposeCoord((task)->extra.coordBody->coord);                                                      \
     }
 
@@ -73,6 +80,8 @@ static void _gluttonThrowSpawn(Enemy* enemy, Task* task)
 }
 
 #undef GLUTTON_PLACE_THROWN_SPHERE
+#undef GLUTTON_THROW_ESCORT_COORD
+#undef GLUTTON_THROW_SPHERE_MATRIX
 
 /// Composes the ground-plane coordinate beneath the thrown sphere.
 ///

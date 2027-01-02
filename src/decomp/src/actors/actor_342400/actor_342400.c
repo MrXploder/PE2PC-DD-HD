@@ -301,9 +301,14 @@ static void _actor342400WaveCullPair(Task* waveTask)
     /// Captures work, enemy, enemyTask, enemyCoord and request. The command
     /// dispatch consumes request synchronously. Use as a standalone statement;
     /// clearing the borrowed pointer does not destroy the enemy task.
+#ifdef PC_PORT
+#define ACTOR_342400_PAIR_ENEMY(member) (work->member)
+#else
+#define ACTOR_342400_PAIR_ENEMY(member) work->member
+#endif
 #define ACTOR_342400_WAVE_CULL_PAIR_ENEMY(enemyMember, goneBit)                                                           \
     if (work->enemyMember != NULL) {                                                                                      \
-        enemy      = work->enemyMember;                                                                                   \
+        enemy      = ACTOR_342400_PAIR_ENEMY(enemyMember);                                                                \
         enemyTask  = enemy->task;                                                                                         \
         enemyCoord = enemyTask->extra.tmd->coords;                                                                        \
         if (enemy->hp <= 0) {                                                                                             \
@@ -322,6 +327,7 @@ static void _actor342400WaveCullPair(Task* waveTask)
     ACTOR_342400_WAVE_CULL_PAIR_ENEMY(enemy0, OVERLAY_ENCOUNTER_PAIR_GONE_ENEMY0);
     ACTOR_342400_WAVE_CULL_PAIR_ENEMY(enemy1, OVERLAY_ENCOUNTER_PAIR_GONE_ENEMY1);
 #undef ACTOR_342400_WAVE_CULL_PAIR_ENEMY
+#undef ACTOR_342400_PAIR_ENEMY
 }
 
 /// Returns the number of live spawner rows in the incinerator encounter.

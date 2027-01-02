@@ -736,10 +736,15 @@ static void _actor405800InitCollision(Task* task)
     /// are evaluated once, with X/radius in part-local game units. Uses enemy
     /// attack entry zero; each arm pair intentionally clears its array twice.
     /// Use only inside a braced block. The caller must unlink before work expires.
+#ifdef PC_PORT
+#define ACTOR_405800_ARM_CONTACTS(member) ((WorldCollisionContact*)work->member)
+#else
+#define ACTOR_405800_ARM_CONTACTS(member) work->member
+#endif
 #define ACTOR_405800_INIT_ARM_ATTACK(bodyMember, partIndex, contactsMember, centreX, sphereRadius) \
     work->bodyMember.key              = damagePackEnemyAttackKey(task->spawnArg2.pointer, 0);      \
     work->bodyMember.coord            = &task->extra.tmd->coords[(partIndex)];                     \
-    work->bodyMember.context.contacts = work->contactsMember;                                      \
+    work->bodyMember.context.contacts = ACTOR_405800_ARM_CONTACTS(contactsMember);                 \
     work->bodyMember.pos.vx           = (centreX);                                                 \
     work->bodyMember.pos.vy           = 0;                                                         \
     work->bodyMember.pos.vz           = 0;                                                         \
@@ -754,6 +759,7 @@ static void _actor405800InitCollision(Task* task)
     ACTOR_405800_INIT_ARM_ATTACK(leftArmOuter, ACTOR_405800_PART_LEFT_ARM, leftArmContacts, ACTOR_405800_ARM_OUTER_X, ACTOR_405800_ARM_OUTER_RADIUS);
     ACTOR_405800_INIT_ARM_ATTACK(leftArmInner, ACTOR_405800_PART_LEFT_ARM, leftArmContacts, ACTOR_405800_ARM_INNER_X, ACTOR_405800_ARM_INNER_RADIUS);
 #undef ACTOR_405800_INIT_ARM_ATTACK
+#undef ACTOR_405800_ARM_CONTACTS
 }
 
 #include "../../shared/actor/limb_shadows_segment.inc.c"

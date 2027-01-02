@@ -744,12 +744,17 @@ static void _actor400600InitCollisionBodies(Task* task)
 /// array. Part and local-X expressions are evaluated once. Uses attack entry 0
 /// and radius 400 in part-local game units. Expands to a compound statement;
 /// use only as a standalone statement here. Undefined after the two calls.
+#ifdef PC_PORT
+#define ACTOR_400600_ARM_CONTACTS(member) ((WorldCollisionContact*)work->member)
+#else
+#define ACTOR_400600_ARM_CONTACTS(member) work->member
+#endif
 #define ACTOR_400600_INIT_ARM_ATTACK_SPHERE(body, contactArray, partIndex, centerX)                \
     {                                                                                              \
         enum { ACTOR_400600_ARM_ATTACK_RADIUS = 400 };                                             \
         work->body.key              = damagePackAttackKey(_gActor400600Attacks, 0);                \
         work->body.coord            = &task->extra.tmd->coords[(partIndex)];                       \
-        work->body.context.contacts = work->contactArray;                                          \
+        work->body.context.contacts = ACTOR_400600_ARM_CONTACTS(contactArray);                     \
         work->body.pos.vx           = (centerX);                                                   \
         work->body.pos.vy           = 0;                                                           \
         work->body.pos.vz           = 0;                                                           \
@@ -799,6 +804,7 @@ static void _actor400600InitCollisionBodies(Task* task)
     ACTOR_400600_INIT_ARM_ATTACK_SPHERE(rightArmBody, rightArmContacts, ACTOR_400600_ATTACK_PART_RIGHT_ARM, -ACTOR_400600_ARM_ATTACK_X);
     ACTOR_400600_INIT_ARM_ATTACK_SPHERE(leftArmBody, leftArmContacts, ACTOR_400600_ATTACK_PART_LEFT_ARM, ACTOR_400600_ARM_ATTACK_X);
 #undef ACTOR_400600_INIT_ARM_ATTACK_SPHERE
+#undef ACTOR_400600_ARM_CONTACTS
 }
 
 /// Copies a projected wall limb shadow into one subtractive textured GPU quad.
