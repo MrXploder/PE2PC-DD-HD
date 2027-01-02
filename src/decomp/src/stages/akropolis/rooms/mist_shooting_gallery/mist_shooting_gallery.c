@@ -1077,26 +1077,36 @@ static const _MistShootingGalleryModeTexts _gMistShootingGalleryModeDescriptions
 static void _mistShootingGalleryModeDataPanelTask(Task* task)
 {
     UiObject* object = task->spawnArg2.pointer;
+#if defined(PC_PORT) && defined(PC_ADDR32)
+    // These labels are local to the draw call. Keep their bytes inline instead
+    // of storing native literal addresses in the original four-byte fields.
+    typedef struct {
+        s32  level;
+        char name[sizeof("VERY STRONG")];
+    } _MistShootingGalleryPanelRating;
+#else
+#define _MistShootingGalleryPanelRating _MistShootingGalleryRating
+#endif
     // Each DATA row's rating for every run mode, indexed by the save's gameMode.
-    _MistShootingGalleryRating missionLevels[4] = {
+    _MistShootingGalleryPanelRating missionLevels[4] = {
         { 2, "EASY" },
         { 3, "NORMAL" },
         { 4, "HARD" },
         { 5, "VERY HARD" },
     };
-    _MistShootingGalleryRating conditions[4] = {
+    _MistShootingGalleryPanelRating conditions[4] = {
         { 5, "GOOD" },
         { 5, "GOOD" },
         { 4, "EXHAUSTED" },
         { 1, "SICK" },
     };
-    _MistShootingGalleryRating enemyLevels[4] = {
+    _MistShootingGalleryPanelRating enemyLevels[4] = {
         { 2, "EASY" },
         { 4, "STRONG" },
         { 3, "NORMAL" },
         { 5, "VERY STRONG" },
     };
-    _MistShootingGalleryRating supplyLevels[4] = {
+    _MistShootingGalleryPanelRating supplyLevels[4] = {
         { 4, "RICH" },
         { 3, "NORMAL" },
         { 1, "VERY POOR" },
@@ -1120,7 +1130,7 @@ static void _mistShootingGalleryModeDataPanelTask(Task* task)
     TextDrawReq                       enemyRatingText;
     TextDrawReq                       supplyCaption;
     TextDrawReq                       supplyRatingText;
-    const _MistShootingGalleryRating* rating;
+    const _MistShootingGalleryPanelRating* rating;
     s32                               contentLeft;
     s32                               contentTop;
     s32                               captionX;
@@ -1179,6 +1189,7 @@ static void _mistShootingGalleryModeDataPanelTask(Task* task)
     supplyCaption.y = (s16)(object->panel.contentOriginY.unsignedValue - 6) + rowY;
     DRAW_MODE_RATING(supplyCaption, supplyRatingText, supplyLevels, (const u8*)_gMistShootingGallerySupplyLevelCaption);
 #undef DRAW_MODE_RATING
+#undef _MistShootingGalleryPanelRating
 }
 /// Runs carryover-mode selection and commits its previewed EXP/BP conversion.
 static void _mistShootingGalleryCarryoverModeSessionTask(Task* task)
