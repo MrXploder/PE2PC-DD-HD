@@ -4,7 +4,8 @@ from pathlib import Path
 from unittest.mock import patch
 from subprocess import CompletedProcess
 
-from addr32_report import inventory
+import pclink
+from addr32_report import inventory, validate_tables
 from gen_units import unit_pairs
 from gen_port_headers import Translator
 
@@ -39,3 +40,96 @@ class Inventory(unittest.TestCase):
         self.assertEqual(rows[1]["missing_static"], ["other"])
         self.assertIsNone(rows[-1]["missing_static"])
         self.assertEqual(run.call_count, 3)
+
+
+class NativeTables(unittest.TestCase):
+    def setUp(self):
+        self.address = 0x8017D5D0
+        self.rows = [
+            dict(image=image, object=obj, compiled=True, missing_static=[], layout_errors=[],
+                 static_functions=["callback"] if signature else [],
+                 functions=[dict(name="callback", address=self.address, signature=signature)] if signature else [])
+            for image, obj, signature in (
+                ("main", "empty", None), ("main", "first", "i32_p"), ("other", "first", "v_u32"),
+                ("data", "empty", None))
+        ]
+        self.pairs = [({"object": row["object"]}, row["image"]) for row in self.rows]
+        self.snapshot = {
+            image: (self.address, 0x40, 0x20, 0, 0, pclink.thunks_digest(addresses), 0, 0, 0)
+            for image, addresses in (("main", [self.address]), ("other", [self.address]), ("data", []))
+        }
+        self.enterContext(patch("pclink.snapshot_fingerprints", return_value=self.snapshot))
+
+    def check_failure(self, image, reason):
+        results, signatures, defects = validate_tables(self.rows, self.pairs)
+        self.assertEqual(results, [])
+        self.assertEqual(signatures, {})
+        self.assertIn(reason, "\n".join(defects[image]))
+
+    def test_same_address_in_distinct_images_and_empty_table(self):
+        results, signatures, defects = validate_tables(self.rows, self.pairs)
+        self.assertEqual(defects, {})
+        self.assertEqual(signatures, {("main", self.address): "i32_p", ("other", self.address): "v_u32"})
+        self.assertEqual(pclink.image_thunks(results), {
+            "main": [(self.address, "pcfn_main_8017D5D0_callback")],
+            "other": [(self.address, "pcfn_other_8017D5D0_callback")],
+            "data": [],
+        })
+
+    def test_missing_pair_even_when_addresses_match(self):
+        self.rows.pop(0)
+        self.check_failure("main", "empty: missing pair")
+
+    def test_expected_pairs_must_cover_snapshot(self):
+        self.rows.pop()
+        self.pairs.pop()
+        self.check_failure("data", "image missing from expected pairs")
+        del self.snapshot["other"]
+        self.check_failure("other", "missing snapshot fingerprint")
+
+    def test_duplicate_and_unexpected_pairs(self):
+        self.rows.append(self.rows[0])
+        self.check_failure("main", "duplicate pair")
+        self.rows.pop()
+        self.pairs.append(self.pairs[0])
+        self.check_failure("main", "duplicate expected pair")
+        self.pairs.pop()
+        self.rows.append(dict(self.rows[0], object="extra"))
+        self.check_failure("main", "unexpected pair")
+
+    def test_incomplete_or_unchecked_build(self):
+        row = self.rows[0]
+        for key, value, reason in (
+            ("compiled", False, "compilation incomplete"),
+            ("generation_error", "failed", "compilation incomplete"),
+            ("compile_error", "failed", "compilation incomplete"),
+            ("layout_errors", None, "unchecked layout"),
+            ("layout_errors", ["offset changed"], "layout mismatch"),
+            ("missing_static", None, "unchecked statics"),
+            ("missing_static", ["missing"], "missing or unchecked statics"),
+            ("static_functions", ["missing"], "missing static entry"),
+        ):
+            with self.subTest(key=key, value=value), patch.dict(row, {key: value}):
+                self.check_failure("main", reason)
+
+    def test_duplicate_address_before_deduplication(self):
+        self.rows[0]["functions"].append(self.rows[1]["functions"][0])
+        self.check_failure("main", "duplicate address 0x8017D5D0")
+
+    def test_address_alignment_range_and_fingerprint(self):
+        function = self.rows[1]["functions"][0]
+        for offset in (-4, 1, 0x40):
+            with self.subTest(offset=offset):
+                function["address"] = self.address + offset
+                self.check_failure("main", "invalid address")
+        function["address"] = self.address + 4
+        self.check_failure("main", "fingerprint mismatch")
+
+    def test_signature_must_match_addr32_types(self):
+        function = self.rows[1]["functions"][0]
+        for signature in (None, "", "p_v", "i32__p", "i32_i24", "v_float", "v_p\n", "i32_"):
+            with self.subTest(signature=signature):
+                function["signature"] = signature
+                self.check_failure("main", "invalid signature")
+        function["signature"] = "v_u8_i16_u32_i64_f_d_p"
+        self.assertEqual(validate_tables(self.rows, self.pairs)[2], {})
