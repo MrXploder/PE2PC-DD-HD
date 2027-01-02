@@ -109,7 +109,7 @@ STATIC_ASSERT_SIZEOF(_Actor342100BlazeWork, 0x44);
         (requestValue).blend                = ANIMATION_BLEND_INTERPOLATE;                                             \
         (requestValue).blendFrames          = (blendFramesValue);                                                      \
         (requestValue).enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                       \
-        TASK_MESSAGE_DISPATCH_POINTER((workValue)->playerTask, ANIMATION_MESSAGE_PLAY, &(requestValue), 0);            \
+        TASK_MESSAGE_BORROW_FIRST((workValue)->playerTask, ANIMATION_MESSAGE_PLAY, &(requestValue), 0);            \
     }
 
 static s32 _actor342100HandleBlazeFadeState(Task* receiver, s32 unusedMessageId, s32 fadeState, s32 unusedSecondArg);
@@ -554,7 +554,7 @@ static inline void _actor342100CopyBlazeAnimationSets(Task* controller)
     }
     bankCopyRequest.sets  = _gActor342100BlazeAnimationSets;
     bankCopyRequest.count = setCount & ACTOR_342100_BLAZE_EXTENSION_COUNT_MASK;
-    TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &bankCopyRequest, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &bankCopyRequest, 0);
 }
 
 /// Starts the player's blaze scene and reports completion after its event script ends.

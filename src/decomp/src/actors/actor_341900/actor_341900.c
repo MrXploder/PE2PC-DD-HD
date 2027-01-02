@@ -877,7 +877,7 @@ static void _actor341900UpdatePlayerAction(Task* eventTask)
         case ACTOR_341900_PLAYER_ACTION_PLACE_AT_START:
             TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_PLACE, &_gActor341900PlayerStartPlacement, 0);
             ACTOR_341900_BUILD_WEAPON_PLAY_REQUEST(request, PLAYER_ANIMATION_IDLE);
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
             break;
         case ACTOR_341900_PLAYER_ACTION_WALK_TO_MARK:
             TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_MOVE_TO, &_gActor341900PlayerWalkTarget, 0);
@@ -891,7 +891,7 @@ static void _actor341900UpdatePlayerAction(Task* eventTask)
                 request.blend                = ANIMATION_BLEND_RESET;
                 request.blendFrames          = 0;
                 request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(actionWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+                TASK_MESSAGE_BORROW_FIRST(actionWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
             }
             break;
         case ACTOR_341900_PLAYER_ACTION_EVENT_CLIP_1:
@@ -902,12 +902,12 @@ static void _actor341900UpdatePlayerAction(Task* eventTask)
                 request.blend                = ANIMATION_BLEND_INTERPOLATE;
                 request.blendFrames          = ACTOR_341900_PLAYER_BLEND_FRAMES;
                 request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(actionWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+                TASK_MESSAGE_BORROW_FIRST(actionWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
             }
             break;
         case ACTOR_341900_PLAYER_ACTION_WEAPON_CLIP_9:
             ACTOR_341900_BUILD_WEAPON_PLAY_REQUEST(request, PLAYER_ANIMATION_AIM_IDLE);
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
             TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_PLACE, &_gActor341900PlayerWeaponClip9Placement, 0);
             break;
         case ACTOR_341900_PLAYER_ACTION_PLACE_AT_END:
@@ -1365,7 +1365,7 @@ static void _actor341900FinishSkippedScene(void)
     work = _gActor341900EventTask->work;
     ACTOR_341900_BUILD_END_WEAPON_PLAY_REQUEST(request);
 #undef ACTOR_341900_BUILD_END_WEAPON_PLAY_REQUEST
-    TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_PLAY, &request, 0);
     TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_PLACE, &_gActor341900PlayerEndPlacement, 0);
     cdCmdCancelScene();
 }

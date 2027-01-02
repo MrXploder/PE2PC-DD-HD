@@ -505,7 +505,7 @@ static inline void _dryfieldBreezewayPlayPlayerAnimation(u16 animationId, u16 bl
     request.blend                = blend;
     request.blendFrames          = blendFrames;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Consumes the opening script's pending actor-staging or player-animation request.

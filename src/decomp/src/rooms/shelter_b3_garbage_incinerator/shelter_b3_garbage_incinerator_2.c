@@ -944,13 +944,13 @@ static void _shelterB3GarbageIncineratorExitEncounterTask(Task* task)
                     request.blend                = ANIMATION_BLEND_RESET;
                     request.blendFrames          = 0;
                     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+                    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
                 } else {
                     SHELTER_B3_GARBAGE_INCINERATOR_PREPARE_EXIT_INTRO(request, requestPointer, weaponId, bankIndex);
                     requestPointer->blend        = ANIMATION_BLEND_INTERPOLATE;
                     requestPointer->blendFrames  = SHELTER_B3_GARBAGE_INCINERATOR_EXIT_BLEND_FRAMES;
                     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+                    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
                 }
                 task->killCountdown = 0;
                 task->state++;
@@ -1280,7 +1280,7 @@ static inline void _shelterB3GarbageIncineratorPlayBlazeAnimation(Task* controll
     request.blend                = ANIMATION_BLEND_INTERPOLATE;
     request.blendFrames          = blendFrames;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Polls the burn scene's player animation and starts its configured successor.
@@ -1337,7 +1337,7 @@ static inline void _shelterB3GarbageIncineratorInstallBlazeClips(Task* task)
     }
     bankRequest.sets  = _gShelterB3GarbageIncineratorBlazeAnimationSets;
     bankRequest.count = extensionCount & SHELTER_B3_GARBAGE_INCINERATOR_BLAZE_CLIP_COUNT_MASK;
-    TASK_MESSAGE_DISPATCH_POINTER(clipWork->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &bankRequest, 0);
+    TASK_MESSAGE_BORROW_FIRST(clipWork->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &bankRequest, 0);
 }
 
 /// Starts the scripted burn scene and polls it through completion.

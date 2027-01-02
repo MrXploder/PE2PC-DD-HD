@@ -923,7 +923,7 @@ static void _dryfieldGasStationExecuteCutsceneCommand(Task* task)
         payload.animation.blend                = (blendMode);                                                            \
         payload.animation.blendFrames          = (duration);                                                             \
         payload.animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                      \
-        TASK_MESSAGE_DISPATCH_POINTER(animationWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &payload.animation, 0); \
+        TASK_MESSAGE_BORROW_FIRST(animationWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &payload.animation, 0); \
     }
 
     work = task->work;
@@ -1031,7 +1031,7 @@ static inline void _dryfieldGasStationInstallInitialPlayerAnimation(Task* task)
         animationRequest.blend                = ANIMATION_BLEND_RESET;
         animationRequest.blendFrames          = 0;
         animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(currentWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0);
+        TASK_MESSAGE_BORROW_FIRST(currentWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0);
     }
 }
 

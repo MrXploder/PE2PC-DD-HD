@@ -4494,7 +4494,7 @@ static s32 _actor560800AdvancePlayerAnimChain(Task* task)
         (request).blend                = ANIMATION_BLEND_INTERPOLATE;                                     \
         (request).blendFrames          = ACTOR_560800_ANIMATION_BLEND_FRAMES;                             \
         (request).enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;                                \
-        TASK_MESSAGE_DISPATCH_POINTER((work)->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(request), 0); \
+        TASK_MESSAGE_BORROW_FIRST((work)->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(request), 0); \
         (work)->playerAnimHold = 0;                                                                       \
     }
 
@@ -5170,7 +5170,7 @@ static inline void _actor560800RestartPlayerAnimation(Task* task, u16 animationI
         request.blend                = ANIMATION_BLEND_RESET;
         request.blendFrames          = 0;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
         work->playerAnimHold = 0;
     }
 }
@@ -5194,7 +5194,7 @@ static inline void _actor560800BlendPlayerAnimation(Task* task, u16 animationId,
         request.blend                = ANIMATION_BLEND_INTERPOLATE;
         request.blendFrames          = blendFrames;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
         work->playerAnimHold = 0;
     }
 }
@@ -5216,7 +5216,7 @@ static inline void _actor560800RestartPlayerWeaponAnimation(s16 animationId)
     request.blend                = ANIMATION_BLEND_RESET;
     request.blendFrames          = 0;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Blends the player into an equipped-weapon clip over ten frames.
@@ -5236,7 +5236,7 @@ static inline void _actor560800BlendPlayerWeaponAnimation(s32 animationId)
     request.blend                = ANIMATION_BLEND_INTERPOLATE;
     request.blendFrames          = ACTOR_560800_ANIMATION_BLEND_FRAMES;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Spawns four held ground decals farther from the player root.
@@ -5999,7 +5999,7 @@ static void _actor560800CutsceneTask(Task* task)
                 request.blend                = ANIMATION_BLEND_RESET;
                 request.blendFrames          = 0;
                 request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
                 taskRequestKill(task, 0);
                 return;
             }

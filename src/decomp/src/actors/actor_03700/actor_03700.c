@@ -219,7 +219,7 @@ enum {
         (request)->blend                = ANIMATION_BLEND_RESET;                                       \
         (request)->blendFrames          = 0;                                                           \
         (request)->enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;                            \
-        TASK_MESSAGE_DISPATCH_POINTER((playerTask), ANIMATION_MESSAGE_INSTALL_AND_PLAY, (request), 0); \
+        TASK_MESSAGE_BORROW_FIRST((playerTask), ANIMATION_MESSAGE_INSTALL_AND_PLAY, (request), 0); \
     }
 
 static inline void _actor03700ApplyBobStep(Task* task, s32 row, s32 period);

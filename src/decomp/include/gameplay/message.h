@@ -637,7 +637,13 @@ static inline s32 TASK_MESSAGE_BORROW_BOTH(Task* receiver, s32 messageId, const 
 {
     return pcDispatchMessage(receiver, messageId, 0, 0, first, second, 3);
 }
+
+static inline s32 TASK_MESSAGE_BORROW_REPLY(Task* receiver, s32 messageId, s32 key, Task** reply)
+{
+    return pcDispatchMessage(receiver, messageId, key, 0, NULL, reply, 2);
+}
 #else
+#define TASK_MESSAGE_BORROW_REPLY TASK_MESSAGE_DISPATCH_SECOND_POINTER
 #define TASK_MESSAGE_BORROW_FIRST TASK_MESSAGE_DISPATCH_POINTER
 #define TASK_MESSAGE_BORROW_BOTH TASK_MESSAGE_DISPATCH_POINTERS
 #endif

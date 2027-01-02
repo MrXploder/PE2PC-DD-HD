@@ -376,7 +376,7 @@ static void _actor120500RunPlayerRequest(Task* task)
         request.blend                = ANIMATION_BLEND_RESET;                                         \
         request.blendFrames          = 0;                                                             \
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                             \
-        TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);         \
+        TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);         \
     }
     enum {
         ACTOR_120500_FIRST_ANIMATION              = 0,
@@ -572,7 +572,7 @@ static inline void _actor120500BlendPlayerWeaponPose(void)
     request.blend                = ANIMATION_BLEND_INTERPOLATE;
     request.blendFrames          = ACTOR_120500_WEAPON_BLEND_FRAMES;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Runs the motel room 6 body, player choreography and movie/fade requests.
@@ -756,7 +756,7 @@ static void _actor120500SkipScene(void)
             (playRequest).blend                = ANIMATION_BLEND_RESET;                                                     \
             (playRequest).blendFrames          = 0;                                                                         \
             (playRequest).enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;                                          \
-            TASK_MESSAGE_DISPATCH_POINTER((playerWork)->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(playRequest), 0); \
+            TASK_MESSAGE_BORROW_FIRST((playerWork)->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(playRequest), 0); \
         }                                                                                                                   \
     }
 

@@ -688,7 +688,7 @@ static inline void _dryfieldWarehouseRestoreSkippedPlayer(_DryfieldWarehouseCuts
     animationRequest.blend                = ANIMATION_BLEND_RESET;
     animationRequest.blendFrames          = 0;
     animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
     TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_PLACE, &_gDryfieldWarehouseClosingPlayerTransform, 0);
 }
 
@@ -798,7 +798,7 @@ static void _dryfieldWarehouseExecuteCutsceneCommand(Task* task)
         (animationRequest).blendFrames          = 0;                                                                                    \
         (animationRequest).enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;                                                     \
                                                                                                                                         \
-        TASK_MESSAGE_DISPATCH_POINTER((cutsceneWork)->player, ANIMATION_MESSAGE_PLAY, &(animationRequest), 0);                          \
+        TASK_MESSAGE_BORROW_FIRST((cutsceneWork)->player, ANIMATION_MESSAGE_PLAY, &(animationRequest), 0);                          \
         TASK_MESSAGE_DISPATCH_POINTER((cutsceneWork)->player, GAME_ACTOR_MESSAGE_PLACE, &_gDryfieldWarehouseClosingPlayerTransform, 0); \
     }
 
@@ -820,7 +820,7 @@ static void _dryfieldWarehouseExecuteCutsceneCommand(Task* task)
                         scratch.animation.blend                = ANIMATION_BLEND_RESET;
                         scratch.animation.blendFrames          = 0;
                         scratch.animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                        TASK_MESSAGE_DISPATCH_POINTER(animationWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &scratch.animation, 0);
+                        TASK_MESSAGE_BORROW_FIRST(animationWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &scratch.animation, 0);
                     }
                     TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_PLACE, &_gDryfieldWarehouseCutscenePlayerTransform, 0);
                     work->commandFrames = 0;
@@ -965,7 +965,7 @@ static void _dryfieldWarehouseCutsceneTask(Task* task)
         animationRequest.blend                = ANIMATION_BLEND_RESET;                                                       \
         animationRequest.blendFrames          = 0;                                                                           \
         animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                           \
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0); \
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0); \
     }
 
     switch (task->state) {

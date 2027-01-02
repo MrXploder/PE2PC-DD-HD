@@ -142,7 +142,7 @@ static void _akropolisObservatoryScriptedBattleTask(Task* task)
                 playbackRequest.blend                = ANIMATION_BLEND_RESET;
                 playbackRequest.blendFrames          = 0;
                 playbackRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(sceneWork->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playbackRequest, 0);
+                TASK_MESSAGE_BORROW_FIRST(sceneWork->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playbackRequest, 0);
             }
             gSceneCombatState.actor03700Wave = HOLD_ENTRANCE;
             /* fallthrough */
@@ -166,7 +166,7 @@ static void _akropolisObservatoryScriptedBattleTask(Task* task)
             playbackRequest.blend                = ANIMATION_BLEND_RESET;
             playbackRequest.blendFrames          = 0;
             playbackRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(sceneWork->playerTask, ANIMATION_MESSAGE_PLAY, &playbackRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(sceneWork->playerTask, ANIMATION_MESSAGE_PLAY, &playbackRequest, 0);
             gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.location.roomState = FIELD_ROOM;
             gGameSession->location.roomState                            = FIELD_ROOM;
             gGameSession->roomObjsDirty                                 = 1;

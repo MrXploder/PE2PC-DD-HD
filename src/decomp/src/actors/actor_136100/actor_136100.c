@@ -838,7 +838,7 @@ static s32 _actor136100AdvancePlayerAnimation(Task* task)
                 request.blend                = ANIMATION_BLEND_INTERPOLATE;
                 request.blendFrames          = ACTOR_136100_ANIMATION_BLEND_FRAMES;
                 request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(requestWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
+                TASK_MESSAGE_BORROW_FIRST(requestWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
             }
         }
         return 1;
@@ -1057,7 +1057,7 @@ static void _actor136100RifleTask(Task* task)
         (request).blend                = (blendMode);                                                        \
         (request).blendFrames          = (blendDuration);                                                    \
         (request).enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                  \
-        TASK_MESSAGE_DISPATCH_POINTER(animationWork->playerTask, ANIMATION_MESSAGE_PLAY, &(request), 0);     \
+        TASK_MESSAGE_BORROW_FIRST(animationWork->playerTask, ANIMATION_MESSAGE_PLAY, &(request), 0);     \
     }
 
 /// Places the player at a scene entrance and starts its scripted walk.
@@ -1221,7 +1221,7 @@ static void _actor136100UpdateAfterBurnerBodyRequest(Task* task)
             (record).blend                = (blendChoice);                                                            \
             (record).blendFrames          = (frames);                                                                 \
             (record).enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                        \
-            TASK_MESSAGE_DISPATCH_POINTER(animWork->companionTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(record), 0); \
+            TASK_MESSAGE_BORROW_FIRST(animWork->companionTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(record), 0); \
         }                                                                                                             \
     }
 
@@ -1329,7 +1329,7 @@ static inline void _actor136100PlayCompanionAnimation(Task* task, u16 setIndex, 
         request.blend                = blendChoice;
         request.blendFrames          = blendFrames;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->companionTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->companionTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
     }
 }
 
@@ -1627,7 +1627,7 @@ static void _actor136100ResetAfterBurnerScene(void)
     request.blend                = ANIMATION_BLEND_RESET;
     request.blendFrames          = 0;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(requestWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(requestWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Restores the performers' starting placement before the Burner encounter.
@@ -1669,7 +1669,7 @@ static void _actor136100ResetBeforeBurnerScene(s32 resetHeadRotation)
     request.blend                = ANIMATION_BLEND_RESET;
     request.blendFrames          = 0;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(requestWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(requestWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
 
     TASK_MESSAGE_DISPATCH_POINTER(work->companionTask, GAME_ACTOR_MESSAGE_PLACE, &_gActor136100BeforeBurnerCompanionRestPlacement, 0);
 
@@ -1821,7 +1821,7 @@ static inline s16 _actor136100ReadOpeningSceneCue(u16* triggerControl, u8* scene
             (record).blend                = ANIMATION_BLEND_RESET;                                                    \
             (record).blendFrames          = 0;                                                                        \
             (record).enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                        \
-            TASK_MESSAGE_DISPATCH_POINTER(animWork->companionTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(record), 0); \
+            TASK_MESSAGE_BORROW_FIRST(animWork->companionTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(record), 0); \
         }                                                                                                             \
     }
 
@@ -1844,7 +1844,7 @@ static inline s16 _actor136100ReadOpeningSceneCue(u16* triggerControl, u8* scene
         }                                                                                                        \
         (record).sets  = &_gActor136100PlayerSceneAnimationSets[0];                                              \
         (record).count = setCount;                                                                               \
-        TASK_MESSAGE_DISPATCH_POINTER(msgWork->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &(record), 0); \
+        TASK_MESSAGE_BORROW_FIRST(msgWork->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &(record), 0); \
     }
 
 /// Refreshes body lighting at the composed translation of model part 1.
@@ -2106,7 +2106,7 @@ static void _actor136100ResetPlayerWeaponAnimation(void)
     request.blend                = ANIMATION_BLEND_RESET;
     request.blendFrames          = 0;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Shows the receiving model for a nonzero first payload and hides it for zero.
@@ -2297,5 +2297,5 @@ static void _actor136100CopyPlayerSceneAnimations(Task* task)
     }
     request.sets  = &_gActor136100PlayerSceneAnimationSets[0];
     request.count = setCount;
-    TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &request, 0);
 }

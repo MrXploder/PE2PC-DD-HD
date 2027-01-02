@@ -2719,7 +2719,7 @@ static void _actor444000EventPerformPlayerAction(Task* task)
             animationRequest.blend                = ANIMATION_BLEND_INTERPOLATE;                                       \
             animationRequest.blendFrames          = ACTOR_444000_EVENT_BLEND_FRAMES;                                   \
             animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                 \
-            TASK_MESSAGE_DISPATCH_POINTER(reloaded->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0); \
+            TASK_MESSAGE_BORROW_FIRST(reloaded->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0); \
         }                                                                                                              \
     }
 
@@ -2739,7 +2739,7 @@ static void _actor444000EventPerformPlayerAction(Task* task)
             animationRequest.blend                = ANIMATION_BLEND_INTERPOLATE;
             animationRequest.blendFrames          = ACTOR_444000_EVENT_BLEND_FRAMES;
             animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
             break;
         case ACTOR_444000_PLAYER_ACTION_EVENT_CLIP_3:
             if (work->player != NULL) {
@@ -2748,7 +2748,7 @@ static void _actor444000EventPerformPlayerAction(Task* task)
                 animationRequest.blend                = ANIMATION_BLEND_RESET;
                 animationRequest.blendFrames          = 0;
                 animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0);
+                TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0);
             }
             // The alert sounds once, whether this request or the script's own callback reaches it first.
             _actor444000EventEnsureAlert();

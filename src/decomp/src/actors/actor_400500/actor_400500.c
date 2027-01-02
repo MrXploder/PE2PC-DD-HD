@@ -2481,12 +2481,12 @@ static void _actor400500TickCombatTask(Task* task)
             if (work->grabLanded != 0) {
                 playerAnimation.animationId = ACTOR_400500_PLAYER_ANIM_FATAL;
                 work->grabStep              = ACTOR_400500_GRAB_STEP_FATAL;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &playerAnimation, 0);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &playerAnimation, 0);
             } else {
                 // Followup step 2 also supplies player release clip 2.
                 playerAnimation.animationId = grabStep;
                 work->grabStep              = ACTOR_400500_GRAB_STEP_RELEASE;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerAnimation, 0);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerAnimation, 0);
             }
             break;
         case ACTOR_400500_GRAB_STEP_RELEASE:
@@ -3536,7 +3536,7 @@ static void _actor400500TickGrab(Task* task)
                 playerAnimation.blend                = ANIMATION_BLEND_RESET;
                 playerAnimation.blendFrames          = 0;
                 playerAnimation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerAnimation, 0);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerAnimation, 0);
                 work->grabStep          = ACTOR_400500_GRAB_STEP_CAUGHT;
                 gAttachmentState.flags |= ATTACHMENT_FLAG_EVENT_LOCK;
                 work->playerCaught      = 1;

@@ -3274,7 +3274,7 @@ static void _shelterB3DumpingHoleDebrisEventHandlePlayerCommand(Task* directorTa
         (animationRequest)->blend                = (blendMode);                                                                       \
         (animationRequest)->blendFrames          = (blendFrameCount);                                                                 \
         (animationRequest)->enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                                 \
-        TASK_MESSAGE_DISPATCH_POINTER(animationWork->player, ANIMATION_MESSAGE_PLAY, (animationRequest), 0);                          \
+        TASK_MESSAGE_BORROW_FIRST(animationWork->player, ANIMATION_MESSAGE_PLAY, (animationRequest), 0);                          \
     }
 
     if (work->player != NULL) {
@@ -3593,7 +3593,7 @@ static void _shelterB3DumpingHoleDebrisEventTask(Task* directorTask)
             }
             bankCopyRequest.sets  = gShelterB3DumpingHoleDebrisPlayerAnimationSets;
             bankCopyRequest.count = extensionCount & 0xFFFF;
-            TASK_MESSAGE_DISPATCH_POINTER(animationWork->player, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &bankCopyRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(animationWork->player, ANIMATION_MESSAGE_COPY_BANK_EXTENSION, &bankCopyRequest, 0);
             weaponId                       = gPlayerStatus.weapon;
             animationRequest               = &animation;
             animation.source.index         = PLAYER_ACTOR_SCENE_WEAPON_BANK(weaponId);
@@ -3601,7 +3601,7 @@ static void _shelterB3DumpingHoleDebrisEventTask(Task* directorTask)
             animationRequest->blend        = ANIMATION_BLEND_INTERPOLATE;
             animationRequest->blendFrames  = SHELTER_B3_DUMPING_HOLE_DEBRIS_EVENT_BLEND_FRAMES;
             animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animation, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animation, 0);
             directorTask->state++;
             break;
         case SHELTER_B3_DUMPING_HOLE_DEBRIS_EVENT_START_SCRIPT:
@@ -3840,7 +3840,7 @@ static void _shelterB3DumpingHoleDebrisEventSkip(void)
     }
     SHELTER_B3_DUMPING_HOLE_BUILD_PLAYER_RESET_ANIMATION_REQUEST(&animation, SHELTER_B3_DUMPING_HOLE_DEBRIS_PLAYER_RESTORE_CLIP);
 #undef SHELTER_B3_DUMPING_HOLE_BUILD_PLAYER_RESET_ANIMATION_REQUEST
-    TASK_MESSAGE_DISPATCH_POINTER(animationWork->player, ANIMATION_MESSAGE_PLAY, &animation, 0);
+    TASK_MESSAGE_BORROW_FIRST(animationWork->player, ANIMATION_MESSAGE_PLAY, &animation, 0);
 
     // Effect tasks own their teardown and observe these signals on a later tick.
     work->debrisModelSignal  = SHELTER_B3_DUMPING_HOLE_DEBRIS_MODELS_REMOVE;
@@ -4115,7 +4115,7 @@ static void _shelterB3DumpingHoleCollapseEventHandleCommand(Task* task)
             scratch.animation.blend                = ANIMATION_BLEND_INTERPOLATE;
             scratch.animation.blendFrames          = SHELTER_B3_DUMPING_HOLE_COLLAPSE_BLEND_FRAMES;
             scratch.animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.animation, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.animation, 0);
             scratch.actorCommand.context.loc.stage = gGameSession->location.stage;
             scratch.actorCommand.context.loc.area  = gGameSession->location.area;
             scratch.actorCommand.command           = SHELTER_B3_DUMPING_HOLE_COLLAPSE_ACTOR_COMMAND_START;
@@ -4258,7 +4258,7 @@ static void _shelterB3DumpingHoleCollapseEventHandleCommand(Task* task)
             animationRequest->blend        = ANIMATION_BLEND_INTERPOLATE;
             animationRequest->blendFrames  = SHELTER_B3_DUMPING_HOLE_COLLAPSE_BLEND_FRAMES;
             animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animation, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animation, 0);
             if (work->framebufferBlend != NULL) {
                 taskCallExit(work->framebufferBlend);
                 work->framebufferBlend = NULL;
@@ -4349,7 +4349,7 @@ static void _shelterB3DumpingHoleCollapseEventSkip(void)
     animation.blend                = ANIMATION_BLEND_RESET;
     animation.blendFrames          = 0;
     animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animation, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animation, 0);
     cdCmdCancelScene();
 }
 
@@ -4405,7 +4405,7 @@ static void _shelterB3DumpingHoleCollapseEventTask(Task* task)
             scratch.animation.blend                = ANIMATION_BLEND_INTERPOLATE;
             scratch.animation.blendFrames          = SHELTER_B3_DUMPING_HOLE_COLLAPSE_EVENT_BLEND_FRAMES;
             scratch.animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.animation, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.animation, 0);
             task->state++;
             break;
         case SHELTER_B3_DUMPING_HOLE_COLLAPSE_EVENT_START_SCRIPT:

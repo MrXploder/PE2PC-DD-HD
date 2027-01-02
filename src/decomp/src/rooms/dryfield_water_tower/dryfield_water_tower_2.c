@@ -3125,7 +3125,7 @@ static void _dryfieldWaterTowerRestorePlayerWeaponAnimation(s32 blendFrames)
     request.blend                = durationFrames != 0 ? ANIMATION_BLEND_INTERPOLATE : ANIMATION_BLEND_RESET;
     request.blendFrames          = durationFrames;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 #include "../../shared/actor/actor_messages_place_ypr.inc.c"
@@ -3372,7 +3372,7 @@ static inline void _dryfieldWaterTowerStartActorSceneWeaponPose(void)
     animationRequest.blend                = ANIMATION_BLEND_INTERPOLATE;
     animationRequest.blendFrames          = DRYFIELD_WATER_TOWER_ACTOR_SCENE_WEAPON_BLEND_FRAMES;
     animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
 }
 
 /// Owns the first-action actor scene, its request work and the player's weapon pose.

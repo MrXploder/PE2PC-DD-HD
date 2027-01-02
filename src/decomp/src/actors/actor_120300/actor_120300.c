@@ -783,7 +783,7 @@ static inline void _actor120300BlendPlayerAnimation(Task* task, u16 animationId)
         request.blend                = ANIMATION_BLEND_INTERPOLATE;
         request.blendFrames          = ACTOR_120300_ANIMATION_BLEND_FRAMES;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
     }
 }
 
@@ -805,7 +805,7 @@ static inline void _actor120300ResetPlayerAnimation(Task* task, u16 animationId)
         request.blend                = ANIMATION_BLEND_RESET;
         request.blendFrames          = 0;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
     }
 }
 
@@ -862,7 +862,7 @@ static void _actor120300RunPlayerRequest(Task* task)
         request.blend                = (blendChoice);                                 \
         request.blendFrames          = (frames);                                      \
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;             \
-        TASK_MESSAGE_DISPATCH_POINTER((target), ANIMATION_MESSAGE_PLAY, &request, 0); \
+        TASK_MESSAGE_BORROW_FIRST((target), ANIMATION_MESSAGE_PLAY, &request, 0); \
     }
 
     enum {
@@ -1233,7 +1233,7 @@ static void _actor120300PrepareRoomPlay(s32 preservePlayer)
         playerAnimationRequest.blend                = ANIMATION_BLEND_RESET;
         playerAnimationRequest.blendFrames          = 0;
         playerAnimationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_PLAY, &playerAnimationRequest, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_PLAY, &playerAnimationRequest, 0);
         TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, GAME_ACTOR_MESSAGE_PLACE, &_gActor120300ScenePlacements[ACTOR_120300_PLACEMENT_PLAYER_ROOM_PLAY], 0);
         work->scale = ONE;
         cdCmdCancelScene();
@@ -1453,7 +1453,7 @@ static void _actor120300BodyTask(Task* task)
                     scratch.playerAnimationRequest.blend                = ANIMATION_BLEND_RESET;
                     scratch.playerAnimationRequest.blendFrames          = 0;
                     scratch.playerAnimationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.playerAnimationRequest, 0);
+                    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.playerAnimationRequest, 0);
                     gameFlagSetNibble(GAME_FLAG_02C, 1);
                     gameFlagSetNibble(GAME_FLAG_GARAGE_GARY_SCENE_SEEN, 1);
                     gameFlagSetPackedByte(EVENT_FLAG_CURRENT_OBJECTIVE, 0xB);

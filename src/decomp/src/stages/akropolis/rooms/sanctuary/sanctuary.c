@@ -588,7 +588,7 @@ static inline void _akropolisSanctuaryCutsceneInstallPlayerAnimation(Task* task)
         request.blend                = ANIMATION_BLEND_RESET;
         request.blendFrames          = CUTSCENE_ANIMATION_BLEND_FRAMES;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
     }
 }
 
@@ -670,7 +670,7 @@ static void _akropolisSanctuaryCutsceneTask(Task* task)
                 request.blendFrames          = WEAPON_BLEND_FRAMES;
                 request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
                 // Keep the reloaded work alias separate for the animation dispatch.
-                TASK_MESSAGE_DISPATCH_POINTER(animationWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
+                TASK_MESSAGE_BORROW_FIRST(animationWork->playerTask, ANIMATION_MESSAGE_PLAY, &request, 0);
                 sndEvtRequestScriptStart(AKROPOLIS_SANCTUARY_SOUND(AKROPOLIS_SANCTUARY_SOUND_RADIO_CHATTER), 0, 0);
                 evsStartScriptWithSkip(_gAkropolisSanctuaryDepartureScript, EVENT_SCRIPT_HUD_HIDE_RESTORE, _gAkropolisSanctuaryDepartureSkipScript);
                 task->state = task->state + 1;

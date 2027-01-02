@@ -209,7 +209,7 @@ void akropolisHelicopterLandingPadPrepareDepartureTask(Task* task)
             break;
         case DEPARTURE_START_LIFT:
             // Place in the lift's frame before attaching the player to its root.
-            TASK_MESSAGE_DISPATCH_SECOND_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_FIND_OTHER_CHILD, LIFT_CHILD, &liftTask);
+            TASK_MESSAGE_BORROW_REPLY(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_FIND_OTHER_CHILD, LIFT_CHILD, &liftTask);
             TASK_MESSAGE_DISPATCH_POINTER(liftTask, ACTOR_MESSAGE_PLAY_ANIMATION, &gAkropolisHelicopterLandingPadLiftRaiseRequest, 0);
             TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_PLACE, &gAkropolisHelicopterLandingPadLiftPlayerPlacement, 0);
             gAkropolisHelicopterLandingPadLiftPlayerAnimationRequest.animationId  = DEPARTURE_PLAYER_CLIP;

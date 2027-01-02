@@ -867,7 +867,7 @@ static void _actor342000UpdatePlayerAction(Task* eventTask)
         (requestRecord).blend                = (transitionMode);                                                                        \
         (requestRecord).blendFrames          = (durationFrames);                                                                        \
         (requestRecord).enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                                       \
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(requestRecord), 0); \
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(requestRecord), 0); \
     }
 
     enum {
@@ -936,7 +936,7 @@ static void _actor342000UpdatePlayerAction(Task* eventTask)
             animationRequest.blend                = ANIMATION_BLEND_RESET;
             animationRequest.blendFrames          = 0;
             animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
             break;
         }
         case ACTOR_342000_PLAYER_ACTION_EVENT_CLIP_2:
@@ -953,7 +953,7 @@ static void _actor342000UpdatePlayerAction(Task* eventTask)
             animationRequest.blend                = ANIMATION_BLEND_INTERPOLATE;
             animationRequest.blendFrames          = ACTOR_342000_PLAYER_BLEND_FRAMES;
             animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
             break;
         }
         case ACTOR_342000_PLAYER_ACTION_EVENT_CLIP_3:
@@ -1723,7 +1723,7 @@ static void _actor342000RestorePlayerAfterSkip(void)
     animationRequest.blend                = ANIMATION_BLEND_RESET;
     animationRequest.blendFrames          = 0;
     animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &animationRequest, 0);
     {
         _Actor342000EventWork* dispatchWork;
 

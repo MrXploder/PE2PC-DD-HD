@@ -622,7 +622,7 @@ static s32 _actor160900AdvancePlayerAnimChain(Task* task)
         (request).blend                = ANIMATION_BLEND_INTERPOLATE;                                     \
         (request).blendFrames          = ACTOR_160900_ANIM_BLEND_FRAMES;                                  \
         (request).enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;                                \
-        TASK_MESSAGE_DISPATCH_POINTER((work)->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(request), 0); \
+        TASK_MESSAGE_BORROW_FIRST((work)->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(request), 0); \
         (work)->playerAnimHold = 0;                                                                       \
     } while (0)
 
@@ -1107,7 +1107,7 @@ static inline void _actor160900BlendPlayerAnim(Task* task, u16 animationId)
         request.blend                = ANIMATION_BLEND_INTERPOLATE;
         request.blendFrames          = ACTOR_160900_ANIM_BLEND_FRAMES;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
         work->playerAnimHold = 0;
     }
 }
@@ -1131,7 +1131,7 @@ static inline void _actor160900ResetPlayerAnim(Task* task, u16 animationId)
         request.blend                = ANIMATION_BLEND_RESET;
         request.blendFrames          = 0;
         request.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-        TASK_MESSAGE_DISPATCH_POINTER(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(work->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
         work->playerAnimHold = 0;
     }
 }
@@ -1185,7 +1185,7 @@ static void _actor160900UpdatePlayerCue(Task* task)
             (request).blend                = ANIMATION_BLEND_RESET;                                              \
             (request).blendFrames          = 0;                                                                  \
             (request).enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;                                   \
-            TASK_MESSAGE_DISPATCH_POINTER((cueWork)->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(request), 0); \
+            TASK_MESSAGE_BORROW_FIRST((cueWork)->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(request), 0); \
             (cueWork)->playerAnimHold = 0;                                                                       \
         }                                                                                                        \
     } while (0)
@@ -1217,7 +1217,7 @@ static void _actor160900UpdatePlayerCue(Task* task)
                 message.animation.blendFrames          = 0;
                 message.animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
 
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &message.animation, 0);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &message.animation, 0);
                 TASK_MESSAGE_DISPATCH_POINTER(work->player, GAME_ACTOR_MESSAGE_PLACE, &_gActor160900PlayerWalkPlacement, 0);
                 message.destination.vx = -0x7D0;
                 message.destination.vy = 0;

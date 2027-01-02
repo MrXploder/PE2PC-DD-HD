@@ -1058,7 +1058,7 @@ static inline void _akropolisPlazaPlayPlayerAnimation(u16 animationId, u16 blend
     request.blend                = blend;
     request.blendFrames          = blendFrames;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Places the player at the model root's local translation, upright at the requested yaw.
@@ -1123,7 +1123,7 @@ static void _akropolisPlazaHelicopterWreckSceneTask(Task* task)
             animationRequest.blend                = ANIMATION_BLEND_RESET;
             animationRequest.blendFrames          = 0;
             animationRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(work->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &animationRequest, 0);
             task->state = task->state + 1;
             return;
         case WAIT_IDLE:

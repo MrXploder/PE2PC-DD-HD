@@ -6770,9 +6770,9 @@ static void _actor403100PlayPlayerAnimation(s16 animationId, s16 messageId)
     request.enableWorldCollision         = ANIMATION_WORLD_COLLISION_DISABLE;
     _gActor403100Work->playerAnimationId = (s8)animationId;
     if (messageId == ANIMATION_MESSAGE_REPLACE_AND_PLAY) {
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &request, 0);
     } else if (messageId == ANIMATION_MESSAGE_INSTALL_AND_PLAY) {
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &request, 0);
     }
 }
 /// Requests a jaw/head pitch kick for a damaged frame while both parts are at rest.
@@ -7298,7 +7298,7 @@ static void _actor403100BeginPlayerHitRecovery(void)
         request.blendFrames                                                          = ACTOR_403100_PLAYER_HIT_RECOVERY_BLEND_FRAMES;
         request.enableWorldCollision                                                 = ANIMATION_WORLD_COLLISION_DISABLE;
         request.animationId                                                          = ACTOR_403100_PLAYER_ANIMATION_HIT_RECOVERY;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &request, 0);
         _gActor403100Work->playerReactionStage = ACTOR_403100_PLAYER_REACTION_RECOVERING;
     }
 }

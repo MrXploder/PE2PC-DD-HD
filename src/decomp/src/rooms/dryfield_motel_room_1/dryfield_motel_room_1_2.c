@@ -1301,7 +1301,7 @@ static inline void _dryfieldMotelRoom1PlayPlayerAnimation(u16 animationId, u16 b
     request.blend                = blend;
     request.blendFrames          = blendFrames;
     request.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
 }
 
 /// Executes the motel encounter's pending actor, sound or player-turn action.

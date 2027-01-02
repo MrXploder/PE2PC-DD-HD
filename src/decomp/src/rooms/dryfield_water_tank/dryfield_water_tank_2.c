@@ -821,7 +821,7 @@ static inline void _dryfieldWaterTankRestoreWeaponStance(void)
     stance.blend                = ANIMATION_BLEND_RESET;
     stance.blendFrames          = 0;
     stance.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &stance, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &stance, 0);
 }
 
 /// Darkens the screen before the water-tank movie with a rising subtractive tile.
@@ -975,7 +975,7 @@ static void _dryfieldWaterTankMovieTask(Task* task)
             (animationRequest).blend                = (blendMode);                                                          \
             (animationRequest).blendFrames          = (blendFrameCount);                                                    \
             (animationRequest).enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;                                    \
-            TASK_MESSAGE_DISPATCH_POINTER(currentWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(animationRequest), 0); \
+            TASK_MESSAGE_BORROW_FIRST(currentWork->player, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &(animationRequest), 0); \
         }                                                                                                                   \
     }
 
@@ -1087,7 +1087,7 @@ static inline void _dryfieldWaterTankBlendPlayerWeaponStance(void)
     stance.blend                = ANIMATION_BLEND_INTERPOLATE;
     stance.blendFrames          = DRYFIELD_WATER_TANK_EVENT_STANCE_BLEND_FRAMES;
     stance.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &stance, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &stance, 0);
 }
 
 /// Runs the room's scripted player animation, fade and movie event.

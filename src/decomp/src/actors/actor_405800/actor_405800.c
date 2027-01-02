@@ -1473,7 +1473,7 @@ static void _actor405800TryStartPlayerHold(Task* task)
     holdAnimation.blendFrames          = 0;
     holdAnimation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
     holdAnimation.animationId          = ACTOR_405800_PLAYER_CLIP_HOLD;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &holdAnimation, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_REPLACE_AND_PLAY, &holdAnimation, 0);
     work->body.flags     &= (WORLD_COLLISION_BODY_FLAGS_MASK ^ WORLD_COLLISION_BODY_PAIR_ENABLED);
     work->gridBody.flags &= (WORLD_COLLISION_BODY_FLAGS_MASK ^ WORLD_COLLISION_BODY_GRID_ENABLED);
     _actor405800SetBlendRequest(task, ACTOR_405800_CLIP_HOLD, ANIMATION_RATE_ONE, 4);
@@ -1555,7 +1555,7 @@ static void _actor405800TickPlayerHoldBites(Task* task)
             releaseAnimation.blendFrames          = ACTOR_405800_HOLD_RELEASE_BLEND_TICKS;
             releaseAnimation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
             releaseAnimation.animationId          = ACTOR_405800_PLAYER_CLIP_RELEASE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &releaseAnimation, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_INSTALL_AND_PLAY, &releaseAnimation, 0);
         }
         _actor405800SetBlendRequest(task, ACTOR_405800_CLIP_HOLD_RELEASE, ANIMATION_RATE_ONE, ACTOR_405800_HOLD_RELEASE_BLEND_TICKS);
         work->moveAccel   = ACTOR_405800_RELEASE_HOP_ACCEL;

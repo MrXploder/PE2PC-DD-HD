@@ -1891,7 +1891,7 @@ static void _shelterB1PodAccessTunnelPostGantryDialogueTask(Task* task)
                 poseRequest.blend                = ANIMATION_BLEND_RESET;
                 poseRequest.blendFrames          = 0;
                 poseRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &poseRequest, 0);
+                TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &poseRequest, 0);
                 evsStartScript(_gShelterB1PodAccessTunnelPostGantryDialogueScript, EVENT_SCRIPT_HUD_HIDE_RESTORE);
                 task->state = task->state + 1;
             }

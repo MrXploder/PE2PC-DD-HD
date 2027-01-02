@@ -398,13 +398,13 @@ static void _evsExecuteInterpreterTask(Task* task)
                 if (work->command->operand0.value == GAME_TASK_SLOT_SCENE) {
                     recipientTask = gameGetTaskSlot(GAME_TASK_SLOT_SCENE);
                     if (work->command->operand1.value != EVENT_SCRIPT_MESSAGE_SELECT_SCENE_MANAGER) {
-                        TASK_MESSAGE_DISPATCH_SECOND_POINTER(recipientTask, SCENE_MESSAGE_FIND_PLACED_ACTOR,
+                        TASK_MESSAGE_BORROW_REPLY(recipientTask, SCENE_MESSAGE_FIND_PLACED_ACTOR,
                                                              (work->command->operand1.value << ENEMY_PLACE_INDEX_SHIFT) | (gGameSession->location.stage << ENEMY_PLACE_STAGE_SHIFT) | gGameSession->location.area,
                                                              &recipientTask);
                     }
                 } else if (work->command->operand0.value == EVENT_SCRIPT_MESSAGE_TARGET_OTHER_SCENE_CHILD) {
                     recipientTask = gameGetTaskSlot(GAME_TASK_SLOT_SCENE);
-                    TASK_MESSAGE_DISPATCH_SECOND_POINTER(recipientTask, SCENE_MESSAGE_FIND_OTHER_CHILD, work->command->operand1.value, &recipientTask);
+                    TASK_MESSAGE_BORROW_REPLY(recipientTask, SCENE_MESSAGE_FIND_OTHER_CHILD, work->command->operand1.value, &recipientTask);
                 } else {
                     recipientTask = gameGetTaskSlot(work->command->operand0.value);
                 }
@@ -872,7 +872,7 @@ Task* sceneFindPlacedActor(s32 placementIndex)
     Task* actorTask;
 
     placeKey = (placementIndex << ENEMY_PLACE_INDEX_SHIFT) | (gGameSession->location.stage << ENEMY_PLACE_STAGE_SHIFT) | gGameSession->location.area;
-    TASK_MESSAGE_DISPATCH_SECOND_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_FIND_PLACED_ACTOR, placeKey, &actorTask);
+    TASK_MESSAGE_BORROW_REPLY(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_FIND_PLACED_ACTOR, placeKey, &actorTask);
     return actorTask;
 }
 

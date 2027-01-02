@@ -394,7 +394,7 @@ void capUpdatePlaybackTask(Task* task)
                 if (gCapActionRequest.actionId >= (CAP_SEQUENCE_CHILD_ACTION_BASE + 1U)) {
                     sceneTask  = gameGetTaskSlot(GAME_TASK_SLOT_SCENE);
                     actionTask = sceneTask;
-                    TASK_MESSAGE_DISPATCH_SECOND_POINTER(sceneTask, SCENE_MESSAGE_FIND_OTHER_CHILD, gCapActionRequest.actionId - CAP_SEQUENCE_CHILD_ACTION_BASE, &actionTask);
+                    TASK_MESSAGE_BORROW_REPLY(sceneTask, SCENE_MESSAGE_FIND_OTHER_CHILD, gCapActionRequest.actionId - CAP_SEQUENCE_CHILD_ACTION_BASE, &actionTask);
                     if (actionTask != NULL) {
                         gCapActionRequest.done     = 0;
                         gCapActionRequest.accepted = 1;

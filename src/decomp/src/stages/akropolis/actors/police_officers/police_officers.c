@@ -432,7 +432,7 @@ static void _policeOfficersUpdateAnimation(Task* task)
                 playerRequest.blend                = ANIMATION_BLEND_INTERPOLATE;
                 playerRequest.blendFrames          = PLAYER_BLEND_FRAMES;
                 playerRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-                TASK_MESSAGE_DISPATCH_POINTER(playerWork->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerRequest, 0);
+                TASK_MESSAGE_BORROW_FIRST(playerWork->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerRequest, 0);
             }
             work->playerAnimationId = followUpAnimationId;
         }
@@ -804,7 +804,7 @@ static s32 _policeOfficersPlayAnimation(Task* task, s32 messageId, const Animati
             playerRequest.blend                = playerBlend;
             playerRequest.blendFrames          = PLAYER_BLEND_FRAMES;
             playerRequest.enableWorldCollision = ANIMATION_WORLD_COLLISION_ENABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(playerWork->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerRequest, 0);
+            TASK_MESSAGE_BORROW_FIRST(playerWork->playerTask, ANIMATION_MESSAGE_INSTALL_AND_PLAY, &playerRequest, 0);
         }
     } else {
         officerAnimationId = animation->animationId;

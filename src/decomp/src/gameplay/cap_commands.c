@@ -232,7 +232,7 @@ static inline void _capHoldWeaponEventPlayer(void)
 
     idleRequest              = _gCapScriptedIdleAnimationRequest;
     idleRequest.source.index = gPlayerActorWeaponAnimationBankBases[gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.characterId - 1] + gPlayerStatus.weapon;
-    TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &idleRequest, 0);
+    TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &idleRequest, 0);
 }
 
 /// Runs a CAP event between the player's weapon entry and exit presentations.
@@ -383,7 +383,7 @@ void playerActorSetScriptedControl(s32 resume)
     if (resume == GAME_ACTOR_SCRIPTED_CONTROL_HOLD) {
         request              = _gCapScriptedIdleAnimationRequest;
         request.source.index = gPlayerActorWeaponAnimationBankBases[gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.characterId - 1] + gPlayerStatus.weapon;
-        TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
+        TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &request, 0);
     } else {
         taskMessageDispatch(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), GAME_ACTOR_MESSAGE_END_SCRIPTED, 0, 0);
     }
@@ -395,7 +395,7 @@ void sceneSetPlacedActorDrawMode(s32 placeIndex, s32 drawMode)
     s32   placeKey;
 
     placeKey = (placeIndex << ENEMY_PLACE_INDEX_SHIFT) | (gGameSession->location.stage << ENEMY_PLACE_STAGE_SHIFT) | gGameSession->location.area;
-    TASK_MESSAGE_DISPATCH_SECOND_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_FIND_PLACED_ACTOR, placeKey, &actorTask);
+    TASK_MESSAGE_BORROW_REPLY(gameGetTaskSlot(GAME_TASK_SLOT_SCENE), SCENE_MESSAGE_FIND_PLACED_ACTOR, placeKey, &actorTask);
     if (actorTask != NULL) {
         taskMessageDispatch(actorTask, ACTOR_MESSAGE_SET_MODEL_DRAW, drawMode, 0);
     }
@@ -474,7 +474,7 @@ void companionSetScriptedControl(s32 resume)
         if (resume == GAME_ACTOR_SCRIPTED_CONTROL_HOLD) {
             request              = _gCapScriptedIdleAnimationRequest;
             request.source.index = gCompanionAnimationBankBases[gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.companionType - 1] + gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.companionVariant;
-            TASK_MESSAGE_DISPATCH_POINTER(companionTask, ANIMATION_MESSAGE_PLAY, &request, 0);
+            TASK_MESSAGE_BORROW_FIRST(companionTask, ANIMATION_MESSAGE_PLAY, &request, 0);
         } else {
             taskMessageDispatch(companionTask, GAME_ACTOR_MESSAGE_END_SCRIPTED, 0, 0);
         }

@@ -3134,7 +3134,7 @@ static void _shelterB3GarbageIncineratorGluttonEntranceTask(Task* task)
             scratch.animation.blend                = ANIMATION_BLEND_RESET;
             scratch.animation.blendFrames          = 0;
             scratch.animation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.animation, 0);
+            TASK_MESSAGE_BORROW_FIRST(gameGetTaskSlot(GAME_TASK_SLOT_PLAYER), ANIMATION_MESSAGE_PLAY, &scratch.animation, 0);
             task->spawnArg2.pointer = taskSpawnFromTable(gActor341900GluttonEntranceTaskDescs, ACTOR_341900_TASK_EVENT, 0, 0);
             task->state++;
             return;
