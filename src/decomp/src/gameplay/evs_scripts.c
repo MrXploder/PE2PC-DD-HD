@@ -493,7 +493,7 @@ static void _evsExecuteInterpreterTask(Task* task)
                     companionWriteAnimationBankIndex(&animationRequest.source.index);
                 }
                 if (recipientTask != NULL) {
-                    TASK_MESSAGE_DISPATCH_POINTER(recipientTask, work->command->operand2.value, &animationRequest, work->command->operand4.value);
+                    TASK_MESSAGE_BORROW_FIRST(recipientTask, work->command->operand2.value, &animationRequest, work->command->operand4.value);
                 }
                 break;
 

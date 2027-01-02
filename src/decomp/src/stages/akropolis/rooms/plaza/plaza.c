@@ -1282,7 +1282,7 @@ static void _akropolisPlazaEntranceSceneTask(Task* task)
             officerAnimation.blend                = ANIMATION_BLEND_RESET;
             officerAnimation.blendFrames          = OFFICER_BLEND_FRAMES;
             officerAnimation.enableWorldCollision = ANIMATION_WORLD_COLLISION_DISABLE;
-            TASK_MESSAGE_DISPATCH_POINTER(_akropolisPlazaFindPlacedEnemy(POLICE_OFFICERS_PLACEMENT_ROOKIE)->task, ACTOR_MESSAGE_PLAY_ANIMATION, &officerAnimation, 0);
+            TASK_MESSAGE_BORROW_FIRST(_akropolisPlazaFindPlacedEnemy(POLICE_OFFICERS_PLACEMENT_ROOKIE)->task, ACTOR_MESSAGE_PLAY_ANIMATION, &officerAnimation, 0);
             task->state         = task->state + 1;
             work->elapsedFrames = 0;
             return;

@@ -973,7 +973,7 @@ static void _actor341900UpdateStaging(Task* eventTask)
                     advanceRequest.blend        = ANIMATION_BLEND_INTERPOLATE;
                     advanceRequest.source.index = 0;
                     advanceRequest.blendFrames  = ACTOR_341900_STAGING_BLEND_FRAMES;
-                    TASK_MESSAGE_DISPATCH_POINTER(work->glutton, ACTOR_MESSAGE_PLAY_ANIMATION, &advanceRequest, 0);
+                    TASK_MESSAGE_BORROW_FIRST(work->glutton, ACTOR_MESSAGE_PLAY_ANIMATION, &advanceRequest, 0);
                     ACTOR_341900_COPY_PLACEMENT_COMPONENTS(work->gluttonPlacement, _gActor341900GluttonAdvancePlacement);
                     TASK_MESSAGE_DISPATCH_POINTER(work->glutton, ACTOR_MESSAGE_PLACE, &work->gluttonPlacement, 0);
                     work->stagingTicks = 0;
@@ -997,7 +997,7 @@ static void _actor341900UpdateStaging(Task* eventTask)
                     effectsRequest.blend        = ANIMATION_BLEND_INTERPOLATE;
                     effectsRequest.source.index = 0;
                     effectsRequest.blendFrames  = ACTOR_341900_STAGING_BLEND_FRAMES;
-                    TASK_MESSAGE_DISPATCH_POINTER(work->glutton, ACTOR_MESSAGE_PLAY_ANIMATION, &effectsRequest, 0);
+                    TASK_MESSAGE_BORROW_FIRST(work->glutton, ACTOR_MESSAGE_PLAY_ANIMATION, &effectsRequest, 0);
                     TASK_MESSAGE_DISPATCH_POINTER(work->glutton, ACTOR_MESSAGE_PLACE, &_gActor341900GluttonClip2Placement, 0);
                     work->stagingTicks = 0;
                     work->stagingStep++;

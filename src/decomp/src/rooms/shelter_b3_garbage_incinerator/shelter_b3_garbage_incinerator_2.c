@@ -1034,7 +1034,7 @@ static s16 _shelterB3GarbageIncineratorMoveLiftWithActor(Task* task)
     placement.rot.vz = 0;
     placement.rot.vx = 0;
     placement.rot.vy = SHELTER_B3_GARBAGE_INCINERATOR_LIFT_CARRIED_ACTOR_YAW;
-    TASK_MESSAGE_DISPATCH_POINTER(work->carriedActor, ACTOR_MESSAGE_PLACE, &placement, 0);
+    TASK_MESSAGE_BORROW_FIRST(work->carriedActor, ACTOR_MESSAGE_PLACE, &placement, 0);
     return 0;
 }
 
