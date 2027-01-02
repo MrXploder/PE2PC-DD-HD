@@ -25,6 +25,42 @@
 /// The CAP file `_capCaptionLoadResource` selected: the one a mod's
 /// translation gives (gameplay/captions.h `pc_cap_translate`) or the loaded one.
 static const CapFile* _gCapCaptionPcFile;
+
+// The slot keeps the includer's exact pointer type. The typed readers let
+// addr32 convert the stored word before indexing the borrowed tables.
+static inline __typeof__(CAP_CAPTION_GLYPH_CELLS)* pc_caption_glyph_cells_slot(void)
+{
+    return &CAP_CAPTION_GLYPH_CELLS;
+}
+
+static inline const TextGlyphCell* pc_caption_glyph_cells(void)
+{
+    return (const TextGlyphCell*)*pc_caption_glyph_cells_slot();
+}
+
+static inline __typeof__(CAP_CAPTION_COMMAND_REFS)* pc_caption_command_refs_slot(void)
+{
+    return &CAP_CAPTION_COMMAND_REFS;
+}
+
+static inline const CapCommandRef* pc_caption_command_refs(void)
+{
+    return (const CapCommandRef*)*pc_caption_command_refs_slot();
+}
+
+static inline __typeof__(CAP_CAPTION_SEQUENCE)* pc_caption_sequence_slot(void)
+{
+    return &CAP_CAPTION_SEQUENCE;
+}
+
+static inline CapSequenceRecord* pc_caption_sequence(void)
+{
+    return (CapSequenceRecord*)*pc_caption_sequence_slot();
+}
+#else
+#define pc_caption_glyph_cells() CAP_CAPTION_GLYPH_CELLS
+#define pc_caption_command_refs() CAP_CAPTION_COMMAND_REFS
+#define pc_caption_sequence() CAP_CAPTION_SEQUENCE
 #endif
 
 // CAP text words are read as signed halfwords for control-token dispatch.
@@ -123,15 +159,15 @@ CAP_CAPTION_DRAW_CURRENT_LINKAGE void CAP_CAPTION_DRAW_CURRENT(void)
         CAP_CAPTION_TITLE_BANK_TO_SELECTOR_SCALE = 0x10
     };
 
-    if ((CAP_CAPTION_SEQUENCE != NULL) &&
-        (CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].textRef.offset != CAP_TEXT_REF_END) &&
+    if ((pc_caption_sequence() != NULL) &&
+        (pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].textRef.offset != CAP_TEXT_REF_END) &&
         (capIsBusy() == 0)) {
         // The two retained arguments and title selector's bank bit are ignored.
-        _capCaptionDrawText(CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].textRef.text,
+        _capCaptionDrawText(pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].textRef.text,
                             CAP_CAPTION_RETAINED_DRAW_ARG, CAP_CAPTION_RETAINED_REVEAL_ARG,
-                            CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].control.text.title |
-                                ((CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].control.text.flags & CAP_SEQUENCE_TITLE_BANK) * CAP_CAPTION_TITLE_BANK_TO_SELECTOR_SCALE));
-        if (!(CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].trigger.soundAndTextFlags & CAP_SEQUENCE_INSTANT_TEXT)) {
+                            pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].control.text.title |
+                                ((pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].control.text.flags & CAP_SEQUENCE_TITLE_BANK) * CAP_CAPTION_TITLE_BANK_TO_SELECTOR_SCALE));
+        if (!(pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].trigger.soundAndTextFlags & CAP_SEQUENCE_INSTANT_TEXT)) {
             _capCaptionDrawContinueCaret();
         }
     }
@@ -246,8 +282,13 @@ static bool _capCaptionRelocateFile(CapFile* file)
     }
 
     // These tables stay owned by the loaded resource, including on repeat calls.
+#ifdef PC_PORT
+    *pc_caption_glyph_cells_slot()  = file->glyphs.cells;
+    *pc_caption_command_refs_slot() = file->commands.table->entries;
+#else
     CAP_CAPTION_GLYPH_CELLS  = file->glyphs.cells;
     CAP_CAPTION_COMMAND_REFS = file->commands.table->entries;
+#endif
     return true;
 }
 
@@ -260,9 +301,9 @@ static bool _capCaptionRelocateFile(CapFile* file)
 static inline void _capCaptionCacheSelectedRecordLayout(s16 recordIndex, s32 bottomBaselineY)
 {
     CAP_CAPTION_BOTTOM_BASELINE_Y = bottomBaselineY;
-    CAP_CAPTION_BLOCK_LEFT_X      = _capCaptionGetTextBlockLeftX(CAP_CAPTION_SEQUENCE[recordIndex].textRef.text);
-    CAP_CAPTION_FIRST_BASELINE_Y  = _capCaptionGetTextFirstBaselineY(CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].textRef.text);
-    CAP_CAPTION_BLOCK_HEIGHT      = _capCaptionGetTextBlockHeight(CAP_CAPTION_SEQUENCE[CAP_CAPTION_RECORD_INDEX].textRef.text);
+    CAP_CAPTION_BLOCK_LEFT_X      = _capCaptionGetTextBlockLeftX(pc_caption_sequence()[recordIndex].textRef.text);
+    CAP_CAPTION_FIRST_BASELINE_Y  = _capCaptionGetTextFirstBaselineY(pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].textRef.text);
+    CAP_CAPTION_BLOCK_HEIGHT      = _capCaptionGetTextBlockHeight(pc_caption_sequence()[CAP_CAPTION_RECORD_INDEX].textRef.text);
     CAP_CAPTION_CARET_DRAWS_LEFT  = CAP_CAPTION_CARET_DELAY_DRAWS;
 }
 
@@ -287,8 +328,12 @@ CAP_CAPTION_SELECT_RECORD_LINKAGE s32 CAP_CAPTION_SELECT_RECORD(s16 commandIndex
     CapSequenceRecord* sequence;
     s16                recordIndex;
 
-    sequence             = CAP_CAPTION_COMMAND_REFS[commandIndex].sequence;
+    sequence             = pc_caption_command_refs()[commandIndex].sequence;
+#ifdef PC_PORT
+    *pc_caption_sequence_slot() = sequence;
+#else
     CAP_CAPTION_SEQUENCE = sequence;
+#endif
     if (sequence == NULL) {
         return CAP_CAPTION_SELECTION_NULL;
     }
@@ -408,16 +453,16 @@ static s32 _capCaptionDrawText(const u16* textStream, s32 unusedDrawArg, s32 unu
         title             = title - 1;
         boxTopY           = ((u16)CAP_CAPTION_BOTTOM_BASELINE_Y - CAP_CAPTION_BOX_BOTTOM_ORIGIN_Y) - (u16)CAP_CAPTION_BLOCK_HEIGHT;
         flatQuad->x0      = (u16)CAP_CAPTION_BLOCK_LEFT_X - CAP_CAPTION_BOX_LEFT_ORIGIN_X;
-        flatQuad->y0      = (boxTopY - gDisplayState.vramYOffset) - CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].height;
-        titleRightOffsetX = CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].width - CAP_CAPTION_BOX_LEFT_ORIGIN_X;
+        flatQuad->y0      = (boxTopY - gDisplayState.vramYOffset) - pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].height;
+        titleRightOffsetX = pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].width - CAP_CAPTION_BOX_LEFT_ORIGIN_X;
         flatQuad->x1      = (u16)CAP_CAPTION_BLOCK_LEFT_X + titleRightOffsetX;
-        flatQuad->y1      = (boxTopY - gDisplayState.vramYOffset) - CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].height;
+        flatQuad->y1      = (boxTopY - gDisplayState.vramYOffset) - pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].height;
         flatQuad->x2      = (u16)CAP_CAPTION_BLOCK_LEFT_X - CAP_CAPTION_BOX_LEFT_ORIGIN_X;
         flatQuad->y2      = boxTopY - gDisplayState.vramYOffset;
-        titleRightOffsetX = CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].width - CAP_CAPTION_BOX_LEFT_ORIGIN_X;
+        titleRightOffsetX = pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].width - CAP_CAPTION_BOX_LEFT_ORIGIN_X;
         flatQuad->x3      = (u16)CAP_CAPTION_BLOCK_LEFT_X + titleRightOffsetX;
         flatQuad->y3      = boxTopY - gDisplayState.vramYOffset;
-        setUVWH(flatQuad, CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].u, CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].v, CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].width, CAP_CAPTION_GLYPH_CELLS[title & CAP_CAPTION_TEXT_BYTE_MASK].height);
+        setUVWH(flatQuad, pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].u, pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].v, pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].width, pc_caption_glyph_cells()[title & CAP_CAPTION_TEXT_BYTE_MASK].height);
         flatQuad->clut  = CAP_CAPTION_TITLE_CLUT;
         flatQuad->tpage = getTPage(0, GPU_BLEND_ADD, _gCapCaptionTexturePageX, _gCapCaptionTexturePageY);
         addPrim(&gGpuCurrentOt[CAP_CAPTION_TEXT_OT_INDEX], flatQuad);
@@ -489,21 +534,21 @@ static s32 _capCaptionDrawText(const u16* textStream, s32 unusedDrawArg, s32 unu
             glyphQuad->clut  = paletteIndex | CAP_CAPTION_GLYPH_CLUT_BASE;
             glyphQuad->x0    = penX;
             glyphQuad->tpage = getTPage(0, GPU_BLEND_ADD, _gCapCaptionTexturePageX, _gCapCaptionTexturePageY);
-            glyphQuad->y0    = glyphBaselineY - CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height;
-            glyphQuad->x1    = penX + CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width;
-            glyphQuad->y1    = glyphBaselineY - CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height;
+            glyphQuad->y0    = glyphBaselineY - pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height;
+            glyphQuad->x1    = penX + pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width;
+            glyphQuad->y1    = glyphBaselineY - pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height;
             glyphQuad->x2    = penX;
             glyphQuad->y2    = glyphBaselineY;
-            glyphQuad->x3    = penX + CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width;
+            glyphQuad->x3    = penX + pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width;
             glyphQuad->y3    = glyphBaselineY;
-            setUVWH(glyphQuad, CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].u, CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].v, CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width, CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height);
+            setUVWH(glyphQuad, pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].u, pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].v, pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width, pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height);
             addPrim(&gGpuCurrentOt[CAP_CAPTION_TEXT_OT_INDEX], glyphQuad);
             glyphOutline        = gGpuPrimCursor;
             gGpuPrimCursor      = glyphOutline + 1;
             *glyphOutline       = *glyphQuad;
             glyphOutline->tpage = getTPage(0, GPU_BLEND_SUBTRACT, _gCapCaptionTexturePageX, _gCapCaptionTexturePageY);
             addPrim(&gGpuCurrentOt[CAP_CAPTION_TEXT_OT_INDEX], glyphOutline);
-            penX = CAP_CAPTION_GLYPH_CELLS[(s16)code].width + penX - 1;
+            penX = pc_caption_glyph_cells()[(s16)code].width + penX - 1;
         }
         textIndex++;
     }
@@ -540,8 +585,8 @@ static s16 _capCaptionGetTextFirstBaselineY(const u16* textStream)
             lineHeight = 0;
         } else if (code != CAP_CAPTION_TEXT_SPACER) {
             if (code >= 0) {
-                if (lineHeight < CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP) {
-                    lineHeight = CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP;
+                if (lineHeight < pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP) {
+                    lineHeight = pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP;
                 }
             }
         }
@@ -616,7 +661,7 @@ static s16 _capCaptionGetTextBlockLeftX(const u16* text)
             lineWidth += CAP_CAPTION_TEXT_ICON_WIDTH;
             code       = text[++textIndex];
         } else if (code >= 0) {
-            lineWidth += CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width - 1;
+            lineWidth += pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width - 1;
             code       = text[++textIndex];
         } else {
             code = text[++textIndex];
@@ -661,7 +706,7 @@ static s16 _capCaptionGetTextLineLeftX(const u16* text, s32 selectedLineIndex)
             lineWidth += CAP_CAPTION_TEXT_ICON_WIDTH;
             code       = text[++textIndex];
         } else if (code >= 0) {
-            lineWidth += CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width - 1;
+            lineWidth += pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].width - 1;
             code       = text[++textIndex];
         } else {
             code = text[++textIndex];
@@ -693,8 +738,8 @@ static s16 _capCaptionGetTextBlockHeight(const u16* text)
             lineHeight   = 0;
         } else if (code != CAP_CAPTION_TEXT_SPACER) {
             if (code >= 0) {
-                if (lineHeight < CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP) {
-                    lineHeight = CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP;
+                if (lineHeight < pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP) {
+                    lineHeight = pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP;
                 }
             }
         }
@@ -725,8 +770,8 @@ static s32 _capCaptionGetTextLineAdvance(const u16* text)
             scanning   = 0;
             lineHeight = CAP_CAPTION_TEXT_END_LINE_ADVANCE;
         } else if (code >= 0) {
-            if (lineHeight < CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP) {
-                lineHeight = CAP_CAPTION_GLYPH_CELLS[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP;
+            if (lineHeight < pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP) {
+                lineHeight = pc_caption_glyph_cells()[code & CAP_CAPTION_TEXT_GLYPH_INDEX_MASK].height + CAP_CAPTION_TEXT_LINE_GAP;
             }
             code = text[++textIndex];
         } else {
@@ -750,7 +795,7 @@ static s32 _capCaptionFindRecordByKey(s32 recordIndex)
     CapSequenceRecord* record;
 
     for (;;) {
-        record = _capSequenceRecordAt(CAP_CAPTION_SEQUENCE, recordIndex);
+        record = _capSequenceRecordAt(pc_caption_sequence(), recordIndex);
         if (record->textRef.offset != CAP_TEXT_REF_END && record->key != CAP_CAPTION_SELECTED_KEY) {
             recordIndex++;
         } else {
