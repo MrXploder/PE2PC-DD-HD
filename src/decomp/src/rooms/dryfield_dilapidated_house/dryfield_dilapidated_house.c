@@ -333,7 +333,12 @@ static const AnimationBankCopyRequest _gDryfieldDilapidatedHousePlayerAnimationE
     .sets  = _gDryfieldDilapidatedHousePlayerAnimationExtension,
     .count = ARRAY_SIZE(_gDryfieldDilapidatedHousePlayerAnimationExtension),
 };
+#ifdef PC_PORT
+enum { PLAYER_EXTENSION_COUNT = ARRAY_SIZE(_gDryfieldDilapidatedHousePlayerAnimationExtension) };
+STATIC_ASSERT(PLAYER_EXTENSION_COUNT <= ANIMATION_BANK_EXTENSION_CAPACITY, dryfieldDilapidatedHousePlayerExtensionFitsBank);
+#else
 STATIC_ASSERT(ARRAY_SIZE(_gDryfieldDilapidatedHousePlayerAnimationExtension) <= ANIMATION_BANK_EXTENSION_CAPACITY, dryfieldDilapidatedHousePlayerExtensionFitsBank);
+#endif
 
 /// Retained player-bank requests for encounter clips 47..50.
 ///
