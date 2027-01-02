@@ -8,6 +8,7 @@
 #include <string.h>
 
 static const PcThunk* active[PC_PSX_RAM_SIZE / 4];
+static const PcThunk* port_active[PC_PORT_CODE_SIZE / 4];
 
 void pc_clear_thunks(uint32_t start, uint32_t size)
 {
@@ -39,7 +40,36 @@ int pc_install_image_thunks(const PcImageThunks* image)
 static const PcThunk* lookup(uint32_t addr)
 {
     uint32_t offset = addr - PC_PSX_RAM_BASE;
-    return offset < PC_PSX_RAM_SIZE && !(offset & 3) ? active[offset / 4] : NULL;
+    if (offset & 3)
+        return NULL;
+    if (offset < PC_PSX_RAM_SIZE)
+        return active[offset / 4];
+    offset = addr - PC_PORT_BASE;
+    return offset < PC_PORT_CODE_SIZE ? port_active[offset / 4] : NULL;
+}
+
+int pc_install_port(const PcPort* port)
+{
+    if (!pc_ptr(0))
+        return -1;
+    for (unsigned i = 0; i < port->thunk_count; i++) {
+        const PcThunk* f = &port->thunks[i];
+        if (!f->native || !f->signature || (f->psx_addr & 3) || f->psx_addr - PC_PORT_BASE >= PC_PORT_CODE_SIZE ||
+            (i && port->thunks[i - 1].psx_addr >= f->psx_addr))
+            return -1;
+    }
+    for (unsigned i = 0; i < port->data_count; i++) {
+        const PcPortData* d = &port->data[i];
+        if (!d->size || !d->init || !pc_span(d->psx_addr, d->size, 1, 0) ||
+            (i && port->data[i - 1].psx_addr + port->data[i - 1].size > d->psx_addr))
+            return -1;
+    }
+    memset(port_active, 0, sizeof(port_active));
+    for (unsigned i = 0; i < port->thunk_count; i++)
+        port_active[(port->thunks[i].psx_addr - PC_PORT_BASE) / 4] = &port->thunks[i];
+    for (unsigned i = 0; i < port->data_count; i++)
+        memcpy(pc_ptr(port->data[i].psx_addr), port->data[i].init, port->data[i].size);
+    return (int)(port->thunk_count + port->data_count);
 }
 
 PcNative pc_lookup_call(uint32_t addr, const char* signature)

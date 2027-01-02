@@ -1,0 +1,26 @@
+_pcMenuDrawSettingRow	80800000	fl	build/USA/src/main/pc/menu.i	main
+_pcMenuUpdateSettingsTask	80800004	fl	build/USA/src/main/pc/menu.i	main
+_itemMenuDrawTransferSortRow	80800008	fl	build/USA/src/gameplay/item_menu.i	gameplay
+pcSaveAnywherePrepare	8080000C	f	build/USA/src/gameplay/item_notice.i	gameplay
+pcSaveAnywhereDone	80800010	f	build/USA/src/gameplay/item_notice.i	gameplay
+_gPcMenuPauseTitle	80810000	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuTitleTitle	80810010	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuQuitTitle	80810020	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuResumeText	80810030	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuSaveText	80810040	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuOptionsText	80810050	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuOptionsTitle	80810060	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuToTitleText	80810070	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuQuitGameText	80810080	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuNoText	80810090	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuYesText	808100A0	l	build/USA/src/main/pc/menu.i	main
+gPcTextMovedToBox	808100B0		build/USA/src/main/pc/menu.i	main
+gPcTextQuantity	808100D0		build/USA/src/main/pc/menu.i	main
+gPcTextSetNumber	808100E0		build/USA/src/main/pc/menu.i	main
+gPcTextLevel	80810130		build/USA/src/main/pc/menu.i	main
+_gPcMenuTasks	80810140	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuRequest	80810150	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuOptions	80810160	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuSettingRowCallbacks	808101A0	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuSettingList	808101B0	l	build/USA/src/main/pc/menu.i	main
+_gPcMenuSettingsDesc	808101E0	l	build/USA/src/main/pc/menu.i	main

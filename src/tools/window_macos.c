@@ -44,7 +44,10 @@ kern_return_t map_window(mach_vm_address_t base) {
         return result;
 
     // Mach rounds the scratchpad up to a page. Access checks use the logical size.
-    return map_data(base + PC_PSX_SPAD_BASE, PC_PSX_SPAD_SIZE);
+    result = map_data(base + PC_PSX_SPAD_BASE, PC_PSX_SPAD_SIZE);
+    if (result != KERN_SUCCESS)
+        return result;
+    return map_data(base + PC_PORT_DATA_BASE, PC_PORT_DATA_SIZE);
 }
 
 kern_return_t release_window(mach_vm_address_t base) {

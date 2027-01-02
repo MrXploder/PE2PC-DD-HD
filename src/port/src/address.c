@@ -27,7 +27,10 @@ void* pc_span(uint32_t addr, size_t length, size_t alignment, int optional)
     uint32_t offset = addr, size = PC_PSX_RAM_SIZE;
     if (addr >= PC_PSX_KSEG1_BASE)
         offset -= PC_PSX_KSEG1_BASE;
-    else if (addr >= PC_PSX_RAM_BASE)
+    else if (addr >= PC_PORT_DATA_BASE) {
+        offset -= PC_PORT_DATA_BASE;
+        size = PC_PORT_DATA_SIZE;
+    } else if (addr >= PC_PSX_RAM_BASE)
         offset -= PC_PSX_RAM_BASE;
     else if (addr >= PC_PSX_SPAD_BASE) {
         offset -= PC_PSX_SPAD_BASE;

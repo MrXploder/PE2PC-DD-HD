@@ -13,6 +13,10 @@ extern "C" {
 #define PC_PSX_KSEG1_BASE 0xA0000000u
 #define PC_PSX_SPAD_BASE  0x1F800000u
 #define PC_PSX_SPAD_SIZE  0x00000400u
+#define PC_PORT_BASE      0x80800000u
+#define PC_PORT_CODE_SIZE 0x00010000u
+#define PC_PORT_DATA_BASE 0x80810000u
+#define PC_PORT_DATA_SIZE 0x007F0000u
 
 /* Bits of pc_memory_mirrors: which RAM mirrors could be mapped. */
 #define PC_MIRROR_KSEG1 0x1u /* 0xA0000000 */

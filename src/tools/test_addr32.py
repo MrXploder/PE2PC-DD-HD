@@ -196,10 +196,11 @@ class Addr32(unittest.TestCase):
                 f"-I{generated}", f"-I{build_game.ROOT / 'port' / 'include'}", "-include", "pc/memory.h",
                 "-include", str(generated / "pc_calls.h")]
 
-    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None, defines=(), signatures=False):
+    def run_tool(self, root: Path, out: Path, source: str, symbols: Path | None = None, defines=(), signatures=False, port: Path | None = None):
         return subprocess.run(
             [self.binary, "--root", root, "--out", out, "--image", "main", "--object", Path(source).stem,
-             *(["--symbols", symbols] if symbols else []), *(["--signatures"] if signatures else []), "--", "--target=i686-pc-windows-msvc",
+             *(["--symbols", symbols] if symbols else []), *(["--signatures"] if signatures else []),
+             *(["--port-symbols", port] if port else []), "--", "--target=i686-pc-windows-msvc",
              f"-resource-dir={self.resource_dir}", "-w", "-Wno-error=implicit-function-declaration", *defines,
              source],
             cwd=root, capture_output=True, text=True)
@@ -240,6 +241,40 @@ class Addr32(unittest.TestCase):
             text = (out / "unit.c").read_text()
             self.assertNotIn("counter = ARRAY_SIZE", text)
             self.assertIn("0x80002000u", text)
+            check = subprocess.run([*self.compile_args(out), "-fsyntax-only", out / "unit.c"],
+                                   env=self.env, capture_output=True, text=True)
+            self.assertEqual(check.returncode, 0, check.stderr)
+
+    def test_port_symbols_get_fixed_addresses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "src"
+            root.mkdir()
+            symbols = Path(tmp) / "main.tsv"
+            symbols.write_text(CALLS_SYMBOLS)
+            port = Path(tmp) / "reserved.tsv"
+            port.write_text("fn\t80800000\tfl\tbuild/USA/src/unit.i\tmain\n"
+                            "desc\t80810000\tl\tbuild/USA/src/unit.i\tmain\n"
+                            "text\t80810010\tl\tbuild/USA/src/unit.i\tmain\n"
+                            "portCount\t80810020\tl\tbuild/USA/src/unit.i\tmain\n")
+            (root / "unit.c").write_text(
+                "struct S { int (*call)(int); char *name; };\n"
+                "static int fn(int v) { return v + 1; }\n"
+                "static struct S desc = { fn, 0 };\n"
+                'static char text[] = "Yes";\n'
+                "static int portCount;\n"
+                "void setup(struct S *s) { s->name = text; portCount = 2; }\n")
+            out = Path(tmp) / "out"
+            proc = self.run_tool(root, out, "unit.c", symbols, signatures=True, port=port)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            generated = (out / "unit.c").read_text()
+            self.assertIn("0x80800000u", generated)
+            self.assertIn("0x80810010u", generated)
+            self.assertIn("pc_port_init_80810000", generated)
+            self.assertIn("pc_port_init_80810010", generated)
+            self.assertIn("extern", generated)
+            self.assertEqual((out / "signatures.tsv").read_text(), f"fn\t{0x80800000}\ti32_i32\n")
+            self.assertEqual((out / "port_data.tsv").read_text(),
+                             f"desc\t{0x80810000}\t8\nportCount\t{0x80810020}\t4\ntext\t{0x80810010}\t4\n")
             check = subprocess.run([*self.compile_args(out), "-fsyntax-only", out / "unit.c"],
                                    env=self.env, capture_output=True, text=True)
             self.assertEqual(check.returncode, 0, check.stderr)

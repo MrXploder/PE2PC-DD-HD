@@ -29,6 +29,7 @@ mod calls;
 
 unsafe extern "C" {
     fn pilot_image(stage: i32);
+    fn pilot_port();
     fn pilot_queue(entry: *mut std::ffi::c_void, cancelled: i32) -> i32;
     fn map_window(base: u64) -> i32;
     fn pc_bind_window(base: usize) -> i32;
@@ -52,6 +53,9 @@ unsafe extern "C" {
 const RAM: u32 = 0x8000_0000;
 const MIRROR: u32 = 0xa000_0000;
 const SPAD: u32 = 0x1f80_0000;
+const PORT_CODE: u32 = 0x8080_0000;
+const PORT_DATA: u32 = 0x8081_0000;
+const PORT_DATA_SIZE: u32 = 0x7f_0000;
 
 fn exercise(base: u64, other: u64) -> Vec<u32> {
     assert_eq!(unsafe { pc_bind_window(base as usize + 1) }, 0);
@@ -68,6 +72,18 @@ fn exercise(base: u64, other: u64) -> Vec<u32> {
         assert_eq!(pc_ptr(addr) as u64, base + addr as u64);
         assert_eq!(pc_addr(pc_ptr(addr)), Some(addr));
     }
+    for (addr, ok) in [
+        (PORT_DATA, true),
+        (PORT_DATA + PORT_DATA_SIZE - 1, true),
+        (PORT_DATA + PORT_DATA_SIZE, false),
+        (PORT_DATA - 1, false),
+        (RAM + 0x20_0000, false),
+        (PORT_CODE + 4, false),
+    ] {
+        assert_eq!(span(addr, 1, 1, false).is_some(), ok);
+    }
+    assert!(span(PORT_DATA, PORT_DATA_SIZE as usize, 1, false).is_some());
+    assert!(span(PORT_DATA, PORT_DATA_SIZE as usize + 1, 1, false).is_none());
     for start in [0, RAM, MIRROR, SPAD] {
         let size = if start == SPAD { 1024 } else { 0x20_0000 };
         let last = start + size - 1;
@@ -214,6 +230,7 @@ fn queue_case(base: u64) {
     for (i, value) in [0, 123, poll, poll + 8, poll + 16].into_iter().enumerate() {
         put(addr + i as u32 * 4, value);
     }
+    unsafe { pilot_port() };
     unsafe { pilot_image(0) };
     assert_eq!(unsafe { pilot_queue(entry, 0) }, 0);
     assert_eq!(unsafe { pilot_queue(entry, 0) }, -7);

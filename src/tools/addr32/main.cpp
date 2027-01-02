@@ -34,6 +34,7 @@ struct Options {
     std::string image;
     std::string object;
     std::vector<std::string> symbols;
+    std::string portSymbols;
     bool keepOutput = false;
     bool signatures = false;
 };
@@ -47,6 +48,8 @@ struct Sym {
 };
 
 std::vector<std::map<std::string, std::vector<Sym>>> tables;
+std::map<std::string, std::vector<Sym>> portTable;
+std::map<std::string, std::string> portData;
 std::string unitStem;
 std::map<std::string, std::string> callPrototypes, definitions;
 
@@ -83,10 +86,17 @@ std::optional<uint32_t> lookupSymbol(const std::string &name) {
     for (const auto &table : tables)
         if (auto a = lookupIn(table, name))
             return a;
-    return std::nullopt;
+    return lookupIn(portTable, name);
 }
 
-bool loadSymbols(const std::string &path) {
+std::optional<uint32_t> portAddress(const std::string &name) {
+    for (const auto &table : tables)
+        if (lookupIn(table, name))
+            return std::nullopt;
+    return lookupIn(portTable, name);
+}
+
+bool loadSymbols(const std::string &path, bool port = false) {
     auto buf = llvm::MemoryBuffer::getFile(path);
     if (!buf)
         return false;
@@ -104,7 +114,10 @@ bool loadSymbols(const std::string &path) {
         table[f[0].str()].push_back({addr, f[2].contains('l'), f[2].contains('a'),
                                      f[3].empty() ? "" : llvm::sys::path::stem(f[3]).str()});
     }
-    tables.push_back(std::move(table));
+    if (port)
+        portTable = std::move(table);
+    else
+        tables.push_back(std::move(table));
     return true;
 }
 
@@ -606,9 +619,22 @@ public:
         return lookupSymbol(v->getName().str());
     }
 
-    bool dropsInit(const VarDecl *v) { return v->hasInit() && psxVar(v); }
+    std::optional<uint32_t> portVar(const VarDecl *v) {
+        if (isa<ParmVarDecl>(v) || !v->hasGlobalStorage())
+            return std::nullopt;
+        return portAddress(v->getName().str());
+    }
+
+    bool portDefinition(const VarDecl *v) {
+        return portVar(v) && v->isThisDeclarationADefinition() != VarDecl::DeclarationOnly &&
+               (v->hasInit() || !v->getDefinition());
+    }
+
+    bool dropsInit(const VarDecl *v) { return v->hasInit() && psxVar(v) && !portVar(v); }
 
     bool rewritesDefinition(const VarDecl *v) {
+        if (portVar(v))
+            return portDefinition(v);
         return psxVar(v) && (v->hasInit() || v->getStorageClass() == SC_None);
     }
 
@@ -1280,6 +1306,13 @@ public:
             dropped.insert(v->getInit());
             return true;
         }
+        if (portDefinition(v)) {
+            if (v->getType()->isIncompleteType())
+                stopAt(sm, v->getLocation(), "port data with incomplete type");
+            else
+                portData[v->getName().str()] = std::to_string(*portVar(v)) + "\t" +
+                                               std::to_string(ctx.getTypeSizeInChars(v->getType()).getQuantity());
+        }
         if (v->hasInit() && v->getType()->isPointerType() && !isa<InitListExpr>(v->getInit()) && storedVar(v) &&
             !isa<ParmVarDecl>(v))
             useAs(v->getInit(), Raw);
@@ -1336,9 +1369,14 @@ public:
 
     bool VisitFunctionDecl(FunctionDecl *fd) {
         // Keep signatures in the same encoding as indirect calls, before rewriting types.
-        if (options.signatures && fd->doesThisDeclarationHaveABody() && !tables.empty()) {
+        if (options.signatures && fd->doesThisDeclarationHaveABody()) {
             std::string name = fd->getNameAsString();
-            if (auto addr = lookupIn(tables.front(), name)) {
+            std::optional<uint32_t> addr;
+            if (!tables.empty())
+                addr = lookupIn(tables.front(), name);
+            if (!addr)
+                addr = portAddress(name);
+            if (addr) {
                 const auto *proto = fd->getType()->getAs<FunctionProtoType>();
                 std::string type, signature;
                 if (proto && !proto->isVariadic()) {
@@ -1586,6 +1624,17 @@ public:
                 return;
             }
         std::string storage;
+        std::string portName;
+        for (const DeclaratorDecl *d : list)
+            if (const auto *v = dyn_cast<VarDecl>(d); v && portDefinition(v)) {
+                if (list.size() > 1) {
+                    stopAt(sm, start, "port data declared with other variables");
+                    return;
+                }
+                char buf[16];
+                snprintf(buf, sizeof buf, "%08X", *portVar(v));
+                portName = std::string("pc_port_init_") + buf;
+            }
         if (const auto *v = dyn_cast<VarDecl>(firstD)) {
             switch (v->getStorageClass()) {
             case SC_Static: storage = "static "; break;
@@ -1595,6 +1644,8 @@ public:
             }
             if (rewritesDefinition(v) && v->getStorageClass() == SC_None)
                 storage = "extern ";
+            if (!portName.empty())
+                storage.clear();
         }
         SourceLocation prevEnd;
         for (size_t i = 0; i < list.size(); ++i) {
@@ -1611,6 +1662,14 @@ public:
             if (!declaratorEnd(from, d->getLocation(), endTok, &tail))
                 return;
             text += tail;
+            if (!portName.empty()) {
+                std::string init = typeText(news[i], portName);
+                if (unnameable(init)) {
+                    stopAt(sm, d->getLocation(), "type without a name");
+                    return;
+                }
+                text = "extern " + text + "; " + init + tail;
+            }
             SourceLocation after = endTok;
             const auto *dv = dyn_cast<VarDecl>(d);
             if (dv && dv->hasInit()) {
@@ -1773,6 +1832,8 @@ int main(int argc, char **argv) {
             options.signatures = true;
         else if (a == "--keep-output")
             options.keepOutput = true;
+        else if (a == "--port-symbols")
+            options.portSymbols = value();
         else if (a == "--symbols")
             options.symbols.push_back(value());
         else {
@@ -1783,7 +1844,7 @@ int main(int argc, char **argv) {
     for (++i; i < argc; ++i)
         args.push_back(argv[i]);
     if (options.root.empty() || options.out.empty() || options.image.empty() || args.empty()) {
-        llvm::errs() << "usage: addr32 --root DIR --out DIR --image NAME [--object NAME] [--keep-output] [--signatures] [--symbols TSV]... -- CLANG-ARGS SOURCE\n";
+        llvm::errs() << "usage: addr32 --root DIR --out DIR --image NAME [--object NAME] [--keep-output] [--signatures] [--symbols TSV]... [--port-symbols TSV] -- CLANG-ARGS SOURCE\n";
         return 2;
     }
     unitStem = llvm::sys::path::stem(options.object).str();
@@ -1792,6 +1853,10 @@ int main(int argc, char **argv) {
             llvm::errs() << "addr32: cannot read " << path << "\n";
             return 2;
         }
+    if (!options.portSymbols.empty() && !loadSymbols(options.portSymbols, true)) {
+        llvm::errs() << "addr32: cannot read " << options.portSymbols << "\n";
+        return 2;
+    }
     llvm::SmallString<256> real;
     if (llvm::sys::fs::real_path(options.root, real)) {
         llvm::errs() << "addr32: cannot resolve --root\n";
@@ -1825,6 +1890,10 @@ int main(int argc, char **argv) {
         for (const auto &[name, entry] : definitions)
             text += name + "\t" + entry + "\n";
         outputs["signatures.tsv"] = text;
+        std::string data;
+        for (const auto &[name, entry] : portData)
+            data += name + "\t" + entry + "\n";
+        outputs["port_data.tsv"] = data;
     }
     for (const auto &[rel, content] : outputs) {
         llvm::SmallString<256> path(options.out);

@@ -111,6 +111,50 @@ static void check_messages(void)
     pc_clear_thunks(image.load, image.size);
 }
 
+uint32_t pc_call_words(uint32_t addr, const uint32_t* args, size_t count);
+
+static uint32_t port_fn(uint32_t value) { return value * 2; }
+
+void pilot_port(void)
+{
+    static const uint8_t first_init[] = {1, 2, 3, 4};
+    static const uint8_t second_init[] = {9, 8, 7, 6, 5, 4, 3, 2};
+    static const PcThunk thunks[] = {{0x80800004, (PcNative)port_fn, "u32_u32"}};
+    static const PcPortData data[] = {
+        {0x80810000, first_init, sizeof(first_init)},
+        {0x80810010, second_init, sizeof(second_init)},
+    };
+    static const PcPort good = {thunks, 1, data, 2};
+    static const PcPortData overlap[] = {{0x80810000, first_init, 4}, {0x80810002, second_init, 8}};
+    static const PcPortData outside[] = {{0x80ffffff, first_init, 2}};
+    static const PcPortData empty[] = {{0x80810000, first_init, 0}};
+    static const PcThunk misaligned[] = {{0x80800006, (PcNative)port_fn, "u32_u32"}};
+    static const PcThunk unsigned_sig[] = {{0x80800008, (PcNative)port_fn, NULL}};
+    static const PcThunk out_of_keys[] = {{0x80810000, (PcNative)port_fn, "u32_u32"}};
+    static const PcPort bad[] = {
+        {thunks, 1, overlap, 2},
+        {thunks, 1, outside, 1},
+        {thunks, 1, empty, 1},
+        {misaligned, 1, data, 2},
+        {unsigned_sig, 1, data, 2},
+        {out_of_keys, 1, data, 2},
+    };
+    uint32_t arg = 21;
+    assert(pc_install_port(&good) == 3);
+    assert(!memcmp(pc_ptr(0x80810000), first_init, 4) && !memcmp(pc_ptr(0x80810010), second_init, 8));
+    assert(pc_lookup_call(0x80800004, "u32_u32") == (PcNative)port_fn && !pc_lookup_call(0x80800004, "v"));
+    assert(pc_call_words(0x80800004, &arg, 1) == 42);
+    pc_clear_thunks(PC_PSX_RAM_BASE, PC_PSX_RAM_SIZE);
+    assert(pc_lookup_call(0x80800004, "u32_u32"));
+    assert(pc_addr(pc_ptr(0x80810000)) == 0x80810000);
+    *(uint8_t*)pc_ptr(0x80810000) = 0x55;
+    for (unsigned i = 0; i < sizeof(bad) / sizeof(bad[0]); i++)
+        assert(pc_install_port(&bad[i]) == -1);
+    assert(*(uint8_t*)pc_ptr(0x80810000) == 0x55);
+    assert(pc_lookup_call(0x80800004, "u32_u32") == (PcNative)port_fn);
+    assert(!pc_lookup_call(0x80800008, "u32_u32"));
+}
+
 void pilot_image(int stage)
 {
     unsigned char* data = pc_ptr(LOAD);

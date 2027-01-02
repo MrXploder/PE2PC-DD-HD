@@ -63,8 +63,9 @@ class ImageTables(unittest.TestCase):
         (self.root / "images.tsv").write_text("".join(rows))
         self.catalog = pclink.ImageCatalog(self.units)
 
-    def write(self):
-        pclink.write_image_tables(self.results, self.catalog, self.output, signatures=self.signatures)
+    def write(self, port=None):
+        pclink.write_image_tables(self.results, self.catalog, self.output, signatures=self.signatures,
+                                  port={"thunks": [], "data": []} if port is None else port)
         return (self.output / "thunks.c").read_text()
 
     def test_native_tables(self):
@@ -79,6 +80,22 @@ class ImageTables(unittest.TestCase):
         self.assertFalse((self.output / "psx_abs.s").exists())
         self.results.reverse()
         self.assertEqual(self.write(), source)
+
+    def test_port_tables(self):
+        self.assertIn("const PcPort pc_port = {0, 0, 0, 0};", self.write())
+        source = self.write({"thunks": [(0x80800000, "pcfn_main_80800000_fn", "v_p")],
+                             "data": [(0x80810000, 6), (0x80810008, 4)]})
+        self.assertIn("extern void pcfn_main_80800000_fn(void);", source)
+        self.assertIn('{0x80800000u, pcfn_main_80800000_fn, "v_p"}', source)
+        self.assertIn("{0x80810008u, pc_port_init_80810008, 4u}", source)
+        self.assertIn("const PcPort pc_port = {port_thunks, 1, port_data, 2};", source)
+
+    def test_port_only_with_signatures(self):
+        with self.assertRaisesRegex(ValueError, "port tables"):
+            pclink.write_image_tables(self.results, self.catalog, self.output, signatures=None,
+                                      port={"thunks": [], "data": []})
+        pclink.write_image_tables(self.results, self.catalog, self.output, signatures=None)
+        self.assertNotIn("port", (self.output / "thunks.c").read_text())
 
     def test_missing_signature_and_duplicate_address(self):
         self.signatures.pop(("first", self.address))

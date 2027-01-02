@@ -138,3 +138,21 @@ El conversor registra las firmas de las definiciones de cada unidad en `signatur
 La sección `unresolved` contiene las referencias externas de los objetos compilados, descontando las definiciones de su propia imagen y de la residente presentes en la misma ejecución. Incluye dependencias del host y del sistema. Las imágenes detenidas pueden dejar referencias pendientes. No se usan objetos conservados de ejecuciones anteriores para completar el informe. Las tablas definitivas requieren firmas válidas, direcciones únicas y la huella prevista.
 
 Las tablas por imagen solo se generan en la ejecución completa, sin `--image` ni `--filter`. Se contrasta el inventario con todos los pares de `units.json`. Se rechazan los pares que falten, estén duplicados o no estén previstos, así como los que no hayan compilado o tengan disposiciones o funciones estáticas sin comprobar o distintas. También se rechazan los nombres que no sean identificadores, las direcciones repetidas, desalineadas o fuera de la imagen, las firmas ajenas a los tipos de la llamada indirecta y cualquier imagen de `snapshot/images.tsv` sin pares o cuyo resumen de direcciones no coincida, incluidas las tablas vacías. Basta un defecto para no publicar ninguna tabla. Los defectos quedan por imagen en `table_defects`. Sin defectos, `build/aarch64-apple-darwin/<perfil>/link/` contiene `thunks.c`, con la firma de cada cuerpo, e `images.tsv`. Cada ejecución borra esa carpeta antes de validar, para no conservar tablas de una ejecución anterior.
+
+## Reserva del port · 1.9
+
+Las funciones y los datos propios del port no tienen dirección PSX. Cuando el programa guarda una función del port como valor, o la dirección de un dato del port, en 64 bits necesitan una dirección fija. La región solo existe en 64 bits y queda fuera de la RAM y de sus espejos de 8 MiB. Los enlaces de 24 bits de la lista de primitivas la alcanzan.
+
+| Rango | Uso |
+|---|---|
+| 0x80800000–0x8080FFFF | Claves de funciones del port en la tabla de llamadas. No ocupan memoria |
+| 0x80810000–0x80FFFFFF | Datos del port, mapeados en la ventana y aceptados por `pc_span` |
+
+`src/port/reserved.tsv` asigna cada dirección. Sus columnas son nombre, dirección, marcas (`f` función, `l` local), archivo e imagen, con el formato de `snapshot/symbols/`. `build_game.py` la pasa al reescritor con `--port-symbols`, como última tabla. Un nombre solo se resuelve en ella si ninguna tabla PSX lo conoce.
+
+- **Funciones.** Usadas como valor, pasan a su constante. Sus firmas se registran en `signatures.tsv`. Las estáticas se conservan con `pc_keep.c`, porque tras la conversión solo se usan como constante.
+- **Datos.** Las referencias se reescriben como las de un global PSX. La definición pasa a `extern T x;` más un respaldo nativo `T pc_port_init_XXXXXXXX`, que conserva el inicializador ya convertido. `port_data.tsv` registra nombre, dirección y tamaño. Un grupo de declaradores que mezcle datos del port con otras variables detiene la generación.
+- **Tablas.** `validate_tables` exige que cada entrada reservada aparezca una sola vez, en su imagen y su objeto, con firma válida. Los datos deben estar alineados a 4 y no solaparse. Las claves del port no entran en la huella de su imagen. `thunks.c` define `pc_port` con las claves y los respaldos.
+- **Runtime.** `pc_install_port(&pc_port)` valida todas las entradas antes de modificar nada. Después instala las claves, que `pc_clear_thunks` no borra, y copia los respaldos a la ventana activa. Debe llamarse tras cada enlace de ventana.
+
+Con `PC_ADDR32`, `pc_cap_translate` y `pc_options_category` pasan a `pc_window_cap_translate` y `pc_window_options_category`, que deben devolver memoria de la ventana. `pcMenuTexts` devuelve direcciones `uint32_t`. Ambas cosas quedan para la integración del host en 1.10. Un dato del port sin reserva que el programa guarde aborta en `pc_addr` con archivo y línea.

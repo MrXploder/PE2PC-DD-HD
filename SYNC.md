@@ -6,13 +6,21 @@ Archivo de traspaso del proyecto. Mantener las reglas de [AGENTS.md](AGENTS.md).
 
 En la rama `64bits`, continuar [1.9](PLAN-64bits.md#integración-del-programa-y-las-herramientas). El programa completo aún no se enlaza. Mantener un commit local por etapa.
 
-### Mac ARM64 (M5) · 2 de enero de 2027 · avance parcial
+Siguiente en 1.9: enlazar los cuerpos ARM64 con los nombres por imagen (`pcfn_<imagen>_<dirección>_<nombre>`) que ya usa `thunks.c` y comparar cada grupo con la fase 0. En la Deck, recompilar i686 y pasar `./build.sh --quick --check --no-install`: los cambios del decomp solo afectan a `PC_ADDR32`, pero falta confirmarlo con la compilación.
+
+Pendiente para 1.10: implementar `pc_window_cap_translate` y `pc_window_options_category`, que deben devolver memoria de la ventana; llamar a `pc_install_port(&pc_port)` tras cada enlace de ventana; y leer en el host las direcciones `uint32_t` que devuelve `pcMenuTexts` en 64 bits. Los datos del port que el programa guarde y no estén reservados abortan en `pc_addr` con archivo y línea. Añadirlos a `src/port/reserved.tsv` a medida que aparezcan.
+
+### Mac ARM64 (M5) · 2 de enero de 2027 · tablas completas
 
 - `./toolchain/setup.sh` instaló la toolchain en `toolchain/mac/`. Los seis paquetes coincidieron con el manifiesto. No se instaló nada fuera del repositorio.
-- [Validación de tablas](src/docs/engine/ABI.md#inventario-por-imagen--19-en-curso). La ejecución completa contrasta el inventario con los 617 pares y escribe `link/thunks.c` e `images.tsv` solo si no hay defectos.
-- En release se generaron y compilaron 612 de 617 pares en 127,48 s de pared, sin diferencias de disposición. Se encontraron las 9.995 funciones estáticas previstas y 12.745 funciones con firma válida. De 410 imágenes, 407 completaron sus pares y coincidieron con el resumen esperado. `main` sigue con 40 de 41 pares y sus 795 direcciones coinciden. El informe contiene 700 nombres externos distintos. El lote devuelve 1 y no escribe tablas: hay seis defectos en tres imágenes.
-- Pares detenidos: `main/pc/menu`, por sus callbacks, datos y textos del port; `gameplay/item_menu:1185`, por usar `_itemMenuDrawTransferSortRow` como valor; `gameplay/captions:1355`, por guardar la dirección nativa de `pc_cap_translate` en memoria del programa; `gameplay/pad_input:665`, por usar `pcSaveAnywherePrepare` y `pcSaveAnywhereDone` como valores; y `patio_leaping_strangers:590,592`, por dos llamadas variádicas mediante `GPU_printf`. Los cuatro primeros necesitan direcciones PSX para funciones y datos propios del port. Decidir si se adelanta a 1.9 esa reserva, prevista para 1.10. En `gameplay` el resumen parcial no coincide por los tres pares que faltan.
-- Pasaron 51 pruebas de Python 3.12, sin omisiones. Registros en `.local-codex/full19z.log` y `.local-codex/addr32-19z.json`.
+- [Validación de tablas](src/docs/engine/ABI.md#inventario-por-imagen--19-en-curso). La ejecución completa contrasta el inventario con los 617 pares y escribe `link/thunks.c` e `images.tsv` solo si no hay defectos. Primera medición: 612 pares y seis defectos en tres imágenes. Los cinco pares detenidos se resolvieron así:
+  - `patio_leaping_strangers`: con `PC_ADDR32`, llama a `printf` donde usaba `GPU_printf`. Ningún código reasigna ese puntero y la imagen no contiene `SetDumpFnt`.
+  - [Reserva del port](src/docs/engine/ABI.md#reserva-del-port--19). Cinco funciones y 21 datos del port tienen direcciones fijas en `src/port/reserved.tsv`, dentro de una región de 64 bits en 0x80800000.
+  - Los dos punteros del host pasan, con `PC_ADDR32`, a `pc_window_cap_translate` y `pc_window_options_category`.
+- En release se generaron y compilaron los 617 pares, sin diferencias de disposición, con las 10.033 funciones estáticas previstas y 12.813 funciones con firma válida. Las 410 imágenes coinciden con su resumen. El lote devuelve 0 y escribe las tablas. `images.tsv` es idéntico a `snapshot/images.tsv`, y `pc_port` contiene 5 claves de función y 21 datos. El informe contiene 707 nombres externos, entre ellos las dos funciones `pc_window_*` pendientes.
+- La ejecución tardó 1.010,69 s de pared, frente a 127,48 s de la primera. La mediana de compilación por par pasó de 0,87 s a 6,99 s mientras Microsoft Defender y el indexador de VS Code ocupaban la CPU. No comparar ese tiempo con otras mediciones.
+- `./build.sh --pilot` pasó cinco ejecuciones por perfil en release y debug, incluido el caso del port en ambas ventanas. Los 71 estados de `irq` coinciden con la referencia de 1.8 en los dos perfiles. El preprocesado i686 y el de la rama sin `PC_PORT` de `menu.c`, `captions.c` y `patio_leaping_strangers.c` son idénticos a los anteriores. Pasaron 57 pruebas de Python 3.12, sin omisiones.
+- Registros en `.local-codex/`: `full19z.log`, `full19z2.log`, `addr32-19z.json`, `addr32-19z2.json`, `pilot19z-release.log`, `pilot19z-debug.log`, `irq19z-release.jsonl`, `irq19z-debug.jsonl` y `tests19z.log`.
 
 ### Mac ARM64 · 1 de enero de 2027 · avance parcial
 

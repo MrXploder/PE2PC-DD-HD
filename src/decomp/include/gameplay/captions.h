@@ -322,6 +322,10 @@ void capSetTexturePage(s16 vramX, s16 vramY);
 // adds, put into its glyph page before its text is drawn.
 extern CapFile* pc_cap_translate(CapFile* file);
 extern void pc_cap_glyphs(const CapFile* file, s32 pageX, s32 pageY);
+#ifdef PC_ADDR32
+extern CapFile* pc_window_cap_translate(CapFile* file);
+#define pc_cap_translate pc_window_cap_translate
+#endif
 #endif
 
 #endif // GAMEPLAY_CAPTIONS_H

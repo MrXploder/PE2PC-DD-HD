@@ -47,12 +47,13 @@ class NativeTables(unittest.TestCase):
         self.address = 0x8017D5D0
         self.rows = [
             dict(image=image, object=obj, compiled=True, missing_static=[], layout_errors=[],
-                 static_functions=["callback"] if signature else [],
+                 static_functions=["callback"] if signature else [], port_data=[],
                  functions=[dict(name="callback", address=self.address, signature=signature)] if signature else [])
             for image, obj, signature in (
                 ("main", "empty", None), ("main", "first", "i32_p"), ("other", "first", "v_u32"),
                 ("data", "empty", None))
         ]
+        self.reserved = []
         self.pairs = [({"object": row["object"]}, row["image"]) for row in self.rows]
         self.snapshot = {
             image: (self.address, 0x40, 0x20, 0, 0, pclink.thunks_digest(addresses), 0, 0, 0)
@@ -61,14 +62,16 @@ class NativeTables(unittest.TestCase):
         self.enterContext(patch("pclink.snapshot_fingerprints", return_value=self.snapshot))
 
     def check_failure(self, image, reason):
-        results, signatures, defects = validate_tables(self.rows, self.pairs)
+        results, signatures, port, defects = validate_tables(self.rows, self.pairs, self.reserved)
         self.assertEqual(results, [])
+        self.assertEqual(port, {"thunks": [], "data": []})
         self.assertEqual(signatures, {})
         self.assertIn(reason, "\n".join(defects[image]))
 
     def test_same_address_in_distinct_images_and_empty_table(self):
-        results, signatures, defects = validate_tables(self.rows, self.pairs)
+        results, signatures, port, defects = validate_tables(self.rows, self.pairs, self.reserved)
         self.assertEqual(defects, {})
+        self.assertEqual(port, {"thunks": [], "data": []})
         self.assertEqual(signatures, {("main", self.address): "i32_p", ("other", self.address): "v_u32"})
         self.assertEqual(pclink.image_thunks(results), {
             "main": [(self.address, "pcfn_main_8017D5D0_callback")],
@@ -132,4 +135,37 @@ class NativeTables(unittest.TestCase):
                 function["signature"] = signature
                 self.check_failure("main", "invalid signature")
         function["signature"] = "v_u8_i16_u32_i64_f_d_p"
-        self.assertEqual(validate_tables(self.rows, self.pairs)[2], {})
+        self.assertEqual(validate_tables(self.rows, self.pairs, self.reserved)[3], {})
+
+    def add_port(self):
+        self.reserved = [
+            dict(name="hook", address=0x80800000, function=True, local=False, object="first", image="main"),
+            dict(name="table", address=0x80810000, function=False, local=False, object="first", image="main"),
+        ]
+        self.rows[1]["functions"].append(dict(name="hook", address=0x80800000, signature="v_p"))
+        self.rows[1]["port_data"].append(dict(name="table", address=0x80810000, size=6))
+
+    def test_port_entries_keep_image_fingerprint(self):
+        self.add_port()
+        results, signatures, port, defects = validate_tables(self.rows, self.pairs, self.reserved)
+        self.assertEqual(defects, {})
+        self.assertEqual(port, {"thunks": [(0x80800000, "pcfn_main_80800000_hook", "v_p")],
+                                "data": [(0x80810000, 6)]})
+        self.assertNotIn(0x80800000, [a for r in results for a, _ in r.thunks])
+        self.assertNotIn(("main", 0x80800000), signatures)
+
+    def test_port_function_must_be_reserved_and_defined(self):
+        self.add_port()
+        self.reserved.pop(0)
+        self.check_failure("main", "port function hook")
+        self.reserved.insert(0, dict(name="hook", address=0x80800000, function=True, local=False,
+                                     object="first", image="main"))
+        self.rows[1]["functions"].pop()
+        self.check_failure("main", "defined 0 times")
+
+    def test_port_data_overlap(self):
+        self.add_port()
+        self.reserved.append(dict(name="next", address=0x80810004, function=False, local=False,
+                                  object="first", image="main"))
+        self.rows[1]["port_data"].append(dict(name="next", address=0x80810004, size=4))
+        self.check_failure("main", "overlaps")

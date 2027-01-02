@@ -27,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import time
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -278,6 +279,7 @@ def run_addr32(binary: Path, unit: dict, image: str, resource_dir: str, measure:
     out = ADDR32_OUT / image / unit["object"]
     symbols = [ROOT / "snapshot" / "symbols" / f"{n}.tsv" for n in dict.fromkeys([image, "main"])]
     cmd = [binary, "--signatures", "--root", ROOT, "--out", out, "--image", image, "--object", unit["object"],
+           "--port-symbols", ROOT / "port" / "reserved.tsv",
            *(["--keep-output"] if measure else []),
            *(a for s in symbols for a in ("--symbols", s)), "--", *addr32_args(unit, resource_dir)]
     proc = subprocess.run([str(c) for c in cmd], cwd=DECOMP, capture_output=True, text=True, errors="replace")
@@ -375,7 +377,12 @@ def addr32_mode(filter_prefix: str, profile: str, measure: bool, layouts: bool, 
 
     if not pairs:
         raise SystemExit("no matching unit/image pairs")
-    from addr32_report import inventory, static_inventory
+    from addr32_report import inventory, reserved_symbols, static_inventory
+    reserved = reserved_symbols(ROOT / "port" / "reserved.tsv")
+    kept = defaultdict(set)
+    for symbol in reserved:
+        if symbol["function"] and symbol["local"]:
+            kept[symbol["image"], symbol["object"]].add(symbol["name"])
     statics = static_inventory({image for _, image in pairs})
     started = time.perf_counter()
 
@@ -385,7 +392,7 @@ def addr32_mode(filter_prefix: str, profile: str, measure: bool, layouts: bool, 
         image, obj, stop = run_addr32(binary, unit, image, resource_dir, measure)
         generated = time.perf_counter()
         errors = "" if stop and not measure else compile_addr32(
-            unit, image, env, profile, sorted(statics[image, obj]))
+            unit, image, env, profile, sorted(statics[image, obj] | kept[image, obj]))
         end = time.perf_counter()
         differences = addr32_layouts(unit, image, env, resource_dir) if layouts and not (errors or stop) else []
         return image, obj, stop, errors, differences, generated - start, end - generated
@@ -408,10 +415,10 @@ def addr32_mode(filter_prefix: str, profile: str, measure: bool, layouts: bool, 
         shutil.rmtree(link)
     defects = {}
     if complete:
-        tables, signatures, defects = validate_tables(rows, pairs)
+        tables, signatures, port, defects = validate_tables(rows, pairs, reserved)
         report["table_defects"] = defects
         if not defects:
-            pclink.write_image_tables(tables, pclink.ImageCatalog(units), link, signatures=signatures)
+            pclink.write_image_tables(tables, pclink.ImageCatalog(units), link, signatures=signatures, port=port)
     directory.mkdir(parents=True, exist_ok=True)
     report_path = directory / ("addr32-report.json" if complete else "addr32-selection.json")
     report_path.write_text(json.dumps(report, indent=2) + "\n")

@@ -55,6 +55,10 @@ extern s32       pc_options_needs_restart(s32 category, s32 row, s32 ever);
 extern const u8* pc_options_restart_text(void);
 extern void      pc_options_change(s32 category, s32 row, s32 delta);
 extern void      pc_options_save(void);
+#ifdef PC_ADDR32
+extern const u8* pc_window_options_category(s32 category, s32 title);
+#define pc_options_category pc_window_options_category
+#endif
 
 /* ui.c: the shared option-dialog state, kept across the menu. */
 extern void pcUiSaveState(void);

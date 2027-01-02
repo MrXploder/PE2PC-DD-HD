@@ -52,6 +52,10 @@ OBJ_DIR = ROOT / "build" / "obj"
 LINK_DIR = ROOT / "build" / "link"
 MAIN = "main"
 MAIN_IMAGE = "SLUS_010.42"
+PORT_BASE = 0x80800000
+PORT_CODE_SIZE = 0x10000
+PORT_DATA_BASE = 0x80810000
+PORT_DATA_SIZE = 0x7F0000
 
 I686 = "i686-pc-windows-msvc"
 C_PREFIX = {
@@ -747,8 +751,10 @@ def fingerprint_inventory(results: list[Result]) -> dict[str, dict]:
 
 
 def write_image_tables(results: list[Result], linker: ImageCatalog, output_dir: Path,
-                       *, signatures: dict[tuple[str, int], str] | None) -> None:
+                       *, signatures: dict[tuple[str, int], str] | None, port: dict | None = None) -> None:
     """Generate C tables from image metadata. Only i686 omits call signatures."""
+    if (signatures is None) != (port is None):
+        raise ValueError("port tables are required exactly when signatures are given")
     by_image = image_thunks(results)
     f = io.StringIO()
     if signatures is not None:
@@ -768,6 +774,9 @@ def write_image_tables(results: list[Result], linker: ImageCatalog, output_dir: 
         f.write('#include "pc/thunks.h"\n\n')
         for thunks in by_image.values():
             for _, fn in thunks:
+                f.write(f"extern void {fn}(void);\n")
+        if port is not None:
+            for _, fn, _ in port["thunks"]:
                 f.write(f"extern void {fn}(void);\n")
         for image, thunks in by_image.items():
             f.write(f"\nstatic const PcThunk thunks_{image}[] = {{\n")
@@ -789,6 +798,24 @@ def write_image_tables(results: list[Result], linker: ImageCatalog, output_dir: 
                                 f"{text_prefix_hash:016X}\n")
         f.write("};\n")
         f.write(f"const unsigned pc_image_thunk_count = {len(by_image)};\n")
+        if port is not None:
+            if port["thunks"]:
+                f.write("\nstatic const PcThunk port_thunks[] = {\n")
+                for addr, fn, signature in port["thunks"]:
+                    if not re.fullmatch(r"[a-z0-9_]+", signature):
+                        raise ValueError(f"port: invalid signature for {fn}")
+                    f.write(f'    {{0x{addr:08X}u, {fn}, "{signature}"}},\n')
+                f.write("};\n")
+            for addr, _ in port["data"]:
+                f.write(f"extern const unsigned char pc_port_init_{addr:08X}[];\n")
+            if port["data"]:
+                f.write("static const PcPortData port_data[] = {\n")
+                for addr, size in port["data"]:
+                    f.write(f"    {{0x{addr:08X}u, pc_port_init_{addr:08X}, {size}u}},\n")
+                f.write("};\n")
+            thunks = "port_thunks" if port["thunks"] else "0"
+            data = "port_data" if port["data"] else "0"
+            f.write(f"const PcPort pc_port = {{{thunks}, {len(port['thunks'])}, {data}, {len(port['data'])}}};\n")
 
         # Library data the native runtime initializes the way the replaced
         # library routines did (addresses only).

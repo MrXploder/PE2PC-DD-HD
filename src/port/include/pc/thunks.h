@@ -47,6 +47,22 @@ typedef void (*PcNative)(void);
 PcNative pc_lookup_call(uint32_t addr, const char* signature);
 PcNative pc_resolve_call(uint32_t addr, const char* signature);
 int pc_install_image_thunks(const PcImageThunks* image);
+
+typedef struct PcPortData {
+    uint32_t psx_addr;
+    const void* init;
+    uint32_t size;
+} PcPortData;
+
+typedef struct PcPort {
+    const PcThunk* thunks;
+    unsigned thunk_count;
+    const PcPortData* data;
+    unsigned data_count;
+} PcPort;
+
+extern const PcPort pc_port;
+int pc_install_port(const PcPort* port);
 #endif
 
 /* Recognizes images the game has loaded into PSX RAM since the last call
