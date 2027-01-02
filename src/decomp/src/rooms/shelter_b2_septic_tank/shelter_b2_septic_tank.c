@@ -1604,7 +1604,15 @@ void shelterB2SepticTankRoomTask(Task* task)
 /// and a borrowed arena reserved until GPU consumption. The shared strip
 /// include consumes and undefines this binding.
 /// The caller resets it once before both drawers, which append in draw order.
+#ifdef PC_PORT
+static inline u8** pc_water_wave_packet_cursor_slot(void)
+{
+    return &_gShelterB2SepticTankWaterPacketCursor;
+}
+#define WATER_WAVE_STRIPS_PACKET_CURSOR (*pc_water_wave_packet_cursor_slot())
+#else
 #define WATER_WAVE_STRIPS_PACKET_CURSOR _gShelterB2SepticTankWaterPacketCursor
+#endif
 /// Scales the seam's sine displacement to -128..128 world-coordinate Y units.
 ///
 /// Integer shift count for `water_wave_strips.inc.c`; see its configuration
@@ -1668,7 +1676,11 @@ static inline void _shelterB2SepticTankSetSecondWaterStripColours(POLY_G4* quad)
 /// Rebinds the same signed world Y after the first include consumed it.
 #define WATER_WAVE_STRIPS_HEIGHT gShelterB2SepticTankWaterY
 /// Rebinds the same writable `u8*` cursor, appending after the first list.
+#ifdef PC_PORT
+#define WATER_WAVE_STRIPS_PACKET_CURSOR (*pc_water_wave_packet_cursor_slot())
+#else
 #define WATER_WAVE_STRIPS_PACKET_CURSOR _gShelterB2SepticTankWaterPacketCursor
+#endif
 /// Rebinds the second surface list's seam displacement to -128..128 Y units.
 #define WATER_WAVE_STRIPS_AMPLITUDE_SHIFT 5
 /// Rebinds the second surface list to the same outer-edge-to-seam blue palette.

@@ -2237,7 +2237,15 @@ void shelterB2MainCorridorRoomTask(Task* task)
 /// and a borrowed arena reserved until GPU consumption. The shared strip
 /// include consumes and undefines this binding.
 /// This instance resets the cursor to the selected display buffer half.
+#ifdef PC_PORT
+static inline u8** pc_water_wave_packet_cursor_slot(void)
+{
+    return &_gShelterB2MainCorridorWaterPacketCursor;
+}
+#define WATER_WAVE_STRIPS_PACKET_CURSOR (*pc_water_wave_packet_cursor_slot())
+#else
 #define WATER_WAVE_STRIPS_PACKET_CURSOR _gShelterB2MainCorridorWaterPacketCursor
+#endif
 /// Scales the seam's sine displacement to -64..64 world-coordinate Y units.
 ///
 /// Integer shift count for `water_wave_strips.inc.c`; see its configuration

@@ -31,7 +31,11 @@ static void _screenWaveRun(s32 request)
         SCREEN_WAVE_SPAWN_CONTEXT.modulateTexture = SCREEN_WAVE_MODULATE_TEXTURE;
         SCREEN_WAVE_SPAWN_CONTEXT.g               = SCREEN_WAVE_SCRIPT_GREEN_BLUE;
         SCREEN_WAVE_SPAWN_CONTEXT.b               = SCREEN_WAVE_SCRIPT_GREEN_BLUE;
+#ifdef PC_PORT
+        taskSpawnFromTable(_gScreenWaveTaskDescs, 0, 0, &(SCREEN_WAVE_SPAWN_CONTEXT));
+#else
         taskSpawnFromTable(_gScreenWaveTaskDescs, 0, 0, &SCREEN_WAVE_SPAWN_CONTEXT);
+#endif
         return;
     }
     SCREEN_WAVE_SPAWN_CONTEXT.state = request;

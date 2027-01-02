@@ -215,6 +215,13 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
     GameLocationKey* location;
 #endif
 
+    // Read and write uses require different address conversions in the port.
+#ifdef PC_PORT
+#define WATER_WAVE_STRIPS_CURSOR_SLOT (*pc_water_wave_packet_cursor_slot())
+#else
+#define WATER_WAVE_STRIPS_CURSOR_SLOT WATER_WAVE_STRIPS_PACKET_CURSOR
+#endif
+
     /// Queues the completed quad and its draw mode into one depth bucket.
     ///
     /// Captures `quad`, `depth`, `drawMode`, the instance's byte cursor and the
@@ -229,7 +236,7 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
 #define WATER_WAVE_STRIPS_QUEUE_QUAD()                                           \
     addPrim(GPU_ORDERING_TABLE_ENTRY_AT_DEPTH(depth), quad);                     \
     drawMode                        = (DR_MODE*)WATER_WAVE_STRIPS_PACKET_CURSOR; \
-    WATER_WAVE_STRIPS_PACKET_CURSOR = (u8*)(drawMode + 1);                       \
+    WATER_WAVE_STRIPS_CURSOR_SLOT   = (u8*)(drawMode + 1);                       \
     setDrawTPage(drawMode, 0, 0, getTPage(0, GPU_BLEND_SUBTRACT, 640, 0));       \
     addPrim(GPU_ORDERING_TABLE_ENTRY_AT_DEPTH(depth), drawMode)
 
@@ -247,9 +254,9 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
     }
     // Borrow the unused actor-load area, split by the display's buffer index.
     if (gMcSaveData[MEMORY_CARD_SAVE_LIVE].state.companionType == 0) {
-        WATER_WAVE_STRIPS_PACKET_CURSOR = gFsActorBuffer2Base + gDisplayState.otBuffer * WATER_WAVE_STRIPS_PACKET_HALF_BYTES;
+        WATER_WAVE_STRIPS_CURSOR_SLOT   = gFsActorBuffer2Base + gDisplayState.otBuffer * WATER_WAVE_STRIPS_PACKET_HALF_BYTES;
     } else {
-        WATER_WAVE_STRIPS_PACKET_CURSOR = gFsActorBuffer1Base + gDisplayState.otBuffer * WATER_WAVE_STRIPS_PACKET_HALF_BYTES;
+        WATER_WAVE_STRIPS_CURSOR_SLOT   = gFsActorBuffer1Base + gDisplayState.otBuffer * WATER_WAVE_STRIPS_PACKET_HALF_BYTES;
     }
     scratchTop                 = SCRATCH_STACK_CURSOR(WaterQuadScratch);
     gGfxViewCoord.composeStamp = GRAPHICS_COORD_DIRTY;
@@ -290,7 +297,7 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
             depth          = RotTransPers4(&vertex0, &vertex1, &vertex2, &vertex3, &screenXY0, &screenXY1, &screenXY2, &screenXY3, &projectionScale, &projectionFlags);
             if (projectionFlags >= 0) {
                 quad                            = (POLY_G4*)WATER_WAVE_STRIPS_PACKET_CURSOR;
-                WATER_WAVE_STRIPS_PACKET_CURSOR = (u8*)(quad + 1);
+                WATER_WAVE_STRIPS_CURSOR_SLOT   = (u8*)(quad + 1);
                 setPolyG4(quad);
                 setSemiTrans(quad, 1);
                 GPU_PRIMITIVE_XY_WORD(quad, 0) = screenXY0;
@@ -320,7 +327,7 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
             depth          = RotTransPers4(&vertex0, &vertex1, &vertex2, &vertex3, &screenXY0, &screenXY1, &screenXY2, &screenXY3, &projectionScale, &projectionFlags);
             if (projectionFlags >= 0) {
                 quad                            = (POLY_G4*)WATER_WAVE_STRIPS_PACKET_CURSOR;
-                WATER_WAVE_STRIPS_PACKET_CURSOR = (u8*)(quad + 1);
+                WATER_WAVE_STRIPS_CURSOR_SLOT   = (u8*)(quad + 1);
                 setPolyG4(quad);
                 setSemiTrans(quad, 1);
                 GPU_PRIMITIVE_XY_WORD(quad, 0) = screenXY0;
@@ -334,6 +341,7 @@ static void WATER_WAVE_STRIPS_DRAW_FUNCTION(Task* task)
     }
     SCRATCH_STACK_RELEASE_BLOCK(WaterQuadScratch);
 #undef WATER_WAVE_STRIPS_QUEUE_QUAD
+#undef WATER_WAVE_STRIPS_CURSOR_SLOT
 }
 
 #undef WATER_WAVE_STRIPS_DRAW_FUNCTION

@@ -1309,7 +1309,15 @@ static s32 _shelterB4WaterSupplyResolveWaterHoleVariant(RoomEventMsg* request, R
 /// and a borrowed arena reserved until GPU consumption. The shared strip
 /// include consumes and undefines this binding.
 /// The caller resets it once before both drawers, which append in draw order.
+#ifdef PC_PORT
+static inline u8** pc_water_wave_packet_cursor_slot(void)
+{
+    return &_gShelterB4WaterSupplyWaterPacketCursor;
+}
+#define WATER_WAVE_STRIPS_PACKET_CURSOR (*pc_water_wave_packet_cursor_slot())
+#else
 #define WATER_WAVE_STRIPS_PACKET_CURSOR _gShelterB4WaterSupplyWaterPacketCursor
+#endif
 /// Scales the seam's sine displacement to -64..64 world-coordinate Y units.
 ///
 /// Integer shift count for `water_wave_strips.inc.c`; see its configuration
